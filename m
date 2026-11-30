@@ -1,94 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796028169;
-	b=Bnbf3bDN9bNwOgAl2go60sk6aMyv5umsSeOsLZKYNQczkD/7eiBZFQSKxXAxTynBZcaI
-	 IiPU+gEK+b8mW2iLRKAOKMM1hpfpHarqYzQFPa4SBC/1e06enhHOhe8Stfnr/8AZ+lZxy
-	 rKDJGFbZHELwIefNXL/sxU+9yXCyHeabjCUaAZseJlrBUIC4m0ElWXc9c1nR1iR4zjx6w
-	 pRthA1g5bd8Oq+5e0sYSSyB15BVSVoom8CngCkiYTQVM146FklqyjoMOH04Nr9+nvMLxD
-	 UbHooHZ/1aXibdBsyDF8HJVYN3CJA7mtkx7hcoTa5HetcBjZjGmZA1Uj9ITnrrqGENg==
+	t=1796054302;
+	b=PQm8sIoxgClGiaOfVqLzSnCAXGB8/HdOnfQ9M3JO2At9zRAizhwcBqpvpleNDAPLOArc
+	 dsig0R4YGOQR/WH4Tyo9tYprQQkklH0p7NiypRcW3REWpMIW+kwLs3HbuNnnKv/Z6zMMj
+	 /RofJA7dKtPLZbh4VN5K40EvkSJKdmBL+jmkOVfilmeoJU5mC/FxSdqj3tMCeAElq2IvZ
+	 AqcxWrgGFGCkFoO+YYfx32495enSos5Q6/hS4nk0xRI63o1YyMKI2X+ZEgy9oxu498As1
+	 MAf1l30ghEm65SNRSIMNP4Bq3UUyDeEN84GxQC1w2T2z2NQj/RP7Lyhc7dXSYvyaNMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796028169;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=LSG9m7UqknGfnbjcl8XfP5wXFcLWQlRzpWMcPTwv6zc=;
-	b=1FUXKnIgOkP2OMi41orFCHAXYim0osiOMNqHpQ//P/Q4Qk/1s1guzN+WGdFGCpOEIOAv
-	 Ns3Bx1hsvGpmd/e+QL2wrH4gUmAR6D3qmRI3CZk9hsfA2aU3xJKKgcwLEeoSwKOoEECZO
-	 ji3vlNH/0keiQHBc5AqZtilbadrfNU/A6Hs3N3OCMhWAbExz8mpj5AMayuGx8nJ11Ki+7
-	 tG9OtUWzdSBYZTDFmR7834rsuziwyQo4DYf5n+g/yfpPIY35ZI3mFPwxo7Ld4oVbKAz6b
-	 mTcqbWDTQck3GsYYFEbH2jhGLwhGburT9+qzwBi2YqNK9B3tcfy5Bqozkmh0oPiIEdQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796054302;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=7eykYk+Xw90UuGGQEDXKqHoDPQWH6sx1OfVfSzFqrRI=;
+	b=SDxcRAjfIwmcXJQ7EBZaciCHIAHuVmsVG2BH3/ygsIHB5zf7ufClvYpmkN5mSq5/JaPg
+	 tS4lhmUdf2gH01JL5y/cAQi1IQlPk6+d7g4Pj/PRejp3lHe8WdDJD2GCVgRn5YaGbJbPv
+	 RHwIElVjFzxiyK5cFtk8ZoJllZGWxX5YPrqV6S1WILK1p42+W+6yhC8GNJhLryrih90Px
+	 +13570tmvAO2kcuJ/pIzkWiv/lLLHZN/NQ5kqoXQR8ih1FitHQuAtBAca28wQLi7otttA
+	 /Zu7tPQs8ECGLzQKvYkFS09PemGvnXlJ6ccCwJ3eHi/rktZmOBIZxiVGUHNp4846wvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=w1aSq9a8;
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QHn7HVUv;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA488606A693
-	for <soc@lists.linux.dev>; Mon, 30 Nov 2026 08:42:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA488606A693
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76B10606A320
+	for <soc@lists.linux.dev>; Mon, 30 Nov 2026 15:58:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=w1aSq9a8
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-386ab9ab619so15052426eec.1
-        for <soc@lists.linux.dev>; Mon, 30 Nov 2026 00:42:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796028167; x=1796632967; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=LSG9m7UqknGfnbjcl8XfP5wXFcLWQlRzpWMcPTwv6zc=;
-        b=w1aSq9a8AFxqeItXMKBE2yrtec9ow0ftDJnzYAAUXXBtJX2H9JImaZamr2g9yQdGPe
-         gnfR840EngNy4m0tmsRTxvPmFeCHWxlYrctlqphexYfm8qZLyFLVGZf2WYUxeDlm3oiL
-         ti2OcH9VwvmJsTfzuFiCU6nzCyjlW8+rlyqdUy27VQ6ySJAr8UhXgIpHGB3mopz2kL12
-         YPwW14sBCV6z0pFwrvj7DwnRgZGzX1vbvZ53uDMaGZPo4BEA0jim73t9+E/LlR4xrmYF
-         omahfJqrzJ+tiWf5WSANV/ifvKhU70eF705hEO+Mv1h/t+T7JOKAdg3j5+A5JI43vvua
-         fmWQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796028167; x=1796632967;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=LSG9m7UqknGfnbjcl8XfP5wXFcLWQlRzpWMcPTwv6zc=;
-        b=ECesIA0Ej8w5LlefYJhOLcArkVWUvniCz20NO+f/k1cnCdfa97OIn+8sYjvr1IA/jW
-         kFznWUaBmK1LGGOrw/v4NQSTy4pjWVnbEIWz+6ZtqGOpK4q9vFGWVEV5OJcnJeGnye9b
-         POPcx5o7LDTyMA/dQdDz57MihFBmdNfXdHVcP/XbkvI+Hv+dmZEENpAOb98u6Pm24xDs
-         Xyn5+2wQ/JZ1SmB4jmc9tc85iWt9nVDOHpwnh0cY/k5Nki5T7qFE0Cy3mTA3qg9EqclW
-         /VpSRBwE0990NHIWzse7QlD4pTU6pwd4U48LCrwHTMLn9/wNJXDcx9zxptrbq7V0aIXB
-         jHDA==
-X-Forwarded-Encrypted: i=1; AL+hErE5tdYxM4TEBzuHms9sYHGX6ZIWab9kH1d20kbrghlHiZUgAyBCXnFVEbwQT/r7wImm0Kc=@lists.linux.dev
-X-Gm-Message-State: APuU4Z/2y3M4vj1DpQrWG4nHry34PEmKyS76S1MVwSDWCujfUTOkXJDG
-	xhHlwrkPdihb7F/nmHmdJ2BqS4r6IN0dREAeaj0RZbgJoYGKwqXMLFs/pvB3nfvP/pU=
-X-Gm-Gg: AZFdTZdFaniu5FFmSa+DGE5Ta87YFT1UH/qNZ8XNfTjSTcxy6gUYzHSOy74x63ptGdQ
-	ilXTBAWuMBWOVLbcH0zVUpdQHQuLxm+FtcDyu4i4PQ3Amh3Q8AMZrrOehD5gN+6QwB/CVlpBrPi
-	MLwP2m/18x/2qDZ/VJoQV8IsgYlG7b9KCGJyxI6Qp3X94NtICkTxBXxIYgldK18Bprx6PaXvutN
-	D+yCNBRd1abwGhVB5I0BlzWRercMUhlrqhX9pMAFQTFCjcxmkUCcaMRkDaQvrf0L5FZUGdNe5b4
-	bIxoP3DVf6XrFGSsT/1bRO9BEZ5OnM+jzI++IICscQYbmyu3QgxFJVw0QNf5BA2q82sdjDOCbyZ
-	eYiA4i9n2//KoN8jvO64s4q5CumdG1zl2JiPePrxyCEz6tE2boGpYGJ8200QpHUjoEDbOsqRc+M
-	sKZnRM+F5pnrcIv45+b3A8JZBS8pUMSShPUQNDusrZeniFLZkJF50Xk22F9ub1Orvr65S80ae8f
-	CjjUutE7xIc4GnfzmGbwrBBYMvt3IiVhkrDelbDOXN3Wwn1f06LfTcz/p0qsozhDnkklAgMqchE
-	GtKW9Duobl0S4fMRdnhfcx5SrpyRA/IpK8nze8EH04L5tEAMfMs=
-X-Received: by 2002:a05:7300:dd02:b0:386:9957:750e with SMTP id 5a478bee46e88-386995777d2mr27871011eec.27.1796028166760;
-        Mon, 30 Nov 2026 00:42:46 -0800 (PST)
-Received: from localhost ([122.172.83.31])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386ffc4ab65sm13600990eec.22.2026.11.30.00.42.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 00:42:45 -0800 (PST)
-Date: Mon, 30 Nov 2026 14:12:43 +0530
-From: Viresh Kumar <viresh.kumar@linaro.org>
-To: Tian Xuechen <202300460064@mail.sdu.edu.cn>
-Cc: vireshk@kernel.org, linusw@kernel.org,
-	linux-arm-kernel@lists.infradead.org, soc@lists.linux.dev,
-	linux-gpio@vger.kernel.org, liguangshuo@mail.sdu.edu.cn
-Subject: Re: [PATCH] pinctrl: spear: plgpio: Unregister the GPIO chip on
- removal
-Message-ID: <aw03A1WWQLtpFwuz@vireshk-B250M-D3H>
-References: <20261128110232.875407-1-202300460064@mail.sdu.edu.cn>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QHn7HVUv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26C8E1F000C1;
+	Mon, 30 Nov 2026 15:58:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796054302;
+	bh=7eykYk+Xw90UuGGQEDXKqHoDPQWH6sx1OfVfSzFqrRI=;
+	h=From:To:Cc:Subject:Date;
+	b=QHn7HVUvRKzkiPorTB7xVdYUUFPVBc27IsNCgkeHQ+wyA7y+H6TNOrzUZq2J/VYYD
+	 c4IYwSlBUn9D66xWUXK1QLJa+PgQiSzoxWDOa+b9loGnzkQPSldlTeAuVsojgn9W/h
+	 BWel+Df0yQdsOTOYHZMnwr6mPCnTa2fBZKHjWV6J3rSlDgzFGcKFnPxb4zWF1ByD6+
+	 VRAPzynyiEfYxzJST+I/QaCSo3/UYFc4nlyyEl4gAfwPThNnGaB++LpSHC9Odg/VNE
+	 6x0iO2BL1TfUuioM7kQ+9OZo8j8udOdtb6kDuUmP8D7Puq+2tTnvqfOHH0bYGUcF0Z
+	 WFMwdr2g5NHdQ==
+From: Sudeep Holla <sudeep.holla@kernel.org>
+To: SoC Team <soc@lists.linux.dev>,
+	ALKML <linux-arm-kernel@lists.infradead.org>
+Cc: Sudeep Holla <sudeep.holla@kernel.org>,
+	Arnd Bergmann <arnd@kernel.org>
+Subject: [GIT PULL] ARM: vexpress: Updates for v7.5
+Date: Mon, 30 Nov 2026 15:58:13 +0000
+Message-ID: <20261130155815.2036474-1-sudeep.holla@kernel.org>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: soc@lists.linux.dev
 List-Id: <soc.lists.linux.dev>
 List-Post: <mailto:soc@lists.linux.dev>
@@ -98,41 +57,95 @@ List-Unsubscribe: <mailto:soc+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:soc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261128110232.875407-1-202300460064@mail.sdu.edu.cn>
+Content-Transfer-Encoding: 8bit
 
-On 28-11-26, 19:02, Tian Xuechen wrote:
-> From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
-> 
-> Device removal frees the PLGPIO state while its embedded GPIO chip
-> remains registered. Use managed registration so gpiolib drops the
-> chip first.
-> 
-> This issue was found by our static analysis tool under development.
-> 
-> Fixes: 604bb7da7780 ("pinctrl: SPEAr: Add plgpio driver")
-> Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
-> ---
->  drivers/pinctrl/spear/pinctrl-plgpio.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/drivers/pinctrl/spear/pinctrl-plgpio.c b/drivers/pinctrl/spear/pinctrl-plgpio.c
-> index b5fc76e114be..b17df26c82b1 100644
-> --- a/drivers/pinctrl/spear/pinctrl-plgpio.c
-> +++ b/drivers/pinctrl/spear/pinctrl-plgpio.c
-> @@ -612,7 +612,7 @@ static int plgpio_probe(struct platform_device *pdev)
->  		dev_info(&pdev->dev, "PLGPIO registering without IRQs\n");
->  	}
->  
-> -	ret = gpiochip_add_data(&plgpio->chip, plgpio);
-> +	ret = devm_gpiochip_add_data(&pdev->dev, &plgpio->chip, plgpio);
->  	if (ret) {
->  		dev_err(&pdev->dev, "unable to add gpio chip\n");
->  		goto unprepare_clk;
+Hi ARM SoC Team,
 
-This driver doesn't have a remove path at all and can't be built as a module and
-so didn't use the devm_ variant.
+Please pull !
 
--- 
-viresh
+Regards,
+Sudeep
+
+-->8
+The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
+
+  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+
+are available in the Git repository at:
+
+  git://git.kernel.org/pub/scm/linux/kernel/git/sudeep.holla/linux.git tags/vexpress-updates-7.5
+
+for you to fetch changes up to 0cf1a28963b57305398328250b02625043b5e8c2:
+
+  ARM: vexpress: fix device_node reference leak in tc2_pm_init() (2026-11-25 09:36:51 +0000)
+
+----------------------------------------------------------------
+ARM: vexpress: Updates for v7.5
+
+A collection of devicetree cleanups, schema alignments, and platform fixes
+for Arm Versatile Express and related legacy Arm reference platforms:
+
+- Device tree schema and binding updates:
+  - Adds the "mcc" child node to the vexpress-sysreg binding and relocate
+    the "arm,vexpress,config-bus" node from simple-bus under the sysreg node.
+  - Drops ineffective "maxItems: 1" constraints on scalar label properties
+    in the vexpress-config schema.
+
+- Device tree cleanups:
+  - Moves non-MMIO devices (regulators, LEDs, and PMU) out of simple-bus
+    nodes to the root/top level.
+  - Standardizes node names and unit-address formatting across Versatile
+    Express, RealView, Integrator, MPS2, and Versatile boards.
+  - Adds missing "#dma-cells" to DMA controller nodes on Versatile and
+    Versatile Express.
+  - Drops invalid "arm,cortex-a9-gic" fallback compatible from the
+    Cortex-A15 GIC on TC1.
+
+- Platform driver fixes:
+  - Fix an unmapped I/O memory leak in vexpress SMP preparation by
+    saving the mapped SCU pointer and releasing it with iounmap().
+  - Fix an early device_node reference leak in tc2_pm_init() using
+    __free(device_node).
+
+----------------------------------------------------------------
+Rob Herring (Arm) (7):
+      dt-bindings: arm: vexpress-sysreg: Add "mcc" child node
+      ARM: dts: arm/vexpress: Move "arm,vexpress,config-bus" node into sysreg node
+      ARM: dts: arm/vexpress-v2m: Move regulator and led nodes out of bus
+      ARM: dts: arm: Use standard node names
+      ARM: dts: arm: Add missing "#dma-cells"
+      ARM: dts: arm/vexpress: Fix Cortex-A15 GIC compatibles
+      ARM: dts: arm-realview-eb-mp: Move "pmu" node to top-level
+
+Sudeep Holla (2):
+      dt-bindings: arm: vexpress-config: Drop ineffective label limits
+      ARM: vexpress: fix iounmap missing after of_iomap in SMP prepare
+
+Yuho Choi (1):
+      ARM: vexpress: fix device_node reference leak in tc2_pm_init()
+
+ .../devicetree/bindings/arm/vexpress-config.yaml   |  15 +-
+ .../devicetree/bindings/arm/vexpress-sysreg.yaml   |   8 +
+ arch/arm/boot/dts/arm/arm-realview-eb-mp.dtsi      |  20 +-
+ arch/arm/boot/dts/arm/arm-realview-eb.dtsi         |   8 +-
+ arch/arm/boot/dts/arm/arm-realview-pb1176.dts      |   8 +-
+ arch/arm/boot/dts/arm/arm-realview-pb11mp.dts      |   6 +-
+ arch/arm/boot/dts/arm/arm-realview-pbx.dtsi        |  10 +-
+ arch/arm/boot/dts/arm/integrator.dtsi              |   2 +-
+ arch/arm/boot/dts/arm/integratorap-im-pd1.dts      |   2 +-
+ arch/arm/boot/dts/arm/integratorap.dts             |   2 +-
+ arch/arm/boot/dts/arm/integratorcp.dts             |   4 +-
+ arch/arm/boot/dts/arm/mps2-an385.dts               |   2 +-
+ arch/arm/boot/dts/arm/mps2-an399.dts               |   2 +-
+ arch/arm/boot/dts/arm/mps2.dtsi                    |   4 +-
+ arch/arm/boot/dts/arm/versatile-ab.dts             |  11 +-
+ arch/arm/boot/dts/arm/versatile-pb.dts             |   4 +-
+ arch/arm/boot/dts/arm/vexpress-v2m-rs1.dtsi        | 146 +++++-----
+ arch/arm/boot/dts/arm/vexpress-v2m.dtsi            | 322 ++++++++++-----------
+ arch/arm/boot/dts/arm/vexpress-v2p-ca15-tc1.dts    |   9 +-
+ arch/arm/boot/dts/arm/vexpress-v2p-ca15_a7.dts     |   9 +-
+ arch/arm/boot/dts/arm/vexpress-v2p-ca5s.dts        |   4 +-
+ arch/arm/boot/dts/arm/vexpress-v2p-ca9.dts         |   2 +-
+ arch/arm/mach-versatile/platsmp-vexpress.c         |  10 +-
+ arch/arm/mach-versatile/tc2_pm.c                   |   6 +-
+ 24 files changed, 314 insertions(+), 302 deletions(-)
