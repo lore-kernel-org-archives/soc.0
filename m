@@ -1,94 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796195285;
-	b=uJmnxnWkD6GAGk5RTv89X3LQqNaFybL2hP5nA/y1yPJx3rG5gh42JdDt8QFQlBmqujPK
-	 hG0VV7J4+yDUgA6RMTpba1SWJ4GEZdxXGyK3XhjTaf+SU38ZYX4UnqHNbVRgG4nNPzWHu
-	 XqoUeujrXIFmCG80HH59tcN3SGPaLzus/7zSEIahDBeXwtfvfAt8aYwL+fJI/UhcIXUps
-	 d3DXh9LoIAXWUeotTwF2PlB4/KDXcG/9DF27+28p6YD2pFNPubHKUlB2vJU8ukpSAgoRJ
-	 wc9uee8Njx7j3jYe7xn1ZOsC6cVUYylgPCl2rhxDmnJbv8o3V3gvTK8mklgmNPzVJ8w==
+	t=1796206932;
+	b=fvatosdpyCGp3stqFskH/Vyj08t3Pukfr8L6l/aA3HaV4pPZzII+uYhsQeG0b1vBKF84
+	 IBlc+QmgxCK5py55O7U783rpU8I9gD4KY9sEH33N4oESRp5qlWsyOK2aYi1djUiSUOf7a
+	 TvoaLd/7psf13AbkVjjmYH8b3uiSM4Z4/4bwnNaNktneCA95iVlr+9lrJxmxXIoCDemg4
+	 5JB/VVbcDtpZJA50u0GY677WiWcryLA8c+hROdhs4is9BQRsLjLvnGeYgXdHFMU+ak+3D
+	 9rWs83bLikB588tL0LgsMz6fOalFR8k6WiFbvNfglra8XC6dJ+KYlHyBzJTOZm9yE7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796195285;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=9vM9mKLSUrYAJKt9WhQBH7RnUOPSMuuzLzJ1fZIHnjQ=;
-	b=rKJImjx+3QGA86zIPk4aOmdpHtoG+UGu8bp52mLwEkvkHWiYmtQpy0p8PyQq8m1xbEo7
-	 hiwrTNcZMv/7mO9RYOsMzwnKQ0t7ZuNYvdF6AZdqZravr4ljLlnMkpYj85yQh081q3FIC
-	 IZrmiot1NhPue9gogIZaHaOpDEuFtwLfOAPJ7KLeumajsfU/wKmBtptEbW2tLSy01oCrh
-	 LHhnrOh+7f7kAOWNWzkh+1LLHLj51kmKTGt635RaFL7d6AIOTBewAzq0rymRSAuuCeEfl
-	 rZDI00m//A59nd60Tq2FtAA5gzGUK3wJm4MUKU/gk4WVzBLEnY5nIHfMhQrcA5PrYYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796206932;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=uhba0ZajJK+9SGqGfUeXS9qGxbcCm0YeI8JyTFgQNv4=;
+	b=LATraprGbSFh9rFW7OWpOCPPXsLgr6Cq+zG+vhn3G7XBvvkDZOmjE+BSr3uYMEv/2CG6
+	 hukZusW+2JtLcTGkDTVo5N8+QMFRNsHw1ZOhF1gZg8zwtsQr6u2nkg6pRJAl1TItczWt1
+	 RLwA1SjvdXZYo2zJPP9f/6Gy+1gGELPdIgVTlpjrzalQY1+Arcbm54gRyQQYZ+jfxqJI+
+	 fv83tonztWlchnNd6kFw4FG5tHtSoz7oRGor7LetsqpesuVYiNo+ypFqfK6h5JBOVdCDW
+	 qDnnYkQFCf+2gsK/xwtyacij6nZ7b+BQNaeq61iB/nJHqX6oSgSCWL1wYQx39jR93PA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=aI9huvoS;
-	arc=none smtp.remote-ip=74.125.82.44
-Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XfZ+5qDH;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 934A6606A31A
-	for <soc@lists.linux.dev>; Wed,  2 Dec 2026 07:08:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 934A6606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97C36606A31A;
+	Wed,  2 Dec 2026 10:22:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=aI9huvoS
-Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1b5bbedcdbeso2688562c88.0
-        for <soc@lists.linux.dev>; Tue, 01 Dec 2026 23:08:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796195284; x=1796800084; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=9vM9mKLSUrYAJKt9WhQBH7RnUOPSMuuzLzJ1fZIHnjQ=;
-        b=aI9huvoSLRITD/iBQB7morFXtdjgzrnuLRBiHgnR13B1IYdddC9JgJ9rG/gbRYK26O
-         Ltb3Egvqc01Yh74NMWTi00wMIR7lNYy6yznghpwckMlHVF3Ensueogd802wwE8UpUKwe
-         zNGFTN/aX22en8LrjorivV3Frw59UwuZjShShy3HNyXDrFkGEeBHWa4nwgqd3oqu3qdF
-         cTGd+2nYBk0K6T7WXcjbubrj98P6NsITXLcJDqGpSnsFNlyDZG/kayc0loAW4Fj3KxOV
-         Fwq1ee3QyWQyCNMVd8TrDjDPvnTU3c8jeiZ6DL83tCs8czDFWCf/28LN2cEJGFtmSYYv
-         UcJg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796195284; x=1796800084;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9vM9mKLSUrYAJKt9WhQBH7RnUOPSMuuzLzJ1fZIHnjQ=;
-        b=b9wnKcd8s1n/2H/wV1pPps136907BnFZhDF93f05vqjpE19jvRUTnVYfD53lPez1Mi
-         2sEsgP6e2jhI5KxqXi8Ne0nOEyZkmaE8yTzlYpqNotwvIFI7hwmceFKC8K40N49Ed5h3
-         HbtBP4iymO1eE0eobckbQ7ktixpLzSHXrPI6+W6wGrzHKoMtEFWE2goOvEdr6hUHfweB
-         7L4AGx58PNjboIqxKSvGEwE+O3u5QlEE8gre3WOLccATEg9CsEGU/dsTmLMfKPXQumTQ
-         gk1UpQ7yibLrcRjFqcCJiWLJPzR7eVLNqQEk4JSrmDo1Ds2Or78yFyljcUifHlzX+Fkm
-         ZhEA==
-X-Forwarded-Encrypted: i=1; AL+hErFiy1mn9oQARxSmEvRIEOF8moJ/MxZdjp+2DopMFVFkuBGS2a5CX/TKJSi1+4seMWP5s/8=@lists.linux.dev
-X-Gm-Message-State: APuU4Z8OOjVMCkD/A8BuMqJ/7aXYAfH76GDu35Fn1DRJ84YjYl6b5G1s
-	PmOamMXo0Ls2U5SM0k5Tyv2IBCZOujMfVlPN/snhljBIWRP6Qr+Zv8CuMGIQj2zPNKE=
-X-Gm-Gg: AZFdTZfBY84HCc2hIqyl2zbQ6XArfXY6FD4+1OnwHzxgc/O3Y6ZFbeMS9WiVhhcWwGC
-	rVZFdwvkv74KZeD17HdNszU1FDIlQKKJn20vZGeZIy7+Drjzk2a2x8NS3J/RsVFhOLXv+50khuZ
-	cvEsg6lVxOxwop5PB/EN+GpSQ4ZTz6O3WyDcecaFU6K8J/0KUSqRQYNz4+j/oovcwqiGdVi8AYM
-	SE442F+/Ky23FhQpDVoXnZ+vGqOIHWwi5MIL9U0XCMFp/3bmp0jXO/Ny8tjU32n/cIdwVPdf//p
-	I97vqsKerpW1jfHMIhUpCIC4uyerYBU5NrR64HgI1InDI9W2j3wtaqJLadMuxF8Fw4NDSznWXyI
-	wEv5x3GD+VIb9YZ5E+aBU+CNP40BQzNMGEcNPOt29rge4pZ9SFSJX54i0RisT+t9mjZlDNSvC2H
-	tsSf84hzVfhKUhwcbSr53WrS0BWmsgOuLieF7Wr/FBFOiKaU9ez7eTOEE8vOlBcl9joKqYRnT6l
-	D9+BIDCy6jGiUFAPcqVxSZNBwCmt3EDV824Ms2YY2UvpMlv+Pw6DMA/ji82Is9RkSK4Y4TyuFn8
-	R8WBSnX/GAlEkDQsFaS9n2Li3tNxZM9ygkMJz16pqirnfMU3lQ==
-X-Received: by 2002:a05:701b:240b:b0:1b5:c45e:5e70 with SMTP id a92af1059eb24-1b5c45e5e75mr1846294c88.22.1796195283313;
-        Tue, 01 Dec 2026 23:08:03 -0800 (PST)
-Received: from localhost ([122.172.83.31])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b556847fdasm100850161c88.13.2026.12.01.23.08.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 23:08:02 -0800 (PST)
-Date: Wed, 2 Dec 2026 12:37:59 +0530
-From: Viresh Kumar <viresh.kumar@linaro.org>
-To: Tian Xuechen <202300460064@mail.sdu.edu.cn>
-Cc: vireshk@kernel.org, linusw@kernel.org,
-	linux-arm-kernel@lists.infradead.org, soc@lists.linux.dev,
-	linux-gpio@vger.kernel.org
-Subject: Re: [PATCH] pinctrl: spear: plgpio: Unprepare the clock on probe
- failure
-Message-ID: <aw_Dzwm11Pd-7uwY@vireshk-B250M-D3H>
-References: <20261201132243.3299893-1-202300460064@mail.sdu.edu.cn>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XfZ+5qDH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E138C1F00893;
+	Wed,  2 Dec 2026 10:22:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796206931;
+	bh=uhba0ZajJK+9SGqGfUeXS9qGxbcCm0YeI8JyTFgQNv4=;
+	h=From:To:Cc:Subject:Date;
+	b=XfZ+5qDHM2gEMNl/+Q46hGVcNIbuErZdcvJIm//ivstCpCuvQka5DOx9h5LsCI9pQ
+	 /I+P63h9siHP07DCvFq8nUOdZ6ciRpwFv8/1eDHIY9jwVVeQRO1AB21VphtfY9qyEC
+	 1wz3py6hcAkYaRn7cRmXlmRxa6e4R7fDeqS2/Z/04CbIl/UIBPQHDSMeFerpTj+F/Z
+	 J/MyB1QwSiSaMx7is+GweyElFn1dzSbZXIXPWHj1UEtKHj/iTZkEqVnl+tlvIvhPNa
+	 7ZcxEA14Yo/IrNUSI6ZMkHhGSze1js3CrtT3rKhpHKcaGwfDpYHdn5b7EuV2qcwAkc
+	 e3SGCz10uDOVg==
+From: Sudeep Holla <sudeep.holla@kernel.org>
+To: SoC Team <soc@lists.linux.dev>,
+	arm-scmi@vger.kernel.org,
+	ALKML <linux-arm-kernel@lists.infradead.org>
+Cc: Sudeep Holla <sudeep.holla@kernel.org>,
+	Arnd Bergmann <arnd@kernel.org>
+Subject: [GIT PULL] firmware: arm: Updates for v7.5
+Date: Wed,  2 Dec 2026 10:21:28 +0000
+Message-ID: <20261202102136.2959764-1-sudeep.holla@kernel.org>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: soc@lists.linux.dev
 List-Id: <soc.lists.linux.dev>
 List-Post: <mailto:soc@lists.linux.dev>
@@ -98,23 +58,233 @@ List-Unsubscribe: <mailto:soc+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:soc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261201132243.3299893-1-202300460064@mail.sdu.edu.cn>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On 01-12-26, 21:22, Tian Xuechen wrote:
-> plgpio_probe() prepares the clock before allocating the parent IRQ
-> array. If the allocation fails, probe returns -ENOMEM without undoing
-> a successful clk_prepare().
-> 
-> Set ret to -ENOMEM and use the existing unprepare_clk path so that
-> the clock preparation is balanced and the allocation error is
-> returned.
-> 
-> Fixes: face7c04b030 ("pinctrl: spear/plgpio: Pass irqchip when adding gpiochip")
-> Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+Hi ARM SoC Team,
 
-Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
+Please pull !
 
--- 
-viresh
+Regards,
+Sudeep
+
+-->8
+The following changes since commit 09fd63fe687ffa2d6594cd31d6fcf5fa7740a63c:
+
+  Merge branches 'for-next/smccc/fixes', 'for-next/scmi/fixes', 'for-next/ffa/fixes' and 'for-next/juno/fixes' of git://git.kernel.org/pub/scm/linux/kernel/git/sudeep.holla/linux (2026-11-02 11:33:33 +0000)
+
+are available in the Git repository at:
+
+  git://git.kernel.org/pub/scm/linux/kernel/git/sudeep.holla/linux.git tags/arm-fw-updates-7.5
+
+for you to fetch changes up to 37032253839ac81fbb28555688a5b8ed7e94585f:
+
+  firmware: arm: scmi: quirk: Allow CLOCK_ATTRIBUTES with missing latency (2026-12-01 10:56:59 +0000)
+
+----------------------------------------------------------------
+firmware: arm: Updates and fixes for v7.5 
+
+First and foremost, this consolidates all Arm firmware interface drivers
+under drivers/firmware/arm/, moving FF-A, PSCI, RMM, SCMI, SCPI, SDEI,
+and SMCCC, while updating build, maintainer, and documentation paths.
+
+SCMI: 
+ - Add the SCMI v4.0 Telemetry protocol binding and new error code
+   definitions, moving SCMI errors into a dedicated header. These are
+   preparatory patches; actual support will follow later.
+ - Improve SCMI reply and iterator handling: detect truncated replies,
+   validate multipart responses, and match clock reply sizing to the
+   protocol version.
+ - Extend SCMI notifications to support events whose sizes are known
+   only at runtime, and refactor event-handler registration.
+ - Fix SCMI initialisation and driver issues, including cleanup after
+   setup failures, missing ID tables, shared-memory I/O defaults, pinctrl
+   short-name fallback, and OPP turbo marking when firmware reports no
+   sustained frequency.
+ - Improves SCMI pin control by adding single-pin function assignment,
+   reporting pin-only and GPIO-capable function flags, and preventing
+ - Quirk/handle firmware replies that omit latency information in clock
+   driver.
+
+FF-A: 
+ - Add ACPI FFH support for FF-A direct request 2 calls, and share FF-A
+   register field definitions between FFH and the transport driver.
+
+Misc:
+ - Fix PSCI and SMCCC compiler warnings.
+
+----------------------------------------------------------------
+Clément Le Goffic (3):
+      firmware: arm: scmi: Stop reading past PINCTRL_LIST_ASSOCIATIONS replies
+      firmware: arm: scmi: Report the pin-only and GPIO flags of functions
+      firmware: arm: scmi: Add an operation to set the function of a single pin
+
+Cristian Marussi (12):
+      firmware: arm: scmi: Invoke proper protocol cleanup on failure
+      firmware: arm: scmi: Refactor protocol allocation
+      firmware: arm: scmi: Harden iterators state parsing
+      firmware: arm: scmi: Additional iterators consistency checks
+      firmware: arm: scmi: Make Clock attributes size deterministic
+      firmware: arm: scmi: Add centralized detection of truncated replies
+      firmware: arm: scmi: Introduce a dedicated SCMI Errors header
+      firmware: arm: scmi: Add new SCMIv4.0 error codes definitions
+      firmware: arm: scmi: Allow registration of unknown-size events/reports
+      firmware: arm: scmi: Refactor __scmi_event_handler_get_ops helper
+      dt-bindings: firmware: arm,scmi: Add support for telemetry protocol
+      firmware: arm: scmi: quirk: Allow CLOCK_ATTRIBUTES with missing latency
+
+Dale Whinham (1):
+      firmware: arm: scmi: Don't mark OPPs as turbo without a sustained frequency
+
+Philip Radford (2):
+      firmware: arm: scmi: Default shared memory I/O ops
+      firmware: arm: scmi: Reject drivers without an ID table
+
+Sudeep Holla (7):
+      firmware: arm: Group interface drivers under arm/
+      firmware: arm: scmi: Fix fallback to short name in scmi_pinctrl_attributes()
+      firmware: arm: psci: Fix unused variable warning
+      firmware: arm: smccc: Mark smccc_soc_id_{version,revision} as static
+      firmware: arm: ffa: Share FF-A register field definitions
+      ACPI: FFH: Support FF-A direct request 2 calls
+      Merge tag 'scmi-pinmux-updates-7.5' of git://git.kernel.org/pub/scm/linux/kernel/git/sudeep.holla/linux
+
+ .../devicetree/bindings/firmware/arm,scmi.yaml     |   8 +
+ Documentation/tee/ts-tee.rst                       |   2 +-
+ MAINTAINERS                                        |  18 +-
+ drivers/acpi/arm64/ffh.c                           | 235 +++++++++++++++++++++
+ drivers/firmware/Kconfig                           |  55 +----
+ drivers/firmware/Makefile                          |   9 +-
+ drivers/firmware/arm/Kconfig                       |  56 +++++
+ drivers/firmware/arm/Makefile                      |  11 +
+ drivers/firmware/{arm_ffa => arm/ffa}/Kconfig      |   0
+ drivers/firmware/{arm_ffa => arm/ffa}/Makefile     |   0
+ drivers/firmware/{arm_ffa => arm/ffa}/bus.c        |   0
+ drivers/firmware/{arm_ffa => arm/ffa}/common.h     |   0
+ drivers/firmware/{arm_ffa => arm/ffa}/driver.c     |  48 ++---
+ drivers/firmware/{arm_ffa => arm/ffa}/smccc.c      |   0
+ drivers/firmware/{ => arm}/psci/Kconfig            |   0
+ drivers/firmware/{ => arm}/psci/Makefile           |   0
+ drivers/firmware/{ => arm}/psci/psci.c             |   2 +-
+ drivers/firmware/{ => arm}/psci/psci_checker.c     |   0
+ drivers/firmware/{arm_rmm => arm/rmm}/Kconfig      |   0
+ drivers/firmware/{arm_rmm => arm/rmm}/Makefile     |   0
+ drivers/firmware/{arm_rmm => arm/rmm}/rmi.c        |   0
+ drivers/firmware/{arm_rmm => arm/rmm}/rsi.c        |   0
+ drivers/firmware/{arm_scmi => arm/scmi}/Kconfig    |   4 +-
+ drivers/firmware/{arm_scmi => arm/scmi}/Makefile   |   0
+ drivers/firmware/{arm_scmi => arm/scmi}/base.c     |   0
+ drivers/firmware/{arm_scmi => arm/scmi}/bus.c      |   6 +
+ drivers/firmware/{arm_scmi => arm/scmi}/clock.c    |  32 ++-
+ drivers/firmware/{arm_scmi => arm/scmi}/common.h   |  39 +---
+ drivers/firmware/{arm_scmi => arm/scmi}/driver.c   | 114 +++++++---
+ drivers/firmware/arm/scmi/errors.h                 |  56 +++++
+ drivers/firmware/{arm_scmi => arm/scmi}/msg.c      |   0
+ drivers/firmware/{arm_scmi => arm/scmi}/notify.c   | 102 ++++++---
+ drivers/firmware/{arm_scmi => arm/scmi}/notify.h   |   8 +-
+ drivers/firmware/{arm_scmi => arm/scmi}/perf.c     |  10 +-
+ drivers/firmware/{arm_scmi => arm/scmi}/pinctrl.c  |  59 +++++-
+ drivers/firmware/{arm_scmi => arm/scmi}/power.c    |   0
+ drivers/firmware/{arm_scmi => arm/scmi}/powercap.c |   0
+ .../firmware/{arm_scmi => arm/scmi}/protocols.h    |  15 ++
+ drivers/firmware/{arm_scmi => arm/scmi}/quirks.c   |   2 +
+ drivers/firmware/{arm_scmi => arm/scmi}/quirks.h   |   1 +
+ drivers/firmware/{arm_scmi => arm/scmi}/raw_mode.c |   1 +
+ drivers/firmware/{arm_scmi => arm/scmi}/raw_mode.h |   0
+ drivers/firmware/{arm_scmi => arm/scmi}/reset.c    |   0
+ .../{arm_scmi => arm/scmi}/scmi_power_control.c    |   0
+ drivers/firmware/{arm_scmi => arm/scmi}/sensors.c  |   0
+ drivers/firmware/{arm_scmi => arm/scmi}/shmem.c    |  11 +-
+ drivers/firmware/{arm_scmi => arm/scmi}/system.c   |   0
+ .../{arm_scmi => arm/scmi}/transports/Kconfig      |   0
+ .../{arm_scmi => arm/scmi}/transports/Makefile     |   0
+ .../{arm_scmi => arm/scmi}/transports/mailbox.c    |   0
+ .../{arm_scmi => arm/scmi}/transports/optee.c      |   0
+ .../{arm_scmi => arm/scmi}/transports/pcc.c        |   0
+ .../{arm_scmi => arm/scmi}/transports/smc.c        |   0
+ .../{arm_scmi => arm/scmi}/transports/virtio.c     |   0
+ .../{arm_scmi => arm/scmi}/vendors/imx/Kconfig     |   0
+ .../{arm_scmi => arm/scmi}/vendors/imx/Makefile    |   0
+ .../scmi}/vendors/imx/imx-sm-bbm.c                 |   0
+ .../scmi}/vendors/imx/imx-sm-cpu.c                 |   0
+ .../scmi}/vendors/imx/imx-sm-lmm.c                 |   0
+ .../scmi}/vendors/imx/imx-sm-misc.c                |   0
+ .../{arm_scmi => arm/scmi}/vendors/imx/imx95.rst   |   0
+ drivers/firmware/{arm_scmi => arm/scmi}/voltage.c  |   0
+ drivers/firmware/{arm_scpi.c => arm/scpi.c}        |   0
+ drivers/firmware/{arm_sdei.c => arm/sdei.c}        |   0
+ .../firmware/{arm_sdei_nmi.c => arm/sdei_nmi.c}    |   0
+ drivers/firmware/{ => arm}/smccc/Kconfig           |   0
+ drivers/firmware/{ => arm}/smccc/Makefile          |   0
+ drivers/firmware/{ => arm}/smccc/bus.c             |   0
+ drivers/firmware/{ => arm}/smccc/kvm_guest.c       |   0
+ drivers/firmware/{ => arm}/smccc/smccc.c           |   4 +-
+ drivers/firmware/{ => arm}/smccc/soc_id.c          |   0
+ include/linux/arm_ffa.h                            |  19 ++
+ include/linux/scmi_protocol.h                      |   8 +-
+ 73 files changed, 698 insertions(+), 237 deletions(-)
+ create mode 100644 drivers/firmware/arm/Kconfig
+ create mode 100644 drivers/firmware/arm/Makefile
+ rename drivers/firmware/{arm_ffa => arm/ffa}/Kconfig (100%)
+ rename drivers/firmware/{arm_ffa => arm/ffa}/Makefile (100%)
+ rename drivers/firmware/{arm_ffa => arm/ffa}/bus.c (100%)
+ rename drivers/firmware/{arm_ffa => arm/ffa}/common.h (100%)
+ rename drivers/firmware/{arm_ffa => arm/ffa}/driver.c (97%)
+ rename drivers/firmware/{arm_ffa => arm/ffa}/smccc.c (100%)
+ rename drivers/firmware/{ => arm}/psci/Kconfig (100%)
+ rename drivers/firmware/{ => arm}/psci/Makefile (100%)
+ rename drivers/firmware/{ => arm}/psci/psci.c (99%)
+ rename drivers/firmware/{ => arm}/psci/psci_checker.c (100%)
+ rename drivers/firmware/{arm_rmm => arm/rmm}/Kconfig (100%)
+ rename drivers/firmware/{arm_rmm => arm/rmm}/Makefile (100%)
+ rename drivers/firmware/{arm_rmm => arm/rmm}/rmi.c (100%)
+ rename drivers/firmware/{arm_rmm => arm/rmm}/rsi.c (100%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/Kconfig (97%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/Makefile (100%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/base.c (100%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/bus.c (99%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/clock.c (97%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/common.h (95%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/driver.c (97%)
+ create mode 100644 drivers/firmware/arm/scmi/errors.h
+ rename drivers/firmware/{arm_scmi => arm/scmi}/msg.c (100%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/notify.c (96%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/notify.h (93%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/perf.c (98%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/pinctrl.c (93%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/power.c (100%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/powercap.c (100%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/protocols.h (95%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/quirks.c (98%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/quirks.h (95%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/raw_mode.c (99%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/raw_mode.h (100%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/reset.c (100%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/scmi_power_control.c (100%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/sensors.c (100%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/shmem.c (97%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/system.c (100%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/transports/Kconfig (100%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/transports/Makefile (100%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/transports/mailbox.c (100%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/transports/optee.c (100%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/transports/pcc.c (100%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/transports/smc.c (100%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/transports/virtio.c (100%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/vendors/imx/Kconfig (100%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/vendors/imx/Makefile (100%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/vendors/imx/imx-sm-bbm.c (100%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/vendors/imx/imx-sm-cpu.c (100%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/vendors/imx/imx-sm-lmm.c (100%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/vendors/imx/imx-sm-misc.c (100%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/vendors/imx/imx95.rst (100%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/voltage.c (100%)
+ rename drivers/firmware/{arm_scpi.c => arm/scpi.c} (100%)
+ rename drivers/firmware/{arm_sdei.c => arm/sdei.c} (100%)
+ rename drivers/firmware/{arm_sdei_nmi.c => arm/sdei_nmi.c} (100%)
+ rename drivers/firmware/{ => arm}/smccc/Kconfig (100%)
+ rename drivers/firmware/{ => arm}/smccc/Makefile (100%)
+ rename drivers/firmware/{ => arm}/smccc/bus.c (100%)
+ rename drivers/firmware/{ => arm}/smccc/kvm_guest.c (100%)
+ rename drivers/firmware/{ => arm}/smccc/smccc.c (95%)
+ rename drivers/firmware/{ => arm}/smccc/soc_id.c (100%)
