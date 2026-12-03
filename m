@@ -1,61 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796294595;
-	b=ECfSIAEvXkaUDP9GwNoFFVBR8pFFvQboDnXZ9NwBerNyOElIER+3Rg8eOlTFqmqzH0R7
-	 +zUjJAWh6ANSUaEQtolrxI8vXR1aW4JYp/M6hPdvOpAdge6KiAkkQfWKDapgeE7Had+4u
-	 4J0EE0KelSlrNxK4aQOwkXzLbcGLo6fG+LrXBQpWt/VSHD5vMYp7ZUzhw4Wlv+ckC9SEc
-	 RRMpuEqPa5WS8wZOpGl0SrtOWMjL3b3GXqY87jxo6am+9HDbrcf2XUTFT575ARtlukG2M
-	 pHNJuRBzPI5ozfsgMNbZCuH/JbIoul/lE3X6RuyLw0LnvkASz97zY3yrL2dRcWazQyw==
+	t=1796298640;
+	b=oj4Z/kaso89GuZIoej42jh16uzNpMJvUao8i5t8jYtZ9MlSGLFtDt7XJJY37J7zWIGCL
+	 IY8QhE+6J83H6nGVI3Pp+YK94FR61tFdDZHs71wLeWaxmxX5orRvDDNmN2bx4Do2uEyEr
+	 HJc7GIQcGJNdXDK+t+PnmvGBzlyTYBW6TOAYTGFhrBMxXAkbxwc4OERqAYOIry4JTWIVy
+	 48QDeoRbvy0F+raW8SLGVTg4U17qbK+BS0bCK6ZAGW1DBCOimeRKFJDbsXMPlhYbHMrkK
+	 LOtPkwTLerrwMaIk6qZ98IUV9qe8SB/+cjRY9x6hWfivP90NBzeuDcYDuEwu4gJ40dw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796294595;
-	h=Received:Delivered-To:Received:DKIM-Signature:Date:From:To:Subject:
-	 Message-ID:MIME-Version:Content-Type:Content-Disposition;
-	bh=6T46157/RCboi+rpkHCijDHiA/zWKmzJnsG0JBdB8JU=;
-	b=IwA66jFrDKRIH5QNbPO8SXPpNrnrL6TW7TJyZ+Zbx7mc3x2B+NzpsCcN0yRHp4DBUhIz
-	 telWeD8SwudaJmwiVi9J7HGpd5DpcAZAyRPPnQgjDLIgHvHCGw1i9qGtfCal/03zIcNym
-	 XziJ4QuK1tP2SxjdM5CgpTMUvzYE0s8XD9miKT99SIQ4MpoK1M4GEzOXwlwCInvTLONWh
-	 QZYXEnvXDcyejqvK9rnjC2Q93lwZwh2BKkhD++cwHIORRWXIRAc2JJ9z2Og4AxSDDsgZy
-	 X8LvysgYAQkvrQQlu3CG1V6BYA3dSXQ0lj1/aVc5QcacBOwcj0AY8r2uB8uThfG9isA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796298640;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=lfkti+PL0ZImLlIP/jEKgSju6802MOYVoy+tnAcckxE=;
+	b=e1IsRxsPLl/VEfdeCfyTRP45wsIY9lwIxkfNw2OfAKuHtYLBk5R9nhrmf/2M0OrAFsN0
+	 o1RCn9555J4obz7yOlirNr4qfiqHf4TPKAO5U3DTWYB6erDtmcz0LRjpRbED8zyE71/EL
+	 BIkgw34BrOsD3bjmrbvP4RrIJNopKUpoXFtq5xvOR88PvN0X1i8JAhJpcJf1LCZKYuSDA
+	 /SAiuCV02NOWrwaqyJYQ7IyIF9trNsm9rL4j3enzw7vdk72KUooI48DDVEWRM83AF/8jd
+	 Jpr4Ss+OF7ELl+W+nFYa1QHe3KL3sRnvMMlbQ7pkDqiqlNv/04ZMTLd+vtdhnmT4QTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z8AJvMyL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA1FE606A322
-	for <soc@lists.linux.dev>; Thu,  3 Dec 2026 10:43:14 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=mxcVOQwP;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id F365F606A32C;
+	Thu,  3 Dec 2026 11:50:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F365F606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z8AJvMyL
-Received: by smtp.kernel.org (Postfix)
-	id B717F1F00899; Thu,  3 Dec 2026 10:43:14 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 47CED1F00896;
-	Thu,  3 Dec 2026 10:43:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796294594;
-	bh=6T46157/RCboi+rpkHCijDHiA/zWKmzJnsG0JBdB8JU=;
-	h=Date:From:To:Subject;
-	b=Z8AJvMyL8wXyn3Y1HxTz3t7sYp+QOQyprraaK0BYgJP8ptoUQxEGZHUP6n0LLLLUX
-	 3GZKRAA0H1o+JVKFp8SFtFFtcve7xheU+Kq4VUVaR6fDlHrGg4VgPV22IMCyuspYLh
-	 ziYEBYCQSXWWap5Yqfev6DPkvHVeLWMzHA31lQNOYGY4taYEXouyySK+BMQeFiPFCw
-	 0PBwEzByL+MRkMteTDToCRznQ7UcTjury+S/KfSJAZ6usVd6hmYjuHNxqbtoo1VNXD
-	 3FBxXSoO+v8gcACrXi1KmGWt7rZqOBUNydcSfNnnGQoRwOdb0AIXYFL+X0o/AUqaUy
-	 U/YdeK4zMCGwg==
-Date: Thu, 3 Dec 2026 02:43:13 -0800
-From: Drew Fustini <fustini@kernel.org>
-To: soc@kernel.org, Arnd Bergmann <arnd@arndb.de>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Joel Stanley <joel@jms.id.au>,
-	Joel Stanley <jms@oss.tenstorrent.com>,
-	Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>,
-	Drew Fustini <dfustini@oss.tenstorrent.com>,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-riscv@lists.infradead.org
-Subject: [GIT PULL] RISC-V Tenstorrent devicetree changes for v7.5
-Message-ID: <axFHwSsA1y9iZ_Dy@thelio>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=mxcVOQwP
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 4270314BF;
+	Thu,  3 Dec 2026 03:50:35 -0800 (PST)
+Received: from arm.com (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id A37123F7D8;
+	Thu,  3 Dec 2026 03:50:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796298637; bh=F9SuLOB+h9ALBD5D/S1/N0J2y0IFkfKH3FQsWzYuTm4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=mxcVOQwP4KcwrlQSFfUysQup7sWc2x26E3GF7rV9eIyzwaocqwaRZZlcyIk6ew2+/
+	 LPreHTwip4Ylt8EWx3VC3RVIjPkKUY8c0kyqv8P740CJzPM125u8jQRLzJfyRzBabh
+	 adLdQEv/Lu2YTx0KXZ6WfxwLZaE9R84Fj7qpI5TQ=
+Date: Thu, 3 Dec 2026 11:50:30 +0000
+From: Catalin Marinas <catalin.marinas@arm.com>
+To: Bartosz Golaszewski <brgl@kernel.org>
+Cc: James Clark <jjc@jclark.com>, Arnd Bergmann <arnd@arndb.de>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Will Deacon <will@kernel.org>,
+	Thorsten Leemhuis <regressions@leemhuis.info>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Linus Walleij <linusw@kernel.org>, Frank Li <Frank.Li@nxp.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Matthias Kaehlcke <mka@chromium.org>,
+	Robert Nelson <robertcnelson@gmail.com>, soc@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, linux-gpio@vger.kernel.org,
+	linux-kernel@vger.kernel.org, regressions@lists.linux.dev
+Subject: Re: [PATCH] Revert "arm64: enable HAVE_SHARED_GPIOS for all ARM64
+ platforms"
+Message-ID: <axFXhmo9SIPVT_F0@arm.com>
+References: <20261202103853.3885406-1-jjc@jclark.com>
+ <rn5onpjymzbdzemuxa6qd7jbm4kpm5stpqv6z3mtozizavmmqu@nibvjcnwtu7h>
 X-Mailing-List: soc@lists.linux.dev
 List-Id: <soc.lists.linux.dev>
 List-Post: <mailto:soc@lists.linux.dev>
@@ -67,49 +72,40 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
+In-Reply-To: <rn5onpjymzbdzemuxa6qd7jbm4kpm5stpqv6z3mtozizavmmqu@nibvjcnwtu7h>
 
-The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
+On Wed, Dec 02, 2026 at 02:59:03PM +0100, Bartosz Golaszewski wrote:
+> On Wed, Dec 02, 2026 at 05:38:53PM +0700, James Clark wrote:
+> > This reverts commit f918e380449880824c415a39214b553aa7f64d5d.
+> > 
+> > Since that commit, the BeagleY-AI no longer boots. The reset GPIO of its
+> > on-board USB hub is shared, so it is now handled by gpio-shared-proxy.
+> > This exposes a bug in onboard_usb_dev, which loops in deferred probing
+> > for about 90 seconds during boot, and systemd goes into emergency mode.
+> > 
+> > A fix for onboard_usb_dev has been posted [1] but has not yet been
+> > reviewed. Revert this commit until the bug is fixed.
+> > 
+> > Closes: https://lore.kernel.org/all/20261030114705.3159093-1-jjc@jclark.com/
+> > Link: https://lore.kernel.org/all/cover.1794018128.git.jjc@jclark.com/ [1]
+> > Link: https://lore.kernel.org/all/1f23ba10-a4d1-4d59-b869-1d29975cb852@leemhuis.info/
+> > Signed-off-by: James Clark <jjc@jclark.com>
+> > ---
+> > I am sending this revert at the request of Thorsten Leemhuis, the Linux
+> > kernel regression tracker (see the last Link: above).
+> 
+> Honestly, I don't see a good reason to revert it. The commit uncovered an
+> existing bug (didn't cause a regression due to its own bad logic) and this bug
+> has a pending fix on the list (how far are we from getting it upstream
+> anyway?).
 
-  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+I agree. Before this commit, HAVE_SHARED_GPIOS was already selected by
+ARCH_QCOM and ARCH_APPLE, both enabled in the arm64 defconfig (and
+likely in most distro kernels). So I'd expect the BeagleY-AI to hit the
+same problem with a 7.3 defconfig kernel. I'd rather get the
+onboard_usb_dev fix merged.
 
-are available in the Git repository at:
+However, it's Arnd's call since the patch went in via the soc tree.
 
-  https://git.kernel.org/pub/scm/linux/kernel/git/tenstorrent/linux.git tags/tenstorrent-dt-for-v7.5
-
-for you to fetch changes up to 77d9e5c06412cd8ce25bd350f86e50d83e3ca2b5:
-
-  riscv: dts: tenstorrent: Add Atlantis platform (2026-11-29 22:00:38 -0800)
-
-----------------------------------------------------------------
-Tenstorrent device tree changes for v7.5
-
-Add the Atlantis platform, based on the Atlantis SoC with eight
-RVA23-compliant Ascalon-XG cores:
-- Document the Atlantis and Ascalon-XG compatibles and the Smrnmi
-  extension
-- Add the SoC device tree with the cores, APLIC, IMSIC, the PRCM clock
-  controller and the UARTs
-- Add the EVB, an internal bring-up board with UART1 as the console
-
-----------------------------------------------------------------
-Drew Fustini (Tenstorrent) (1):
-      dt-bindings: riscv: add Smrnmi extension description
-
-Joel Stanley (5):
-      dt-bindings: aplic: Add Tenstorrent Atlantis compatible
-      dt-bindings: imsics: Add Tenstorrent Atlantis compatible
-      dt-bindings: riscv: cpus: Add Tenstorrent Ascalon
-      dt-bindings: riscv: Add Tenstorrent Atlantis platform
-      riscv: dts: tenstorrent: Add Atlantis platform
-
- .../bindings/interrupt-controller/riscv,aplic.yaml |   1 +
- .../interrupt-controller/riscv,imsics.yaml         |   1 +
- Documentation/devicetree/bindings/riscv/cpus.yaml  |   5 +
- .../devicetree/bindings/riscv/extensions.yaml      |   6 +
- .../devicetree/bindings/riscv/tenstorrent.yaml     |   4 +
- arch/riscv/boot/dts/tenstorrent/Makefile           |   1 +
- arch/riscv/boot/dts/tenstorrent/atlantis-evb.dts   |  29 ++
- arch/riscv/boot/dts/tenstorrent/atlantis-soc.dtsi  | 467 +++++++++++++++++++++
- 8 files changed, 514 insertions(+)
- create mode 100644 arch/riscv/boot/dts/tenstorrent/atlantis-evb.dts
- create mode 100644 arch/riscv/boot/dts/tenstorrent/atlantis-soc.dtsi
+-- 
+Catalin
