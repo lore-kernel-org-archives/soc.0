@@ -1,110 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.151
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796402785;
-	b=fTFnUFpq6bux0dHsIH7+5tf69xTHyBwYealicXp82pOxgWfFzU3TFJpQ0IOjtSaPcwgx
-	 ZtDCcCOh1yd6NdreWwNwcuWCktkjk5RJ5B/vTITIXoZdciuPx1miS8aRo4UkbfFIb8XAc
-	 G9DL1GsstlqPI3O0iNClNC2k4fh1CcU2mSyDspzEJLzFOMlfDt3jR5LXjMxJYTJR1rR1e
-	 BnJXzpU/hoZ7ZnO0+2pqxDd4hzErU68XAM6+6HIzRBLAISxduKU+z48IFjBsuU0W5G+p2
-	 5AEU9mbIVWjVEYBn4uHLLeS+q5kNPJQzeZ2VxudRpGuJ6Fmp8su9mkw6vGe0v0/nn/g==
+	t=1796414845;
+	b=5Zqt4EHIJQCCzpSk1vvl7uL0ThDJoM0fM97Zi4+2v0Ub40zJcW7BLQyM5fkYgFD+bkzK
+	 uIeTC9f8rZygYM0OE5ZDZjNkQe78foqy+0UzLeYU/ue9S4KndZ/o2cvUDsQ3XxRuv85FJ
+	 vesbJrwklYKfWA7jcULissKvuwGTcQ+Vlaz6cPtfzfYcMgRo7AUlyqmqq/FB1tnI1/0BK
+	 AJ/sIfWarCsugPxae8ZWGw09bfZurBC34vIkeHtZYTWDExbobAMEE69fs1quixFl3kVY1
+	 rh+UpTUKY6nq9GQkRGY/kXz7Bm2H2xHckSJ7H5V3UqIoPkGoY1HlJYNASV2i28lOGCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796402785;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=YmoQmswqTZARNc6mWusSabw2PYstdBiB1OQNGmQIqLY=;
-	b=0hRMuD4NXULeF7ZmBEMl985XloUtTIILhrrAMbip+ruJW8JR3MoVqU5H9wG7Y5MX1Cu9
-	 4lld4BSQAthXMfTSLRSLrF6m7kQdxpQ+Po7/fS5Av2+V5boBcgNxOjMcMVnDaLGpGX/tc
-	 OYh+SXcqQkLAQCx3FIdIhbTIVEXX3n40oXFrry04cnSd/I7/hZxAFQPCJA74HvKec0Qv2
-	 AO0ZSOH4Fdm1xBHRddMGHCRiydab+ZCs9s3qu4/RpSG9eJK2qvT1Mo3lYEBWTcQSFzA74
-	 VrSy1wMw6vGfKpT+7PDYYuFYlb608jsFt8EcRlRf6GmbIOdhXqfJ8qw3t7/LHv2pWYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796414845;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=Pv28lHgTmj3/ZRxTldxNDSlDkEdnfSiiFlsx4erx/S0=;
+	b=MX1esSwsgQ2v41nUYISD5FDpflxvDhwqscGRS0p7+I0P8Z2YE5IDHpRRl4Sxj/qo8N/3
+	 kEDbUuKeZkX77f0C+n8oRvMCw9HsGpZNwN3eZmYjkUh+XH+QzCpUEMdjZYd0+/Tja46zq
+	 a3QHojVmED2HAW4dWXok3anPYFZLrm0XNSnElAL/51kN+sEaj88QKk8fnEgLH1dXtqj0B
+	 +ALWeJl3Sl8GY6cYHYN9olhstg/jj8sl4ZSmgFUVuzrGZyaXJRxI5arbP+MCwxH71+vTB
+	 VjKXhNwo0y7IMd8taFu3+bQ8haMtwEO/btDI2fq0dulOGxMAn8PWk5vP3cmiOPaft6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arndb.de;
-	spf=pass smtp.mailfrom=arndb.de;
-	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=glCcfvbg;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=3XhaqISA;
-	arc=none smtp.remote-ip=202.12.124.151
-Received: from fout-b8-smtp.messagingengine.com (fout-b8-smtp.messagingengine.com [202.12.124.151])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FHKy7XTs;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 367F0606A32D
-	for <soc@lists.linux.dev>; Fri,  4 Dec 2026 16:46:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 367F0606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FD76606A32C
+	for <soc@lists.linux.dev>; Fri,  4 Dec 2026 20:07:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=glCcfvbg;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=3XhaqISA
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfout.stl.internal (Postfix) with ESMTP id 402311D0013D
-	for <soc@lists.linux.dev>; Fri,  4 Dec 2026 11:46:23 -0500 (EST)
-Received: from ams-imap-03 ([10.64.2.23])
-  by ams-compute-02.internal (MEProxy); Fri, 04 Dec 2026 11:46:23 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1796402774;
-	 x=1796489174; bh=YmoQmswqTZARNc6mWusSabw2PYstdBiB1OQNGmQIqLY=; b=
-	glCcfvbgWK9pkZpfQGZmd8qBm0K0WiGtwlYnvsnI2ruTCZdONJI+9WECepJGviEh
-	XpBW26B6pYqMxqw+U1sSz1acOPM90+EaJ0IT49RCLNLg71eroW4dfRacpjXVI4dj
-	EFesARel025yvmMVsLxOZUIufPEtp9zzHAn18l9ns4QoXs7BacCCji3ixJa48SEY
-	qpRT5OuA/wYn96N37NwEZ9Lugp2HgpGsrlqDVfAW2L/WWqT7WRdX1zd/VmZ60KsU
-	M2XUXEdP3ycgmZ6B2/kVYekTe7ZSScXv5stqHDa/gHjG4Nz3KiIpDSW7DstIV5LU
-	Q00WYRKEgVjS55hRMINSbQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796402774; x=
-	1796489174; bh=YmoQmswqTZARNc6mWusSabw2PYstdBiB1OQNGmQIqLY=; b=3
-	XhaqISAhhOa5+Zbe0/pQujm+DuBacuwsfies3HmjKeGg2gydgjAizppBNUcS77SN
-	MwvRhVV7GvnuhJMpMcGMh3/cvFNh5ZDfI9HSDuy4nNEj21g/J3AcEGkfzXAXUThJ
-	uWAltdMCysPzlgIwuuQL1O740qs963ruQ1MbjKD53zGfsc7OLh6chZdzeXpKARaR
-	vwMxYywotswpAX6Oj2IeqNBzTpkdkoRQ4of6AfbFX/4ii013mNqrJQ7cIOKeXwu0
-	ZSWgPJLJkOSpZlOP7vVnYG/7HXuacbQePOf2vzEbi+HefvD/MKTdZSHVkTIFsasV
-	my3AVg8BnGjZgGnNU6q/A==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=arndb.de a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796402774; d=arndb.de;
-	mf=PGFybmRAYXJuZGIuZGU+; rt=PHNvY0BsaXN0cy5saW51eC5kZXY+;
-	s=fm3:rsa-sha256:UpxePtWVvWJJcRQ7W9bcMuY+pMmYGZ5iSKrtxhHygAM5qAj
-	+INcHPtzQ4M5DEppcedhcNMxlPPFcm0tdEvKYjcQMedr3lHAtlXFLTZsO0WfYujF
-	8vfDsfZca+MxikVRbPf7DuJjuyFkKu/KqjL3GcCD7ES0w9piTlPEb4lVZ5x+cJ+2
-	E9xrzkvoOBwiS0rtuTPKpAuQPYm3J/UmOzoa6pWLStuyM+HY4Bq0Q1mL1q0Uy7QM
-	5zSlsiDqlYufbrDPJR1Nh1RzaytpyZeqIwNnPq44T5+qePcKMmtsbr7+Fb5zimM3
-	yNnRjj+o72RXYYPZPUDwEKGank82SFzLKoOoqSg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:IqxMVMmlGCbhyK5fjvZM3AhXTKQHnbctSuUbdUwr9R0=:MIYNDC4l80rJS75nM9d/UB/3nh7kly8ql95mNmn3oao=;
-X-ME-Sender: <xms:UO4Sa01IF3IQYWYR3l8sYiymLPeQ8Ca1RZBhIMUmAdwGdNgZ9qCZAg>
-    <xme:UO4Sa57Kacc1SKA6W825nNyX35Tw1mWO0TO3UuQaQaLk1z-8RZZL-uwUhD2th7U-b
-    -6zqSVdCxiNGSD9Cr-UJMgCTdYdPoCBEoHgRkSXzdWfuGeOOSPMQOc7>
-X-ME-Proxy-Cause: dmFkZTGqJZ8H/l4w2xjGoub6aQlcGTkhj/cxi0KriJlJBGkRY58DtMbl1giFlhRS14EeJZ
-    vD0VTUIiYM5At7JltHjzCwO+vqdN/VGRV+qDnhEuMuJ9O7drQYCDk/kDMdybe058n1XTb6
-    VXn/yThkeLNKNiyzdmIquKQC1oaz+0bZUHP9XgCONloS4+MrACWzVe2o23SGp09mhNwmQl
-    Qfu1c68Q+CPx/o+KgozHL1UzaNW6+ySdwj8wafI+N+hdeHhB4o3WlhTyHmbhK6U6fZ7CRo
-    +hPiqQoGID9O10kzS7RzvU06dKu4NdbatNFrJB4WOkWCuaiuOBqxLuxsiduiFbqiWxZ2ou
-    cUbKDfEAJ9xirIrcWEDTJWmjNNer3rOfVlXug8RgLZV58LJ7O/erIZIk9fwshy0qTxomZx
-    7uWHZ1pHQ3DyoZk9UXc2v2wAOXRXLazj6LIC3glUbO4O981YbdTMdwLRgfX5FyDIYTDlm5
-    Cu5OBkk9lutKuqf1ifvfz5tveQw1/JRWDjZgTet5c8oVRfgUPKjGZ7O7LjTQRtciUUtZtf
-    wCYbjNureFwWt76keGV/O6fqpZwRL2709qqrLd6rFrxet2gLV8Da//N3EumombndgYbOhL
-    fabAvU9Hi3/wGVJidMkvk30lOCHQROt9JXFz24TBsolRl3J2YqyRFvE6ACiw
-X-ME-Proxy: <xmx:Uu4Sa4YJOrsjNTuYXjzUAQfCByyy98gDqVuixnDh1CSjXLfYa8oOaw>
-    <xmx:Uu4Sa8IN9XTEAT_NuZbsfvZO00N8OulhNQ_FabcNPQpKFmzo8Z0chQ>
-    <xmx:Uu4SaxpHKizqWJQJofKMeVg73SCA9-lVHBcndhR1CwDlJ2X94dB8Kg>
-    <xmx:Uu4Sa1A59EMEbq5A3LCK4RODnmsqF14rwMuShyieNgZIpl8lMTWmjQ>
-    <xmx:Vu4Sa-gdHsdsSJUGE_U0VipJK-AYcq_a_jHLl2p3oZa9pUe1ygOVyQnN>
-Feedback-ID: i56a14606:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 1362932A0099; Fri,  4 Dec 2026 11:46:08 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FHKy7XTs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D05E71F0093B;
+	Fri,  4 Dec 2026 20:07:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796414845;
+	bh=Pv28lHgTmj3/ZRxTldxNDSlDkEdnfSiiFlsx4erx/S0=;
+	h=From:To:Cc:Subject:Date;
+	b=FHKy7XTsN8KA7YuS5cjDzjwgPKR2Ak7+8KXHugSPDyAue7kBbCg9Z+Y7PdVErtVmY
+	 Qfkn3c5is0IPGpotjDzxbdpEOdUxuUP+2HNdFU97slzo/gFv83eSrLvqhuhD5QxOe+
+	 QpRBAWLjjz5yR9CiZEWuUOLYzSD1wnAL7t8vnuZY6tPC7w69TuEhg0mSUERKzO4sQM
+	 t11uXReXpWS+s28kM7g059Tcu00oIUrUgsi46V6olPgE/K8j/u4jrtHWfY7qgeKLaF
+	 OWL4oWgPdai9j1YnESOebAvwjNXX9e5WJ8A5mcbgFTUGZWcQRvLWdKwovBGXzf8t0C
+	 Cpm0Mv6uipLIw==
+From: Dinh Nguyen <dinguyen@kernel.org>
+To: linux-arm-kernel@lists.infradead.org,
+	soc@lists.linux.dev
+Cc: dinguyen@kernel.org
+Subject: [GIT PULL] arm: dts: SoCFPGA updates for v7.5
+Date: Fri,  4 Dec 2026 14:07:20 -0600
+Message-ID: <20261204200723.3832792-1-dinguyen@kernel.org>
+X-Mailer: git-send-email 2.42.0.411.g813d9a9188
 X-Mailing-List: soc@lists.linux.dev
 List-Id: <soc.lists.linux.dev>
 List-Post: <mailto:soc@lists.linux.dev>
@@ -114,83 +56,139 @@ List-Unsubscribe: <mailto:soc+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:soc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: ASOO244DLyLR
-Date: Fri, 04 Dec 2026 17:45:47 +0100
-From: "Arnd Bergmann" <arnd@arndb.de>
-To: "Harry Bit" <idleassetsd@gmail.com>
-Cc: "Rob Herring" <robh@kernel.org>,
- "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
- "Conor Dooley" <conor+dt@kernel.org>, "Will Deacon" <will@kernel.org>,
- "Mark Rutland" <mark.rutland@arm.com>,
- "Catalin Marinas" <catalin.marinas@arm.com>,
- "Alexandre Belloni" <alexandre.belloni@bootlin.com>,
- "Linus Walleij" <linusw@kernel.org>, "Drew Fustini" <fustini@kernel.org>,
- "Lorenzo Pieralisi" <lpieralisi@kernel.org>, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-perf-users@vger.kernel.org,
- soc@lists.linux.dev, linux-kernel@vger.kernel.org,
- "Tao Tang" <tangtao1634@phytium.com.cn>
-Message-Id: <ad074052-c482-4dab-9fa8-fcbec73de1a5@app.fastmail.com>
-In-Reply-To: <20261204155938.29156-1-idleassetsd@gmail.com>
-References: <20261204005905.29740-1-idleassetsd@gmail.com>
- <0791f7d3-67d7-4146-8f05-b70a7ece1a7f@app.fastmail.com>
- <20261204155938.29156-1-idleassetsd@gmail.com>
-Subject: Re: [PATCH v3 0/9] arm64: phytium: add minimal PE2204 SoC and Phytium Pi V2.1
- support
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 4, 2026, at 16:59, Harry Bit wrote:
->
-> On Fri, 04 Dec 2026 14:09:29 +0100, Arnd Bergmann wrote:
->> Can you tell us a bit about yourself, what your interest in this
->> platform is and what you plan to do for the remaining device drivers?
->
-> I am an independent developer working on hardware tools, embedded Linux,
-> and application software. My GitHub account is:
-> https://github.com/LHX369963
->
-> My email address was previously kept private on GitHub (and some older
-> repositories were committed under a different address), which is why my
-> name and email did not show up in web searches. My public repositories
-> include STM32 firmware and PCB design (custom-psu-firmware), Linux
-> USBTMC lab instrument CLIs (such as sds824-cli), PCB review tooling, and
-> application software (BIT101-dev/BIT101-iOS).
->
-> I am expanding into upstream Linux kernel development. I started working
-> with the Phytium Pi V2.1 (PE2204) for a performance-oriented embedded
-> development competition, forward-ported the vendor BSP to mainline Linux
-> (v7.4-rc5), and test directly on my own V2.1 board with serial console
-> and cold power-cycle boots. I also recently had my first upstream kernel
-> fix applied to broonie/sound.git for-7.5 (commit e09a197917f5, "ASoC:
-> es8316: fix MCLK_DIV clearing and 20dB mic boost routing").
+The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 
-Ok, thanks for the background! I'm mainly checking since this does
-have legal consequences if you use a 'Signed-off-by' on a significant
-contribution but end up being untraceable in case there are legal
-concerns about your work later. While we can take patches from
-developers with established pseudonyms, the DCO doesn't work if
-use an untraceable alias.
+  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
 
-> I intend to keep maintaining this platform long-term and submit the
-> remaining device support incrementally by subsystem:
-> 1. Minimal bootable SoC and board support (this v3 series)
-> 2. Core platform infrastructure (pinctrl, GPIO, reset, I2C/MIO)
-> 3. Storage and connectivity (MMC/SDIO, Ethernet/MACB, USB)
-> 4. Audio, display, and multimedia drivers once cleaned up to upstream
->    standards
+are available in the Git repository at:
 
-Good, I agree that this is the right order to do these in.
+  git://git.kernel.org/pub/scm/linux/kernel/git/dinguyen/linux.git tags/socfpga_dts_updates_for_v7.5
 
->> Are you coordinating this with the maintainers of the
->> https://gitee.com/phytium_embedded/phytium-linux-kernel tree?
->
-> Not yet. This has been an independent community effort based on their
-> public GPL-2.0 tree (linux-6.6 branch). I would be glad to reach out to
-> the Phytium kernel maintainers and CC them on future series if that
-> helps coordinate upstreaming.
+for you to fetch changes up to a9cf6778d8641a145228770fc0e158aac9d47099:
 
-Yes, that is probably a good idea. I see that they have been contributing
-to the kernel in various places, but those patches seem to be mainly
-for the server chips and I don't know what their plans are for embedded.
+  arm64: dts: socfpga: agilex5: add support for Terasic DE25-Nano (2026-11-30 16:13:20 -0600)
 
-     Arnd
+----------------------------------------------------------------
+SoCFPGA DTS updates for v7.5
+dt-bindings:
+- Add the SOCDK eMMC and TSN config2 boards based on Agilex5
+- Update the interrupts spec for the Stratix10 Service Layer
+- Add Draeger M48 CPU Module
+- Add Terasic DE25-Nano board based on Agilex5
+dts:
+- Agilex5
+   - Add FPGA manager, region, and USB3.1 node in the base DTSI
+   - Add SD/eMMC on the SoCDK OOBE card
+   - Add the SoCDK eMMC daughter board
+   - Add support for the debug daughter card
+   - Add support for the SoCDK TSN Config2 board
+   - Add GMAC support
+   - Add EDAC support
+   - Add supoort for the Terasic DE25-Nano board
+- Add SDM interrupts for Agilex and Stratix10
+- Move all Altera SoCFPGA dts files to dts/altera
+- Add pinctrl for stratix10 and agilex5
+- Add support for the Agilex SoCDK multi-QSPI board
+- Add support for the Draeger M48 CPU Module(cyclone5)
+
+----------------------------------------------------------------
+Adrian Ng Ho Yin (3):
+      arm64: dts: intel: agilex5: add USB3.1 controller node
+      arm64: dts: intel: agilex5: remove usb0 in Agilex5 SoCDK
+      arm64: dts: agilex5: add support for debug daughter card
+
+Alexandra Østermark (3):
+      arm64: dts: socfpga: agilex5: add the service layer interrupt
+      dt-bindings: arm: altera: add Terasic DE25-Nano
+      arm64: dts: socfpga: agilex5: add support for Terasic DE25-Nano
+
+Dinh Nguyen (9):
+      arm64: dts: socfpga: agilex5: add FPGA manager and region nodes
+      arm64: dts: socfpga: agilex5: Add SoCDK TSN Config2 board
+      arm64: dts: altera: Move all SoCFPGA files to dts/altera
+      arm64: dts: socfpga: stratix10: fix i2c node for emmc and nand card
+      arm64: dts: socfpga: agilex5: add the pinctrl node
+      arm64: dts: agilex5: define the i2c0 pins for pinctrl
+      arm64: dts: stratix10: define the i2c1 pins for pinctrl
+      dt-bindings: edac: altera: agilex5: document new edac support
+      arm64: dts: socfpga: agilex5: add support for the ECC manager
+
+Genevieve Chan (2):
+      dt-bindings: arm: altera: add Agilex SoCDK multi-QSPI board
+      arm64: dts: socfpga: agilex: add SoCDK multi-QSPI board
+
+Mahesh Rao (3):
+      dt-bindings: firmware: Add interrupt specification for Intel Stratix 10 Service Layer
+      dts: stratix10: Add support for SDM mailbox interrupt for Intel Stratix10 SoCFPGA
+      dts: agilex: Add support for SDM mailbox interrupt for Intel Agilex SoCFPGA
+
+Nazim Amirul (1):
+      dt-bindings: arm: altera: Add Agilex5 SoCDK TSN Config2 board
+
+Petko Manolov (3):
+      dt-bindings: vendor-prefixes: add Draeger AG
+      dt-bindings: arm: altera: add Draeger M48 dual-cpu board
+      arm: dts: altera: add Draeger M48 CPU Module
+
+Tanmay Kathpalia (4):
+      arm64: dts: agilex5: add SD/eMMC host controller
+      arm64: dts: agilex5: enable SD card on SOCDK OOBE card
+      dt-bindings: arm: altera: add Agilex5 SOCDK eMMC board variant
+      arm64: dts: agilex5: add SOCDK eMMC daughter board
+
+ Documentation/devicetree/bindings/arm/altera.yaml  |   5 +
+ .../bindings/edac/altr,socfpga-ecc-manager.yaml    |  90 ++++++---
+ .../bindings/firmware/intel,stratix10-svc.yaml     |  10 +
+ .../devicetree/bindings/vendor-prefixes.yaml       |   2 +
+ arch/arm/boot/dts/intel/socfpga/Makefile           |   1 +
+ .../intel/socfpga/socfpga_cyclone5_draeger_m48.dts | 102 ++++++++++
+ arch/arm64/boot/dts/altera/Makefile                |  16 +-
+ .../boot/dts/{intel => altera}/socfpga_agilex.dtsi |   2 +
+ .../{intel => altera}/socfpga_agilex3_socdk.dts    |   0
+ .../dts/{intel => altera}/socfpga_agilex5.dtsi     | 140 ++++++++++++++
+ .../boot/dts/altera/socfpga_agilex5_de25_nano.dts  |  95 +++++++++
+ .../boot/dts/altera/socfpga_agilex5_socdk.dts      | 146 ++++++++++++++
+ .../socfpga_agilex5_socdk_013b.dts                 |   0
+ .../dts/altera/socfpga_agilex5_socdk_debug.dts     | 121 ++++++++++++
+ .../boot/dts/altera/socfpga_agilex5_socdk_emmc.dts | 123 ++++++++++++
+ .../socfpga_agilex5_socdk_modular.dts              |   0
+ .../socfpga_agilex5_socdk_nand.dts                 |  20 ++
+ .../socfpga_agilex5_socdk_tsn_cfg2.dts}            |  40 ++--
+ .../dts/{intel => altera}/socfpga_agilex72.dtsi    |   0
+ .../{intel => altera}/socfpga_agilex72_socdk.dts   |   0
+ .../{intel => altera}/socfpga_agilex7m_socdk.dts   |   0
+ .../dts/{intel => altera}/socfpga_agilex_n6000.dts |   0
+ .../dts/{intel => altera}/socfpga_agilex_socdk.dts |   0
+ .../socfpga_agilex_socdk_emmc.dts                  |   0
+ .../dts/altera/socfpga_agilex_socdk_multiqspi.dts  | 213 +++++++++++++++++++++
+ .../socfpga_agilex_socdk_nand.dts                  |   0
+ .../dts/{intel => altera}/socfpga_n5x_socdk.dts    |   0
+ arch/arm64/boot/dts/altera/socfpga_stratix10.dtsi  |   4 +
+ .../dts/altera/socfpga_stratix10_socdk_emmc.dts    |  22 ++-
+ .../dts/altera/socfpga_stratix10_socdk_nand.dts    |  22 ++-
+ arch/arm64/boot/dts/intel/Makefile                 |  12 --
+ 31 files changed, 1135 insertions(+), 51 deletions(-)
+ create mode 100644 arch/arm/boot/dts/intel/socfpga/socfpga_cyclone5_draeger_m48.dts
+ rename arch/arm64/boot/dts/{intel => altera}/socfpga_agilex.dtsi (99%)
+ rename arch/arm64/boot/dts/{intel => altera}/socfpga_agilex3_socdk.dts (100%)
+ rename arch/arm64/boot/dts/{intel => altera}/socfpga_agilex5.dtsi (86%)
+ create mode 100644 arch/arm64/boot/dts/altera/socfpga_agilex5_de25_nano.dts
+ create mode 100644 arch/arm64/boot/dts/altera/socfpga_agilex5_socdk.dts
+ rename arch/arm64/boot/dts/{intel => altera}/socfpga_agilex5_socdk_013b.dts (100%)
+ create mode 100644 arch/arm64/boot/dts/altera/socfpga_agilex5_socdk_debug.dts
+ create mode 100644 arch/arm64/boot/dts/altera/socfpga_agilex5_socdk_emmc.dts
+ rename arch/arm64/boot/dts/{intel => altera}/socfpga_agilex5_socdk_modular.dts (100%)
+ rename arch/arm64/boot/dts/{intel => altera}/socfpga_agilex5_socdk_nand.dts (77%)
+ rename arch/arm64/boot/dts/{intel/socfpga_agilex5_socdk.dts => altera/socfpga_agilex5_socdk_tsn_cfg2.dts} (73%)
+ rename arch/arm64/boot/dts/{intel => altera}/socfpga_agilex72.dtsi (100%)
+ rename arch/arm64/boot/dts/{intel => altera}/socfpga_agilex72_socdk.dts (100%)
+ rename arch/arm64/boot/dts/{intel => altera}/socfpga_agilex7m_socdk.dts (100%)
+ rename arch/arm64/boot/dts/{intel => altera}/socfpga_agilex_n6000.dts (100%)
+ rename arch/arm64/boot/dts/{intel => altera}/socfpga_agilex_socdk.dts (100%)
+ rename arch/arm64/boot/dts/{intel => altera}/socfpga_agilex_socdk_emmc.dts (100%)
+ create mode 100644 arch/arm64/boot/dts/altera/socfpga_agilex_socdk_multiqspi.dts
+ rename arch/arm64/boot/dts/{intel => altera}/socfpga_agilex_socdk_nand.dts (100%)
+ rename arch/arm64/boot/dts/{intel => altera}/socfpga_n5x_socdk.dts (100%)
