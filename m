@@ -1,122 +1,122 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796372510;
-	b=AoKCAkXYulmnzS9ps7sh7g+esyVJNC+hXOQUPZqnxEmnNuWN2WDea9oFi09ZN9R/MFIa
-	 3yhZ12JSEY5eAw39trMZXYRGJqZhHFqD9S9+KTLugv65RcqHqRGuqEY1inJITJJTCbscP
-	 e8dr0fY0674Lu0ZJj+YkylqQPCWYgsR6JiRIUepjd5Qqvw7nNmVVcc2e/fjAEBh+ylfHW
-	 qdJcpaTg458CyWQqsSvPZ/q+5ZFd1h9a6SVe2P6jQU6bTdT4G1hRBZaW9SNNwdSAbh0jr
-	 9j7H/pEHnn83u7sXLZnZ3x0UhtgJPu4S/XYXLEQeYRHJ5EI4azxalQC7q0wmcZsgksg==
+	t=1796372719;
+	b=eJ86kWjwai648+V2Gg80FycTbBnYmLHSjp6Gc+1Y180qG/L/Un5eIYjjh4fGkiKQmjw1
+	 yjmBR7saHQnhf30ClzSn7t0VuF6ir5xlaYDiN1/LpCwssKDWdeLSbZdCLYukCpZbH1mu+
+	 fzomWcZervJVLMHTClUfN+zNIgCyCeOF5cqIjAwCEAe2G5FOzpPx1ehUdLeBvpT1Bv0iu
+	 CplIOADQiYKH+g1AW2B1biOurGwW+mrmLSI64U3ziteSyoD+0i7R04SjCBFdilA2cYb2D
+	 qsjovpGFK+E22yEiaHlpsMLq/uoZrqa0FAGArNGREKw2Lq/mkk19NDlmNCRkufw25rQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796372510;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796372719;
 	h=Received:Delivered-To:Received:DMARC-Filter:Received:DKIM-Signature:
 	 X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 Received:Message-ID:Date:MIME-Version:User-Agent:From:Subject:
 	 Reply-To:To:Cc:Content-Language:Autocrypt:Organization:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=FhmGyyFv0iS+yz1WaMjQF8NsRLyuVtS6XlXEPFoYhDs=;
-	b=X5KmCdJ/VmY/jWriqibyl2luOzNLoa6LmkHjAyi3gJTbsHwL9SWbrkbAowH6C1yV5M7V
-	 3MEC9fV9c9DXc295RWrITLpQXq7Kt0csiU5uWwWqv9pRlgrwDY6PvmWFhYQmAE2t5OOJm
-	 DQVU9hg0Ce/KdeX/V241B2C2MSMzpedIzDnZu1u+qvMj0YTekyj+FwhcVLbQLcvt9WHxJ
-	 jng+ewkBKdw7V2N884v9i3G6b7SvYQJnkxLcvLOObXBMABI1Y4VUJKIj7JmcQkrhp/da6
-	 STO55LgNxG4N6B6h0gjlxM1GWYN2DWUXEbxgkqZbTltN4RiaBXKw4l8ffb7PCnJYoZQ==
+	bh=iqPViZul3wP6kCX2CtAOlYYN/4tHhKb8qucM9nzowtA=;
+	b=iovA2fT2Z4Xciyp7TvNmLj8JEeG1oMVKnCf8/01XdSzL7zLzKaBd7DTAmZVWa9ELW/hF
+	 X+qhhttvZP/Oz+KRp1wbMVP84Dt4Jby/hv3ClOk5MI9md1Ax0XTT4v71gNSkQql8NmmJD
+	 Ha+irl5Ub9mU7a5D6DDI/1OH4NbKZgaQKybGaVzf5Zmj2MHuJ+1q5Oh1FyBFDhxHLIbkW
+	 jFPOao0/3DFkiGYwsPq9oyKZwDXOESmOVV0dVm9Q+jsyJKKIKJM4/JhuvK/+i2uTSRk3b
+	 f16oU06wrwITklPa4VPI0HaYk2Nd+4symYE0hkUGyuYa5mfSyon3XHXi7adpA4t5YZw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=GCUvBfIn;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=o2767SvW;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3EF9606A335
-	for <soc@lists.linux.dev>; Fri,  4 Dec 2026 08:21:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78286606A32C
+	for <soc@lists.linux.dev>; Fri,  4 Dec 2026 08:25:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=GCUvBfIn
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=o2767SvW
 Received: by smtp.kernel.org (Postfix)
-	id 5415E1F000CE; Fri,  4 Dec 2026 08:21:50 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+	id 3A17C1F00897; Fri,  4 Dec 2026 08:25:19 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796372510;
-	b=cpTc1jvnwzfNVJ9AYimbcgpyFD2x7kLvUXz8NJEj0sjKi8mQWL/BSSEhWXaLEBEBatar
-	 +jx6x1NFfSUwXUWeKgTG9XmryTM+VJb5Xi08Vnua3IfETF8f7q+RpLJPksUlJXKDuVjKW
-	 M4O53cOXxBVcuBow6bRxLgcsi0CIISPuJKuiJhZMR2zYr14mibLZSfP2B+H9wpIKytYcr
-	 zZF7/awgag4c8GaIjiqdlpWfwexna72/ka8EJdh8AYT+viloty9WDYDODvdbgr58lpgOE
-	 X6xSCJjjV44Q8onXPkD2xUt0WzSp0KUpg6CE7Qiiqds2uLDWSm9S4zrn8hf9ipjHSOw==
+	t=1796372719;
+	b=Q559JF5gQN9oIrhX2GoNIrrhkrM5LG7kI2Epb4oEVOM586BiyfySZZhY7ZKKVcYB/cyk
+	 XJu2qozxvMy0rXvi1SgvWoVRF/UvXWL2RHHyuo+ibfmR1hoWuQuheLN4K+wLKsj1VwLCD
+	 bFmrvPEmMquLMeDkDfhXz5fymFASC8//T1m/VQ6Dx0F0j0L6BSYlOGhHD3FHbV8SEHXMc
+	 walqGUyRQT4JOtppb5OgK/0GCP4WPi9Cdi51M60cuZlUMeEkg3Y7KIWNXKl5h5IdpWJ18
+	 DDQVkpg1KT8y295l5ImcCuGXm6IRROlSXjWqeOZuGY8YriMb+iWj5PEZO6c0UFd9Png==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796372510;
+	c=relaxed/relaxed; t=1796372719;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
 	 MIME-Version:User-Agent:From:Subject:Reply-To:To:Cc:Content-Language:
 	 Autocrypt:Organization:Content-Type:Content-Transfer-Encoding;
-	bh=FhmGyyFv0iS+yz1WaMjQF8NsRLyuVtS6XlXEPFoYhDs=;
-	b=j2FuqED+mDfoKV52140izUCm5H9JJvHZp3XH4Cz8mStzjJz6wQ0niDOk1XouBZ0EihmL
-	 HoFtcpQcwDMzHi5Lp4+F+T3K88QIOCjAxO/pWDupoYRcMqLEWhxndLzOHOuMTXTd8Q6G8
-	 IOGc7OhspRQcppyrqfduE2oxfWMpJOQ9xnKbTuy+fJhtmEEg2M+7vpME5kNtOd67m7gNP
-	 /NBicywoM1zz/hxlZyF8CS7gfNyVV4hv7vMirds17KVhZE0rX8jfxvjQJo/MKnLryRZoj
-	 sGSfLKd+t7C3LMhT7kSLsqKG+49KQTFTHh/Yy2dICtk5o0K2W5D1PDLAfgWWqwtOmvA==
+	bh=iqPViZul3wP6kCX2CtAOlYYN/4tHhKb8qucM9nzowtA=;
+	b=VsgR0+S5AGJmqKbAulIImdRGAnnTUAMz4g5Eib9JaS8pUcfGpqYJ0jEeF3Ukyqmpiqz7
+	 Y/BDmdlc+u6ssgy4lO9HpQKKjvcuZ+zWLxlTsFpExuQ37EMQS4Jk68DCbzb5dUcWQKZdO
+	 Z6fPZaizrWpTyZiFeRCg4k6sBQMgHYY2mIfYk/OXIY6zABgZVglvRI5IAXH5fFidUcVSp
+	 J/jtJJlHJFivQtI1g/nOkRBCDReu8Uz5Z1PKU5ke172JuRz89WjfGNp2k/IwV0FqY8d1q
+	 OcMqwoCX9DcQ/GcX5wUZXqOAfQhzxnPfg0f6PlzXsWy79eBoFW4IrWhXiN6azAq1anw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=GCUvBfIn;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=o2767SvW;
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8A5401F000C2
-	for <soc@kernel.org>; Fri,  4 Dec 2026 08:21:48 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 633501F00933
+	for <soc@kernel.org>; Fri,  4 Dec 2026 08:25:18 +0000 (UTC)
 Authentication-Results: smtp.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=GCUvBfIn
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org 8A5401F000C2
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=o2767SvW
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org 633501F00933
 Authentication-Results: smtp.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.kernel.org; spf=pass smtp.mailfrom=linaro.org
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4ac08f4a0b2so528164f8f.3
-        for <soc@kernel.org>; Fri, 04 Dec 2026 00:21:48 -0800 (PST)
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4c3f0acc1easo424417f8f.0
+        for <soc@kernel.org>; Fri, 04 Dec 2026 00:25:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796372507; x=1796977307; darn=kernel.org;
+        d=linaro.org; s=google; t=1796372717; x=1796977517; darn=kernel.org;
         h=content-transfer-encoding:content-type:organization:autocrypt
          :content-language:cc:to:reply-to:subject:from:user-agent
          :mime-version:date:message-id:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=FhmGyyFv0iS+yz1WaMjQF8NsRLyuVtS6XlXEPFoYhDs=;
-        b=GCUvBfInIgOPWXlyVB5XvX7WteqGU9kX8uBydVXd12UIw4xfwSo3PYTAwfG+jXvU03
-         AGibMTg2/whWgYq/xP/nFD1BNFC3tsqebov4cwX27M1iZjobOKXymyKMHDCGInSwfqW6
-         AD6suyaRAH59OpFFKnEiYYH4WdzG572Z+jiZYN3K3DzoNx1X8sJHd1P16ejQZOOheI4m
-         ed6MqrA8KBCmuY7Po9sPQiQLj6Zqclblf9O+s4CSu7pUIorfnE19lDqZEh8LmAoVhMbB
-         ZcgK2RxQVmMrkxdcPymea8HSLpWztnDceFsYCNhfei2DFFRBYo6NR33eTZLNd+m6ejjC
-         A82Q==
+        bh=iqPViZul3wP6kCX2CtAOlYYN/4tHhKb8qucM9nzowtA=;
+        b=o2767SvWtjLhhFz+AroKs8GrUmsWAeBQBBrsvI0bBXntCYOm8NEV0uu941pykUl7zS
+         lXmGDq2qCVp7EU/iPni11A0lDmRXT+Wg2xE6y3KCQXPf4J1Q2AhVUYJyNExrTg7tHCxX
+         WhHhoLEDWAS0OAe29O9tr9hTUtkY24vLY0QStPGMUY2blr7HT75XuEsRTIdBcQjGIfNv
+         W1Vd5O8eBlVh8DYCMiHbC1grrx3Xs5ZRTHum1X3WVTAkSlCglV2FS4wabJnBqYpArqUe
+         37e9Yn+tCj5QHdqqV3nO/Tv7UrEM6Yn+4Xvt43TfgTkenvWEcDAytb7b9oBXVxQVvbvv
+         F1OA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796372507; x=1796977307;
+        d=1e100.net; s=20260707; t=1796372717; x=1796977517;
         h=content-transfer-encoding:content-type:organization:autocrypt
          :content-language:cc:to:reply-to:subject:from:user-agent
          :mime-version:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=FhmGyyFv0iS+yz1WaMjQF8NsRLyuVtS6XlXEPFoYhDs=;
-        b=XwyGiCkyVkY/Zj3oYaoWBqgVY4vZwDVY2psod8niy/NOiPp2oQuzuBXxdhhpPp/DPn
-         AVTCHLNvp3xFd0lKaJ0Lr/iIUp3ax6YxOZDcWtrek65bFExRuGtSiEeJVcDpRnrhLh6H
-         dVZcTdIrQgjtUiqa//6+g1b2vbtsQWKP9wQy1XtUg39/dhQb2M9casY4V+TRpuoWGOnO
-         UzLVUfIIlSYUGiBGLjF5ye0GlOmkNAfLHYnfQhLiVSUHfu2GuRRMtAo2A2THL3iiEDha
-         m82Qt9p48l7zgK9L4WpzK9nx7v2s/7U5Q/8fwEIbkhkYYGOxIzdvehwsd0Jou/huzNEc
-         z14Q==
-X-Gm-Message-State: APuU4Z+hNQgfpqAtkFPov1Tj2yFyNpHR4OpbiEL46QPwPR6z1/9Kq9Zr
-	PDh5QCH34hhxpU451cDAI6ZH1sFTzI7m09rqvf4gcVXO3zTnDpKzkXcb507XkEZx4Sq4NizhGlt
-	fNa+5
-X-Gm-Gg: AZFdTZecW7QBtZcB0LR2gluqH136ucljJhFG+bgRz0s9SES0DkMCzEVSyEI5taLJ4qM
-	7KO7Hn+hVx4cooACpt78SWzTAbuNIRDOzqPZ1fulo+CDjy/I8uAZTkFhNv7tlAo7p0ZQtDRBvC3
-	NmB4cpSqjzrKe0ekMmDhVbIrZZ6Jq1Dxlq5sWvCUEkHuBAwxUMF0e1wg+QdZod3AkhtuA4Aqskq
-	IfOoJx6ebnXieEGrMVJWEcsb6Cot/x2t912s4gk6RQncqN942VEk7TP5gtsxZeF8TxscwPgbir9
-	H0cY7x6P9DYyBJ4Nui3f7LQbqFwtagWz0z8cuP5rSV54p2jWfTlh1mvQDCMEtZQhmrWQV2Jk5pI
-	8/4Re9B9XNkBuDuEhi481Y+7WpfSEZOQgMtyDiGq14fgTFJ5Jsb6mnIbD7zu/Mq9o5q+Upudekf
-	JV9aNNXYSZosgnkfv8nL3hEv+qg5TcNV9eyysZdtyQ6qPLv0nysA6zyeD2CZhU3+yUxSsPHPjyx
-	dl3ZgpdJwUBEsP2Zcyvpz+Vs3TJf1X98M6DYcTIG4xtD29teVuzNhc7XZmIWi8u+qlh4PDe7qTI
-	mERjPRDqGo97sJPxO5hB1EbtlLJVHJcRUgMz8Ei9Bl0Eb76TnIZ+1vs/OV3+5K667k5WNohqhaa
-	A8MRgNRyh
-X-Received: by 2002:a05:6000:26cb:b0:4ce:31be:15d with SMTP id ffacd0b85a97d-4d1e8db7990mr2613290f8f.11.1796372506855;
-        Fri, 04 Dec 2026 00:21:46 -0800 (PST)
+        bh=iqPViZul3wP6kCX2CtAOlYYN/4tHhKb8qucM9nzowtA=;
+        b=sQl33Zfw9niQqBn1qDU+2pMo0NVFS1jLXzG2ghBgG85BwG7bHO+PM+dKkKoX9oHYXI
+         MLlwi6TP9X010DXBjQMQSqdnurTIn4DuXwQgvTNTYOq1+AFh7oSR+RQqWYhSXNAMLxmn
+         n/n9gsdIjCYn2dmppcpO0vfc3Yf5TtKqw50hfhoxjOnpzeN4H28kzEprJ8WPLmCKoMxt
+         X+gLrbH0h91kqbUgepSEL8dyeE3P2Ch1P+Eo2jQ90uv3yZKCcQ3lf9ztl9nm5XTcIbiv
+         6tCdmbo32yBasxU/+Q+VKpYmc//pTiVVnMCAKf2zIozabrMawKLo4REWSaLxlvj62Y6m
+         M1IA==
+X-Gm-Message-State: APuU4Z8OdrCsGXBh3vlC+zdS64OsQybUz6DlfwuEV1wQXRY2aIimMhYM
+	MgfNGRgYGnexGRlfSu8rg5Is4vTZ7bopLkT0EK2mdBaV5wKnRsUyk3iHMVTwz4gBnPutuTVKR2F
+	FIF5s
+X-Gm-Gg: AZFdTZcx+jhlfKG5bEOgISskahwoh4579cM/en0ffjpfevPLArJPnXnckhDTTXXEQae
+	5Unvzb1Kxf1k8uX+tfQKFaQwTtCLvO2nmwlBK3uMbLKPba5qkYNhTrLt/bAFxikUXUFfCd8Nl8H
+	cgz56cVvc0NTcW5w5OehY224o1d/FgJvQvPvEWMiMItf6hkDqQQ6moIHnQ9jjkIFPHfoK4gP5Md
+	oDh4pTn2i0XOte9zwvXMjf2yyILs8STUWtsSP4dhnryRey89XqnYzrKlj+f58C5VuNJ6E2b3OHT
+	RUmSKdERykX9gOge3jKY4Hnd2i9ObZagWB+Zzy5UoFttPlF69cxCgb4LrjaQcEDi/e66B1F+P6x
+	/8bbZP1jtwyPG7M6QEdzVMSH28dwglAfyVCGPXeQkwty+PFJYJ0eiwP2cHPWogTL+22Rm7yADgc
+	IYVqtKpRfNxkUBduKexCoASPyOzNIsOp6k/x4NCynLAEKZGDMKRTGwF+forU8JCMbdb2u90ZxIN
+	ABLImf/iYq4pkybp5IQ3BuZadRMZkGs2s5qT36+MA873XzygplCSFSAfepQnHZq9B9lE9ISOR0f
+	w69BXG26n8taokhRtC3Dg0QmIAbz4SkZcu4qUaAzXNSr4LO/MdWazxd9eCQol4kCEPSOIqX1G4P
+	b5ZDF5Kc=
+X-Received: by 2002:a5d:428e:0:b0:48c:585b:8825 with SMTP id ffacd0b85a97d-4d1ead4f9a2mr2154477f8f.18.1796372716579;
+        Fri, 04 Dec 2026 00:25:16 -0800 (PST)
 Received: from ?IPV6:2a01:e0a:106d:1080:493e:6a41:27d9:9f19? ([2a01:e0a:106d:1080:493e:6a41:27d9:9f19])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d173ab8d87sm3704878f8f.40.2026.12.04.00.21.46
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17435e021sm3716408f8f.50.2026.12.04.00.25.16
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 00:21:46 -0800 (PST)
-Message-ID: <c2f3d02f-a10c-4fd9-8045-0a559a2d4c4f@linaro.org>
-Date: Fri, 4 Dec 2026 09:21:46 +0100
+        Fri, 04 Dec 2026 00:25:16 -0800 (PST)
+Message-ID: <f4f3f78c-dadc-45e2-933f-061d5c21b17b@linaro.org>
+Date: Fri, 4 Dec 2026 09:25:15 +0100
 X-Mailing-List: soc@lists.linux.dev
 List-Id: <soc.lists.linux.dev>
 List-Post: <mailto:soc@lists.linux.dev>
@@ -128,7 +128,7 @@ Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 From: Neil Armstrong <neil.armstrong@linaro.org>
-Subject: [GIT PULL] amlogic ARM DT updates for v7.5
+Subject: [GIT PULL] amlogic ARM64 DT updates for v7.5
 Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
 To: soc@kernel.org, arm@kernel.org
 Cc: linux-amlogic@lists.infradead.org, linux-arm-kernel@lists.infradead.org
@@ -163,8 +163,10 @@ Content-Transfer-Encoding: 7bit
 
 Hi,
 
-Here's a single Amlogic ARM DT changes for v7.5, adding the proper compatible
-for the dwmac IP present in the meson8m2 SoC.
+Here's the Amlogic ARM64 DT changes for v7.5, supporting 2 new boards: Khadas VIM 5
+& Xiaomi Mi Box 4, fixing ranges to periphs pinctrl node, adding cooling support for
+the Khadas VIM4, adding RTC and fan tachometer to the Odroid HC4, and properly getting
+the Ethernet MAC from eFUSe and fix the LEF properties for the Odroid C2.
 
 Thanks,
 Neil
@@ -175,19 +177,74 @@ The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 
 are available in the Git repository at:
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/amlogic/linux.git tags/amlogic-arm-dt-for-v7.5
+   https://git.kernel.org/pub/scm/linux/kernel/git/amlogic/linux.git tags/amlogic-arm64-dt-for-v7.5
 
-for you to fetch changes up to 88da0c14921c8def2775d5238ecaa5934e603da0:
+for you to fetch changes up to 49db8ad2807a09ca535c26eaac1b4dfe13b8db9f:
 
-   arm: dts: meson8m2: add dwmac 3.70a compatible (2026-11-03 10:18:18 +0100)
-
-----------------------------------------------------------------
-Amlogic ARM DT for v7.5:
-- meson8m2: add dwmac 3.70a compatible
+   arm64: dts: amlogic: meson-sm1-odroid-hc4: wire the RTC alarm interrupt (2026-12-01 09:20:09 +0100)
 
 ----------------------------------------------------------------
-Martin Blumenstingl (1):
-       arm: dts: meson8m2: add dwmac 3.70a compatible
+Amlogic ARM64 DT for v7.5:
+- New Board:
+   - Xiaomi Mi Box 4
+   - Khadas VIM 5
+- Add ranges to periphs pinctrl node on s4/gxl/gxbb/g12/axg/a1/t7/a4/a9
+- Fix pinctrl node for a4
+- odroid-hc4: wire the RTC alarm interrupt
+- odroid-hc4: add the fan tachometer
+- khadas-vim4: Add fan cooling, thermal zones and cooling cells to cpus
+- odroidc2: use color and function for the status LED & read Ethernet MAC from eFuse
 
-  arch/arm/boot/dts/amlogic/meson8m2.dtsi | 2 +-
-  1 file changed, 1 insertion(+), 1 deletion(-)
+----------------------------------------------------------------
+Fil Dunsky (2):
+       arm64: dts: meson-gxbb-odroidc2: read the Ethernet MAC address from eFuse
+       arm64: dts: meson-gxbb-odroidc2: use color and function for the status LED
+
+Igor Velkov (2):
+       arm64: dts: amlogic: meson-sm1-odroid-hc4: add the fan tachometer
+       arm64: dts: amlogic: meson-sm1-odroid-hc4: wire the RTC alarm interrupt
+
+Nick Xie (2):
+       dt-bindings: arm: amlogic: Add Khadas VIM 5
+       arm64: dts: amlogic-a9-a311y3-khadas-vim-5: add initial device tree
+
+Ronald Claveau (11):
+       arm64: dts: amlogic: t7: Add cooling cells to all CPUs
+       arm64: dts: amlogic: t7: Add thermal sensor nodes
+       arm64: dts: amlogic: t7: Add thermal zones
+       arm64: dts: amlogic: t7: khadas-vim4: Add fan cooling to thermal zones
+       arm64: dts: amlogic: t7: Add ranges to periphs pinctrl node
+       arm64: dts: amlogic: a1: Add ranges to periphs pinctrl node
+       arm64: dts: amlogic: axg: Add ranges to periphs pinctrl node
+       arm64: dts: amlogic: g12: Add ranges to periphs pinctrl node
+       arm64: dts: amlogic: gxbb: Add ranges to periphs pinctrl node
+       arm64: dts: amlogic: gxl: Add ranges to periphs pinctrl node
+       arm64: dts: amlogic: s4: Add ranges to periphs pinctrl node
+
+Xianwei Zhao (2):
+       arm64: dts: amlogic: a9: Add power domain controller node
+       arm64: dts: amlogic: a4: fix pinctrl node
+
+YuChia-Kan (2):
+       dt-bindings: arm: amlogic: add Xiaomi Mi Box 4
+       arm64: dts: amlogic: add Xiaomi Mi Box 4 support
+
+  Documentation/devicetree/bindings/arm/amlogic.yaml |   2 +
+  arch/arm64/boot/dts/amlogic/Makefile               |   2 +
+  arch/arm64/boot/dts/amlogic/amlogic-a4.dtsi        |   4 +-
+  .../dts/amlogic/amlogic-a9-a311y3-khadas-vim-5.dts |  42 +++
+  arch/arm64/boot/dts/amlogic/amlogic-a9.dtsi        |  10 +
+  .../dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts  | 102 +++++++
+  arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi        | 255 +++++++++++++++-
+  arch/arm64/boot/dts/amlogic/meson-a1.dtsi          |   2 +-
+  arch/arm64/boot/dts/amlogic/meson-axg.dtsi         |   5 +-
+  arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi  |   6 +-
+  .../arm64/boot/dts/amlogic/meson-gxbb-odroidc2.dts |  11 +-
+  arch/arm64/boot/dts/amlogic/meson-gxbb.dtsi        |   5 +-
+  arch/arm64/boot/dts/amlogic/meson-gxl.dtsi         |   5 +-
+  .../dts/amlogic/meson-gxlx-s905l-xiaomi-mibox4.dts | 333 +++++++++++++++++++++
+  arch/arm64/boot/dts/amlogic/meson-s4.dtsi          |   2 +-
+  .../boot/dts/amlogic/meson-sm1-odroid-hc4.dts      |  17 ++
+  16 files changed, 787 insertions(+), 16 deletions(-)
+  create mode 100644 arch/arm64/boot/dts/amlogic/amlogic-a9-a311y3-khadas-vim-5.dts
+  create mode 100644 arch/arm64/boot/dts/amlogic/meson-gxlx-s905l-xiaomi-mibox4.dts
