@@ -1,122 +1,122 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796372442;
-	b=nX1oSDAKtz399clSMXlnJYvH2pmKfhRP2j3fq/CjWD7YodylqaDTHltnvBdCESc8dihW
-	 URM7GRudF+f3qWlhBjpUCdT+XX5QKatW04bBxjLhd3x7hiL0hPYjpFMuFpnwU08QYtkMc
-	 mUBOy/Eq36SgDao7b5oiluhr4lC4e+czG6nyGs8ebgj7rIuJ0w0af524P5nACWC1fsrl5
-	 m7L/nYxpDSv6uLTpbWh5VW7TMiWbr6IFtj28iownSFESUbXB8H5Yid7jn0eYP5X+mz9vM
-	 2lp1npVlYfq2u+JDi5PyDY4lFsMseb93VHHjgkaSuC7UTpKTd19os2E84bvPdCb+pSg==
+	t=1796372510;
+	b=AoKCAkXYulmnzS9ps7sh7g+esyVJNC+hXOQUPZqnxEmnNuWN2WDea9oFi09ZN9R/MFIa
+	 3yhZ12JSEY5eAw39trMZXYRGJqZhHFqD9S9+KTLugv65RcqHqRGuqEY1inJITJJTCbscP
+	 e8dr0fY0674Lu0ZJj+YkylqQPCWYgsR6JiRIUepjd5Qqvw7nNmVVcc2e/fjAEBh+ylfHW
+	 qdJcpaTg458CyWQqsSvPZ/q+5ZFd1h9a6SVe2P6jQU6bTdT4G1hRBZaW9SNNwdSAbh0jr
+	 9j7H/pEHnn83u7sXLZnZ3x0UhtgJPu4S/XYXLEQeYRHJ5EI4azxalQC7q0wmcZsgksg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796372442;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796372510;
 	h=Received:Delivered-To:Received:DMARC-Filter:Received:DKIM-Signature:
 	 X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 Received:Message-ID:Date:MIME-Version:User-Agent:From:Subject:
 	 Reply-To:To:Cc:Content-Language:Autocrypt:Organization:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=Q3CvazDQlm+MoR5EaNpn62UNgSVt7XTEwJyjShv7gLM=;
-	b=e6/izTWSS0ok8cLSdUL32dxxBqlyxdmdrPGtRG69NNRXy2QguP20TxCDx8RAAfs1mCYu
-	 qsx/LYOsS5csqjFzTgmsTDrra4r53taRfNdAPQPEFonVN5WQjZ3+RG36NmWsLAxWnQfpw
-	 6JNnlMOig3c+enPM3JOMyUxV6GR8gfrLg1WxkmGk4dxdoTWmnz4Y6wqnCFsvwsVcPcjcU
-	 tyzMgKtiERP8MIQ77fadVzFY6qgv4P/4Btlr09uJVJRsmED6AdSu+5Azz7NnwNQl+27SI
-	 VkL9ouQAKxNNvkM8ILDFoM4+1R/un3lh9q8/zzlucLvLMcxY6cr2UNysc7IRSsImdcQ==
+	bh=FhmGyyFv0iS+yz1WaMjQF8NsRLyuVtS6XlXEPFoYhDs=;
+	b=X5KmCdJ/VmY/jWriqibyl2luOzNLoa6LmkHjAyi3gJTbsHwL9SWbrkbAowH6C1yV5M7V
+	 3MEC9fV9c9DXc295RWrITLpQXq7Kt0csiU5uWwWqv9pRlgrwDY6PvmWFhYQmAE2t5OOJm
+	 DQVU9hg0Ce/KdeX/V241B2C2MSMzpedIzDnZu1u+qvMj0YTekyj+FwhcVLbQLcvt9WHxJ
+	 jng+ewkBKdw7V2N884v9i3G6b7SvYQJnkxLcvLOObXBMABI1Y4VUJKIj7JmcQkrhp/da6
+	 STO55LgNxG4N6B6h0gjlxM1GWYN2DWUXEbxgkqZbTltN4RiaBXKw4l8ffb7PCnJYoZQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=WPp2Tdkw;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=GCUvBfIn;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9A46606A32C
-	for <soc@lists.linux.dev>; Fri,  4 Dec 2026 08:20:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3EF9606A335
+	for <soc@lists.linux.dev>; Fri,  4 Dec 2026 08:21:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=WPp2Tdkw
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=GCUvBfIn
 Received: by smtp.kernel.org (Postfix)
-	id DA35B1F00933; Fri,  4 Dec 2026 08:20:41 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+	id 5415E1F000CE; Fri,  4 Dec 2026 08:21:50 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796372441;
-	b=POvWgQlMVZDedqwlX3BkoFQlwHeFlZKEKt7UsMp97od2t/k8qK7I8BYMpZj6RgwxCtDd
-	 ANKpMd2Y72L8wmk/GWSPyqUy/6Iexx4gQJ6o71x8AbCEACLGNq4WqIevNKs+tj5+u++Hz
-	 x5VridWdklCmG+2J41WThPjuhi3Cjk8tOyoba7vB0ZAjZ+Ec04CBApxAKz2ism8Y9kA77
-	 hvuPWSg3nNkEGggMGF0ve0rOugXS7dSxnpitB++oD1AlhyBe/e7dXQwtxMXktMp8EPVuo
-	 R9cVPH/DcT7SYMP2N6E0tFCp45a6MagQgsoX3KG/gp+kwRoGr+OJpyX/EA79N/uOEbw==
+	t=1796372510;
+	b=cpTc1jvnwzfNVJ9AYimbcgpyFD2x7kLvUXz8NJEj0sjKi8mQWL/BSSEhWXaLEBEBatar
+	 +jx6x1NFfSUwXUWeKgTG9XmryTM+VJb5Xi08Vnua3IfETF8f7q+RpLJPksUlJXKDuVjKW
+	 M4O53cOXxBVcuBow6bRxLgcsi0CIISPuJKuiJhZMR2zYr14mibLZSfP2B+H9wpIKytYcr
+	 zZF7/awgag4c8GaIjiqdlpWfwexna72/ka8EJdh8AYT+viloty9WDYDODvdbgr58lpgOE
+	 X6xSCJjjV44Q8onXPkD2xUt0WzSp0KUpg6CE7Qiiqds2uLDWSm9S4zrn8hf9ipjHSOw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796372441;
+	c=relaxed/relaxed; t=1796372510;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
 	 MIME-Version:User-Agent:From:Subject:Reply-To:To:Cc:Content-Language:
 	 Autocrypt:Organization:Content-Type:Content-Transfer-Encoding;
-	bh=Q3CvazDQlm+MoR5EaNpn62UNgSVt7XTEwJyjShv7gLM=;
-	b=rPPb+pCzQQE1xSAhl/Lq8jkpIjZAVRe+ogI7K2jUJUH5+/t0UhHt5rSdtvQzLfk2H5aX
-	 jCgcpf0bUhMThNlglECgZR7S2NFVAdJ2a0yjSG6p0g5eOSVihKjl97i9VJEogzZt69RWF
-	 3OgQt57NuOdPy6tgHqadSITagCCo8puPhCi/Ft/xRg3XkNDdRLwu+8Lq7abiZPNjccCYy
-	 0ZM3+5rM7kWn+wQqHzg8HXoByhFWRiWmgurgNoGMr8pmuSbOflSQCR3VFoyCSvKG8mUzi
-	 DiU6Tt/ATRsMhuEYgf70Q0p7q46UBinRZwDWdioyosJlAyhp5G5m+loopk3o/yOTAFQ==
+	bh=FhmGyyFv0iS+yz1WaMjQF8NsRLyuVtS6XlXEPFoYhDs=;
+	b=j2FuqED+mDfoKV52140izUCm5H9JJvHZp3XH4Cz8mStzjJz6wQ0niDOk1XouBZ0EihmL
+	 HoFtcpQcwDMzHi5Lp4+F+T3K88QIOCjAxO/pWDupoYRcMqLEWhxndLzOHOuMTXTd8Q6G8
+	 IOGc7OhspRQcppyrqfduE2oxfWMpJOQ9xnKbTuy+fJhtmEEg2M+7vpME5kNtOd67m7gNP
+	 /NBicywoM1zz/hxlZyF8CS7gfNyVV4hv7vMirds17KVhZE0rX8jfxvjQJo/MKnLryRZoj
+	 sGSfLKd+t7C3LMhT7kSLsqKG+49KQTFTHh/Yy2dICtk5o0K2W5D1PDLAfgWWqwtOmvA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=WPp2Tdkw;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=GCUvBfIn;
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3B5801F00897
-	for <soc@kernel.org>; Fri,  4 Dec 2026 08:20:41 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 8A5401F000C2
+	for <soc@kernel.org>; Fri,  4 Dec 2026 08:21:48 +0000 (UTC)
 Authentication-Results: smtp.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=WPp2Tdkw
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org 3B5801F00897
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=GCUvBfIn
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org 8A5401F000C2
 Authentication-Results: smtp.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.kernel.org; spf=pass smtp.mailfrom=linaro.org
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bba5e17728so4012805e9.2
-        for <soc@kernel.org>; Fri, 04 Dec 2026 00:20:40 -0800 (PST)
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4ac08f4a0b2so528164f8f.3
+        for <soc@kernel.org>; Fri, 04 Dec 2026 00:21:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796372440; x=1796977240; darn=kernel.org;
+        d=linaro.org; s=google; t=1796372507; x=1796977307; darn=kernel.org;
         h=content-transfer-encoding:content-type:organization:autocrypt
          :content-language:cc:to:reply-to:subject:from:user-agent
          :mime-version:date:message-id:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=Q3CvazDQlm+MoR5EaNpn62UNgSVt7XTEwJyjShv7gLM=;
-        b=WPp2Tdkw8UpCAfl3TnThGVCskFmF20RvF/C//ELZjztL6n6SAnDbZwm6Aj9ELTHUR0
-         /4JQAYwN1teOvtnHtjPLXgLfcOTvMzfRNl+89j7/mpQ7a+ZSvU/IJXlmkX9OW8BNEKtG
-         rcU1lKTBDYcZZk40mJpSUGLeeIcWWCgYeuxBBcUi3H1sSibQJOHCJstKYm707aOtnFHR
-         0HBwRGrWSpBNrtoL8r5YrJIxpQfUp9fwkMPOfG/sC3G8VDTx4U9NBHW+i2truS7POWhp
-         yigyLK2kVzeNxGBWl0CFAGMKygi1HMwj0wNxCISoSj5O3ketWOGNDPVOus2AzZyR7idF
-         Uo/Q==
+        bh=FhmGyyFv0iS+yz1WaMjQF8NsRLyuVtS6XlXEPFoYhDs=;
+        b=GCUvBfInIgOPWXlyVB5XvX7WteqGU9kX8uBydVXd12UIw4xfwSo3PYTAwfG+jXvU03
+         AGibMTg2/whWgYq/xP/nFD1BNFC3tsqebov4cwX27M1iZjobOKXymyKMHDCGInSwfqW6
+         AD6suyaRAH59OpFFKnEiYYH4WdzG572Z+jiZYN3K3DzoNx1X8sJHd1P16ejQZOOheI4m
+         ed6MqrA8KBCmuY7Po9sPQiQLj6Zqclblf9O+s4CSu7pUIorfnE19lDqZEh8LmAoVhMbB
+         ZcgK2RxQVmMrkxdcPymea8HSLpWztnDceFsYCNhfei2DFFRBYo6NR33eTZLNd+m6ejjC
+         A82Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796372440; x=1796977240;
+        d=1e100.net; s=20260707; t=1796372507; x=1796977307;
         h=content-transfer-encoding:content-type:organization:autocrypt
          :content-language:cc:to:reply-to:subject:from:user-agent
          :mime-version:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=Q3CvazDQlm+MoR5EaNpn62UNgSVt7XTEwJyjShv7gLM=;
-        b=dcfmNNvNqrnW+ChdNZJKEFKP91pRJxGa6awXzhn9YLMSR+nAm94fahdbVyR7tcVR7N
-         9NH4oNIU4kl34zf1AAW6hWb03NvTaF6dweeb8c4IpBcR0v1vMxwjLOdQvzHEmp+rzI2g
-         RL0natvFQDBmanDcXS0tHz9c1c/3Pfvl/wBXB4aKzDRgAoKaZFP82oZWN4NffMOANjrS
-         vMxVJWQZM8vVhDSD4BftKkX/9NWKK1A9twrT8r4O4k2E94SelJKodIE/qs0GUV+bY/i4
-         N07T6CsGUd36w+C9JpnOQ8tdEmhGP4/hfvj8WBx18n/w95UH0AUWfYQSAgfHQ66ZwViY
-         WqhQ==
-X-Gm-Message-State: APuU4Z9avzYf7E+EG8aKe6U+TGY8WASaJy3o6SYAz5cMJIywqJERkRFk
-	Qo+O8hUqecN9gPuvgGdrySPO4OtI9oDTKCgahOEwk4ffFLOudJ3jLNuALBM7rxuM08Rfiu7VpS8
-	jYPKR
-X-Gm-Gg: AZFdTZf5LjRNuh9UaU/PvlhlQnaggUi/KBshQWodp5ZBUsd513gwsCrj0YpDgtTjIzP
-	HxfpMyQd4QYh+fYhKGTR7wm4rFWsaOQpCatbT5A3V0zHCMT6TgBNw1snPxdygVdvbHw8sV0bImj
-	7hbxx16vdE+F7Z1CCf7PaqZLqRyehpoqMmFzYjjw3M0zs1sqaKPzNU2uBctBDdTzhdgeeTpQXz2
-	wGcluh1r7EBf973vNccGhlJ3e4+HX8iM0RLrloQtryKS+ILZrfVMl/dYmbDHcg6xlnNFO9dmPAc
-	54lymzpBgJ4tO0joUD/cLXFoQDj5XqUVq4Tv+giIqL0ceoLs7dOqafM+ad0hHHjmXHnjUDoRX25
-	kcf5JmPI5j/BwLckTokz+U/E0jwVinaGJSACRc+KMZdGINQydmYGN/ICMR2Nhipl3AXFGj3MalD
-	b6dgXZPSNBDF1lmj1h3rWko4kc/BtMvdSKNxx3VlocCwtnExC9rvyueasU6l18ajkUw/Z3k+FTj
-	OivMQPD3RjjLQLRhkrAj9QsJAyB2Cz5bce3QOLiBlGM/Jtg/2Rlk4YACY6z0JBee5Jef/MUQPhk
-	ObHcKSa4o0gLcUUa3PQN9PjPxERkpTSzpYLk0bv747+v0zrfbOZkRP6bcnQW7mO/Chjpf2IYb6F
-	0UjdkmNE=
-X-Received: by 2002:a05:600c:3ac5:b0:4a6:44b:2593 with SMTP id 5b1f17b1804b1-4bbeb8fa34dmr18609845e9.29.1796372439459;
-        Fri, 04 Dec 2026 00:20:39 -0800 (PST)
+        bh=FhmGyyFv0iS+yz1WaMjQF8NsRLyuVtS6XlXEPFoYhDs=;
+        b=XwyGiCkyVkY/Zj3oYaoWBqgVY4vZwDVY2psod8niy/NOiPp2oQuzuBXxdhhpPp/DPn
+         AVTCHLNvp3xFd0lKaJ0Lr/iIUp3ax6YxOZDcWtrek65bFExRuGtSiEeJVcDpRnrhLh6H
+         dVZcTdIrQgjtUiqa//6+g1b2vbtsQWKP9wQy1XtUg39/dhQb2M9casY4V+TRpuoWGOnO
+         UzLVUfIIlSYUGiBGLjF5ye0GlOmkNAfLHYnfQhLiVSUHfu2GuRRMtAo2A2THL3iiEDha
+         m82Qt9p48l7zgK9L4WpzK9nx7v2s/7U5Q/8fwEIbkhkYYGOxIzdvehwsd0Jou/huzNEc
+         z14Q==
+X-Gm-Message-State: APuU4Z+hNQgfpqAtkFPov1Tj2yFyNpHR4OpbiEL46QPwPR6z1/9Kq9Zr
+	PDh5QCH34hhxpU451cDAI6ZH1sFTzI7m09rqvf4gcVXO3zTnDpKzkXcb507XkEZx4Sq4NizhGlt
+	fNa+5
+X-Gm-Gg: AZFdTZecW7QBtZcB0LR2gluqH136ucljJhFG+bgRz0s9SES0DkMCzEVSyEI5taLJ4qM
+	7KO7Hn+hVx4cooACpt78SWzTAbuNIRDOzqPZ1fulo+CDjy/I8uAZTkFhNv7tlAo7p0ZQtDRBvC3
+	NmB4cpSqjzrKe0ekMmDhVbIrZZ6Jq1Dxlq5sWvCUEkHuBAwxUMF0e1wg+QdZod3AkhtuA4Aqskq
+	IfOoJx6ebnXieEGrMVJWEcsb6Cot/x2t912s4gk6RQncqN942VEk7TP5gtsxZeF8TxscwPgbir9
+	H0cY7x6P9DYyBJ4Nui3f7LQbqFwtagWz0z8cuP5rSV54p2jWfTlh1mvQDCMEtZQhmrWQV2Jk5pI
+	8/4Re9B9XNkBuDuEhi481Y+7WpfSEZOQgMtyDiGq14fgTFJ5Jsb6mnIbD7zu/Mq9o5q+Upudekf
+	JV9aNNXYSZosgnkfv8nL3hEv+qg5TcNV9eyysZdtyQ6qPLv0nysA6zyeD2CZhU3+yUxSsPHPjyx
+	dl3ZgpdJwUBEsP2Zcyvpz+Vs3TJf1X98M6DYcTIG4xtD29teVuzNhc7XZmIWi8u+qlh4PDe7qTI
+	mERjPRDqGo97sJPxO5hB1EbtlLJVHJcRUgMz8Ei9Bl0Eb76TnIZ+1vs/OV3+5K667k5WNohqhaa
+	A8MRgNRyh
+X-Received: by 2002:a05:6000:26cb:b0:4ce:31be:15d with SMTP id ffacd0b85a97d-4d1e8db7990mr2613290f8f.11.1796372506855;
+        Fri, 04 Dec 2026 00:21:46 -0800 (PST)
 Received: from ?IPV6:2a01:e0a:106d:1080:493e:6a41:27d9:9f19? ([2a01:e0a:106d:1080:493e:6a41:27d9:9f19])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbeb6fb7casm21874845e9.4.2026.12.04.00.20.38
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d173ab8d87sm3704878f8f.40.2026.12.04.00.21.46
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 00:20:39 -0800 (PST)
-Message-ID: <beb42add-31de-4391-8a3c-572576942979@linaro.org>
-Date: Fri, 4 Dec 2026 09:20:38 +0100
+        Fri, 04 Dec 2026 00:21:46 -0800 (PST)
+Message-ID: <c2f3d02f-a10c-4fd9-8045-0a559a2d4c4f@linaro.org>
+Date: Fri, 4 Dec 2026 09:21:46 +0100
 X-Mailing-List: soc@lists.linux.dev
 List-Id: <soc.lists.linux.dev>
 List-Post: <mailto:soc@lists.linux.dev>
@@ -128,7 +128,7 @@ Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 From: Neil Armstrong <neil.armstrong@linaro.org>
-Subject: [GIT PULL] Amlogic drivers updates for v7.5
+Subject: [GIT PULL] amlogic ARM DT updates for v7.5
 Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
 To: soc@kernel.org, arm@kernel.org
 Cc: linux-amlogic@lists.infradead.org, linux-arm-kernel@lists.infradead.org
@@ -163,9 +163,8 @@ Content-Transfer-Encoding: 7bit
 
 Hi,
 
-Here's drivers updates for Amlogic SoCs for v7.5, single fix for clk-measure
-and support loading the video decoder firmware via the secure monitor for the
-upcoming stateless video decoder driver.
+Here's a single Amlogic ARM DT changes for v7.5, adding the proper compatible
+for the dwmac IP present in the meson8m2 SoC.
 
 Thanks,
 Neil
@@ -176,26 +175,19 @@ The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 
 are available in the Git repository at:
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/amlogic/linux.git tags/amlogic-drivers-for-v7.5
+   https://git.kernel.org/pub/scm/linux/kernel/git/amlogic/linux.git tags/amlogic-arm-dt-for-v7.5
 
-for you to fetch changes up to e2165b989db0ec9077201870610b7e15cba74f8d:
+for you to fetch changes up to 88da0c14921c8def2775d5238ecaa5934e603da0:
 
-   soc: amlogic: clk-measure: Fix AXG HIFI PLL name (2026-12-03 20:40:47 +0100)
-
-----------------------------------------------------------------
-Amlogic Drivers for v7.5:
-- secure-monitor: add video firmware loading for the new stateless video driver
-- clk-measure: Fix AXG HIFI PLL name
+   arm: dts: meson8m2: add dwmac 3.70a compatible (2026-11-03 10:18:18 +0100)
 
 ----------------------------------------------------------------
-Jian Hu (1):
-       soc: amlogic: clk-measure: Fix AXG HIFI PLL name
+Amlogic ARM DT for v7.5:
+- meson8m2: add dwmac 3.70a compatible
 
-Zhentao Guo (2):
-       firmware: meson: sm: video firmware loading via secure monitor
-       firmware: meson: sm: Add video firmware loading SMC call
+----------------------------------------------------------------
+Martin Blumenstingl (1):
+       arm: dts: meson8m2: add dwmac 3.70a compatible
 
-  drivers/firmware/meson/meson_sm.c       | 1 +
-  drivers/soc/amlogic/meson-clk-measure.c | 2 +-
-  include/linux/firmware/meson/meson_sm.h | 1 +
-  3 files changed, 3 insertions(+), 1 deletion(-)
+  arch/arm/boot/dts/amlogic/meson8m2.dtsi | 2 +-
+  1 file changed, 1 insertion(+), 1 deletion(-)
