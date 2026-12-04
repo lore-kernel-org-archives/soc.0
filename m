@@ -1,131 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.136
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796312219;
-	b=Pk6Up3gIGdjkd3z811Qa5yjynZnbViynwBKAu6TnfWDGJkbZovD55zq/9wsdN/L48wOT
-	 GGaq+0S2oDcset0KDq1zHilLV+WsZovkjyPbQ+yA+1r2iso41QH4EFGcK4FE4k4UJsc4c
-	 BI+CldOxMSMEA9ojq87kKD+o01eL64zTaQxDP2udkAx3NXwA+s/LROQ6ukX+pzCSeEn1V
-	 2i0JdS0ANTdQLr5AFBMmtR1FKbLGl3y72VblJAJSalx+VNSEfRgmLYw0Fx2SUEK14dqd4
-	 Zb/p38Ci37tRkFJY0dix4jnr4D9idF8p4tFRd3qzfuHsMBlj4hGIV9DivoWnhk6YEhg==
+	t=1796345957;
+	b=SAWKHAxZX+Mz7of+Ozf9XgmDlUhXvpXEflTgEL/DJSnxRLQVh3Dx4nIYw63e3FPJEpqF
+	 6Uyw3QHonF7Cg6zPy5uFuu4zfFrZ6RUfjxiCcAr/HLWbQQPWZKCp5rkJlO8b6+w6i+ZCZ
+	 ccsmNdR9pIIg5qECXHJC3hsakdcExd5eZKNRwTUhh4fAl84/K07ZclljHJwoS+4d1bkWM
+	 cxTZ0kfxiHihu/Fxk18k5M9QbazIlv66gZfdNtIKbFXUT/hMu04EZKKxayQ0icZ7eDn21
+	 lsMoUUJ+Li7VrGhvDnBp3dIFwa2ChcxWgB4AZiw5grQ+1NfPTGcNDtIMvL63/4p6+0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796312219;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=6iSBOkTd3kRsaBhBlsHe/Do9/1W5SzZSH4VMwNLzi/k=;
-	b=CwToCLtWw5lDgIooFomjg6SL9ECATXFbRNND7Q+TeoGD2frPV6vSJLWS/r9FnPSGo6V5
-	 gsYZ2QtcESvlCNI+dlbhAeauWGwueZvtSS5lmibCAs9vLm7Uskqqk/XxAFfh74f4BLFqh
-	 9BqMp+M1Xpa3bzDoxJwEUX5VxUkZbn3N8geAyeDVW63mdxG2xxk+yU3bQBbRuypmvkByL
-	 iaLgvbj5H3JBAXY7+1gJ+LNQt5iHdKPVEYCjRXhJOIPZG2ECTMty5NJLnlOXGE0VLl12+
-	 pIn2sSP6Wiz3hhhQQxbbT+kLFKNMJ+pY3PxBCx4Bc2fpOs7EaGV8sSJ6Cid37ug5Iaw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796345957;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Thw7KURmLweF0olDqv+wF6/+YswfQJxXvSzASj/7UzI=;
+	b=BmzJmuYhSJHmvo5Z2ODSrnDbGL9JKQS0h5AZT0cqHEumWTyl19HmUr+hZQm80NBcma3p
+	 n+JxcNuWtWjzjHEV/+U7bJ1uhNcBaHipgBklHZ5iqli+Ov7GXXNybog9GsLe3SOJhdLjS
+	 KvMwHFUL6BEdFsj0JrYBhk9ZuIYoplqj6ACJJr+3jC+9D0XQYHxN5umRuhTZtdWwX6eUX
+	 2gFNq4pDwjGyCbQcZtLfk1alLUkv1TePOT4VN9w0QmyBWcn3CJA4fCG6kW5dKRTGsWS97
+	 1DanWeOTfuQA4X8ToZWn4AC2PHWyyEJqyeUUw7eRuq62gCi6xjpmLHc5HA/Z3H+5fyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fastmail.com;
-	spf=pass smtp.mailfrom=fastmail.com;
-	dkim=pass header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm3 header.b=jFKvjSB7;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=CWSFJ2XP;
-	arc=none smtp.remote-ip=103.168.172.136
-Received: from flow-a1-smtp.messagingengine.com (flow-a1-smtp.messagingengine.com [103.168.172.136])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HAvKXi4b;
+	arc=none smtp.remote-ip=209.85.214.172
+Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A195606A32C
-	for <soc@lists.linux.dev>; Thu,  3 Dec 2026 15:36:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A195606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC542606A333
+	for <soc@lists.linux.dev>; Fri,  4 Dec 2026 00:59:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC542606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm3 header.b=jFKvjSB7;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=CWSFJ2XP
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailflow.phl.internal (Postfix) with ESMTP id 80898138036F
-	for <soc@lists.linux.dev>; Thu,  3 Dec 2026 10:36:58 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-04.internal (MEProxy); Thu, 03 Dec 2026 10:36:58 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.com; h=
-	cc:cc:content-transfer-encoding:content-type:date:date:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm3; t=1796312218; x=
-	1796315818; bh=6iSBOkTd3kRsaBhBlsHe/Do9/1W5SzZSH4VMwNLzi/k=; b=j
-	FKvjSB7wZUZ6A1aL5KaayWTGU73YOoSsWHsaya62D3I56JoHN2ogb8QpmhqGJ1fk
-	CkMB1jvHmTUX8CfLWFFkG1HDamGt/xM1t+Izs3zwcT3EIsGeL5zE+qkNO65HNcX8
-	L1b2JhlmyXyRAxVnLAhLQPmHU0iXQwpOZNpwkMk3LAl4EoelWALwWcp7OUDEwiRl
-	e3tD5cXWfoCiiZ1rurFERoL6Li3zXwHG+yLvjKyNv0OWj4INzssdPtyyy9gxGhfv
-	Mr5RMA+jOqpQSQyKhoSXYbbqd+f4fwt7czYX6CkSDqOHZ+JV4CaMgJRCp6Nni4SP
-	s1FdODS3YzrDljfo6kFcw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm3; t=1796312218; x=1796315818; bh=6
-	iSBOkTd3kRsaBhBlsHe/Do9/1W5SzZSH4VMwNLzi/k=; b=CWSFJ2XPYX5x30YEa
-	HwvhlG0nNA3bi6eARHXPqdbiIkgZ/8z4qnXv/cyHGGNjWnqQdwrROr7/pO5ooJ/S
-	lNuwsN50lRnnPRzWCLsV9QZGvFn0gfQjg35DnVMaknooTmG+bzFD/+9cQ4ZqiI0w
-	wSe0VL+o7qEkeCYix/RSJMDbJTLB6T4Ux4g/56vqa70DXZcCs/DKh1UDoLP/efFq
-	c8VVGcOEWD9YTgmX5/O+dWCNodznZbxfXx4foQ4FKvkeoS79ECoOBX+0HvOCkdwQ
-	UCZ/gVvO7I/GkphA62kyroUMeHQkdqJ9W9URf2Wg00Yib7keXYIED3Az3n7IyxwC
-	lRCkQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=fastmail.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796312218; d=fastmail.com;
-	mf=PGV2YW4uemVhbkBmYXN0bWFpbC5jb20+;
-	rt=PHNvY0BsaXN0cy5saW51eC5kZXY+;
-	s=fm3:rsa-sha256:lEefAS3+LUX6b0+MK8advVWoYaUd8X0gOXnutK99zwU08DE
-	Hd17bBM/+8hsV4kAlks5jUxidxCdUff+7eV/z+A+cFNL1EoDF4/1XOjbQGA4ER+P
-	C8d0ki9dNjeSJiDF2/k/rhjlxoHlEofU6DF8e4R/LXdb5MQmzFHjC4wBMEzsKk3M
-	Nu6sCw2SfKR1PsKRk6k8we4T196SJ3y2XOvgWL1F6mrgAtSpsiDR5A1dLy42iyeJ
-	bUpzYJFuKcJR7wAhIfFeCP+x/rMKaUsz2Yk2C34Sf5yitfYzhKr+N1nqKw/TXJPK
-	yegLfzy5Pmk6Lran++UkZ6T4GBRMTza4LCCcZEw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=11;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:7ulQxP7f2L0JgEBtgbK4jk1F/uV5Ogu8ymaOCssoCxs=:yijIb7/dyNP+5O2Rw6Hio5TH5uw6nAgMFJ1Xd+bbx/A=;
-X-ME-Sender: <xms:mYwRa1Oguy7tP55b1u43-lqEtWS_jkXk37xqIdwJ6PL8ViDeQueFdA>
-    <xme:mYwRa9Ic8m5ZKTkHfbSsVHBDHMQxRSNJi7cvKqlI8cbINvSu1REqnIhmfB97_vnKQ
-    ce9cENS2HJrWohH9M-_jsOj3jeQL2SJjMPK-1hEFPyLS1mcgGNYJC5T>
-X-ME-Received: <xmr:mYwRa3p5_Y9ZUQ0sXac8S_DgWQ4xMrQUuoXBpq97aOF36GyUjRray1FSWRw>
-X-ME-Proxy-Cause: dmFkZTGW90PBguxfb0eyAUwsGM15bHzEBT2ehMnjqJGR29MBeX0sfdicLZ1hxEs2qpBwf+
-    4N8rz0jBNEuXMuR6hqq2qiQT6MkTbWIitjbd+vuKQXKjN5/1TzOS6HGrgX2ppvPG8oFweU
-    yebhYVTfNXXhkiS3IgkEk7eSpuRvKSejEQJWETRv5HgYOnr6utZ/UzS8F8KTitm/n78Xuo
-    Feo+Ek8Qe0ZNKrAwkn70vNbXI0CA/CTORNBB7SXGTdZCFIeldNjISgA7x4b57DUIKL6uVB
-    3RBPT8m68dqGNkNrSN1fDjJf3BYE/TClf3yWAm7WlJBIrUtvk2x0sqMtSVX/wXQY4N+BDi
-    Vwisib2GahJPTXApyCamYX1IuRZBneXa7/LvQUFj/DoLlBOHHdf54j2C4DT7aaeFK8X6wZ
-    dXAD6beTr0n5JJbKN5TwkGQJ7/A0eITBTlIkE9oDXG+NYbHwkrNWhEQiYHjVC06nEysY+4
-    1x1zofL2+5KdM1Gke6LUVFC7i/R7edGBZ5tEpkQ5Ywb+AN5hXzwqaWc1piHtlnoo3BqDeW
-    otWOMSZFbtnl2EWKRc4m2d0HTHl4hKv65OPeVOCVCcDPkIdkeiQDEmxPcGxjrHPxxUjGWP
-    QU1X11NXGF1BAHqVEQBgp21K7LwEClG2RgKXacI/1yzmTj5yz9A3EG7CBxtA
-X-ME-Proxy: <xmx:mYwRaxOUpnBFNeiaA9-dMlA58TPrNeQo1JNU78FaUn4hdIUeB_RxHA>
-    <xmx:mYwRa4ix9X05ETorg0Gj1cEzjXX6rX0c4kH6he0oYVIPO3s0YM_RXg>
-    <xmx:mYwRa9ZGXTnLQLRI71M-T4PB_FY_oFGOxcPM_XLspTasUSbsBaugew>
-    <xmx:mYwRa0j-Xl6V-POGJp2H27NH77qHkot3a2YHonLQfm8grAsa7ATpDA>
-    <xmx:mowRa3cRaUWsunejQWHEPN-5dkmsOEUbTd6WbwvqY-Gmxxpqd_Mfx0gU>
-Feedback-ID: i7c6e4a98:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 3 Dec 2026 10:36:52 -0500 (EST)
-From: Evan Zane <evan.zean@fastmail.com>
-To: linux-arm-kernel@lists.infradead.org,
-	devicetree@vger.kernel.org
-Cc: Russell King <linux@armlinux.org.uk>,
-	Rob Herring <robh@kernel.org>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HAvKXi4b
+Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f03f3631b2so3057655ad.2
+        for <soc@lists.linux.dev>; Thu, 03 Dec 2026 16:59:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796345956; x=1796950756; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Thw7KURmLweF0olDqv+wF6/+YswfQJxXvSzASj/7UzI=;
+        b=HAvKXi4bLbvGSSCIASRCzCQsIqsv8WTwe4jO4fcemdFsnqnnnA1e8WivBtO27wHcpJ
+         vz058FrYhXfe6Ba1Zf2lq2G5+F/EJYw8Y0V6mzuMNeAvjUNFniZuA2h9mR0mlUud0BuU
+         7LmN3tdGtoyrTKVRMLH+PjenbjjuW5WnmG72yW2H4m2I/3bflWaoiEZi23gziFXXU3PG
+         4+DJ1Rr4gLjIQxzm0DuEf/Zv/xzNgpThMJm4r0hIAepedOgYHPRjcmC7qteRRATI6KrL
+         GLG56ykPJ5fbnn0yzk0pAsq7c3Q1Bh4F3e2AxWlR6H3IO/idMPJWt5eOwuhtSO/uy99G
+         llcA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796345956; x=1796950756;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Thw7KURmLweF0olDqv+wF6/+YswfQJxXvSzASj/7UzI=;
+        b=WW/+gv84fa59gz+YD82DowP3TBSsjAt4mom/bjVLlZoE7gjDscJI3qQ8b1Y/oeCfaS
+         0QzukFq3jRSnmoYON8ODXjpcJlicDIGUdXcR45pj3ZUDS7bT+ui/qncmQ0g3wWjceTKL
+         3TS+9oKEa+ht3m3sZsmI1y6Rpjmcqf5dgcFduSijweT6t4+goU+TRSXDo7VUCD9nZCBb
+         OiS3VaLMpiSPSMXLtWde2GweqQVbR+myVrS92lHKmH18JT4akhtGIcBL76JH9yNyK1n0
+         ivMdSPePX+5A4tJGalp9LnYttAgecSBH+j2UYkgVlSGBwvCd/+l6cY1NIm+tOR4xKLfQ
+         2oLA==
+X-Forwarded-Encrypted: i=1; AL+hErFRPF+nfz8tN+lSA4OAFwAd/O62Ttnemv43jUAeh4uJdNRHpG51DyAPweZCxaNwgMRY4X0=@lists.linux.dev
+X-Gm-Message-State: APuU4Z8iOd0UCTjUEfY9d0AgxVg2kRlV4MSXnW/fSe/VEc0Mbo9c38oE
+	AIMxsz/meM6RXRlTXDBO2ZPtF3gwkfhxMdpHasIO4JO4/KHEEZmmkngOTLTdRNDlRqL3KA==
+X-Gm-Gg: AZFdTZdz2dQ9haUei9ekctmMJFQbrmQAbyoVQG50fKmvVneZzGc72ytzxezbFNWHOCs
+	wCtFkI5R9xhZt1YwiRSK7dQgNJs3FWMn4NopmcRKcj2ZpMfoiCLiy4lk0Q3n/izz5YmBO8AJOPp
+	ScAiuQrqej5vylGV1l8sI1obJpcvh5GAJFE6f7WiQ5/DAom7iCamVRjMg4sOn3k8H32Lrcm40Aa
+	DcjRXrY6UgUCM0Za1oFDWLaXYf9EFcaMvkt49eGFOvHXjIiEk9CnanQy2jo2o9WHF+ETpjzvrI4
+	6Dmnmdvo5RdiC3/tz8Py6OckpcEwl0aW2975CVehW44WPjiKLBPjC0T5oayhwPYhRW/Gp5H3O/1
+	qT85qxR/fKnkWfB+Ndx7uYRLcG94Yc1J+wo+HYxOtXyLgaALWKr7cuo/IP02+TaJ0GwvEbFfGGb
+	FrGFoZFiGx/2iflHldM3S+qmZiJ5c66jva31/Sr2zdTQFhM1w2fTKyKgu6oFjwsV39WquaiqwuE
+	waKUYst79B0GYmDB4qFONcmNs/lqKGEyPGXSDdWnPBCOgdvUKu/GO5FDnYpcvRmSexxInqh8aIn
+	axpF6aDJGrhva23J4q2zE7VFSLuUYaHFJtHzjOw=
+X-Received: by 2002:a17:902:d510:b0:2e9:9a19:c54 with SMTP id d9443c01a7336-2f1ba159376mr2213255ad.50.1796345955794;
+        Thu, 03 Dec 2026 16:59:15 -0800 (PST)
+Received: from m3pro ([36.110.14.169])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b7940772sm2148285ad.48.2026.12.03.16.59.08
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 03 Dec 2026 16:59:15 -0800 (PST)
+From: Harry Bit <idleassetsd@gmail.com>
+To: Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
 	Arnd Bergmann <arnd@arndb.de>,
 	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Drew Fustini <fustini@kernel.org>,
+	Linus Walleij <linusw@kernel.org>
+Cc: Drew Fustini <fustini@kernel.org>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-perf-users@vger.kernel.org,
 	soc@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
-	Evan Zane <evan.zean@fastmail.com>
-Subject: [RFC PATCH v3 4/4] arm: dts: novatek: Add NT98566 EVB 2V3
-Date: Thu,  3 Dec 2026 23:34:40 +0800
-Message-ID: <55b68a06aae91c224071d28f2bdd7fd43021a5bd.1796311961.git.evan.zean@fastmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <cover.1796311961.git.evan.zean@fastmail.com>
-References: <cover.1796311961.git.evan.zean@fastmail.com>
+	Harry Bit <idleassetsd@gmail.com>
+Subject: [PATCH v3 0/9] arm64: phytium: add minimal PE2204 SoC and Phytium Pi V2.1 support
+Date: Fri,  4 Dec 2026 08:58:56 +0800
+Message-ID: <20261204005905.29740-1-idleassetsd@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: soc@lists.linux.dev
 List-Id: <soc.lists.linux.dev>
 List-Post: <mailto:soc@lists.linux.dev>
@@ -137,47 +110,89 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Describe the NT98566 EVB 2V3 and use UART0 on its debug header as
-the serial console.
+This series introduces initial minimal bootable support for the Phytium
+PE2204 (E2000Q) ARMv8 SoC and the Phytium Pi V2.1 single-board computer,
+following the SoC subsystem upstreaming guidelines
+(Documentation/process/maintainer-soc.rst):
 
-Signed-off-by: Evan Zane <evan.zean@fastmail.com>
----
- arch/arm/boot/dts/novatek/Makefile            |  1 +
- arch/arm/boot/dts/novatek/nt98566-evb-2v3.dts | 21 +++++++++++++++++++
- 2 files changed, 22 insertions(+)
- create mode 100644 arch/arm/boot/dts/novatek/nt98566-evb-2v3.dts
+  1. Add the 'phytium' vendor prefix binding (Acked-by Krzysztof Kozlowski).
+  2. Document the Phytium FTC310 and FTC664 CPU compatibles.
+  3. Document the Phytium FTC310 and FTC664 PMU compatibles.
+  4. Document the Phytium PE2204 SoC and Phytium Pi V2.1 board bindings.
+  5. Add the ARCH_PHYTIUM arm64 platform Kconfig option.
+  6. Add FTC310 and FTC664 PMUv3 support to drivers/perf/arm_pmuv3.
+  7. Add minimal bootable PE2204 SoC dtsi and Phytium Pi V2.1 board dts
+     (CPUs, PSCI, one PMU per CPU type with GICv3 PPI partitions,
+     GICv3/ITS, architected timer, memory, firmware reserved-memory,
+     and PL011 UART console).
+  8. Enable CONFIG_ARCH_PHYTIUM in arm64 defconfig.
+  9. Add the ARM/PHYTIUM ARCHITECTURE MAINTAINERS entry.
 
-diff --git a/arch/arm/boot/dts/novatek/Makefile b/arch/arm/boot/dts/novatek/Makefile
-index a4e40e534e6a..50144caea57f 100644
---- a/arch/arm/boot/dts/novatek/Makefile
-+++ b/arch/arm/boot/dts/novatek/Makefile
-@@ -1 +1,2 @@
- # SPDX-License-Identifier: GPL-2.0-only
-+dtb-$(CONFIG_MACH_NT9856X) += nt98566-evb-2v3.dtb
-diff --git a/arch/arm/boot/dts/novatek/nt98566-evb-2v3.dts b/arch/arm/boot/dts/novatek/nt98566-evb-2v3.dts
-new file mode 100644
-index 000000000000..7293abcdf9e4
---- /dev/null
-+++ b/arch/arm/boot/dts/novatek/nt98566-evb-2v3.dts
-@@ -0,0 +1,21 @@
-+// SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+/dts-v1/;
-+
-+#include "nt98566.dtsi"
-+
-+/ {
-+	model = "Novatek NT98566 EVB 2V3";
-+	compatible = "novatek,nt98566-evb-2v3", "novatek,nt98566";
-+
-+	aliases {
-+		serial0 = &uart0;
-+	};
-+
-+	chosen {
-+		stdout-path = "serial0:115200n8";
-+	};
-+};
-+
-+&uart0 {
-+	status = "okay";
-+};
+The series is intended for community review first and subsequent merge
+through the SoC tree once reviewed and acked by the arm-perf maintainers
+for patches 3 and 6.
+
+Validation:
+  - checkpatch.pl --strict: 0 errors/warnings (aside from expected
+    FILE_PATH_CHANGES notices on patches 4 and 7, resolved by patch 9).
+  - make dt_binding_check: 0 warnings.
+  - make dtbs_check W=1: 0 warnings.
+  - scripts/dtc/dt-check-style --mode strict: 0 warnings.
+  - Boot-tested directly via U-Boot booti on Phytium Pi V2.1 (4 GiB,
+    U-Boot 2022.01 / PBF E2000-v1.08 / OP-TEE 4.0) with pure mainline
+    v7.4-rc5 + this series: 4 CPUs online at EL2, GICv3/ITS with both
+    PPI partitions parsed (interrupt-partition-0 for FTC310 cpu@200/201,
+    interrupt-partition-1 for FTC664 cpu@0/100), one PMU per CPU type
+    (7 counters each), PL011 UART1 console (irq 14). Memory reports
+    4112384K (4016 MiB), confirming U-Boot preserves the 0x7b000000
+    low-RAM limit (top 80 MiB 0xfb000000-0xffffffff remains unmapped)
+    alongside both no-map firmware reserved-memory regions. Mixed
+    FTC310/FTC664 silicon sets TAINT_CPU_OUT_OF_SPEC due to differing
+    feature registers (SYS_ID_AA64ISAR0_EL1: 0x00011100012120 on FTC310
+    vs 0x00000100012120 on FTC664 [SM3/SM4]; SYS_MVFR0_EL1:
+    0x00000010110222 vs 0x00000010111222), which will be addressed
+    separately with the arm64 maintainers.
+
+Changes in v3:
+  - Link to v2: https://lore.kernel.org/lkml/20261202083046.13304-1-idleassetsd@gmail.com/
+  - Pick up Acked-by from Krzysztof Kozlowski on patch 1.
+  - Split pmu.yaml out of the cpus.yaml patch into a separate patch.
+  - Expand the series to a full minimal bootable SoC submission per
+    Krzysztof's review (platform bindings, ARCH_PHYTIUM, minimal
+    PE2204/Phytium Pi V2.1 DTS with GICv3 PPI partitions, arm64
+    defconfig, and MAINTAINERS).
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+
+Harry Bit (9):
+  dt-bindings: vendor-prefixes: add phytium
+  dt-bindings: arm: cpus: add Phytium FTC310 and FTC664
+  dt-bindings: arm: pmu: add Phytium FTC310 and FTC664
+  dt-bindings: arm: add Phytium PE2204 platforms
+  arm64: Kconfig.platforms: add ARCH_PHYTIUM platform option
+  perf: arm_pmuv3: add Phytium FTC310 and FTC664 PMU support
+  arm64: dts: phytium: add PE2204 SoC and Phytium Pi V2.1 board dts
+  arm64: defconfig: enable ARCH_PHYTIUM
+  MAINTAINERS: add ARM/PHYTIUM ARCHITECTURE entry
+
+ .../devicetree/bindings/arm/cpus.yaml         |   2 +
+ .../devicetree/bindings/arm/phytium.yaml      |  24 ++
+ .../devicetree/bindings/arm/pmu.yaml          |   2 +
+ .../devicetree/bindings/vendor-prefixes.yaml  |   2 +
+ MAINTAINERS                                   |   8 +
+ arch/arm64/Kconfig.platforms                  |   8 +
+ arch/arm64/boot/dts/Makefile                  |   1 +
+ arch/arm64/boot/dts/phytium/Makefile          |   2 +
+ .../boot/dts/phytium/pe2204-phytiumpi-v2.dts  |  51 ++++
+ arch/arm64/boot/dts/phytium/pe2204.dtsi       | 238 ++++++++++++++++++
+ arch/arm64/configs/defconfig                  |   1 +
+ drivers/perf/arm_pmuv3.c                      |   5 +
+ 12 files changed, 344 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/arm/phytium.yaml
+ create mode 100644 arch/arm64/boot/dts/phytium/Makefile
+ create mode 100644 arch/arm64/boot/dts/phytium/pe2204-phytiumpi-v2.dts
+ create mode 100644 arch/arm64/boot/dts/phytium/pe2204.dtsi
+
+-- 
+2.47.3
+
