@@ -1,52 +1,161 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796414845;
-	b=5Zqt4EHIJQCCzpSk1vvl7uL0ThDJoM0fM97Zi4+2v0Ub40zJcW7BLQyM5fkYgFD+bkzK
-	 uIeTC9f8rZygYM0OE5ZDZjNkQe78foqy+0UzLeYU/ue9S4KndZ/o2cvUDsQ3XxRuv85FJ
-	 vesbJrwklYKfWA7jcULissKvuwGTcQ+Vlaz6cPtfzfYcMgRo7AUlyqmqq/FB1tnI1/0BK
-	 AJ/sIfWarCsugPxae8ZWGw09bfZurBC34vIkeHtZYTWDExbobAMEE69fs1quixFl3kVY1
-	 rh+UpTUKY6nq9GQkRGY/kXz7Bm2H2xHckSJ7H5V3UqIoPkGoY1HlJYNASV2i28lOGCQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796414845;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Pv28lHgTmj3/ZRxTldxNDSlDkEdnfSiiFlsx4erx/S0=;
-	b=MX1esSwsgQ2v41nUYISD5FDpflxvDhwqscGRS0p7+I0P8Z2YE5IDHpRRl4Sxj/qo8N/3
-	 kEDbUuKeZkX77f0C+n8oRvMCw9HsGpZNwN3eZmYjkUh+XH+QzCpUEMdjZYd0+/Tja46zq
-	 a3QHojVmED2HAW4dWXok3anPYFZLrm0XNSnElAL/51kN+sEaj88QKk8fnEgLH1dXtqj0B
-	 +ALWeJl3Sl8GY6cYHYN9olhstg/jj8sl4ZSmgFUVuzrGZyaXJRxI5arbP+MCwxH71+vTB
-	 VjKXhNwo0y7IMd8taFu3+bQ8haMtwEO/btDI2fq0dulOGxMAn8PWk5vP3cmiOPaft6A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FHKy7XTs;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=3; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796415390;
+	b=UtbO2ORV79g0XLb1Eif7QOoyXFvd/lVXHBKzkwjOfg+9ldyscUgxtmP8cI7p5k6laBV4
+	 hmcVWQP9m3kNyYgiWppoqVis//KiRvep1SHypRavEPqvmQ658B6j0OUWKymujvbQhLL7/
+	 8+OBwUUgCsVJigvNYykpHLPRtz2BUjZmnEpPU/mvFLr9za8vr4j5fwUWW05sM7dnCZbdm
+	 Y2iJdnZ94I6rxBbJBZE5BitcXGdqBxaJa430asGT3oQbbfuVkNqv6+lu0QvXWUegs+kHD
+	 xL7AaGNH1NWveu3ZwvBnXvYUZBeS9wHaYLD+2AswpiilWW+Fav5sBgfy9lIGo3MImmQ==
+ARC-Message-Signature: i=3; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796415390;
+	h=Received:Delivered-To:Received:DMARC-Filter:DKIM-Signature:Received:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=ByHogEHtmLSEklAnVXRceFovgyNMDuUm+JLJxw3dnXw=;
+	b=qrVpFuiii4S7XIwvO7XrWf3GtncVaL3b8iCOgyUM1Rs4cD6IuOq/O51as6EfTp22UgK8
+	 YXHW2o3GFRIgOzdkMiTp2+Nl0pJ5SzlG3ETbcJ+Rf/q3o+TL7enJBw6WRiqOgX3xNgrhH
+	 yjrTT/nXuh8BYSwqL5YSBLmEPE/xkgL9tWsdATDAqpdVvnYEEJ4TMfRSiuTUMb1pbcD9Q
+	 fTXX6iOv8oCQTfUUYUppuB+qb9lyO6mpC0qvDNjcVxLfysESnsVO/IOLcQOQZOWCyy0eG
+	 f1T0Uzmjbh9PbwG8AHscFmCtD+AwVK0lEbzlA3yawunca3+Sdf0tSpJLnjS873UaHQw==
+ARC-Authentication-Results: i=3; smtp.subspace.kernel.org; 
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=JXciSe50;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FD76606A32C
-	for <soc@lists.linux.dev>; Fri,  4 Dec 2026 20:07:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37153606A339
+	for <soc@lists.linux.dev>; Fri,  4 Dec 2026 20:16:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FHKy7XTs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D05E71F0093B;
-	Fri,  4 Dec 2026 20:07:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796414845;
-	bh=Pv28lHgTmj3/ZRxTldxNDSlDkEdnfSiiFlsx4erx/S0=;
-	h=From:To:Cc:Subject:Date;
-	b=FHKy7XTsN8KA7YuS5cjDzjwgPKR2Ak7+8KXHugSPDyAue7kBbCg9Z+Y7PdVErtVmY
-	 Qfkn3c5is0IPGpotjDzxbdpEOdUxuUP+2HNdFU97slzo/gFv83eSrLvqhuhD5QxOe+
-	 QpRBAWLjjz5yR9CiZEWuUOLYzSD1wnAL7t8vnuZY6tPC7w69TuEhg0mSUERKzO4sQM
-	 t11uXReXpWS+s28kM7g059Tcu00oIUrUgsi46V6olPgE/K8j/u4jrtHWfY7qgeKLaF
-	 OWL4oWgPdai9j1YnESOebAvwjNXX9e5WJ8A5mcbgFTUGZWcQRvLWdKwovBGXzf8t0C
-	 Cpm0Mv6uipLIw==
-From: Dinh Nguyen <dinguyen@kernel.org>
-To: linux-arm-kernel@lists.infradead.org,
-	soc@lists.linux.dev
-Cc: dinguyen@kernel.org
-Subject: [GIT PULL] arm: dts: SoCFPGA updates for v7.5
-Date: Fri,  4 Dec 2026 14:07:20 -0600
-Message-ID: <20261204200723.3832792-1-dinguyen@kernel.org>
-X-Mailer: git-send-email 2.42.0.411.g813d9a9188
+	dkim=pass (2048-bit key, unprotected) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=JXciSe50
+Received: by smtp.kernel.org (Postfix)
+	id E64841F0093B; Fri,  4 Dec 2026 20:16:29 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.70
+ARC-Seal: i=2; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=pass;
+	t=1796415389;
+	b=bddizPlCglDQPKCD8/NofcnzOF+rwn8hfAEdp+mPYgYqrMaC2jRrDL3e19qy7JzwQXyb
+	 tLVgZcjXmATXGDrJVnFC8iE0cc/z4Fh/KL+gPzqOoDFztGlsdzjycJFg8VDBLs2w+i76h
+	 qsvAvN7LQfS7X0nsxej0kpJS+NtogqUnLrNN4RjMFAwI3tTZgs2PXEVUQRKj2ogjfTqME
+	 tRI3oGBdXh7NxBrcwMkTBVdcPZbRyYZTaxSF1LI5xUhTNtUOLftuXPdR3hYTvFhuBkyJL
+	 K5p4uMCvnibBcIbZIe9WwZq8czs6Ja7s9d9gwXgUEEzWIsHfQD8IEo7dqmv+QOSUhDw==
+ARC-Message-Signature: i=2; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796415389;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-LD-Processed:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=ByHogEHtmLSEklAnVXRceFovgyNMDuUm+JLJxw3dnXw=;
+	b=1CS+DOnfAyYjrnGara/Fe1fZJGcQh4wBlvUL8Tww21mkredHxzuVziTMBLkrBACI/OgI
+	 38tKjZHjk2bLy5zJZPp8yYpe0bK1B5fc8FMfu7tPkuvunFPBqLAMbyXuO5r1NiP0S6MpI
+	 ZL4tTCdX5R3BfvjlOk5Ni0b8eo7kdSYKLWInJf3+RxPyTLoTC35a/lRy+EvQTksM/A4nO
+	 VcM0k64d4t17vP4Dp2a6L0eHHCyFUlLnaQ1V9Pyj/+qWck79Mmn8SWc7BoAZWrakqfkHh
+	 2vnJtzFGWPon1OQ7Ke8dCBk5v5LCuBk1im+9cnTzHUnzWWsUTNLMJ5iMhqHl2a4K2EQ==
+ARC-Authentication-Results: i=2; smtp.kernel.org; 
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=JXciSe50;
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.70
+Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazon11011070.outbound.protection.outlook.com [52.101.70.70])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id C81C91F00A06
+	for <soc@kernel.org>; Fri,  4 Dec 2026 20:16:27 +0000 (UTC)
+Authentication-Results: smtp.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=JXciSe50
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org C81C91F00A06
+Authentication-Results: smtp.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=QM5b8KP6s9tHrD+asaGJx26IBjYNA7N8F2sikWB29ya5fwNRH2bK5Mh5/hFOt0WppMoat4mGQjDNIXRthyF0/fT0SMNqvjJpGK4wiwwK1U9Hxz0rKPItA62mFKyYWCM0hUWQZ5Xv5quVFOPl2vtMA5NlikAnI8SgNGXmLuR03mCLjzRigsuLHsaA46gid1nq77+vi0aC8yHj/cJdWEU58M6nWgdvYAEJVj3ZedjrejFh2ct3voyjEqLmD7tJQPS/1rPiemEvCgi/34dg1/KfFmk8ZJ/i+y+yQKqiwRF86wdwlpgKkc4wKP1PqWWDhoEZ51H/ZENoAFZ4pd89GZbTHA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ByHogEHtmLSEklAnVXRceFovgyNMDuUm+JLJxw3dnXw=;
+ b=jCWRkpTZsU/0ZNP/EUoNsMyFKTQP+4TpRwQ7hUnM0pD7yBGL+tCuUw6beTvXAsjOyZ1OAtzYlDG3KQxGAtYq0Dcc5/x1Kv/jKgzQrnZ0+3nBncQ16VlRAcnKlWkHV0d7BbXrgNZgdbYDuvQ6J3C1pG5TtW/Up5iSgyR4WIzTNTHwdrFBzcaidMiXIIDO1IQR0Oj6+TuktSzimvGsN1KbTIarROt61TXECrVPD9xVRPJv/DbsbGUu/mIwH3wxWot6R/pC1TluSa2+hT+vy14pH0gr+au/r0AfOIzb8Me4wGYSH2k5BoyPeUAR4JOwTH5paCrDs0tZp2y0NeBWcqKoLw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ByHogEHtmLSEklAnVXRceFovgyNMDuUm+JLJxw3dnXw=;
+ b=JXciSe50bP0+Kp92pqRuhZLgoKkDXmAU56if3b33EytfH1FbecO44pt4uxbdnDokx8u6bM0aVtLstiuBy087MVLatiL97+RTF5UYvWPRKoqOq0WBE4v4Kq7CvkiiXx0z0wNOSXv8m3H7ILz3L9q8U8KyMkcEGNpPNQZ3J33VRI0rBZry5FRRWDt8bVl5bYZ0ElQ7Bfk8AunTDjaBZKcobKrjfPgx/AhAGKAvEXAX5fhmCfrAhsexsUCiCE5eWTPKw0jlmUUEgHr0DLOrxPmwGDGNFqejQ/irgY0PoNmko3I9/Evc3w8leGUWqxHSCE6hF8npqF7koCe0BvGpWHmXGA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by AS8PR04MB7589.eurprd04.prod.outlook.com (2603:10a6:20b:291::18) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 4 Dec
+ 2026 20:16:24 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.009; Fri, 4 Dec 2026
+ 20:16:24 +0000
+From: Frank.Li@oss.nxp.com
+To: soc@kernel.org
+Cc: Frank.Li@nxp.com,
+	kernel@pengutronix.de,
+	imx@lists.linux.dev,
+	andrej.picej@norik.com,
+	B.Hahn@phytec.de,
+	dario.binacchi@amarulasolutions.com,
+	dineshkumarv85@gmail.com,
+	florian.ager@bshg.com,
+	francesco.dolcini@toradex.com,
+	frank.obergfell@bytesatwork.ch,
+	fugang.duan@nxp.com,
+	gustavo.arambula@nxp.com,
+	ioana.ciornei@nxp.com,
+	joy.zou@oss.nxp.com,
+	krzysztof.kozlowski@oss.qualcomm.com,
+	laurentiu.palcu@oss.nxp.com,
+	leonardo.costa@toradex.com,
+	lukma@nabladev.com,
+	michael@amarulasolutions.com,
+	peng.fan@nxp.com,
+	qijian.guo@nxp.com,
+	shengjiu.wang@nxp.com,
+	sherry.sun@nxp.com,
+	stefano.r@variscite.com,
+	steven.yang@nxp.com,
+	vitor.soares@toradex.com,
+	vladimir.oltean@nxp.com
+Subject: [GIT PULL] arm64: dts: imx: updates for v7.5 (part 2)
+Date: Fri,  4 Dec 2026 15:16:16 -0500
+Message-ID: <20261204201617.2057112-1-Frank.Li@oss.nxp.com>
+X-Mailer: git-send-email 2.43.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: PH8PR21CA0003.namprd21.prod.outlook.com
+ (2603:10b6:510:2ce::14) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Mailing-List: soc@lists.linux.dev
 List-Id: <soc.lists.linux.dev>
 List-Post: <mailto:soc@lists.linux.dev>
@@ -56,139 +165,359 @@ List-Unsubscribe: <mailto:soc+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:soc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|AS8PR04MB7589:EE_
+X-MS-Office365-Filtering-Correlation-Id: 0de0542c-f625-4563-f4c6-08df524377ff
+X-LD-Processed: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|1800799024|23010399003|7416014|376014|19092799006|18002099003|56012099006|261102123227099003|261026140227099003|10067099003|261022075727099003|261028144727099003|261021123027099003|261021121427099003|261026121527099003|261022105027099003|261009221227099003|261009223027099003|11063799006|6133799003;
+X-Microsoft-Antispam-Message-Info:
+	emT0TImqMDTzL7NDhhliT1RSVIq1+GmrUFyCbGlQqGc1xyE6X+Dg/zY9MNLf6w4jTS/liQXlZOaK233Q9RTwb9CjJP2t6aoBwnAsc1rGRUq4lOKSTU1Xy4HadbOx1Phuw++UW9mkmi+4znDYkbRd1LBJRA59MQfGWbsf0wQQX/4ttqtxBhhvemo28QoiR2CqxPR8oWVepQjKAh71aQolhaY8a0QaeMFd0f/lxiLHdDLYD3iNvP9Ws+iXqFRTXj0D/OYhTBIugfGOTb98tiqfGxB/2/YCQbMeJhSI4wxv4ZNoUrzaGnMDAovcw78CHMYKpCcHC/Xob3mOQmkpYyBIhD4AMSN3rGOcvc644jKAdgeYaFGdfkr3gUsAZutohRFYq0UMmX21oDxq3jKzC9VlW/7Tsi5GZVoYlshPVTI8RJ8m7dak1/P1bZyscJZazCfFEeGQnzM2VyPubYQz+KE+jjTg9EpQYOe8BFN3EwP0WcEMgetw/GGHQ90uB50FScfM2IBMgdnakECPynn354Tc+l03emRZVkGx76AhBbFf8fOlMpg2kaS+I49DKN6YM0ETHmJ88FEHDvxgu3390kLBJeDRorv1iVE1RCkx684jJmHq+bILjE55wLc37nEjk+Ql
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MI3PR04MB12438.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(7416014)(376014)(19092799006)(18002099003)(56012099006)(261102123227099003)(261026140227099003)(10067099003)(261022075727099003)(261028144727099003)(261021123027099003)(261021121427099003)(261026121527099003)(261022105027099003)(261009221227099003)(261009223027099003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?S+GkNxkS2elDL0yyEDbEPSXMa/79yLYLec0txUBrdk5v1Rv2kyvmekuLEWFW?=
+ =?us-ascii?Q?UBd2hlGzh1uu3UTXftEUjgkPO8BAjSDqK6oCO6SXnwSYY2nTe0QrYM/www0+?=
+ =?us-ascii?Q?lRz6LuNjnox0Yqwsfs6CHYMsPK5AJ22UcRFMTbCw4nCbf2NR27TN595IeXiB?=
+ =?us-ascii?Q?9R+Byp9zgQouplgWr5SJBkQ9I1A0Mho0RLOqsXRzSLoH2SkKBHkklg2MEVYS?=
+ =?us-ascii?Q?dA0YKoqKaNNzuKNqVXhjE8jaxfLEzEMZpuSSydjifYainCFnNn5N9ZOotX2y?=
+ =?us-ascii?Q?GvDoRSyOeLAAaRDBxWDAzHIdf3t3f0ksUiUyVCjVpYbCrnmCDACIAtEbx1P2?=
+ =?us-ascii?Q?gdTL7FF4slsLYKivG7JmMVNztCoBvYVXNdO80DEthhQvXjhigUqqe8rtI+3Z?=
+ =?us-ascii?Q?0rczIcFD/h8SYtyJQteFac/Fb1Y+tVykw2N11NVBxCPRbn6MDRtZ2c+uz0HI?=
+ =?us-ascii?Q?cnix1AgZ+Y4DFys6pXl7q/OQGBx63vyIF08pwrp90tos6EyB1G/HuHn5qrf/?=
+ =?us-ascii?Q?aqDC8l8Q81VY9dgGIolw4775xorHbKp8e8/y9MeUt2iWeNj1z2bOjsNGfLcA?=
+ =?us-ascii?Q?ZX+zipu8A4lFCVZSQp/BT74bScKzBhIVqjqHAsEmoQ0j9OXEALzEOjobSty7?=
+ =?us-ascii?Q?JHKErjigIn1aVgI8rDCXTzmOpj+8fVybAdkM/YVcfVI5Zl1Hg6NOpn+BZyvN?=
+ =?us-ascii?Q?YL9KmhU+d6t1kMXmae1jeexxny9Atieqw053wAXpBuoMs2DkYUoyrUWLFiWW?=
+ =?us-ascii?Q?VPvnCZMHx63iCzYHTPhIIMHOVE7mGlmGm/xwZN6KY9rwp/hrihSesE5jqjyo?=
+ =?us-ascii?Q?CJCes1mulpBwgiYW9/WIp3dcscFuwphIV1ema41iti/yzpkhsFG/GxFPU5MS?=
+ =?us-ascii?Q?B8EEzuh+q8SY0deYf5MBo6zoRnDS/IrP5Un75Euoi/BlN9ljZguol1aqLuzi?=
+ =?us-ascii?Q?dL6m31YbonGWN1x66qckpYuUN+nLKO4RUcH/5r0fVvPJnKRE/sdmtMuE9Eox?=
+ =?us-ascii?Q?Y2KFM6QgVa4Ygeva6w9I8kEtu13zKi1QgphcbmCuJJ96rqZkwedJyoKH+KuE?=
+ =?us-ascii?Q?fWmDlaAobopS5c3wKYLW/UZAUW4QtuY3JWVv7cLPy0Rbn7QRo6obD2WjcW7x?=
+ =?us-ascii?Q?Md+5zUxDqg9jYphH2XEQ64rqC3vHXUY52GQOb3eZp4Ozm1k2+jsRWQ/TMzbo?=
+ =?us-ascii?Q?ByHt/88E8MTzUwIqzhN5JudDAZ0K8zSpb9H8cuoVJ3MqwqgJA0K5TBFaAb1c?=
+ =?us-ascii?Q?/K2aEBYHpBp+CasxvHFWEsounF0meiJSmBbV2Ypoe/QxVh50X3EdXi7twRtr?=
+ =?us-ascii?Q?iOL7Ss9K8vW621MoQloOr97/Bcya7/7ySzVMwDo6UR0lhrzXAclsOHRrQQnQ?=
+ =?us-ascii?Q?ymJyA0EmzW0YCw1fO1zW+6SJeeLAvFgRjrhSoiaFqdDLIHKEOSHhVMfj0y1/?=
+ =?us-ascii?Q?kMxw99t8dLoM4BAcplSw0XXauUDD61aarYzGteGLw5tOmo+1K4pQuZ56tGk4?=
+ =?us-ascii?Q?eaOKmmxni71BlUmg8mhSOll9zO42Nd66TZk1U9ULPqTyF8vjsCnJCrNJ3CKn?=
+ =?us-ascii?Q?NhG5Szm8WhMPqg5bfXI0dj0NIj6Xlr4nke5AtebENrtwvJ9idCoTsuTQ1Ck0?=
+ =?us-ascii?Q?pJ4WgPF0GqPXUdFmrnS5I5jB66xoIZzPNtwGAQC9vgCN/JbNqR7OOvF32KGt?=
+ =?us-ascii?Q?7PtPjUB4czoF/pgY22lLy2YywDV93BC6Tao9zGc0G2lIRnV84FCHhMHBH3f2?=
+ =?us-ascii?Q?eQ3zlUiP5cBBl/Skzw80KAhUClC7vTF+F9i2ltxQda6dW1XIpsCI?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0de0542c-f625-4563-f4c6-08df524377ff
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 20:16:24.0635
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: Wwz0a/Fnma46OnC7i93EBPaG4Y2eAZY5XJLSoXiP5IgjGvLwKKWMkWiumSjKpwSRp5tpIgblZBMqZMDTQiZLrwTdaijP3TPpw6oMz+xJlqAqHMZevzAuyaaK+8wjaZL9
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS8PR04MB7589
 
-The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
+From: Frank.Li@nxp.com
 
-  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+The following changes since commit 703836f46e57f515e81fd6da4dfa1f1cb0563d76:
+
+  arm64: dts: imx8mp-icore: add Engicam C.TOUCH 2.0 LVDS display overlay (2026-11-25 10:23:01 -0500)
 
 are available in the Git repository at:
 
-  git://git.kernel.org/pub/scm/linux/kernel/git/dinguyen/linux.git tags/socfpga_dts_updates_for_v7.5
+  https://git.kernel.org/pub/scm/linux/kernel/git/frank.li/linux.git tags/imx-dt64-7.5-part2
 
-for you to fetch changes up to a9cf6778d8641a145228770fc0e158aac9d47099:
+for you to fetch changes up to ee632742ae09863a6c0f2d6b12c3d20fd93fa255:
 
-  arm64: dts: socfpga: agilex5: add support for Terasic DE25-Nano (2026-11-30 16:13:20 -0600)
-
-----------------------------------------------------------------
-SoCFPGA DTS updates for v7.5
-dt-bindings:
-- Add the SOCDK eMMC and TSN config2 boards based on Agilex5
-- Update the interrupts spec for the Stratix10 Service Layer
-- Add Draeger M48 CPU Module
-- Add Terasic DE25-Nano board based on Agilex5
-dts:
-- Agilex5
-   - Add FPGA manager, region, and USB3.1 node in the base DTSI
-   - Add SD/eMMC on the SoCDK OOBE card
-   - Add the SoCDK eMMC daughter board
-   - Add support for the debug daughter card
-   - Add support for the SoCDK TSN Config2 board
-   - Add GMAC support
-   - Add EDAC support
-   - Add supoort for the Terasic DE25-Nano board
-- Add SDM interrupts for Agilex and Stratix10
-- Move all Altera SoCFPGA dts files to dts/altera
-- Add pinctrl for stratix10 and agilex5
-- Add support for the Agilex SoCDK multi-QSPI board
-- Add support for the Draeger M48 CPU Module(cyclone5)
+  dt-bindings: arm: fsl: remove outdated PHYTEC i.MX95 FPSC (2026-12-03 14:47:58 -0500)
 
 ----------------------------------------------------------------
-Adrian Ng Ho Yin (3):
-      arm64: dts: intel: agilex5: add USB3.1 controller node
-      arm64: dts: intel: agilex5: remove usb0 in Agilex5 SoCDK
-      arm64: dts: agilex5: add support for debug daughter card
+arm64: dts: imx: updates for v7.5 (part 2)
 
-Alexandra Østermark (3):
-      arm64: dts: socfpga: agilex5: add the service layer interrupt
-      dt-bindings: arm: altera: add Terasic DE25-Nano
-      arm64: dts: socfpga: agilex5: add support for Terasic DE25-Nano
+New board support:
+- Add i.MX937 FRDM board, ADLINK LEC-iMX95 board, Cloos CBASE board on
+  i.MX8MM,phyFLEX-i.MX 95 Libra RDK, with M.2 Key-E 88w8987-bt overlay and
+  phyFLEX i.MX95 FPSC G SoM temperature sensor overlay
+- Remove outdated PHYTEC i.MX95 Libra FPSC devicetree and binding
 
-Dinh Nguyen (9):
-      arm64: dts: socfpga: agilex5: add FPGA manager and region nodes
-      arm64: dts: socfpga: agilex5: Add SoCDK TSN Config2 board
-      arm64: dts: altera: Move all SoCFPGA files to dts/altera
-      arm64: dts: socfpga: stratix10: fix i2c node for emmc and nand card
-      arm64: dts: socfpga: agilex5: add the pinctrl node
-      arm64: dts: agilex5: define the i2c0 pins for pinctrl
-      arm64: dts: stratix10: define the i2c1 pins for pinctrl
-      dt-bindings: edac: altera: agilex5: document new edac support
-      arm64: dts: socfpga: agilex5: add support for the ECC manager
+New SoC features:
+- Add HiFi4 DSP node on i.MX8ULP and enable it on i.MX8ULP EVK
+- Add display pipeline nodes on i.MX94 and display support using IT6263 on
+  i.MX943 EVK
+- Add MIPI DSI controller node on i.MX93
+- Describe the DCFG_DCSR space in the guts node on LS1043A, LS1046A, LS1088A
+  and LS208xA
 
-Genevieve Chan (2):
-      dt-bindings: arm: altera: add Agilex SoCDK multi-QSPI board
-      arm64: dts: socfpga: agilex: add SoCDK multi-QSPI board
+Variscite:
+- Add Cortex-M4 support on i.MX8MM, Cortex-M7 support on i.MX8MP and i.MX95,
+  and Cortex-M33 configurations on i.MX93, with the common Cortex-M33
+  configuration extracted
+- Fix resource table address on i.MX93 VAR-SOM
 
-Mahesh Rao (3):
-      dt-bindings: firmware: Add interrupt specification for Intel Stratix 10 Service Layer
-      dts: stratix10: Add support for SDM mailbox interrupt for Intel Stratix10 SoCFPGA
-      dts: agilex: Add support for SDM mailbox interrupt for Intel Agilex SoCFPGA
+Toradex:
+- Add Toradex Capacitive Touch Display 10.1" LVDS (V1 and V2), the DSI to
+  LVDS adapter and Mezzanine overlays on i.MX8MP Verdin
+- Add PCIe WAKE# GPIO on i.MX8MP Toradex SMARC
+- Add internal voltage monitoring on i.MX95 Aquila Lotus
+- Fix SDIO_B definition on i.MX93/i.MX91 and i.MX95 Toradex OSM dev boards
 
-Nazim Amirul (1):
-      dt-bindings: arm: altera: Add Agilex5 SoCDK TSN Config2 board
+BSH SMM-S2:
+- Enable USB OTG mode and use minimum NAND ECC strength
+- Add boot phase properties on i.MX8MN BSH SMM-S2/Pro and i.MX8MP iCore
 
-Petko Manolov (3):
-      dt-bindings: vendor-prefixes: add Draeger AG
-      dt-bindings: arm: altera: add Draeger M48 dual-cpu board
-      arm: dts: altera: add Draeger M48 CPU Module
+Layerscape:
+- Describe the on-board SFP cage, SerDes lanes and TI retimer on LS1088A RDB
+- Describe the on-board SFP+ cages and add an overlay on LS208xA QDS
 
-Tanmay Kathpalia (4):
-      arm64: dts: agilex5: add SD/eMMC host controller
-      arm64: dts: agilex5: enable SD card on SOCDK OOBE card
-      dt-bindings: arm: altera: add Agilex5 SOCDK eMMC board variant
-      arm64: dts: agilex5: add SOCDK eMMC daughter board
+Fixes:
+- Correct PMIC interrupt type on i.MX8MP (Debix, Skov, TX8P-ML81), i.MX91
+  and i.MX93 EVK/FRDM/QSB boards
+- Fix ethernet PHY reset GPIOs on i.MX93 11x11 FRDM
+- Configure ENET0 pad compensation for fec1 on i.MX8QM MEK
+- Add missing dma interrupt for pcie0 on i.MX8DXL EVK
+- Fix SAI3_RXD_PDM_BIT_STREAM1 input select value on i.MX8MN
+- Fix display glitches on i.MX8MM phyBOARD Polis ETML1010G3DRA
+- Add CMA reserved memory region on i.MX8MM phyCORE SoM
+- Remove undocumented, unapproved aliases on Freescale boards
+- Model CAN/GPIO selector as gpio-mux on i.MX952 FRDM
+- Remove unused realtek properties on i.MX8MP FRDM
+- Add pll8k and pll11k clocks for SPDIF1 on i.MX8MN EVK and update SPDIF
+  compatible string to fsl,imx8mm-spdif
 
- Documentation/devicetree/bindings/arm/altera.yaml  |   5 +
- .../bindings/edac/altr,socfpga-ecc-manager.yaml    |  90 ++++++---
- .../bindings/firmware/intel,stratix10-svc.yaml     |  10 +
+----------------------------------------------------------------
+Andrej Picej (2):
+      arm64: dts: imx8mm-phyboard-polis-peb-av-10-etml1010g3dra: Fix display glitches
+      arm64: dts: imx8mm-phycore-som: Add CMA reserved memory region
+
+Benjamin Hahn (6):
+      dt-bindings: arm: fsl: Add phyFLEX-i.MX 95 Libra RDK
+      arm64: dts: imx95-phyflex-libra-rdk: Add phyFLEX-i.MX 95 Libra RDK
+      arm64: dts: imx95-phyflex-fpsc-g-som: Add temp sensor overlay
+      arm64: dts: imx95-phyflex-libra-rdk: Add M.2 Key-E 88w8987-bt overlay
+      arm64: dts: imx95-libra-rdk-fpsc: remove devicetree for old Libra
+      dt-bindings: arm: fsl: remove outdated PHYTEC i.MX95 FPSC
+
+Dario Binacchi (2):
+      arm64: dts: imx8mn-bsh-smm-s2/pro: add boot phase properties
+      arm64: dts: imx8mp-icore-mx8mp: add boot phase properties
+
+Dinesh kumar v (3):
+      dt-bindings: vendor-prefixes: Add ADLINK
+      dt-bindings: arm: fsl: Add ADLINK LEC-iMX95
+      arm64: dts: imx95: Add ADLINK LEC-iMX95 board support
+
+Florian Ager (1):
+      arm64: dts: imx8mn-bsh-smm-s2: Enable USB OTG mode on BSH SMM-M2 and SMM-S2
+
+Francesco Dolcini (2):
+      arm64: dts: imx93-imx91-toradex-osm-dev: Fix SDIO_B definition
+      arm64: dts: imx95-toradex-osm-dev: Fix SDIO_B definition
+
+Frank Obergfell (1):
+      arm64: dts: freescale: imx93: Add MIPI DSI controller node
+
+Fugang Duan (1):
+      arm64: dts: imx8qm-mek: configure ENET0 pad compensation for fec1
+
+Gustavo Arambula (1):
+      arm64: dts: imx8mn: Fix SAI3_RXD_PDM_BIT_STREAM1 input select value
+
+Ioana Ciornei (8):
+      arm64: dts: ls1046a: describe the DCFG_DCSR space in the guts DT node
+      arm64: dts: ls1088a: describe the DCFG_DCSR space in the guts DT node
+      arm64: dts: ls208xa: describe the DCFG_DCSR space in the guts DT node
+      arm64: dts: ls1088ardb: describe the on-board SFP cage
+      arm64: dts: ls1088ardb: add the SerDes lane to all ethernet ports
+      arm64: dts: ls1088ardb: describe the on-board TI retimer
+      arm64: dts: ls208xa-qds: describe the on-board SFP+ cages
+      arm64: dts: ls208xa-qds: add overlay for on-board SFP+ cages
+
+Joseph Guo (1):
+      arm64: dts: imx8mp-frdm: Remove unused realtek properties
+
+Joy Zou (3):
+      dt-bindings: arm: fsl: add i.MX937 FRDM board
+      arm64: dts: imx952-frdm: model CAN/GPIO selector as gpio-mux
+      arm64: dts: freescale: add i.MX937 FRDM board support
+
+Krzysztof Kozlowski (1):
+      arm64: dts: freescale: fsl: Remove undocumented, unapproved aliases
+
+Laurentiu Palcu (3):
+      dt-bindings: clock: nxp,imx95-blk-ctl: Add LDB bridge child node
+      arm64: dts: imx94: Add display pipeline nodes
+      arm64: dts: imx943-evk: Add display support using IT6263
+
+Leonardo Costa (7):
+      arm64: dts: imx8mp-verdin: Add Toradex Capacitive Touch Display 10.1" LVDS
+      arm64: dts: imx8mp-verdin: Add Toradex DSI to LVDS adapter with 10.1" display
+      arm64: dts: imx8mp-verdin: Add Mezzanine with Toradex Display 10.1" LVDS
+      arm64: dts: imx8mp-verdin: Add Toradex Capacitive Touch Display 10.1" LVDS V2
+      arm64: dts: imx8mp-verdin: Add Toradex DSI to LVDS adapter with the 10.1" V2 display
+      arm64: dts: imx8mp-verdin: Add Mezzanine with Toradex Display 10.1" LVDS V2
+      arm64: dts: imx95-aquila-lotus: Add internal voltage monitoring
+
+Lukasz Majewski (3):
+      dt-bindings: arm: fsl: Add an entry for Cloos CBASE board
+      dt-bindings: hwmon: Add National/TI LM77 temperature sensor
+      arm64: dts: imx8mm: Add Cloos CBASE support
+
+Michael Trimarchi (1):
+      arm64: dts: imx8mn-bsh-smm-s2: Use minimum NAND ECC strength on BSH boards
+
+Peng Fan (9):
+      arm64: dts: imx8mp-debix-model-a: Correct PMIC interrupt type
+      arm64: dts: imx8mp-skov: Correct PMIC interrupt type
+      arm64: dts: imx8mp-tx8p-ml81: Correct PMIC interrupt type
+      arm64: dts: imx91-11x11-evk: Correct PMIC interrupt type
+      arm64: dts: imx91-11x11-frdm: Correct PMIC interrupt type
+      arm64: dts: imx93-9x9-qsb: Correct PMIC interrupt type
+      arm64: dts: imx93-11x11-evk: Correct PMIC interrupt type
+      arm64: dts: imx93-11x11-frdm: Correct PMIC interrupt type
+      arm64: dts: imx93-14x14-evk: Correct PMIC interrupt type
+
+Shengjiu Wang (4):
+      arm64: dts: imx8mn: Update SPDIF compatible string to fsl,imx8mm-spdif
+      arm64: dts: imx8mn-evk: Add pll8k and pll11k clocks for SPDIF1
+      arm64: dts: imx8ulp: add HiFi4 DSP node
+      arm64: dts: imx8ulp-evk: Enable HiFi4 DSP
+
+Sherry Sun (1):
+      arm64: dts: imx8dxl-evk: add missing dma interrupt for pcie0
+
+Stefano Radaelli (6):
+      arm64: dts: imx93-var-som: Fix resource table address
+      arm64: dts: imx93-var: Extract common Cortex-M33 configuration
+      arm64: dts: imx93-var: Add Cortex-M33 configurations
+      arm64: dts: freescale: imx95-var: Add Cortex-M7 support
+      arm64: dts: freescale: imx8mp-var: Add Cortex-M7 support
+      arm64: dts: imx8mm-var: Add Cortex-M4 support
+
+Steven Yang (1):
+      arm64: dts: imx93-11x11-frdm: fix ethernet PHY reset GPIOs
+
+Vitor Soares (1):
+      arm64: dts: imx8mp-toradex-smarc: Add PCIe WAKE# GPIO
+
+Vladimir Oltean (1):
+      arm64: dts: ls1043a: describe the DCFG_DCSR space in the guts DT node
+
+ Documentation/devicetree/bindings/arm/fsl.yaml     |  20 +-
+ .../bindings/clock/nxp,imx95-blk-ctl.yaml          |  24 +-
+ .../devicetree/bindings/hwmon/national,lm77.yaml   |  66 +++
  .../devicetree/bindings/vendor-prefixes.yaml       |   2 +
- arch/arm/boot/dts/intel/socfpga/Makefile           |   1 +
- .../intel/socfpga/socfpga_cyclone5_draeger_m48.dts | 102 ++++++++++
- arch/arm64/boot/dts/altera/Makefile                |  16 +-
- .../boot/dts/{intel => altera}/socfpga_agilex.dtsi |   2 +
- .../{intel => altera}/socfpga_agilex3_socdk.dts    |   0
- .../dts/{intel => altera}/socfpga_agilex5.dtsi     | 140 ++++++++++++++
- .../boot/dts/altera/socfpga_agilex5_de25_nano.dts  |  95 +++++++++
- .../boot/dts/altera/socfpga_agilex5_socdk.dts      | 146 ++++++++++++++
- .../socfpga_agilex5_socdk_013b.dts                 |   0
- .../dts/altera/socfpga_agilex5_socdk_debug.dts     | 121 ++++++++++++
- .../boot/dts/altera/socfpga_agilex5_socdk_emmc.dts | 123 ++++++++++++
- .../socfpga_agilex5_socdk_modular.dts              |   0
- .../socfpga_agilex5_socdk_nand.dts                 |  20 ++
- .../socfpga_agilex5_socdk_tsn_cfg2.dts}            |  40 ++--
- .../dts/{intel => altera}/socfpga_agilex72.dtsi    |   0
- .../{intel => altera}/socfpga_agilex72_socdk.dts   |   0
- .../{intel => altera}/socfpga_agilex7m_socdk.dts   |   0
- .../dts/{intel => altera}/socfpga_agilex_n6000.dts |   0
- .../dts/{intel => altera}/socfpga_agilex_socdk.dts |   0
- .../socfpga_agilex_socdk_emmc.dts                  |   0
- .../dts/altera/socfpga_agilex_socdk_multiqspi.dts  | 213 +++++++++++++++++++++
- .../socfpga_agilex_socdk_nand.dts                  |   0
- .../dts/{intel => altera}/socfpga_n5x_socdk.dts    |   0
- arch/arm64/boot/dts/altera/socfpga_stratix10.dtsi  |   4 +
- .../dts/altera/socfpga_stratix10_socdk_emmc.dts    |  22 ++-
- .../dts/altera/socfpga_stratix10_socdk_nand.dts    |  22 ++-
- arch/arm64/boot/dts/intel/Makefile                 |  12 --
- 31 files changed, 1135 insertions(+), 51 deletions(-)
- create mode 100644 arch/arm/boot/dts/intel/socfpga/socfpga_cyclone5_draeger_m48.dts
- rename arch/arm64/boot/dts/{intel => altera}/socfpga_agilex.dtsi (99%)
- rename arch/arm64/boot/dts/{intel => altera}/socfpga_agilex3_socdk.dts (100%)
- rename arch/arm64/boot/dts/{intel => altera}/socfpga_agilex5.dtsi (86%)
- create mode 100644 arch/arm64/boot/dts/altera/socfpga_agilex5_de25_nano.dts
- create mode 100644 arch/arm64/boot/dts/altera/socfpga_agilex5_socdk.dts
- rename arch/arm64/boot/dts/{intel => altera}/socfpga_agilex5_socdk_013b.dts (100%)
- create mode 100644 arch/arm64/boot/dts/altera/socfpga_agilex5_socdk_debug.dts
- create mode 100644 arch/arm64/boot/dts/altera/socfpga_agilex5_socdk_emmc.dts
- rename arch/arm64/boot/dts/{intel => altera}/socfpga_agilex5_socdk_modular.dts (100%)
- rename arch/arm64/boot/dts/{intel => altera}/socfpga_agilex5_socdk_nand.dts (77%)
- rename arch/arm64/boot/dts/{intel/socfpga_agilex5_socdk.dts => altera/socfpga_agilex5_socdk_tsn_cfg2.dts} (73%)
- rename arch/arm64/boot/dts/{intel => altera}/socfpga_agilex72.dtsi (100%)
- rename arch/arm64/boot/dts/{intel => altera}/socfpga_agilex72_socdk.dts (100%)
- rename arch/arm64/boot/dts/{intel => altera}/socfpga_agilex7m_socdk.dts (100%)
- rename arch/arm64/boot/dts/{intel => altera}/socfpga_agilex_n6000.dts (100%)
- rename arch/arm64/boot/dts/{intel => altera}/socfpga_agilex_socdk.dts (100%)
- rename arch/arm64/boot/dts/{intel => altera}/socfpga_agilex_socdk_emmc.dts (100%)
- create mode 100644 arch/arm64/boot/dts/altera/socfpga_agilex_socdk_multiqspi.dts
- rename arch/arm64/boot/dts/{intel => altera}/socfpga_agilex_socdk_nand.dts (100%)
- rename arch/arm64/boot/dts/{intel => altera}/socfpga_n5x_socdk.dts (100%)
+ arch/arm64/boot/dts/freescale/Makefile             |  85 ++-
+ arch/arm64/boot/dts/freescale/fsl-ls1012a.dtsi     |   4 -
+ arch/arm64/boot/dts/freescale/fsl-ls1043a-qds.dts  |  16 -
+ .../freescale/fsl-ls1043a-tqmls1043a-mbls10xxa.dts |   8 -
+ arch/arm64/boot/dts/freescale/fsl-ls1043a.dtsi     |   4 +-
+ arch/arm64/boot/dts/freescale/fsl-ls1046a-qds.dts  |   4 -
+ .../freescale/fsl-ls1046a-tqmls1046a-mbls10xxa.dts |   8 -
+ arch/arm64/boot/dts/freescale/fsl-ls1046a.dtsi     |   4 +-
+ arch/arm64/boot/dts/freescale/fsl-ls1088a-rdb.dts  |  55 ++
+ .../freescale/fsl-ls1088a-tqmls1088a-mbls10xxa.dts |  20 -
+ arch/arm64/boot/dts/freescale/fsl-ls1088a.dtsi     |   4 +-
+ .../dts/freescale/fsl-ls208xa-qds-sd1-2a-sfp+.dtso |  91 +++
+ arch/arm64/boot/dts/freescale/fsl-ls208xa-qds.dtsi | 111 ++++
+ arch/arm64/boot/dts/freescale/fsl-ls208xa.dtsi     |   4 +-
+ arch/arm64/boot/dts/freescale/imx8dxl-ss-hsio.dtsi |   5 +-
+ arch/arm64/boot/dts/freescale/imx8mm-cbase.dts     | 593 ++++++++++++++++++++
+ ...8mm-phyboard-polis-peb-av-10-etml1010g3dra.dtso |  38 ++
+ .../boot/dts/freescale/imx8mm-phycore-som.dtsi     |  14 +
+ .../boot/dts/freescale/imx8mm-var-common-m4.dtsi   |  62 +++
+ .../dts/freescale/imx8mm-var-dart-sonata-m4.dtso   |  49 ++
+ .../dts/freescale/imx8mm-var-som-symphony-m4.dtso  |  31 ++
+ .../dts/freescale/imx8mn-bsh-smm-s2-common.dtsi    |  24 +-
+ .../arm64/boot/dts/freescale/imx8mn-bsh-smm-s2.dts |   3 +
+ .../boot/dts/freescale/imx8mn-bsh-smm-s2pro.dts    |   2 +
+ arch/arm64/boot/dts/freescale/imx8mn-evk.dtsi      |   8 +
+ arch/arm64/boot/dts/freescale/imx8mn-pinfunc.h     |   2 +-
+ arch/arm64/boot/dts/freescale/imx8mn.dtsi          |   2 +-
+ .../boot/dts/freescale/imx8mp-debix-model-a.dts    |   2 +-
+ arch/arm64/boot/dts/freescale/imx8mp-frdm.dts      |   2 -
+ .../dts/freescale/imx8mp-icore-mx8mp-ctouch2.dtsi  |  11 +
+ .../boot/dts/freescale/imx8mp-icore-mx8mp.dtsi     |  10 +
+ .../arm64/boot/dts/freescale/imx8mp-skov-reva.dtsi |   2 +-
+ .../boot/dts/freescale/imx8mp-toradex-smarc.dtsi   |   4 +
+ .../arm64/boot/dts/freescale/imx8mp-tx8p-ml81.dtsi |   2 +-
+ .../boot/dts/freescale/imx8mp-var-common-m7.dtsi   |  68 +++
+ .../dts/freescale/imx8mp-var-dart-sonata-m7.dtso   |  31 ++
+ .../dts/freescale/imx8mp-var-smarc-echo-m7.dtso    |  36 ++
+ .../dts/freescale/imx8mp-var-som-symphony-m7.dtso  |  36 ++
+ ...zzanine-tdx-panel-cap-touch-10inch-lvds-v1.dtso |  71 +++
+ ...zzanine-tdx-panel-cap-touch-10inch-lvds-v2.dtso | 107 ++++
+ ...-dsi-to-lvds-tdx-panel-cap-touch-10inch-v1.dtso |  94 ++++
+ ...-dsi-to-lvds-tdx-panel-cap-touch-10inch-v2.dtso | 129 +++++
+ ...-verdin-tdx-panel-cap-touch-10inch-lvds-v1.dtso |  95 ++++
+ ...-verdin-tdx-panel-cap-touch-10inch-lvds-v2.dtso | 118 ++++
+ arch/arm64/boot/dts/freescale/imx8qm-mek.dts       |   1 +
+ arch/arm64/boot/dts/freescale/imx8ulp-evk.dts      |  34 ++
+ arch/arm64/boot/dts/freescale/imx8ulp.dtsi         |  23 +
+ arch/arm64/boot/dts/freescale/imx91-11x11-evk.dts  |   2 +-
+ arch/arm64/boot/dts/freescale/imx91-11x11-frdm.dts |   2 +-
+ .../boot/dts/freescale/imx93-11x11-evk-common.dtsi |   2 +-
+ .../dts/freescale/imx93-11x11-frdm-common.dtsi     |   6 +-
+ arch/arm64/boot/dts/freescale/imx93-14x14-evk.dts  |   2 +-
+ arch/arm64/boot/dts/freescale/imx93-9x9-qsb.dts    |   2 +-
+ .../freescale/imx93-imx91-toradex-osm-common.dtsi  |   1 +
+ .../imx93-imx91-toradex-osm-dev-common.dtsi        |   3 +
+ .../boot/dts/freescale/imx93-var-common-m33.dtsi   |  65 +++
+ .../dts/freescale/imx93-var-dart-sonata-m33.dtso   |  55 ++
+ .../boot/dts/freescale/imx93-var-dart-sonata.dts   |  33 +-
+ arch/arm64/boot/dts/freescale/imx93-var-dart.dtsi  |  14 -
+ .../dts/freescale/imx93-var-som-symphony-m33.dtso  |  50 ++
+ .../boot/dts/freescale/imx93-var-som-symphony.dts  |  31 --
+ arch/arm64/boot/dts/freescale/imx93.dtsi           |  34 ++
+ arch/arm64/boot/dts/freescale/imx937-frdm.dts      |  87 +++
+ arch/arm64/boot/dts/freescale/imx937.dtsi          |  12 +
+ arch/arm64/boot/dts/freescale/imx94.dtsi           |  82 +++
+ arch/arm64/boot/dts/freescale/imx943-evk.dts       |  86 +++
+ .../boot/dts/freescale/imx95-aquila-lotus.dts      |  24 +
+ .../boot/dts/freescale/imx95-lec-ipi-smarc.dts     | 118 ++++
+ arch/arm64/boot/dts/freescale/imx95-lec.dtsi       | 609 +++++++++++++++++++++
+ .../boot/dts/freescale/imx95-libra-rdk-fpsc.dts    | 318 -----------
+ .../imx95-phyflex-fpsc-g-som-temperature.dtso      |  23 +
+ ...ore-fpsc.dtsi => imx95-phyflex-fpsc-g-som.dtsi} | 214 +++++---
+ .../imx95-phyflex-libra-rdk-bluetooth-88w8987.dtso |  17 +
+ .../boot/dts/freescale/imx95-phyflex-libra-rdk.dts | 576 +++++++++++++++++++
+ .../boot/dts/freescale/imx95-toradex-osm-dev.dts   |   3 +
+ .../boot/dts/freescale/imx95-toradex-osm.dtsi      |   1 +
+ .../boot/dts/freescale/imx95-var-common-m7.dtsi    |  72 +++
+ .../dts/freescale/imx95-var-dart-sonata-m7.dtso    |  69 +++
+ arch/arm64/boot/dts/freescale/imx95-var-dart.dtsi  |   4 -
+ arch/arm64/boot/dts/freescale/imx952-frdm.dtsi     |  28 +-
+ 84 files changed, 4325 insertions(+), 559 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/hwmon/national,lm77.yaml
+ create mode 100644 arch/arm64/boot/dts/freescale/fsl-ls208xa-qds-sd1-2a-sfp+.dtso
+ create mode 100644 arch/arm64/boot/dts/freescale/imx8mm-cbase.dts
+ create mode 100644 arch/arm64/boot/dts/freescale/imx8mm-var-common-m4.dtsi
+ create mode 100644 arch/arm64/boot/dts/freescale/imx8mm-var-dart-sonata-m4.dtso
+ create mode 100644 arch/arm64/boot/dts/freescale/imx8mm-var-som-symphony-m4.dtso
+ create mode 100644 arch/arm64/boot/dts/freescale/imx8mp-var-common-m7.dtsi
+ create mode 100644 arch/arm64/boot/dts/freescale/imx8mp-var-dart-sonata-m7.dtso
+ create mode 100644 arch/arm64/boot/dts/freescale/imx8mp-var-smarc-echo-m7.dtso
+ create mode 100644 arch/arm64/boot/dts/freescale/imx8mp-var-som-symphony-m7.dtso
+ create mode 100644 arch/arm64/boot/dts/freescale/imx8mp-verdin-dev-mezzanine-tdx-panel-cap-touch-10inch-lvds-v1.dtso
+ create mode 100644 arch/arm64/boot/dts/freescale/imx8mp-verdin-dev-mezzanine-tdx-panel-cap-touch-10inch-lvds-v2.dtso
+ create mode 100644 arch/arm64/boot/dts/freescale/imx8mp-verdin-dsi-to-lvds-tdx-panel-cap-touch-10inch-v1.dtso
+ create mode 100644 arch/arm64/boot/dts/freescale/imx8mp-verdin-dsi-to-lvds-tdx-panel-cap-touch-10inch-v2.dtso
+ create mode 100644 arch/arm64/boot/dts/freescale/imx8mp-verdin-tdx-panel-cap-touch-10inch-lvds-v1.dtso
+ create mode 100644 arch/arm64/boot/dts/freescale/imx8mp-verdin-tdx-panel-cap-touch-10inch-lvds-v2.dtso
+ create mode 100644 arch/arm64/boot/dts/freescale/imx93-var-common-m33.dtsi
+ create mode 100644 arch/arm64/boot/dts/freescale/imx93-var-dart-sonata-m33.dtso
+ create mode 100644 arch/arm64/boot/dts/freescale/imx93-var-som-symphony-m33.dtso
+ create mode 100644 arch/arm64/boot/dts/freescale/imx937-frdm.dts
+ create mode 100644 arch/arm64/boot/dts/freescale/imx937.dtsi
+ create mode 100644 arch/arm64/boot/dts/freescale/imx95-lec-ipi-smarc.dts
+ create mode 100644 arch/arm64/boot/dts/freescale/imx95-lec.dtsi
+ delete mode 100644 arch/arm64/boot/dts/freescale/imx95-libra-rdk-fpsc.dts
+ create mode 100644 arch/arm64/boot/dts/freescale/imx95-phyflex-fpsc-g-som-temperature.dtso
+ rename arch/arm64/boot/dts/freescale/{imx95-phycore-fpsc.dtsi => imx95-phyflex-fpsc-g-som.dtsi} (73%)
+ create mode 100644 arch/arm64/boot/dts/freescale/imx95-phyflex-libra-rdk-bluetooth-88w8987.dtso
+ create mode 100644 arch/arm64/boot/dts/freescale/imx95-phyflex-libra-rdk.dts
+ create mode 100644 arch/arm64/boot/dts/freescale/imx95-var-common-m7.dtsi
+ create mode 100644 arch/arm64/boot/dts/freescale/imx95-var-dart-sonata-m7.dtso
