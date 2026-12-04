@@ -1,107 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796399988;
-	b=DAOv5KPlLhXN17iunZPgUhLGgDp3M0qSk7knmnisv8FaFUGwG5LIczSQFQCW6Nmm2Rky
-	 d7y5MOH2t+SaLCoMpWQcnehW5KgxEPGjUcTVNsw2K9HvKC5PdipDzi2DSFMm6GtwGf+2J
-	 vq1nY0lr2AEUbMNGbBXCevvleywB38AZsQsdgLluoQVMYkR6/hzas2GWID4Pcp5h2Qpg7
-	 zb8qR+oRJtY5sKhFmwhnVmwf7aQJPMSjz6HN3MU38USDukbSXMEMUGo7oprm7Aq9XryE4
-	 i0Cly6ECqUg9HMIsYLAS7sZwO7tl5oMjwCQ20WHsouxG52unUi7NrEEi55zb7MgMbkg==
+	t=1796402785;
+	b=fTFnUFpq6bux0dHsIH7+5tf69xTHyBwYealicXp82pOxgWfFzU3TFJpQ0IOjtSaPcwgx
+	 ZtDCcCOh1yd6NdreWwNwcuWCktkjk5RJ5B/vTITIXoZdciuPx1miS8aRo4UkbfFIb8XAc
+	 G9DL1GsstlqPI3O0iNClNC2k4fh1CcU2mSyDspzEJLzFOMlfDt3jR5LXjMxJYTJR1rR1e
+	 BnJXzpU/hoZ7ZnO0+2pqxDd4hzErU68XAM6+6HIzRBLAISxduKU+z48IFjBsuU0W5G+p2
+	 5AEU9mbIVWjVEYBn4uHLLeS+q5kNPJQzeZ2VxudRpGuJ6Fmp8su9mkw6vGe0v0/nn/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796399988;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=s8uySvOujxHRqbMuS/XE26/YEZ0rIphncB8y2333cv4=;
-	b=wtHnNJ/71M/7EzysK7tXyxDbAyBuShO/N75/RdDI7BD4R8qweuM8AFDCRrMfzdvNJ6v2
-	 XYPC8LVnUe5sDrb4er54VXARl9RTUdNKJSlEJMBoMcWFscSUvlCs/ANhfi9wxyoj9e0oK
-	 2UiMxV/C3LwK7u0MS8Ax20KNbTRDtIRx0ik6uQvWuihsmxydyGcCQPeLPU2c5lsqtJY9d
-	 OEiOVcAx4jQsCMUzkEJ8r/oody2LefjMjd9T/mzAinmzxxeKFDJSGtsdTvFdBt7jRc2GJ
-	 Z4EkLFdAHBWmov7zAweVMtIK20lWM373WRaHv1hEj+potqVzL8TKwsPkVOEYkmZnBEg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796402785;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=YmoQmswqTZARNc6mWusSabw2PYstdBiB1OQNGmQIqLY=;
+	b=0hRMuD4NXULeF7ZmBEMl985XloUtTIILhrrAMbip+ruJW8JR3MoVqU5H9wG7Y5MX1Cu9
+	 4lld4BSQAthXMfTSLRSLrF6m7kQdxpQ+Po7/fS5Av2+V5boBcgNxOjMcMVnDaLGpGX/tc
+	 OYh+SXcqQkLAQCx3FIdIhbTIVEXX3n40oXFrry04cnSd/I7/hZxAFQPCJA74HvKec0Qv2
+	 AO0ZSOH4Fdm1xBHRddMGHCRiydab+ZCs9s3qu4/RpSG9eJK2qvT1Mo3lYEBWTcQSFzA74
+	 VrSy1wMw6vGfKpT+7PDYYuFYlb608jsFt8EcRlRf6GmbIOdhXqfJ8qw3t7/LHv2pWYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vW0aCAWP;
-	arc=none smtp.remote-ip=209.85.214.177
-Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=arndb.de;
+	spf=pass smtp.mailfrom=arndb.de;
+	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=glCcfvbg;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=3XhaqISA;
+	arc=none smtp.remote-ip=202.12.124.151
+Received: from fout-b8-smtp.messagingengine.com (fout-b8-smtp.messagingengine.com [202.12.124.151])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2D2E606A322
-	for <soc@lists.linux.dev>; Fri,  4 Dec 2026 15:59:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2D2E606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 367F0606A32D
+	for <soc@lists.linux.dev>; Fri,  4 Dec 2026 16:46:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 367F0606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vW0aCAWP
-Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f03920c477so10523925ad.2
-        for <soc@lists.linux.dev>; Fri, 04 Dec 2026 07:59:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796399987; x=1797004787; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=s8uySvOujxHRqbMuS/XE26/YEZ0rIphncB8y2333cv4=;
-        b=vW0aCAWPQvHGc5rUZfFNekLFAyzFIBbUJkR6AyJyeigRHz3UePLfAA/MVSD1cegVR2
-         jMRPUQQPaNa/H8HGrHsMrkXzlvrwUxAS0ydxtaNBz0L4+n8uRb/NJPlEcbyhlpBEZcGK
-         VLhKMAJsFx80wFTAnETGZ+RNg9SCZTn/99NR6MvxCM2t8TVjFV5U1P0OnKuN3/Tb2zht
-         fUKP/+EQmt/D56O9mGdZKpw9d5/J1+jenQvkZ7wJhJgF/KS5cF2y9JruZRe6MA/vqoFg
-         zjuCLrnJfzaFNshGOA8AX+mO9KqniNEYlJzr0MY4bvuzUy43aLWb6ef2aIOwtUhyCXfU
-         tFwg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796399987; x=1797004787;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=s8uySvOujxHRqbMuS/XE26/YEZ0rIphncB8y2333cv4=;
-        b=Y8CujxHqVb56sTu71QpJHxz3RphA6zdkEbphVEbqRmnmRa5tfQTaxygL4VHb/ZSLiu
-         faNFm1BnUFQuRpWfKGIxXF+JOXVQ1uzOycXxpIJWioK6R2lUS6GEki7Ma3ckJgRVoqeh
-         8sULviSuq9LbgZJXDjWGnltJdeSlAc7F0USdkrzxVSUXlMHc/biAfFXRC8hZeUq/3RZb
-         0yVKOX0FySzxyCbBP5EXm0zfVV8cItwLHLINLL/F567eb0x+cBnHCv1NtJVBaZggSIxu
-         1hiGDIjSFBrzMbz0N2CJEBv/dBWsDpxfVkIi8GU//pF0GIloKSvh67AM08nr7mLo/Io9
-         QGJg==
-X-Forwarded-Encrypted: i=1; AL+hErEw9pp1oBBWGbhZpEvS966RwezCXslvXvzq/RjxwA0hew0/xu/1nxeSyWUPndELpp7WNQU=@lists.linux.dev
-X-Gm-Message-State: AB4q+uGlMtvWbMhy9fjCcGcZuPkPvUT+eyLaJYmD8AhrmGV5j1LX5oVi
-	nBMdiJP2JvZKnJV74heb3vR+wgvagy57MWi2/gD8P1CBGvX6toJchwuF
-X-Gm-Gg: AZFdTZc/L5JSrmwH4jy1P6i+mhFzKYAA5x+OFANgvbMbmZ6WcBXcs6Jxm0Lw5VO9dRG
-	58sy0LF6KImm9v3kbDgBc8X1EWeXxp10w4Omrst++HmKAwFGbt/P/pBzHOsWg99a+v74kafMaPf
-	TXdzcsk/TXqUBt5MDDd2VJhdfHcMRbix1MIQLkf/z35UHbXs9s24Z+jUTyJRD65774L9afewP6G
-	YR4Pra92XSxZFAlb9PAa6ozcs77H2y15ZuxOaVgNRkl0RkDtOdowhOeEC0dnqZQs/Lm7e3hIMKc
-	+wAUThch3FHPfk7ahZcG2VuzKt41OGyqkf4FPlyfMYmJNjmi0G9yiA21LDWNx9gmK+S8UBVB/tM
-	6NGZpMODD2rY2ygl/VJLYi10+XphP6J6bx4lBtSlRwAZeCdXanlvVb4ISAtmJ6QI1iD1CO5vEUN
-	cfbaggkve8KB5Sc/bkvGi/lUzN28aHntSEJvjvqm71HOjtLyfRrv7q+QTmx91vFW/6yb9nYp0PS
-	17VeE4m7PET5IAm31Q072G2GKUNs/xR7y6JF6endOXid7TTHXOzyASf9JEyw6JFsrHVvVFdHZiS
-	yVANtm+nV0S1BLYo3SVdL+o=
-X-Received: by 2002:a17:903:1104:b0:2e6:1c21:158d with SMTP id d9443c01a7336-2f1ba224d2dmr26660375ad.50.1796399986878;
-        Fri, 04 Dec 2026 07:59:46 -0800 (PST)
-Received: from m3pro ([192.227.246.212])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b7940772sm15021975ad.48.2026.12.04.07.59.41
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 04 Dec 2026 07:59:46 -0800 (PST)
-From: Harry Bit <idleassetsd@gmail.com>
-To: Arnd Bergmann <arnd@arndb.de>
-Cc: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Drew Fustini <fustini@kernel.org>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-perf-users@vger.kernel.org,
-	soc@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 0/9] arm64: phytium: add minimal PE2204 SoC and Phytium Pi V2.1 support
-Date: Fri,  4 Dec 2026 23:59:38 +0800
-Message-ID: <20261204155938.29156-1-idleassetsd@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <0791f7d3-67d7-4146-8f05-b70a7ece1a7f@app.fastmail.com>
-References: <20261204005905.29740-1-idleassetsd@gmail.com> <0791f7d3-67d7-4146-8f05-b70a7ece1a7f@app.fastmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=glCcfvbg;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=3XhaqISA
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfout.stl.internal (Postfix) with ESMTP id 402311D0013D
+	for <soc@lists.linux.dev>; Fri,  4 Dec 2026 11:46:23 -0500 (EST)
+Received: from ams-imap-03 ([10.64.2.23])
+  by ams-compute-02.internal (MEProxy); Fri, 04 Dec 2026 11:46:23 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1796402774;
+	 x=1796489174; bh=YmoQmswqTZARNc6mWusSabw2PYstdBiB1OQNGmQIqLY=; b=
+	glCcfvbgWK9pkZpfQGZmd8qBm0K0WiGtwlYnvsnI2ruTCZdONJI+9WECepJGviEh
+	XpBW26B6pYqMxqw+U1sSz1acOPM90+EaJ0IT49RCLNLg71eroW4dfRacpjXVI4dj
+	EFesARel025yvmMVsLxOZUIufPEtp9zzHAn18l9ns4QoXs7BacCCji3ixJa48SEY
+	qpRT5OuA/wYn96N37NwEZ9Lugp2HgpGsrlqDVfAW2L/WWqT7WRdX1zd/VmZ60KsU
+	M2XUXEdP3ycgmZ6B2/kVYekTe7ZSScXv5stqHDa/gHjG4Nz3KiIpDSW7DstIV5LU
+	Q00WYRKEgVjS55hRMINSbQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796402774; x=
+	1796489174; bh=YmoQmswqTZARNc6mWusSabw2PYstdBiB1OQNGmQIqLY=; b=3
+	XhaqISAhhOa5+Zbe0/pQujm+DuBacuwsfies3HmjKeGg2gydgjAizppBNUcS77SN
+	MwvRhVV7GvnuhJMpMcGMh3/cvFNh5ZDfI9HSDuy4nNEj21g/J3AcEGkfzXAXUThJ
+	uWAltdMCysPzlgIwuuQL1O740qs963ruQ1MbjKD53zGfsc7OLh6chZdzeXpKARaR
+	vwMxYywotswpAX6Oj2IeqNBzTpkdkoRQ4of6AfbFX/4ii013mNqrJQ7cIOKeXwu0
+	ZSWgPJLJkOSpZlOP7vVnYG/7HXuacbQePOf2vzEbi+HefvD/MKTdZSHVkTIFsasV
+	my3AVg8BnGjZgGnNU6q/A==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=arndb.de a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796402774; d=arndb.de;
+	mf=PGFybmRAYXJuZGIuZGU+; rt=PHNvY0BsaXN0cy5saW51eC5kZXY+;
+	s=fm3:rsa-sha256:UpxePtWVvWJJcRQ7W9bcMuY+pMmYGZ5iSKrtxhHygAM5qAj
+	+INcHPtzQ4M5DEppcedhcNMxlPPFcm0tdEvKYjcQMedr3lHAtlXFLTZsO0WfYujF
+	8vfDsfZca+MxikVRbPf7DuJjuyFkKu/KqjL3GcCD7ES0w9piTlPEb4lVZ5x+cJ+2
+	E9xrzkvoOBwiS0rtuTPKpAuQPYm3J/UmOzoa6pWLStuyM+HY4Bq0Q1mL1q0Uy7QM
+	5zSlsiDqlYufbrDPJR1Nh1RzaytpyZeqIwNnPq44T5+qePcKMmtsbr7+Fb5zimM3
+	yNnRjj+o72RXYYPZPUDwEKGank82SFzLKoOoqSg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:IqxMVMmlGCbhyK5fjvZM3AhXTKQHnbctSuUbdUwr9R0=:MIYNDC4l80rJS75nM9d/UB/3nh7kly8ql95mNmn3oao=;
+X-ME-Sender: <xms:UO4Sa01IF3IQYWYR3l8sYiymLPeQ8Ca1RZBhIMUmAdwGdNgZ9qCZAg>
+    <xme:UO4Sa57Kacc1SKA6W825nNyX35Tw1mWO0TO3UuQaQaLk1z-8RZZL-uwUhD2th7U-b
+    -6zqSVdCxiNGSD9Cr-UJMgCTdYdPoCBEoHgRkSXzdWfuGeOOSPMQOc7>
+X-ME-Proxy-Cause: dmFkZTGqJZ8H/l4w2xjGoub6aQlcGTkhj/cxi0KriJlJBGkRY58DtMbl1giFlhRS14EeJZ
+    vD0VTUIiYM5At7JltHjzCwO+vqdN/VGRV+qDnhEuMuJ9O7drQYCDk/kDMdybe058n1XTb6
+    VXn/yThkeLNKNiyzdmIquKQC1oaz+0bZUHP9XgCONloS4+MrACWzVe2o23SGp09mhNwmQl
+    Qfu1c68Q+CPx/o+KgozHL1UzaNW6+ySdwj8wafI+N+hdeHhB4o3WlhTyHmbhK6U6fZ7CRo
+    +hPiqQoGID9O10kzS7RzvU06dKu4NdbatNFrJB4WOkWCuaiuOBqxLuxsiduiFbqiWxZ2ou
+    cUbKDfEAJ9xirIrcWEDTJWmjNNer3rOfVlXug8RgLZV58LJ7O/erIZIk9fwshy0qTxomZx
+    7uWHZ1pHQ3DyoZk9UXc2v2wAOXRXLazj6LIC3glUbO4O981YbdTMdwLRgfX5FyDIYTDlm5
+    Cu5OBkk9lutKuqf1ifvfz5tveQw1/JRWDjZgTet5c8oVRfgUPKjGZ7O7LjTQRtciUUtZtf
+    wCYbjNureFwWt76keGV/O6fqpZwRL2709qqrLd6rFrxet2gLV8Da//N3EumombndgYbOhL
+    fabAvU9Hi3/wGVJidMkvk30lOCHQROt9JXFz24TBsolRl3J2YqyRFvE6ACiw
+X-ME-Proxy: <xmx:Uu4Sa4YJOrsjNTuYXjzUAQfCByyy98gDqVuixnDh1CSjXLfYa8oOaw>
+    <xmx:Uu4Sa8IN9XTEAT_NuZbsfvZO00N8OulhNQ_FabcNPQpKFmzo8Z0chQ>
+    <xmx:Uu4SaxpHKizqWJQJofKMeVg73SCA9-lVHBcndhR1CwDlJ2X94dB8Kg>
+    <xmx:Uu4Sa1A59EMEbq5A3LCK4RODnmsqF14rwMuShyieNgZIpl8lMTWmjQ>
+    <xmx:Vu4Sa-gdHsdsSJUGE_U0VipJK-AYcq_a_jHLl2p3oZa9pUe1ygOVyQnN>
+Feedback-ID: i56a14606:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 1362932A0099; Fri,  4 Dec 2026 11:46:08 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: soc@lists.linux.dev
 List-Id: <soc.lists.linux.dev>
 List-Post: <mailto:soc@lists.linux.dev>
@@ -111,70 +114,83 @@ List-Unsubscribe: <mailto:soc+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:soc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+X-ThreadId: ASOO244DLyLR
+Date: Fri, 04 Dec 2026 17:45:47 +0100
+From: "Arnd Bergmann" <arnd@arndb.de>
+To: "Harry Bit" <idleassetsd@gmail.com>
+Cc: "Rob Herring" <robh@kernel.org>,
+ "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
+ "Conor Dooley" <conor+dt@kernel.org>, "Will Deacon" <will@kernel.org>,
+ "Mark Rutland" <mark.rutland@arm.com>,
+ "Catalin Marinas" <catalin.marinas@arm.com>,
+ "Alexandre Belloni" <alexandre.belloni@bootlin.com>,
+ "Linus Walleij" <linusw@kernel.org>, "Drew Fustini" <fustini@kernel.org>,
+ "Lorenzo Pieralisi" <lpieralisi@kernel.org>, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-perf-users@vger.kernel.org,
+ soc@lists.linux.dev, linux-kernel@vger.kernel.org,
+ "Tao Tang" <tangtao1634@phytium.com.cn>
+Message-Id: <ad074052-c482-4dab-9fa8-fcbec73de1a5@app.fastmail.com>
+In-Reply-To: <20261204155938.29156-1-idleassetsd@gmail.com>
+References: <20261204005905.29740-1-idleassetsd@gmail.com>
+ <0791f7d3-67d7-4146-8f05-b70a7ece1a7f@app.fastmail.com>
+ <20261204155938.29156-1-idleassetsd@gmail.com>
+Subject: Re: [PATCH v3 0/9] arm64: phytium: add minimal PE2204 SoC and Phytium Pi V2.1
+ support
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Hi Arnd,
+On Fri, Dec 4, 2026, at 16:59, Harry Bit wrote:
+>
+> On Fri, 04 Dec 2026 14:09:29 +0100, Arnd Bergmann wrote:
+>> Can you tell us a bit about yourself, what your interest in this
+>> platform is and what you plan to do for the remaining device drivers?
+>
+> I am an independent developer working on hardware tools, embedded Linux,
+> and application software. My GitHub account is:
+> https://github.com/LHX369963
+>
+> My email address was previously kept private on GitHub (and some older
+> repositories were committed under a different address), which is why my
+> name and email did not show up in web searches. My public repositories
+> include STM32 firmware and PCB design (custom-psu-firmware), Linux
+> USBTMC lab instrument CLIs (such as sds824-cli), PCB review tooling, and
+> application software (BIT101-dev/BIT101-iOS).
+>
+> I am expanding into upstream Linux kernel development. I started working
+> with the Phytium Pi V2.1 (PE2204) for a performance-oriented embedded
+> development competition, forward-ported the vendor BSP to mainline Linux
+> (v7.4-rc5), and test directly on my own V2.1 board with serial console
+> and cold power-cycle boots. I also recently had my first upstream kernel
+> fix applied to broonie/sound.git for-7.5 (commit e09a197917f5, "ASoC:
+> es8316: fix MCLK_DIV clearing and 20dB mic boost routing").
 
-Thank you for reviewing the series and for raising these concerns
-directly. I completely understand why you want to verify who is behind a
-new SoC submission before accepting it.
+Ok, thanks for the background! I'm mainly checking since this does
+have legal consequences if you use a 'Signed-off-by' on a significant
+contribution but end up being untraceable in case there are legal
+concerns about your work later. While we can take patches from
+developers with established pseudonyms, the DCO doesn't work if
+use an untraceable alias.
 
-On Fri, 04 Dec 2026 14:09:29 +0100, Arnd Bergmann wrote:
-> Can you tell us a bit about yourself, what your interest in this
-> platform is and what you plan to do for the remaining device drivers?
+> I intend to keep maintaining this platform long-term and submit the
+> remaining device support incrementally by subsystem:
+> 1. Minimal bootable SoC and board support (this v3 series)
+> 2. Core platform infrastructure (pinctrl, GPIO, reset, I2C/MIO)
+> 3. Storage and connectivity (MMC/SDIO, Ethernet/MACB, USB)
+> 4. Audio, display, and multimedia drivers once cleaned up to upstream
+>    standards
 
-I am an independent developer working on hardware tools, embedded Linux,
-and application software. My GitHub account is:
-https://github.com/LHX369963
+Good, I agree that this is the right order to do these in.
 
-My email address was previously kept private on GitHub (and some older
-repositories were committed under a different address), which is why my
-name and email did not show up in web searches. My public repositories
-include STM32 firmware and PCB design (custom-psu-firmware), Linux
-USBTMC lab instrument CLIs (such as sds824-cli), PCB review tooling, and
-application software (BIT101-dev/BIT101-iOS).
+>> Are you coordinating this with the maintainers of the
+>> https://gitee.com/phytium_embedded/phytium-linux-kernel tree?
+>
+> Not yet. This has been an independent community effort based on their
+> public GPL-2.0 tree (linux-6.6 branch). I would be glad to reach out to
+> the Phytium kernel maintainers and CC them on future series if that
+> helps coordinate upstreaming.
 
-I am expanding into upstream Linux kernel development. I started working
-with the Phytium Pi V2.1 (PE2204) for a performance-oriented embedded
-development competition, forward-ported the vendor BSP to mainline Linux
-(v7.4-rc5), and test directly on my own V2.1 board with serial console
-and cold power-cycle boots. I also recently had my first upstream kernel
-fix applied to broonie/sound.git for-7.5 (commit e09a197917f5, "ASoC:
-es8316: fix MCLK_DIV clearing and 20dB mic boost routing").
+Yes, that is probably a good idea. I see that they have been contributing
+to the kernel in various places, but those patches seem to be mainly
+for the server chips and I don't know what their plans are for embedded.
 
-I intend to keep maintaining this platform long-term and submit the
-remaining device support incrementally by subsystem:
-1. Minimal bootable SoC and board support (this v3 series)
-2. Core platform infrastructure (pinctrl, GPIO, reset, I2C/MIO)
-3. Storage and connectivity (MMC/SDIO, Ethernet/MACB, USB)
-4. Audio, display, and multimedia drivers once cleaned up to upstream
-   standards
-
-> Do you have a git tree with a complete port that you maintain
-> somewhere?
-
-Yes. I maintain my current full v7.4-rc5 out-of-tree BSP patch queue
-(86 ordered patches with build/check tooling) here:
-https://github.com/LHX369963/phytiumpi-kernel-bsp
-
-It is a working development queue verified on my Phytium Pi V2.1 board,
-from which I am cleaning up and extracting drivers piece by piece for
-upstream submission.
-
-> Are any distros using that kernel?
-
-No. I run a standard Debian arm64 userspace on top of it on my
-Phytium Pi V2.1 board for testing, while Phytium provides older
-LTS-based Debian/Ubuntu vendor images.
-
-> Are you coordinating this with the maintainers of the
-> https://gitee.com/phytium_embedded/phytium-linux-kernel tree?
-
-Not yet. This has been an independent community effort based on their
-public GPL-2.0 tree (linux-6.6 branch). I would be glad to reach out to
-the Phytium kernel maintainers and CC them on future series if that
-helps coordinate upstreaming.
-
-Best regards,
-Harry Bit
+     Arnd
