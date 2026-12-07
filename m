@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796677239;
-	b=rgvHjwjbivurqBSTh1b48YvwOMI2La2fUBS8HMM3wSGtv+voY1bqxvnDHVzYRoI1JWIo
-	 BNTytylZarVtgblfVTtshu+cSuE+1asFDrGbEV6lUiudkfQBupK8XQIfpr2GEcZ8n0zNy
-	 rD9d12whMdpHK/LaGya0D/IWyYIMGpEvgTtbWapXPnOIrvlBzaMt7/7BtpR1l5luIbd8I
-	 FT0wgJ5D3EUd/4xysrQO43pG7MuR4DjNRtvy7LntPIA06GscigXamJz4u5Gw8dsB26bIS
-	 ZCjnRDZTtg7bFuhXmn+/sgppfXK0SCNL3NO5cNzthr7Ref6csxuZTXZApcvMl+HjAsg==
+	t=1796677241;
+	b=S8gJVlFmEvBcnORB7NVnP23b/gIuP0rO2vvwYCd970GVfzVN/1/+cxds/wLBchplzzpv
+	 sCYOHhno8oPXsiDbp90UMWKLq5Y3cSe2v4M/Eec0aiqnyoW1q09m5WWKXHohDrmHce3I7
+	 PPJ86ACIdt0uGZOZpWQdXaYFRWM5Nvi8Pq71gJK1kzpkMTeyac+8Ht+D7hhr7IsbbghUG
+	 YDAn8wV3kS59d6ZnYzMvvWOKPxvp8Y86c5baKmtVuvLC0UPaWUfm3y1wFgyMcwjdJZLfH
+	 Kf8lnyCfQpsfPVACG1ztz96RBBKHBF4x7ma3cQE+XCeyRjuQ6KtTiSZi5tlw0YI2JNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796677239;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796677241;
 	h=Received:Delivered-To:Received:DKIM-Signature:Received:Content-Type:
 	 MIME-Version:Content-Transfer-Encoding:Subject:From:Message-Id:Date:
 	 References:In-Reply-To:To:Cc;
-	bh=BJJQQ8SmVTKlpmtZsKIVymRlbJmV8+WuaOgJCbO7sgg=;
-	b=CY224/wfddb4D+sGb6kWt0N+hHlogJy8l3oDaDwLQaJ68KsNXiwuQ25wLdiWTNP4LyAq
-	 pLgPVG8G5PnDv820ft3kZvqIP85/6LVBysFE4ax7P4T0CrErj8+UKYjRwquaN4bPBauL9
-	 BtkobS2+5kgf0dD3gbNdl51sMYMNWxpfXpLK0uiHMFD6cNHIUom4zO7Oqh2IXohS3xuhb
-	 xCUUnMECWw7ZIUfJ58daj4V+c3xoOTEUPRsSdOCDwktIFjsAByZm3ImUJFwaMQ/NSRA0g
-	 ZyoceALDQIpga4qUMTQt43x+qp+EgD2AQfoYWR0HySoyG3AbvzJUAzvQh2MjZElypgg==
+	bh=NLV7j24vHIXg9P0w2ICRAVokcuNWlY2SiZOTMT69TXg=;
+	b=Dm0mcHZVhJQN462dID0myUFrMtBqqkKaAfvcUIT6adP46TT7ccaf7+rkP+9AybCpmlKn
+	 CEGM1dqhi14tocAqu9iXu7gRyWp5BGNZy6osioSg7gFv+PfAUqkrNOLDpuUZKzTpk093k
+	 4CfRcOBOqpnNoYpd2y3fJ0WlMhL0k2Maf/51Fw2pKvLm0Av9imFUx9lW/YmRcsYC8bM92
+	 ADXN2HqqC0gGWKvkfEG0Eqo9VtxAEh3hOk49TitBVC43ha/DhtA3CLFTkTEYCiDoOC0JI
+	 8jsy4je1IWBn9kFqaoekRIs4pJ4Bqu5C6cxMRMgqtoZ9QdxQYCVjflOVu6e0HqmSbgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MJj18acx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nhuRhyIE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4DDA606A334
-	for <soc@lists.linux.dev>; Mon,  7 Dec 2026 21:00:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48E38606A31D
+	for <soc@lists.linux.dev>; Mon,  7 Dec 2026 21:00:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MJj18acx
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nhuRhyIE
 Received: by smtp.kernel.org (Postfix)
-	id B77241F00A14; Mon,  7 Dec 2026 21:00:39 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1EED1F0093B;
-	Mon,  7 Dec 2026 21:00:39 +0000 (UTC)
+	id 3BD871F00A15; Mon,  7 Dec 2026 21:00:41 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 252221F0093B;
+	Mon,  7 Dec 2026 21:00:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796677239;
-	bh=BJJQQ8SmVTKlpmtZsKIVymRlbJmV8+WuaOgJCbO7sgg=;
+	s=k20260515; t=1796677241;
+	bh=NLV7j24vHIXg9P0w2ICRAVokcuNWlY2SiZOTMT69TXg=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=MJj18acxdA4DTM3IEdSAhG3aeBDUqaKHXxB2d48StMMUSWbl/CyMRzlcj6ygOF8GE
-	 ulc05Jdd6K3iPyqiXm4mtzDokrdsLRre6GQe8f9zD14CBtEd9x5SQaslpL8E2XTcFR
-	 PvQnF2bkOGxFfqAqf7AD80+Pyifx6uZKg1hNkVvrUDxp89iUNxwYEHoCZJifSSHo17
-	 zSd416w4VgfoDGzDCFJdXExINAQuph3stLMqDmJl7FC0l/ee+u+kIyD/tVhi7e3FsG
-	 BQuTEAFgk6RSr74/NvhwoHW5xc8fmQ+XuPbr+LVnChNNAdMqJx6j2i7zCcS1zjuKKC
-	 ZFTFvlu46q6LQ==
+	b=nhuRhyIEtP8apTWk1hAfSsBNNLsMqNX0+KUAwYGB+MRgiuo/c/OqcOZCVnSwxdl0s
+	 O7MMwqGUjgN07U0g5h4fZ9SxTX/74f932a4j+ewmarrGfCpyLwSURfDUm4rHtnLfxI
+	 MAP8feyOG3XyIDeNxt48/ohPjNt7+RbxDpUoSXnHJC3isLkkEprMndwuXzE7vLUVCt
+	 o4F3PpGg3FE5rUhLo7UW5etnwhwqRmxgrfsjPjM4xnz2S3Zumo8KA3d6L9mB9vvj8O
+	 wq2rg2cI0GCmE0OA3QdyIIHBFGFhyXMasteFrWJVueUxMw5ls6LovCNjNeRpieZcYc
+	 9bGMhVQieNPzA==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96A98380044D;
-	Mon,  7 Dec 2026 21:00:39 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CA85380044D;
+	Mon,  7 Dec 2026 21:00:41 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: soc@lists.linux.dev
 List-Id: <soc.lists.linux.dev>
@@ -56,14 +56,14 @@ List-Owner: <mailto:soc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [GIT PULL] TEE fix3 for v7.4
+Subject: Re: [GIT PULL 1/2] soc/tegra: Fixes for v7.4
 From: patchwork-bot+linux-soc@kernel.org
 Message-Id: 
- <179667723814.252489.14356270528892800738.git-patchwork-notify@kernel.org>
-Date: Mon, 07 Dec 2026 21:00:38 +0000
-References: <20261203075722.GA132907@rayden>
-In-Reply-To: <20261203075722.GA132907@rayden>
-To: Jens Wiklander <jens.wiklander@oss.qualcomm.com>
+ <179667723964.252489.13223777541944410198.git-patchwork-notify@kernel.org>
+Date: Mon, 07 Dec 2026 21:00:39 +0000
+References: <20261207130458.1402943-1-thierry.reding@kernel.org>
+In-Reply-To: <20261207130458.1402943-1-thierry.reding@kernel.org>
+To: Thierry Reding <thierry.reding@kernel.org>
 Cc: soc@kernel.org
 
 Hello:
@@ -71,19 +71,22 @@ Hello:
 This pull request was applied to soc/soc.git (for-next)
 by Arnd Bergmann <arnd@arndb.de>:
 
-On Thu, 3 Dec 2026 08:57:22 +0100 you wrote:
-> Hello soc maintainers,
+On Mon,  7 Dec 2026 14:04:55 +0100 you wrote:
+> From: Thierry Reding <thierry.reding@gmail.com>
 > 
-> Please pull this other small fix for the TEE subsystem.
+> Hi ARM SoC maintainers,
 > 
-> Thanks,
-> Jens
+> The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
+> 
+>   Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
 > 
 > [...]
 
 Here is the summary with links:
-  - [GIT,PULL] TEE fix3 for v7.4
-    https://git.kernel.org/soc/soc/c/60c084c2f6b3
+  - [GIT,PULL,1/2] soc/tegra: Fixes for v7.4
+    https://git.kernel.org/soc/soc/c/06ccd4fd3ea0
+  - [GIT,PULL,2/2] arm64: tegra: Fixes for v7.4
+    https://git.kernel.org/soc/soc/c/21e896692e1d
 
 You are awesome, thank you!
 -- 
