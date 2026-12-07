@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796677214;
-	b=vQWV5A2s/kN9EsfXSlRTLV+4vDq725b3WEz+tsg34j45k4jwm/eG+hqsNh+Rh37aN/cx
-	 9QJOsRNT99WsqwifRnVckR6CzUDKQXSECItykaw81kkrZ2kypGYyKK8WbkJLk8b6D/6xp
-	 MOK854H3jyEtayQAbh0LRh3yPi3WSyC7HV6Rk0zCOfk7N8109QU5VObP3E+mkCpxUxcr/
-	 +AJa2jEmyLSEJrNC1b/AeShehi8kIOQ6DZWaKzIRtuviWrAiF/1vLXXG4OXpPoXLmHFw8
-	 GUM9RHzNMJQVOSQyDpQpipvAjIGttu5VPTLCcI+xqw5zeag6jXSYfyTi044+a92OUMg==
+	t=1796677216;
+	b=FHksMFfVvbIw1Hm49bjN3PpdvuRCffuMbK3lIK+OlKK/vK/7ZdDwD6HxjkfpCSCpOdRK
+	 cTuHkWJe80TEyxC0qvs0wHGaK4bx18JeUR4qBvRbamfkWLBySX6sbIsUfJPPB0h5M0lQ/
+	 NTcQulebsZXigDhCEKh6KT/oSN8JuTfrORQiiAZtUID6a6bWk1zrxkuUC7Xh+jqfoZG8W
+	 JGrfOZSm8k3m6MPOJCXr6HrL45XEt7kVc1etU+t07Lp5BeYri5FbbPPErRp2n7zlK28NI
+	 9dfnc549+diw0TU7WUNHc3hRhpZTsKZOt9hHMISs8/8C8zcXs/8G5jc1Be0AJk/fIHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796677214;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796677216;
 	h=Received:Delivered-To:Received:DKIM-Signature:Received:Content-Type:
 	 MIME-Version:Content-Transfer-Encoding:Subject:From:Message-Id:Date:
 	 References:In-Reply-To:To:Cc;
-	bh=+lbpI5Rijl9DVL7ZNqLwvM2teHqEhc2D5TphNPVPvFE=;
-	b=dOj8dTf+E6H/YR+gKT+xdAbC5ni/PsXWRQz7ZV9fxZ1dr3HPfNp+mwkvOwfHdmZBACF2
-	 SRkltZ35onLwkIxgIICs6d68smUlHDndIhCBX4ChofwWb/RDFWZLYXOCW+x2moXAzbAQR
-	 rXRV9452dyHRR6uHn7lV2xwSSxlpsn3kyloccIyZz41qf+xvNmuLZoiIcVOMLTR/cpwok
-	 pEggGet0YxA4KKoT+RUP6o+K7x4bzdY7zQSzPRIT9I26Py1C9AxKhQtDWxKfWn8vKgpNY
-	 PUS4AIjftztuqW6hGKUC++09L+XYA9RYrVFHjXr9FJrwCI1sIuNFhW1CWQEW80GrRgg==
+	bh=5nf6zA8QFhuKScjd6l0RvC3d0Vmw76vPeAXMNoaDX8o=;
+	b=aY3gz7UbXg5vnDubu4ogsxS/cEe9SKUcQYXIXPiZjFPh9sdu3J62Zvyo5PZYdOkZwXfv
+	 mhWHk2WHl3qbq0yq1yBmZLfjWZAxE2OyRflzZ5Tqm2ELMqRyfWyspj7ewVambKxKoU84q
+	 26+Dbm0rkn7acMwoIi/Zmo4GrLP2mgYE5WrJ7WHP1WEVai/LCqvgmokcRqIGF83+2JsFP
+	 ZdJY6pP+VeyjF9w821x0e4cVlC7QF1XaW7/qH0gpYQh916YSnOF+XIRbSUqXUbrf6atN8
+	 OQDe7+GD6uzvuMwVlQYgewBdthl4Rnz4uO2ih8Ebkia+Y+wkldR1cG/tMYiyP1UWnQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U31FUAgt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GN6f8ji4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCDAA606A339
-	for <soc@lists.linux.dev>; Mon,  7 Dec 2026 21:00:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93010606A6A9
+	for <soc@lists.linux.dev>; Mon,  7 Dec 2026 21:00:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U31FUAgt
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GN6f8ji4
 Received: by smtp.kernel.org (Postfix)
-	id BCF8C1F00A04; Mon,  7 Dec 2026 21:00:14 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A2E3E1F00A1E;
-	Mon,  7 Dec 2026 21:00:14 +0000 (UTC)
+	id 4EFB51F00A3F; Mon,  7 Dec 2026 21:00:16 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3931A1F00A2E;
+	Mon,  7 Dec 2026 21:00:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796677214;
-	bh=+lbpI5Rijl9DVL7ZNqLwvM2teHqEhc2D5TphNPVPvFE=;
+	s=k20260515; t=1796677216;
+	bh=5nf6zA8QFhuKScjd6l0RvC3d0Vmw76vPeAXMNoaDX8o=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=U31FUAgtgL0GcBGt/NiPPtecO63wT9lMlssvswrmt1iX09dRmi07QI2FpOGgUQe7u
-	 rZL/2lx+trgEohkeBPFwYs3JN7LY++T6V4sIdSkPTCRkSfNt0/FStNhTlF/HKEvQWx
-	 PEYrbMccxaPhQBDl6GdQyPf105NSJkb948fZmdE6wZ9aYZH+bDeOOLXT964SlQkCqU
-	 QUtWHNdcvouRMDcp1DFi5MX5gIzyT9BryfJQvPlt74I+NnRuDWlr8I5fObPJuEHw5T
-	 N1A0ge5PSYHXa63dfAwkbMmglMXv+MHbRrqi+Kj5D7JZRzcd/YUwyROJGtKMc05iN5
-	 kVTABla4O00WA==
+	b=GN6f8ji4yOGP7WtxB8yR9/SOn51fG45naWzkIY7LNYvWP9ggA5+Qon+wcr4hwHOXW
+	 E+bIDJpTd3WgAAu5DYSUmWtz6ctZdp9Ahy1/FeIbEtOyVYMUqAQw8N/mD9yRQ/FDm1
+	 cEKZzMmMfDPZ0yNqzlbHtx0RLvA2+R3jR+f3NIACLMZTfnMAr6MTOTRhq62Shhnj6e
+	 l6cTw0PI45GOij1iyNfILJPg05K2Zt9UTW57PBNvHHMR+kD2pQyZdaGxJ54/V1SK/V
+	 TjpS5alO66qIIHGHXJ3eY6KCoxMnyysyU1kEf3clmqO+b03M0Da+9OdEyv/DR+GtDB
+	 iKhtlODaF8TKA==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96A2D380044D;
-	Mon,  7 Dec 2026 21:00:14 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1C9C6380044D;
+	Mon,  7 Dec 2026 21:00:16 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: soc@lists.linux.dev
 List-Id: <soc.lists.linux.dev>
@@ -56,14 +56,14 @@ List-Owner: <mailto:soc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [GIT PULL] Qualcomm driver fixes for v7.4
+Subject: Re: [GIT PULL] TEE fix4 for v7.4
 From: patchwork-bot+linux-soc@kernel.org
 Message-Id: 
- <179667721339.252489.263814044323051874.git-patchwork-notify@kernel.org>
-Date: Mon, 07 Dec 2026 21:00:13 +0000
-References: <20261126192334.5073-1-andersson@kernel.org>
-In-Reply-To: <20261126192334.5073-1-andersson@kernel.org>
-To: Bjorn Andersson <andersson@kernel.org>
+ <179667721464.252489.2820914182174334412.git-patchwork-notify@kernel.org>
+Date: Mon, 07 Dec 2026 21:00:14 +0000
+References: <20261203083447.GA135282@rayden>
+In-Reply-To: <20261203083447.GA135282@rayden>
+To: Jens Wiklander <jens.wiklander@oss.qualcomm.com>
 Cc: soc@kernel.org
 
 Hello:
@@ -71,20 +71,20 @@ Hello:
 This pull request was applied to soc/soc.git (arm/fixes)
 by Arnd Bergmann <arnd@arndb.de>:
 
-On Thu, 26 Nov 2026 20:23:33 +0100 you wrote:
-> The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
+On Thu, 3 Dec 2026 09:34:47 +0100 you wrote:
+> Hello soc maintainers,
 > 
->   Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+> Please pull this small protected DMA memory fix for the TEE subsystem.
+> This has only been in linux-next for a couple of days.
 > 
-> are available in the Git repository at:
-> 
->   https://git.kernel.org/pub/scm/linux/kernel/git/qcom/linux.git tags/qcom-drivers-fixes-for-7.4
+> Thanks,
+> Jens
 > 
 > [...]
 
 Here is the summary with links:
-  - [GIT,PULL] Qualcomm driver fixes for v7.4
-    https://git.kernel.org/soc/soc/c/0f33b455ba8b
+  - [GIT,PULL] TEE fix4 for v7.4
+    https://git.kernel.org/soc/soc/c/7f38fc5fc44e
 
 You are awesome, thank you!
 -- 
