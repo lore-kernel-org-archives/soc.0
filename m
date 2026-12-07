@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796677210;
-	b=qz6eT5sk8HOt1lR/QczEdup4IY4cJqr6pIsciQ2cAKuRKibJ8aIkL7apMRmjeW2A4cZa
-	 39SNo3FwA/s47tSA9JrvuoT21uZ7JcPLFN+lt9nxEszDnZbZ2miaVCBM5h+BOy+arsEub
-	 fuDTJaiJgFGRVfyCFTJ+u7PxojekMIqLMXipTfiidRHGYcEXLRKTMDJM0KfYL5ZAOdGkp
-	 jmstEValWTrNB3FgNeH9xOetklNVQQ5RtPNiFOB9I/IN7x1sCE170D79xBcjuHYnfDDa9
-	 iB3hSNMbyB+jCMmY0e1zAYJXop0+vnKw5dxM3f883QFf+9qwZkIx2LBPF1EVta2HIXg==
+	t=1796677212;
+	b=0pPVrpwM7D8yaasRPuScRuIRWUY+zTzoYaddo23qoUhQ5UieJv1P0yXYZztZRAbX3e5Y
+	 GkpZYqp2ge9zXchwLdcw7DrjpiauhBYJ9/4V0iemZOT3f9TgoyrYwWSSZGUw7JIYudWBL
+	 SaVfELTK+Cy0p4LOwunnafgvGWJ0YxSERhPK3IWMzqufXtqGdSrwvr2F7XzmGkCKTHhBa
+	 KrvGXe5QA3nB+ZgurbEq2Rak7xieeqXTeXJJUG0Mm87IG+IeUTO2B/ZCup7jfw5h8MDAk
+	 8FCxxjvJ4e6M3RY+r4+3s2C7NHzi6tP6/0vU06Vtmuim8B1vt4od1DOo1w/zjjCTNQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796677210;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796677212;
 	h=Received:Delivered-To:Received:DKIM-Signature:Received:Content-Type:
 	 MIME-Version:Content-Transfer-Encoding:Subject:From:Message-Id:Date:
-	 To:Cc;
-	bh=bCxIOKwYtU3K/eH7QXLrZwZRznZy38ZuCsRIuPRDW70=;
-	b=wISNRgDyt3fUlByueYXwUVt/gkGhsjpE6ILFnhi8T2wceUL7k0lUCcbNf2z1qDI+B5fF
-	 +wyzouvuKLyuP5+vQNcv6xrhxMJr6CjYE1XDp/p7Xv2mHa0O47mo9CAiXUELQLX5P/TQh
-	 13Gh+oKf19crp+ptHg8b/eXYKEthoSL4ovVg8ZAHeMyme1t+IQXGgk11mz9Gi1EF8/GYR
-	 Mrb3mdoLuvw62+TTRfTR/sp1evLjzkZsEWaEKxznK4loczQBVJXV3Z1889xyT+kugSJhT
-	 VZrWYwI1bCcDF4Hnk9jzR3K4N/aqmdkM+KnpqMfzlJblzfU+RE2UxcJdHOmxZHy++Ow==
+	 References:In-Reply-To:To:Cc;
+	bh=Ne5aovmc/CLw68cyKLLVPd5K6+QyjOmiJDjDjQfXN1o=;
+	b=K6zbxW++nHmgdq59Xahvq7JcyPKsRVkDvTfXw9I+bCoLsnl1INx18lVkqGKtz2mhBOym
+	 KqjNfT9HGmyyusgFgetwDOfkIe5Swif4SpemeRN4LKw7kGpQMQ4dcDSNhZ/4GPZxCA+5I
+	 OYqb4iq4sPRlbc7EtJqAykwpqvkaUVkLoyE5mpraZvf8FNjq6eZu9LiodD29hzb+k03J8
+	 p5qONJNrM3RiIPVfXo7Ed2cu9879t6zt/qMPBvg9V+CTVNtG2mWLbNTU04igUJNzFAsEw
+	 SRPqO79JlsNzO5Cwfv8Qer+6heM8XGA4s/+ZO7r9QN21glRrrqp2UuYRkTTt8dfbLvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FcWW3+MQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JSuME+Fy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C905606A68B
-	for <soc@lists.linux.dev>; Mon,  7 Dec 2026 21:00:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B8FA606A69C
+	for <soc@lists.linux.dev>; Mon,  7 Dec 2026 21:00:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FcWW3+MQ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JSuME+Fy
 Received: by smtp.kernel.org (Postfix)
-	id 7E97C1F00A14; Mon,  7 Dec 2026 21:00:10 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 677EF1F00A07
-	for <soc@kernel.org>; Mon,  7 Dec 2026 21:00:10 +0000 (UTC)
+	id 054021F00A1F; Mon,  7 Dec 2026 21:00:12 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E218E1F00A07;
+	Mon,  7 Dec 2026 21:00:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796677210;
-	bh=bCxIOKwYtU3K/eH7QXLrZwZRznZy38ZuCsRIuPRDW70=;
-	h=Subject:From:Date:To:Cc;
-	b=FcWW3+MQkWwVT6qOVkRRnFrCjugq0KPbLonBTVNhEqAUi0JaO2f8nIuxm81zrQTI9
-	 AqWx1R26T2tSV5T7ePFv0ADxJ3eiq73L95EHBSsarvu/McTb4IWd7GHHbr6iQF/BEr
-	 L+679Ixh52LuT1ttOH94BoG6ukGnMzCdaLaGRKA5/kByUMwsSo37xm83zXryF7+w/x
-	 ZCChUHAhdIjZVHGqU0XkBGWbNvrAYvMygxPtpLWkoWO7p85HezuMqkB/cekn8FGWWV
-	 Iy/mPf435j/4jPNYtD6rzoggF7OmWzw4CmdB+HjjK0PRX0bigLT64uRA8SpCCrXpUM
-	 lkqzCJkCAWauA==
+	s=k20260515; t=1796677211;
+	bh=Ne5aovmc/CLw68cyKLLVPd5K6+QyjOmiJDjDjQfXN1o=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=JSuME+FyvhHflG3cF5f4k8H8EYV3+CQcd5/I3YmgNHSJ4CdP8v4w7m44McfthyZkZ
+	 57Ryqie2IuffMKGA6+DKOXJ902eoHUKbSXU4qupqpkTqodOQ93R8jqZjkvuTJROKaI
+	 fiGybPGX4jK2ejYmGZbBmLs+gdZHeKXmv8xHHRfKXdnSwDA1YzjS90NDrdvZRKDlzq
+	 RneTyi60sUqL7wYWjjMiHSfF8bmqg/ED6RrCJABvHzXkMEEkZLgTOwl/aEh81pSFD0
+	 dibhno8SFItPBs8Rsv1+lbGmKfCkAf/pPDKSRJLA0uilJy8TPzj74Ell10P/u+qwPe
+	 88Pr8tnG9EtHw==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59E17380044D;
-	Mon,  7 Dec 2026 21:00:10 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3BC1380044D;
+	Mon,  7 Dec 2026 21:00:11 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: soc@lists.linux.dev
 List-Id: <soc.lists.linux.dev>
@@ -56,78 +56,36 @@ List-Owner: <mailto:soc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Patchwork summary for: linux-soc
+Subject: Re: [GIT PULL] QTEE fix for v7.4
 From: patchwork-bot+linux-soc@kernel.org
 Message-Id: 
- <179667720884.252489.18424793282774478324.git-patchwork-summary@kernel.org>
-Date: Mon, 07 Dec 2026 21:00:08 +0000
-To: soc@kernel.org
+ <179667721040.252489.6644749313871816726.git-patchwork-notify@kernel.org>
+Date: Mon, 07 Dec 2026 21:00:10 +0000
+References: <20261127104759.GA2747365@rayden>
+In-Reply-To: <20261127104759.GA2747365@rayden>
+To: Jens Wiklander <jens.wiklander@oss.qualcomm.com>
 Cc: soc@kernel.org
 
 Hello:
 
-The following patches were marked "accepted", because they were applied to
-soc/soc.git (arm/fixes):
+This pull request was applied to soc/soc.git (arm/fixes)
+by Arnd Bergmann <arnd@arndb.de>:
 
-Patch: [GIT,PULL] QTEE fix for v7.4
-  Submitter: Jens Wiklander <jens.wiklander@oss.qualcomm.com>
-  Committer: Arnd Bergmann <arnd@arndb.de>
-  Patchwork: https://patchwork.kernel.org/series/1224317/
-  Lore link: https://lore.kernel.org/r/20261127104759.GA2747365@rayden
+On Fri, 27 Nov 2026 11:47:59 +0100 you wrote:
+> Hello soc maintainers,
+> 
+> Please pull this small fix for the QTEE driver in the TEE subsystem.
+> 
+> Thanks,
+> Jens
+> 
+> [...]
 
-Patch: [GIT,PULL] Qualcomm Arm64 DeviceTree fixes for v7.4
-  Submitter: Bjorn Andersson <andersson@kernel.org>
-  Committer: Arnd Bergmann <arnd@arndb.de>
-  Patchwork: https://patchwork.kernel.org/series/1223663/
-  Lore link: https://lore.kernel.org/r/20261126193202.6214-1-andersson@kernel.org
+Here is the summary with links:
+  - [GIT,PULL] QTEE fix for v7.4
+    https://git.kernel.org/soc/soc/c/435848f23dfb
 
-Patch: [GIT,PULL] Qualcomm driver fixes for v7.4
-  Submitter: Bjorn Andersson <andersson@kernel.org>
-  Committer: Arnd Bergmann <arnd@arndb.de>
-  Patchwork: https://patchwork.kernel.org/series/1223657/
-  Lore link: https://lore.kernel.org/r/20261126192334.5073-1-andersson@kernel.org
-
-Patch: [GIT,PULL] TEE fix4 for v7.4
-  Submitter: Jens Wiklander <jens.wiklander@oss.qualcomm.com>
-  Committer: Arnd Bergmann <arnd@arndb.de>
-  Patchwork: https://patchwork.kernel.org/series/1230319/
-  Lore link: https://lore.kernel.org/r/20261203083447.GA135282@rayden
-
-Patch: pinctrl: spear: replace GPLv2 license headers with SPDX-License-Identifier
-  Submitter: Ethan Nelson-Moore <enelsonmoore@gmail.com>
-  Committer: Arnd Bergmann <arnd@arndb.de>
-  Patchwork: https://patchwork.kernel.org/series/1233644/
-  Lore link: https://lore.kernel.org/r/20261206214649.216303-1-enelsonmoore@gmail.com
-
-Patch: [GIT,PULL] OP-TEE fix for v7.4
-  Submitter: Jens Wiklander <jens.wiklander@oss.qualcomm.com>
-  Committer: Arnd Bergmann <arnd@arndb.de>
-  Patchwork: https://patchwork.kernel.org/series/1230346/
-  Lore link: https://lore.kernel.org/r/20261203084741.GA136796@rayden
-
-Patch: [GIT,PULL] TEE fix2 for v7.4
-  Submitter: Jens Wiklander <jens.wiklander@oss.qualcomm.com>
-  Committer: Arnd Bergmann <arnd@arndb.de>
-  Patchwork: https://patchwork.kernel.org/series/1230282/
-  Lore link: https://lore.kernel.org/r/20261203075108.GA132277@rayden
-
-Patch: [GIT,PULL] TEE fix3 for v7.4
-  Submitter: Jens Wiklander <jens.wiklander@oss.qualcomm.com>
-  Committer: Arnd Bergmann <arnd@arndb.de>
-  Patchwork: https://patchwork.kernel.org/series/1230286/
-  Lore link: https://lore.kernel.org/r/20261203075722.GA132907@rayden
-
-Series: [GIT,PULL,1/2] soc/tegra: Fixes for v7.4
-  Submitter: Thierry Reding <thierry.reding@kernel.org>
-  Committer: Arnd Bergmann <arnd@arndb.de>
-  Patchwork: https://patchwork.kernel.org/series/1234365/
-  Lore link: https://lore.kernel.org/r/20261207130458.1402943-1-thierry.reding@kernel.org
-    Patches: [GIT,PULL,1/2] soc/tegra: Fixes for v7.4
-             [GIT,PULL,2/2] arm64: tegra: Fixes for v7.4
-
-
-Total patches: 10
-
+You are awesome, thank you!
 -- 
 Deet-doot-dot, I am a bot.
 https://korg.docs.kernel.org/patchwork/pwbot.html
