@@ -1,115 +1,115 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796610630;
-	b=wMXnp7IHoZy//Auuw1+Mn5spiiOEAP+p0WY+8YfzaMWNovhnwWVEStPRcSsZlVWZOtwQ
-	 9PXrMmUHQ1xI31mEFHssK6YKIMQX2xhFACPgVckKXRH4Tcv0cdH9vHheyNYzuaQy3Nd4N
-	 n6hLPreV+95gY1XD1Q8dwWR1LBx+2n2cBVvQTfzcruwffkCUwKxWEvxdvAW2ch0oYGqPQ
-	 L7MolvFOy6OVpsDHfh0YtGgDrvyvrhXWH227w+/TNUKhjK7qcEX5/6tvLvonI2pVhiqKl
-	 KD2uQqycbJwnKJUTzCJTH9K9pKDxJvburHUc5Tk1U3x/CkANo0zVUv8NDcIqdp+5Qnw==
+	t=1796615252;
+	b=FGB6IIoIXbGxXNLbiedUXv9nFyji7buHIPfjbs9plCviJOmP4K4G3yi61ih2kGtlrmhs
+	 7u2Rbk+i07uWk+CqBk5p8S34SKXmu6Dht1Q7GroiQWlymJ12LNznwnVAEM1bt0guDnXGF
+	 edBrR63mSC+vP2lSQgNVG2mNtT+BPQdxqNgIKQK1HMTFJzrlew/86bKvPEn/Sz+80DpbY
+	 nfM8oO2RtsOl+oIw6dHdFe1WidyXKUn5oD6/hTDkW0w25HsmU8zYNubZgyLJu02VmCQvJ
+	 VvscOIAPB6/Mrk1LjiBlRJoif/o8TAa29DjqvX2iQYPhclEry5v7cjbnP0h7pPxIt0A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796610630;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796615252;
 	h=Received:Delivered-To:Received:DMARC-Filter:Received:DKIM-Signature:
 	 X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=+kDD/eJIBgJNJeZSuuswv98vqISq1XdsvCxiolVexbY=;
-	b=IKx7HPlp0xNu7aOuYoZFxtqiQ7cDXwzx0S/PLQ9DFYmxD3UhZKlFbnOtQXjYq5T9wCfe
-	 44MdUgjOe7yGo6kseljbWYY/z2U++bbX/UpCtnNOL5pHcrh+TGs9iG445oC1l5p8NTzC3
-	 h1Cts9L8iV49OVipB4nrGSqnZkS4oD22EbEqUqUTorbV3NcQ0q4j7OrNVkVMn0++775uQ
-	 Fh6y4fSSbw3/C+t+mLHmHITFl9aMDr83hNvhVLJ4G42fYxHJO6gL6TNvZCYd4y1Vz+6Eu
-	 x4gm+j6IwExuaWg7tH8xEDPCavse4O1l7sDqKCbtrNAntT+OJ9YAhZuHgI0G+xyvTpw==
+	bh=/piGsG4YsjQ5WzEVjO/xNYtKwpXb+ddjDa7vbR6yxsU=;
+	b=3FdKwMPTszZVfPPBzmSP2ox7TF4Np9ZkreArAk+kNW0mb1KS7I1+m1Wtv3MMFMTaHipv
+	 s7uuqD3nbG0xeFACGoQqkUXrE2fR9rQjyVoCoyKoTsaQEu+pMMwVyQ4xsxqQsDcbPVzrO
+	 bjzY29HdjbJqbWTo3IphVGexWjqJbyFGv0IN7Gw4vOCXYAyGm7UzSUR2pnZOqjq6szKkZ
+	 xazvvCozmLM7R5rZZhwVQs0f5a0RyxsyqnsTrqbACyeR7g+8ehWkKpqT4AQBeJ+qLxeSJ
+	 S92PoqTZ29dIz7U0U7e9bl7Cg7KBpgamJurwO4Lk/9ZyFXNCtSMUXCbNJVY2YCwo3og==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xXVVjg6H;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LUUVWktk;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BDFA606A333
-	for <soc@lists.linux.dev>; Mon,  7 Dec 2026 02:30:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F005606A322
+	for <soc@lists.linux.dev>; Mon,  7 Dec 2026 03:47:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xXVVjg6H
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LUUVWktk
 Received: by smtp.kernel.org (Postfix)
-	id 1C74A1F00A12; Mon,  7 Dec 2026 02:30:30 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=209.85.215.181
+	id 008701F00A11; Mon,  7 Dec 2026 03:47:32 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=209.85.214.181
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796610630;
-	b=dENS756CxOb5ND4NrqoPRaEJTrWl+YDjH9L8anTZZ5wTb79FifX5tZyXmv5TwgQcZ7gd
-	 yQcaqplnv9bhZv/ME2jRuJu/8xydUq/mAROMpdnwGfrF8eGO6FcnaCtIKFd3nD0RHlJfV
-	 iDkAG1CUeN00OcIDCdmvq1ulO+vAJHiEJH4OUVUJgiD0+lNGT9FnPvPWQhBnEBEZwWn6L
-	 iAWBwlOGUYZKrmVp7nZvsjbTV+ime/YBv29pU2WQ48wMDfYv6g8veKQVYbhuTUt0EiWX8
-	 XPB6aANewrgZsg28dxPYoy7GwA2GTipKSIFx8HA/NzCa2dbi/NVARXbaihX265YUuHw==
+	t=1796615251;
+	b=FyBNeCCNLqo9N3u/e+eluJrgzX6hOPKOriyYITgZSUL+ApgYC7a6LBja1T77pDs0g0Kn
+	 aiTD3p4JdLOj29/F+Vr9GXyxala4v0FmC/lN3inTRT3xtWdZibjetNTBxVach2I5r21lt
+	 XXwWq0CHq1gnCez3qoPkQnhxBaEA0vmjUddLAvl1wo2uk9wX8bqOeml9Iscy/MYQ2ShS9
+	 sLdvlOu9LyKLODVGanyroZVTCL15kWNSRUsDpK+wYWZBReetzGm5m2D+rWlrbuEx+eFAs
+	 Vb7SrnZJSAfGT4lERxafqrVJGzapj4fuyPxzG/kQN7BEqdbmOlbbpEa16IBB7+tNm/w==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796610630;
+	c=relaxed/relaxed; t=1796615251;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=+kDD/eJIBgJNJeZSuuswv98vqISq1XdsvCxiolVexbY=;
-	b=UGNJWR2rCY4ULX5RO+XxuX99LTkh05Tnv2rBVIi9UCdDfLU7YOJ9XeOLaFQ99eqalCu3
-	 fpHaN2285m/t5wa2f90559qVbh7kF8qt+9Sd18CyRo/Sk9nFiI3Bb28o4Qy3TKdesFycX
-	 MSJIb8KG/rHuu+9RuWGhQQE4aipJkGNt9CpN/td5DrSPbnh55DjR05EMkM6nIlEefU5b+
-	 pEeYLDN93HqZtk55XhyyPnr7B8tdvk33YPhZU/mHs3misT3CtAr2cbgCYJDsFExTQjt8l
-	 bZSPO+JeAz08/7ZYvoB/2Wve/E9lmtRknqBVV2eyBs6KH3MzCBjNJBmVjHYPYHYNeVw==
+	bh=/piGsG4YsjQ5WzEVjO/xNYtKwpXb+ddjDa7vbR6yxsU=;
+	b=QY799CrOY1SUl+ywQ1Tg/BiTxZAuZt5RY4Dz0tTxKH8mHiMO9+6ImzsiudbIOFoY/WGW
+	 qaQJbZQRoBRCd/zQurzu0KbMvCRMobq2WXD2BARVvNAIZj19UPU1QqRPlg8Ec/RvdAJuU
+	 x05UTXdWT/z68LUWyNbxjOvcduMWu4WXp7oUrAQWRML7C+YlXwt8ZoBqe0jrlxOrARkBa
+	 rQGHDJN0RYYmw3IB3P60Qo/Zdg86wr4qIeRA8Rz7He8dxzLHpJVM8Fuao2FHqsuqt/T1o
+	 TMfclHo2DZCN1Xi6Gg6hr4AVeym3SUBcvAYS5pBhn8HC+eOCNLCt3ej116CyXWMCYZQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xXVVjg6H;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LUUVWktk;
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.215.181
-Received: from mail-pg1-f181.google.com (mail-pg1-f181.google.com [209.85.215.181])
+	arc=none smtp.remote-ip=209.85.214.181
+Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 825431F00936
-	for <soc@kernel.org>; Mon,  7 Dec 2026 02:30:29 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id ECE191F00A17
+	for <soc@kernel.org>; Mon,  7 Dec 2026 03:47:30 +0000 (UTC)
 Authentication-Results: smtp.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xXVVjg6H
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org 825431F00936
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LUUVWktk
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org ECE191F00A17
 Authentication-Results: smtp.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-pg1-f181.google.com with SMTP id 41be03b00d2f7-cdac6d19ddaso1099801a12.2
-        for <soc@kernel.org>; Sun, 06 Dec 2026 18:30:29 -0800 (PST)
+Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f048476ab9so23321895ad.0
+        for <soc@kernel.org>; Sun, 06 Dec 2026 19:47:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796610629; x=1797215429; darn=kernel.org;
+        d=gmail.com; s=20260707; t=1796615250; x=1797220050; darn=kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=+kDD/eJIBgJNJeZSuuswv98vqISq1XdsvCxiolVexbY=;
-        b=xXVVjg6HPe/UpeLituUNtFeDsjJRVZJCKEbpnOtB4+nk7Vj1HtR8nxv83ZQgbKXfmj
-         qY7793LZJOdKYFAvAOdygXa1qVYqBg7S0V6AHJSzfCbMmqKZayHQdviN8lLHDIIqf/lK
-         vQsBY2hp4pJQAnr3ppaHRS5x1yP0/Zy23+aGEBYAUkLlaJvl4jBj6nGscbm5wTz9ohLA
-         ftXn6Sem+7+4Kbt69ld7A+zYgfa2TjBv6r9z+Hh57qd8yrtW/N1UitYU0PLf5Tc5hnVA
-         Up/CCeO00Yx3iNHKhUEmgKvAGHCGmxThr2MXZ+cEtbQ0usS9s4iKSQyvfMw5sfia63en
-         SSyw==
+        bh=/piGsG4YsjQ5WzEVjO/xNYtKwpXb+ddjDa7vbR6yxsU=;
+        b=LUUVWktknz2XMx7GkRxwQPCBra6kT8z8X8/xYDLjlHtBIX8yqvlT/5CtD1WmPSxy7C
+         t8tfyALWs+L1+LywIQdf7i1Wr9HzT2Uy4GPl2GIdE4/b7b64QeJt8uyNQ5Z1rTPTyHG9
+         buIvzzTNHy31vc/zIbuAmAafZBVXfsUsWmJ9CPnQ17NtDg7AMULhEEapMJksJ1rkjM5p
+         bkI+tojEYpJgV6uhqHKfh9QgCfD+oz07LiitOEHPwkL5/h9xQFkneEw3m2/AkUiGKThD
+         Izk3/tLPApTSdPpPOwQep9v3vsPs2d68X9jxz5HSKFTL3hGgY2GUwEG3nM0YhfyRhjX6
+         pLzg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796610629; x=1797215429;
+        d=1e100.net; s=20260707; t=1796615250; x=1797220050;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+kDD/eJIBgJNJeZSuuswv98vqISq1XdsvCxiolVexbY=;
-        b=oM9mFbf7nce+PqIaWIoCljcxdq2X/cHsyqTiTpXeKvDUfxEX+X4hoZpGFKKVVykj+q
-         QUYUA0aZlH3gXyeFVYV5lb/WTycJkCFNGALNu/xSzxYN1VtJyHnllrrAn9h/p5vf0T3z
-         Ur/NrsYspTzFYkgrL3XAjwLSJTt03JATSDHXBAQJ7xMesj5BDzC8VnGOCBPreYV2mNmd
-         NmjAHh7jpQKnxpHr7H4ttqv8OXTVKsjCTpgk5AYBL7KJY+92E0OyhigwVFl5YMpNFzio
-         4A3wToiqnJ+pgVg61MGxWvnb5tCbrivXyA3CatCXn5f4AmLiBnzzLM+yplqMnn2nh+Gw
-         zLJw==
-X-Gm-Message-State: APuU4Z9/93MTa+ZFDkCmxYCXYu/WTmLTw81O8TdP9NE8EXwYegn/Xqhx
-	0j2H/U9kzU2cwL9LbvpKuxKHYr8zsw33z//RylGJkOsSDFk/+M5n26z6
-X-Gm-Gg: AZFdTZenfwYS6QHPRRU7BH7mmR2dC36yMFDTkTMmoC9nnfUXrAEm30BTKFbeWifwetT
-	mSmjDvCocpZDR1DJDIXOY+qaTLSYAwTZLmEzKyqCeY7a3GxIkt143mVDQ8Iz/IFeqDbLkZGfrgc
-	e3WrSLzhwnpJaQruVfZMY863Sgh8phpJq17PhUhp/hkOvj+W4KNeceOUKaWpKtNaTEbf6e1Xq2G
-	OjWEO6F64WodF9DLjavLg6FgAUV4Gyb2Az4T2vW6Dd7bL4Ozk2NumMFBX6W8GFhccUaxtODDV1s
-	KJ///Wf6GcaCDglTJ7NozJHAEkOFMBbChYJIRHi2Ac+XIoHebSHwBSp0AeVbKB+fHySlVmVYBR8
-	HbLbci2OKYXPU5aL0FS5rDMlCuVqJw6HKj8cUlf5xBeFm6P8EJSYszQhgDi73nMIhk+IclZMdDw
-	HBWyK7x/4QCys3Wta9QisaSJSD2l9J4WE4Is2WmEHq+IHNPhJKuxaN4K+VvFytaIElQa/uodcgY
-	fDIP1oYRRLKBDLVH69qEjY673Z1TefAPqd+JjYGl0zG7Ie9y6dymFlYwC+UYs+Gg4a0Tnc8RPbZ
-	bZvLJY0pfRmku3RB6fjI+94=
-X-Received: by 2002:a05:6a20:e607:b0:3f8:f792:2373 with SMTP id adf61e73a8af0-41561e2efa0mr9195876637.48.1796610628675;
-        Sun, 06 Dec 2026 18:30:28 -0800 (PST)
+        bh=/piGsG4YsjQ5WzEVjO/xNYtKwpXb+ddjDa7vbR6yxsU=;
+        b=aep5dAKKy/BErv7PKqwzFMH9T/kg6F6WCoNQqtjY5G2a7xTBKrg8PSwovXd6n9BZju
+         j5L4Xgpux3eKV6W5oMbL0lUO3e6MFX84iFvAsHFTtRipuzgDJSUGWDwUObxsvxl+eox0
+         y1q9xjYVHSJaSI9IRiv/HOH3x3/x0bIvIwL6YukXhM4X0WnmVWw6DSYnJMKUUh7Mczsy
+         jT3c1h3MnCYnfw18rMBqwgQKCUsCVLjwUfBdAdMgvJNMlsf6Z2uDKGGEyOLTKhg2Rheb
+         9eEgWahpjFFwt6QGHWtEfmg1znmf9lQpvydTPuy/YR9ukIR0USxDmATaAwQUZyRXTCW0
+         idwQ==
+X-Gm-Message-State: AB4q+uGIBnV6p/2Nu3TMryJQZkjTCzDJG3ET3fsp5XZvIRAgKW59lMsA
+	6eKbl3aIFqbptmgQ+niRpeJvEBdkdx2HliXOm5JXqSGbdyo4v5Hdp0Lp
+X-Gm-Gg: AZFdTZfnRtIF1UjMFHC4WO0RzX5QYbe+wjYc1XW6nBApWLfKURAKqSiJNUw1nMVJBN9
+	OANxq0+tCfeIC1ZwJ7bKOl6Rt4bDTsRxwMqbprF27P4AamM4Ly2D6+WtDeD5hAgiHbeOZ7giMwE
+	GhoUBAsgYL3qi+pvv/gNsAddrf7ilOtLmllBQB0W+MoMlx+LTsKG/+FAfLVFTD2c8NDYOr1Q/Z5
+	2rRCHXcDh10zwn2lD7ZnTF2dGwnRyEZY8139lzBB+0UGDAHXHICXkSLFUh33eLycbMonkm2238V
+	21LZvqPk/VqrxVeizCFKO7mhvSvNOlZP2dToqV329EBHHxe+SxkwRvYhY4sv5ietdSPhuRXp5aV
+	jpZCwsxJagLN9glx9X0dHunkpHxlQOtpBjchMCQS3fjw+/9WT6uWejt8ufJlkeJ2/ujTGU7Ux7Q
+	cq6AD39deRy6CQioxFRZhxHfYqr/sqSdeaUxbOxgOYIRGhetta9ACsSUrbj3kdraVwbSAIhjVUm
+	pTL6L3ixSo2LOHhGzDl0Ymo+udpYVgogIRN7rKL1N7Bh24c65MJpNFphg9wNZNr/0BnlQFEf3mb
+	NKbZYO5qNgNIsXM3tjxSY4w=
+X-Received: by 2002:a17:903:2f87:b0:2ef:d82a:e148 with SMTP id d9443c01a7336-2f1ba1aa4e5mr92177865ad.41.1796615250055;
+        Sun, 06 Dec 2026 19:47:30 -0800 (PST)
 Received: from m3pro ([192.227.246.212])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce156d381basm180279a12.11.2026.12.06.18.30.25
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b791c0f1sm41950515ad.30.2026.12.06.19.47.26
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 06 Dec 2026 18:30:28 -0800 (PST)
+        Sun, 06 Dec 2026 19:47:29 -0800 (PST)
 From: Harry Bit <idleassetsd@gmail.com>
 To: Arnd Bergmann <arnd@arndb.de>
 Cc: soc@kernel.org,
@@ -124,11 +124,11 @@ Cc: soc@kernel.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org
 Subject: Re: [PATCH v3 0/9] arm64: phytium: add minimal PE2204 SoC and Phytium Pi V2.1 support
-Date: Mon,  7 Dec 2026 10:30:19 +0800
-Message-ID: <20261207023019.29732-1-idleassetsd@gmail.com>
+Date: Mon,  7 Dec 2026 11:47:24 +0800
+Message-ID: <20261207034724.50646-1-idleassetsd@gmail.com>
 X-Mailer: git-send-email 2.54.0
-In-Reply-To: <ad074052-c482-4dab-9fa8-fcbec73de1a5@app.fastmail.com>
-References: <20261204005905.29740-1-idleassetsd@gmail.com> <0791f7d3-67d7-4146-8f05-b70a7ece1a7f@app.fastmail.com> <20261204155938.29156-1-idleassetsd@gmail.com> <ad074052-c482-4dab-9fa8-fcbec73de1a5@app.fastmail.com>
+In-Reply-To: <20261207023019.29732-1-idleassetsd@gmail.com>
+References: <20261204005905.29740-1-idleassetsd@gmail.com> <0791f7d3-67d7-4146-8f05-b70a7ece1a7f@app.fastmail.com> <20261204155938.29156-1-idleassetsd@gmail.com> <ad074052-c482-4dab-9fa8-fcbec73de1a5@app.fastmail.com> <20261207023019.29732-1-idleassetsd@gmail.com>
 X-Mailing-List: soc@lists.linux.dev
 List-Id: <soc.lists.linux.dev>
 List-Post: <mailto:soc@lists.linux.dev>
@@ -142,23 +142,18 @@ Content-Transfer-Encoding: 8bit
 
 Hi Arnd,
 
-On Fri, Dec 4, 2026, at 11:46, Arnd Bergmann wrote:
-> Yes, that is probably a good idea. I see that they have been contributing
-> to the kernel in various places, but those patches seem to be mainly
-> for the server chips and I don't know what their plans are for embedded.
+Following up after Ms. Zhang spoke with her management in Phytium's
+Embedded Software Department today:
 
-Just a quick update on coordinating with Phytium: over the weekend I met
-a low-level CPU engineer from Phytium (Ms. Zhang) who came to give a
-technical talk at the embedded development competition.
+They confirmed that Phytium's embedded team focuses strictly on LTS
+kernel releases for industrial stability, and will not be participating
+in or officially endorsing mainline upstreaming for PE2204.
 
-She confirmed that Phytium's embedded kernel tree is currently still on
-Linux 6.6, and welcomed the effort to upstream PE2204 support to mainline.
-She also mentioned that she plans to speak with her manager on Monday
-about coordinating and bringing this work to Phytium's open-source
-platform as well.
-
-If I get in touch with the relevant Phytium kernel maintainers, I will CC
-them on future series.
+To keep expectations clear: this series is an independent community
+effort maintained by me personally, based solely on publicly available
+information, board testing, and Phytium's publicly released GPLv2
+sources (with original copyright notices preserved). I will continue
+driving and maintaining mainline PE2204 support independently.
 
 Best regards,
 Harry Bit
