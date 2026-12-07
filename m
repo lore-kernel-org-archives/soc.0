@@ -1,51 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796677241;
-	b=S8gJVlFmEvBcnORB7NVnP23b/gIuP0rO2vvwYCd970GVfzVN/1/+cxds/wLBchplzzpv
-	 sCYOHhno8oPXsiDbp90UMWKLq5Y3cSe2v4M/Eec0aiqnyoW1q09m5WWKXHohDrmHce3I7
-	 PPJ86ACIdt0uGZOZpWQdXaYFRWM5Nvi8Pq71gJK1kzpkMTeyac+8Ht+D7hhr7IsbbghUG
-	 YDAn8wV3kS59d6ZnYzMvvWOKPxvp8Y86c5baKmtVuvLC0UPaWUfm3y1wFgyMcwjdJZLfH
-	 Kf8lnyCfQpsfPVACG1ztz96RBBKHBF4x7ma3cQE+XCeyRjuQ6KtTiSZi5tlw0YI2JNA==
+	t=1796678154;
+	b=vboMJ0OU374ilOb+GskuvF9LIp3ba/7GjEJMQUU1pmx+pWYRSR9EHFhx6Xy+dZ7gZybC
+	 psdZ592j7CVpqRzFXsDbj0kkE84gAGbKwOTzI9BabESrrF7aRbcf1gsmQXVfSeZEQy9Xw
+	 9q6whUZCGczJKi1SExh43VR5b3rPlq94wALyU1aG/KEIvHxjnKJa7/x1Qewmz7AKoZWMF
+	 NXP3UW7Ul599kT84uUl8/xc3XPaJWCQ3npKTJ0u8tobDn904QS+LtCCOWpSenI+j5gIzR
+	 3LhYKcbw1k6q5kx57B2aP0ZrKxek4pDigY7nWvD4c/2Rgqpj2oikY6f2DLW0HNAcIrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796677241;
-	h=Received:Delivered-To:Received:DKIM-Signature:Received:Content-Type:
-	 MIME-Version:Content-Transfer-Encoding:Subject:From:Message-Id:Date:
-	 References:In-Reply-To:To:Cc;
-	bh=NLV7j24vHIXg9P0w2ICRAVokcuNWlY2SiZOTMT69TXg=;
-	b=Dm0mcHZVhJQN462dID0myUFrMtBqqkKaAfvcUIT6adP46TT7ccaf7+rkP+9AybCpmlKn
-	 CEGM1dqhi14tocAqu9iXu7gRyWp5BGNZy6osioSg7gFv+PfAUqkrNOLDpuUZKzTpk093k
-	 4CfRcOBOqpnNoYpd2y3fJ0WlMhL0k2Maf/51Fw2pKvLm0Av9imFUx9lW/YmRcsYC8bM92
-	 ADXN2HqqC0gGWKvkfEG0Eqo9VtxAEh3hOk49TitBVC43ha/DhtA3CLFTkTEYCiDoOC0JI
-	 8jsy4je1IWBn9kFqaoekRIs4pJ4Bqu5C6cxMRMgqtoZ9QdxQYCVjflOVu6e0HqmSbgA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796678154;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=iJP2GyK/N7Bew0heU+/T/3CHMX0JVzw12H/Plj953yE=;
+	b=nW0UtSUluo48eT7VjohUnN5xz+iWsWltVBj7PCLAQrl6UAxbpT9sdCSCH2Nyyt09iRVp
+	 Jq0z+K7jLMke7QKxyBSYINMxfSqZJCASeCvgEgEMzmD+W5zgAshT6EA9RVYRuCkavOi7S
+	 eJJ7n9FfUCfeLzlNZ3f5jDrBhJ3cvw64HzpRJuRKz7m9Xz1KRSS8EAoyAUW1Pz+C/ZiAR
+	 ZVHkkGB4KYsEawz2rRoC7XbmgOb3tvXUwur8WxFEd8aSsPQ1gcq3iqqRpvHOBO1SSwuDX
+	 tftKg75VftkY5PoSWvUm22rgJsfqU5UNc3vGbu406ild7+yVqSfTkNQeO5wgh1Sg5Sw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nhuRhyIE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eZmIfbyc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48E38606A31D
-	for <soc@lists.linux.dev>; Mon,  7 Dec 2026 21:00:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55108606A336;
+	Mon,  7 Dec 2026 21:15:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nhuRhyIE
-Received: by smtp.kernel.org (Postfix)
-	id 3BD871F00A15; Mon,  7 Dec 2026 21:00:41 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 252221F0093B;
-	Mon,  7 Dec 2026 21:00:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eZmIfbyc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA6C81F0093B;
+	Mon,  7 Dec 2026 21:15:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796677241;
-	bh=NLV7j24vHIXg9P0w2ICRAVokcuNWlY2SiZOTMT69TXg=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=nhuRhyIEtP8apTWk1hAfSsBNNLsMqNX0+KUAwYGB+MRgiuo/c/OqcOZCVnSwxdl0s
-	 O7MMwqGUjgN07U0g5h4fZ9SxTX/74f932a4j+ewmarrGfCpyLwSURfDUm4rHtnLfxI
-	 MAP8feyOG3XyIDeNxt48/ohPjNt7+RbxDpUoSXnHJC3isLkkEprMndwuXzE7vLUVCt
-	 o4F3PpGg3FE5rUhLo7UW5etnwhwqRmxgrfsjPjM4xnz2S3Zumo8KA3d6L9mB9vvj8O
-	 wq2rg2cI0GCmE0OA3QdyIIHBFGFhyXMasteFrWJVueUxMw5ls6LovCNjNeRpieZcYc
-	 9bGMhVQieNPzA==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CA85380044D;
-	Mon,  7 Dec 2026 21:00:41 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1796678154;
+	bh=iJP2GyK/N7Bew0heU+/T/3CHMX0JVzw12H/Plj953yE=;
+	h=From:To:Cc:Subject:Date;
+	b=eZmIfbycd3uxFO3QP6nP9OzrWhRDM0R+2d+RqzJIVAfcDFep3UNHQe7TLgNGzF0oS
+	 kzY5XcPa0hjxAhIpKA4kDX1YO97ikDqMJtS3ocEEHO5tqA9QrELINr+u2HXahnsar8
+	 rge0EHV2E44K1ICWHGXKvFbv+HDYXbpX3Dmz+hSatn6ze/0To1zO0vjKXZbbz9C88N
+	 NS4YlzPM7UcyETkcEW/51Di5OzpYTE48AyQBzPmW51KuhADXxpbdgAmvMnRBfrAc3q
+	 +fF18YqJRMGNC327ksAv6xhwZcyva+4MRHZHTK99b6PFSIIgIUygsB/agF+lU0lUM+
+	 AHKFpnarn6hZA==
+From: Sven Peter <sven@kernel.org>
+To: soc@lists.linux.dev
+Cc: asahi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Sven Peter <sven@kernel.org>
+Subject: [GIT PULL] Apple SoC driver changes for v7.5
+Date: Mon,  7 Dec 2026 22:15:36 +0100
+Message-ID: <20261207211537.42352-1-sven@kernel.org>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: soc@lists.linux.dev
 List-Id: <soc.lists.linux.dev>
 List-Post: <mailto:soc@lists.linux.dev>
@@ -56,41 +59,44 @@ List-Owner: <mailto:soc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [GIT PULL 1/2] soc/tegra: Fixes for v7.4
-From: patchwork-bot+linux-soc@kernel.org
-Message-Id: 
- <179667723964.252489.13223777541944410198.git-patchwork-notify@kernel.org>
-Date: Mon, 07 Dec 2026 21:00:39 +0000
-References: <20261207130458.1402943-1-thierry.reding@kernel.org>
-In-Reply-To: <20261207130458.1402943-1-thierry.reding@kernel.org>
-To: Thierry Reding <thierry.reding@kernel.org>
-Cc: soc@kernel.org
 
-Hello:
+The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 
-This pull request was applied to soc/soc.git (for-next)
-by Arnd Bergmann <arnd@arndb.de>:
+  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
 
-On Mon,  7 Dec 2026 14:04:55 +0100 you wrote:
-> From: Thierry Reding <thierry.reding@gmail.com>
-> 
-> Hi ARM SoC maintainers,
-> 
-> The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
-> 
->   Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
-> 
-> [...]
+are available in the Git repository at:
 
-Here is the summary with links:
-  - [GIT,PULL,1/2] soc/tegra: Fixes for v7.4
-    https://git.kernel.org/soc/soc/c/06ccd4fd3ea0
-  - [GIT,PULL,2/2] arm64: tegra: Fixes for v7.4
-    https://git.kernel.org/soc/soc/c/21e896692e1d
+  https://git.kernel.org/pub/scm/linux/kernel/git/sven/linux.git tags/apple-soc-drivers-7.5
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+for you to fetch changes up to 6a2cf965b53f24f37cc94c948eb6bcea1aa3461f:
 
+  soc: apple: rtkit: Add tracekit endpoint (2026-11-13 18:08:35 +0100)
 
+----------------------------------------------------------------
+Apple SoC driver updates for 7.5
+
+- SARTv4 DMA address filter support for M5 SoCs
+- Fixed swapped address and size shifts in the SART driver (which had
+  not impact because they are the same for all currently supported
+  variants).
+- Start the tracekit system endpoint for RTKit-based firmware running on
+  co-processors which is required for e.g. MTP (touchpad/keyboard) or
+  AOP (always on processor, used for e.g. the microphone)
+
+Signed-off-by: Sven Peter <sven@kernel.org>
+
+----------------------------------------------------------------
+Sasha Finkelstein (1):
+      soc: apple: rtkit: Add tracekit endpoint
+
+Sven Peter (1):
+      soc: apple: Fix swapped paddr and size shift
+
+Yureka Lilian (2):
+      dt-bindings: iommu: apple,sart: Add apple,t6050-sart compatible
+      soc: apple: sart: Add SART4 support
+
+ .../devicetree/bindings/iommu/apple,sart.yaml      |  1 +
+ drivers/soc/apple/rtkit.c                          |  2 +
+ drivers/soc/apple/sart.c                           | 49 +++++++++++++++++++++-
+ 3 files changed, 50 insertions(+), 2 deletions(-)
