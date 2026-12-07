@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796649083;
-	b=nwh3AUfrgrskq/2I7JPYs965tnUCk02OAGwDgWMxk3jk1CUOwJGv2kB0bWTdkWWgk6fk
-	 QjHW85SeOhPK468VjdEou/KakcJPt31QdlspnArfCrHbRyX1t7vNeuAafgG/CF1Xo3Hll
-	 PLkxFcHROoaIep1PkQnaRBUAXT3P+YcBXUDSDQQYAicUCx0wmAG57pVKi8ZbzzMrNZQHk
-	 KyAOLv52yis2+oEJBS71MkbiPwre42MnyEty2Rq9jiqlW3WlO/FUVL88hKG1UdqvLWyx5
-	 CWDbYydHM2llN6jUvbvGNjWCTZAtWBxKNy/U2Afm/W3UIdGrzCqcoaLtrNEQQRmORMQ==
+	t=1796649085;
+	b=Xc77J4eUJ6EXwunCEJhmDYXrCFMWhHerzR8KgHTWWhC8wIATZNhxI2QVsAQivr4Akfjm
+	 DKeOXOvSP9FdmfauH3caUlwUHd3CYgWfy/fxuCS+foYaKpyBJqyrD4uX1n+yKuzGksEMB
+	 kOxIJd2c5JX8TRhZ5xo+M9LmPgYdW/5QnBosoZ3y1zCpuoDWw4OdzbtumChp9EbO7XZBd
+	 7JFAtbumXqzv7guolp8Nt95lAVREDMDu+ZoPaQYJCTwVEA8BCZZDaxgCSfysCNyN7zvcf
+	 QDIRMoslvXdGySo7hSimSBlPH6V/yxDQa/zXvC9qFbxEGL2LfykvS9PFpxHZQTmnbJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796649083;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796649085;
 	h=Received:Delivered-To:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=jZE/EyZTZEIXbgiOarshPj71QZqmCV72WrOdLdJ6J7M=;
-	b=efZhAbSLG7kERbLOQbIm9WuWdXj8cDXmq/7vtNPVFJlDtoNCMAftmrH8poTNL6TP/Wt1
-	 KdWT4ejAGHWtVWaAyfyt9XaOAVPFwC7hakttWvSQdYgptyg8oPHJAQILeu7MMgqzf2mZl
-	 gAYQgrWBw8f7NYjbnwgHVJyb35fa/zDQaehqUHg9D4wZ/wFjeXN/JND+SIJHFlM91MMw2
-	 FwL7GkBDPepUKLNF/HI4XT2YzNuLspjDmSpoB6SBu02jvobiK0r95q13LGgGl/+ge0J8o
-	 ZVPOBOZ0mNwME2li9sHeBwyrjRZlKkmh7w3pFgPlRGbHVYd98lv8n+oTHpr30KGIruw==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:Content-Type:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=HqVnzOihFcphshHWAOU7mLNKMsKAgnNLrpKEfnVUhNg=;
+	b=rz598XYamSl1Gl9B7ADPyFxKlFWIAbOTjCi+zRc0NxFVeIIFxEr9e9bufY0tzOd2jpHm
+	 14fkBWEkTLcagiJLKfgtG2yTyeIcTgvEmy6zF1OkCEXzLLNGGS8KDmcq0sp3aAOynvXtI
+	 gDWZ8Cldp65e8rFAiGdR2Kwhz42QgHe+69+sPHmP80hljucFEriKHCPBXPmIDUaUhZt+M
+	 Y+rtwMC4fu9ZZoeEhAdRteP2JSY+zrKvx41mfsxJeZog7lZzmwqbQPhUGQ0X1SD4Mf87+
+	 EWuBIdX4eaKFWtaDi1RrnYvWZ2XSwoPPRQNyoF7mNjZRMM0Gn3Yd5JPerEWewrSeXqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b03FR2Mv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="XioG/24W";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C13B606A321
-	for <soc@lists.linux.dev>; Mon,  7 Dec 2026 13:11:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D37C7606A31F
+	for <soc@lists.linux.dev>; Mon,  7 Dec 2026 13:11:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b03FR2Mv
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XioG/24W
 Received: by smtp.kernel.org (Postfix)
-	id E52181F00A07; Mon,  7 Dec 2026 13:11:22 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4577F1F00936;
-	Mon,  7 Dec 2026 13:11:22 +0000 (UTC)
+	id BDD7F1F00A17; Mon,  7 Dec 2026 13:11:25 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D3861F00936;
+	Mon,  7 Dec 2026 13:11:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796649082;
-	bh=jZE/EyZTZEIXbgiOarshPj71QZqmCV72WrOdLdJ6J7M=;
-	h=From:To:Cc:Subject:Date;
-	b=b03FR2MvJCSTH5ACirNhNMnXjT2WpIOD7UDJe80OpU8tl+VcNMC1DZhxlsrzNq1mO
-	 216LiksRHQtqWfUweyUuy2+2uMW25a1MbWiordrNuAZUkI2/C8lJmwiPQEA5ObHxJ2
-	 ED8oPC4R6cJgxDIcTtgvLuSPAJQhpCzFz0zWg7P1YVjBppqV1UYiVUhvvetTzeHxxu
-	 hv86Zjj0kSvhGDPx6IaiNPT2W2SUWAVjlNWaHoYMlthQARgQ2Fc+TIKcLVL3VstFFq
-	 dTfmbBpQzQtqQ5La1wriukJeOGoXn/KvMkVtuQrp6fQKf11TFj24awbtgBMGzeiDrb
-	 66YcL4dMRkUAw==
+	s=k20260515; t=1796649085;
+	bh=HqVnzOihFcphshHWAOU7mLNKMsKAgnNLrpKEfnVUhNg=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=XioG/24WJhJmFcTDYX9nRlgWiKLjLYrYfLcuaoLeKbkGMsYTjvLJ/NtrUV/PbxR+C
+	 ebM5FjeA32VxCDmFyP62avHRlYd3LwgxZPyvj+4e6j0ZhRQBaSFOhSvcCopdD2HOZY
+	 060ZW1PMAIVvDQazKyYh1yZEEgFj+71aSkZG80HTMOYVyrjDNebOfiRerZ80Ww7+zy
+	 meFvOzWZoJZa8j0ZYNL5HLi8s/Ad4zv99ULb6ew5EWfLTNdKN6Ub35kgs3fX2GtHYI
+	 c8+L5Hv5VKlaJue/XuV/ye36JjDCesAjtYE7Gj6wj44/q/CsfPattav1Fvd+FWa7WG
+	 O8r271mpH+LYw==
 From: Thierry Reding <thierry.reding@kernel.org>
 To: arm@kernel.org,
 	soc@kernel.org
@@ -49,10 +49,12 @@ Cc: Thierry Reding <thierry.reding@kernel.org>,
 	Jon Hunter <jonathanh@nvidia.com>,
 	linux-tegra@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org
-Subject: [GIT PULL 1/7] dt-bindings: Changes for v7.5-rc1
-Date: Mon,  7 Dec 2026 14:11:12 +0100
-Message-ID: <20261207131120.1407443-1-thierry.reding@kernel.org>
+Subject: [GIT PULL 2/7] ARM: tegra: Core changes for v7.5-rc1
+Date: Mon,  7 Dec 2026 14:11:13 +0100
+Message-ID: <20261207131120.1407443-2-thierry.reding@kernel.org>
 X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261207131120.1407443-1-thierry.reding@kernel.org>
+References: <20261207131120.1407443-1-thierry.reding@kernel.org>
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: soc@lists.linux.dev
 List-Id: <soc.lists.linux.dev>
@@ -75,26 +77,23 @@ The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 
 are available in the Git repository at:
 
-  git://git.kernel.org/pub/scm/linux/kernel/git/tegra/linux.git tags/tegra-for-7.5-dt-bindings
+  git://git.kernel.org/pub/scm/linux/kernel/git/tegra/linux.git tags/tegra-for-7.5-arm-core
 
-for you to fetch changes up to d7f941a094a46f0e1a6da345055d227a2b36d116:
+for you to fetch changes up to 80d074abc61b08908d347b0e797c83315d8bbc12:
 
-  dt-bindings: firmware: tegra186-bpmp: Add Tegra238 BPMP (2026-11-27 15:18:43 +0100)
+  ARM: tegra: fix typo "fuction" in comment (2026-12-07 02:00:07 +0100)
 
 Thanks,
 Thierry
 
 ----------------------------------------------------------------
-dt-bindings: Changes for v7.5-rc1
+ARM: tegra: Core changes for v7.5-rc1
 
-This contains definitions for the compatible string and clock IDs for
-the new Tegra238 SoC.
+Not much to see here. A simple oneline typofix is all there is.
 
 ----------------------------------------------------------------
-Johnny Liu (1):
-      dt-bindings: firmware: tegra186-bpmp: Add Tegra238 BPMP
+Hemanth Selam (1):
+      ARM: tegra: fix typo "fuction" in comment
 
- .../bindings/firmware/nvidia,tegra186-bpmp.yaml    |   1 +
- include/dt-bindings/clock/nvidia,tegra238.h        | 279 +++++++++++++++++++++
- 2 files changed, 280 insertions(+)
- create mode 100644 include/dt-bindings/clock/nvidia,tegra238.h
+ arch/arm/mach-tegra/pm.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
