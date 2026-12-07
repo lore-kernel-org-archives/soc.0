@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796648701;
-	b=aawdryn/3Nw1XzD/plEhPnaa8S0rE34F9E6UCJII6W2CpEMV8d46U2LjCU3GFbjOey+6
-	 pRQX6d3jr9pXmXZ/FLEWNky7EMZXFVKCxsiVfTQYhnOtVN7I52XcLSyrgEvdxwhDJDxOZ
-	 ZhYnGAZOkbgAtKfvV+/qeX9D0VbK109Ody9tGMHjH1QqwNJGyrd+ulks5S4xv9OTCmpjq
-	 W2P5JhYfCsPY1DCNNuqvZCZBI6NxCmR5PjvMzyEOErY6kfPpc4x2IsXvjy5mCs0zmL5Ak
-	 D9dDPC0MsOxo8GVDN5N40ADW72EGodTlV/OLsihvrcohMsJ9WUdNZhpCUV9HyHHr3TQ==
+	t=1796648704;
+	b=uLgs/YlKnsIXih22S3tIjohYld588etEfGA7n6e9l9ih59+M71/5v1RinHuBotY5gfyH
+	 z3qHKA/8q0JJWkkjn3EZ1vNWhquYDF+G+jtl57hKxeDBufstT38UCJP9b7nbO+xBq0Y4F
+	 wApv3ESRR49GPUZhnkGH6nqBMX5GUfgZmKCcaOhwFARV08yRMZCDuSTpsn1NnCMH0M6kK
+	 +cMh1V6A++C47q9n2LPedEbolJ4PwwWQ2AUnCSr6Mbx9n8YFK4axWGw9+3O/RFRYoivUL
+	 O7l085BlQdRRymW36q7eB0e/gsc3TqjqenvlvXY6RMmi0FfACS+qHoNol8MOiPEpNDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796648701;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796648704;
 	h=Received:Delivered-To:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=8NpOU2FNY0xY/LEF/4IH91vpLl9Lqd4RsHgPQ+TbS7s=;
-	b=ob4R9gStoYH6d68WmKcsetq/uaiHMJzZJp8FT+/91hsbeOS+ottawM4v4rAidH7efZea
-	 qHAg1SewtGQiHA8W2ofb9Nx+Jtlh+2NRS3ZfZ1EyCBJuaSEwv6MUssfV/19wiJdwBwAaz
-	 HO0yVguzpeduBANSH1zlBhiENsRpU3gudtTT7OTvHdjgAgRNUund8AB4NhvpNpzaT9FIW
-	 ctojAy9rhDx4iMAni0lDd+HKDTiiFBqv08Av1ks2dr005dUhsY4dyAkZu8vU75xJvDNjx
-	 BvGIGc9ASh50IMvL6FPM55roI/cKrIE2zg4uJ9QYSodRisTvnlEzEq+Hfp6ibCOcd3A==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:Content-Type:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=bNkGU3bxzYO5vct4AEiBHETaNVWDgIsegupydf5bSWQ=;
+	b=Kbn7GrL5SmySjgVTIJwUegyT+K42tGy0bg7J5UJgT15VZQk2KHpi4B/Po/fUweaXNsfX
+	 smcCkc+/2fWWDA4/bAeS7c6jzK9RHHzNZPZjBV8igqlLkHl1Yk+DJjFoG+E+H80Rarxym
+	 3xm9JI1zqQVp0pwe6OI1o7h5kJlWrJhlZY/c2IM3FndgEKs8+wYzhznQRJcNKRCB8eRut
+	 7AOarN5kTOUi4XMf8EAvwdtlXnIxwYwTufjqStmnoi3lsdbvLbsqUtvoBCbz3pYzZ6RMK
+	 atofKcX1CyxTsNTVaAXvARKolShOwA+GuoIoxg3ddDL1ewJgqjzQLvvYar0mm7eJfyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gkJ3O66X;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LhTp4nWy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 817DD606A32F
-	for <soc@lists.linux.dev>; Mon,  7 Dec 2026 13:05:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A171606A333
+	for <soc@lists.linux.dev>; Mon,  7 Dec 2026 13:05:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gkJ3O66X
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LhTp4nWy
 Received: by smtp.kernel.org (Postfix)
-	id 438F91F00A11; Mon,  7 Dec 2026 13:05:01 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C61161F00936;
-	Mon,  7 Dec 2026 13:05:00 +0000 (UTC)
+	id 1951E1F00A15; Mon,  7 Dec 2026 13:05:04 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6DB031F0093B;
+	Mon,  7 Dec 2026 13:05:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796648701;
-	bh=8NpOU2FNY0xY/LEF/4IH91vpLl9Lqd4RsHgPQ+TbS7s=;
-	h=From:To:Cc:Subject:Date;
-	b=gkJ3O66XARSjQR4ugHHMyGYRbSNr9H1+r5GNVhEoySIp7ps35o34HHPum6iBBsAcv
-	 KLOX9bCYpYMouyYf/uZPWIz2/Q7pmyYoW2kU9uH3ECawzZk1HyAXrA5ZL5BN1tRY+B
-	 o0i6vVOx7VoFIbKyC84QQjHSYqtyzBnbo7NgQ1qWef+5wDslLTAfBdK/rRRHc4EL0g
-	 zZlxZmoAK5jK2gvE20PaRFQ42f26rtt3RmHCSId0wmRkMruMpBrkBAGsLmi7HCunyU
-	 RexONOExMIl+zUYtebC7Au2ZEitShqn/R72/WrPCw8CBhntpYmQ/rZnHkTyT8w+std
-	 UMCfpRchO6Q+A==
+	s=k20260515; t=1796648704;
+	bh=bNkGU3bxzYO5vct4AEiBHETaNVWDgIsegupydf5bSWQ=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=LhTp4nWyBKVV+Twirv7CfNcJbEmNlA48WWS8IUQPE9uuCT8dCFOZimL5vG8Gm6V30
+	 3cTIJZl3IV5Pt9C9piywPYKgjpM2mFdm7Wh1hcORWoIApRcSpwdb4GVcy4BNygtPZH
+	 ZcjeuiIhjO/mpW3JNfxBj4epqyBQtQTue7PTIwzhEvlWqy7UEjNB3YVfbm8NLxZFxC
+	 CWe04+xqrYtqGzeDvJV38Ix5UpIO5ejoDjKiBWz9PsnS3UH7VTHmANE8wGu0OpGjYX
+	 ctfbY1VTr7zs8jywX3nlR5d7wA9KyUpS0L+tuMmZzA9Oqn6DC8cldq+Fs400z35IV3
+	 cFbGEcB9qsnhg==
 From: Thierry Reding <thierry.reding@kernel.org>
 To: arm@kernel.org,
 	soc@kernel.org
@@ -49,10 +49,12 @@ Cc: Thierry Reding <thierry.reding@kernel.org>,
 	Jon Hunter <jonathanh@nvidia.com>,
 	linux-tegra@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org
-Subject: [GIT PULL 1/2] soc/tegra: Fixes for v7.4
-Date: Mon,  7 Dec 2026 14:04:55 +0100
-Message-ID: <20261207130458.1402943-1-thierry.reding@kernel.org>
+Subject: [GIT PULL 2/2] arm64: tegra: Fixes for v7.4
+Date: Mon,  7 Dec 2026 14:04:56 +0100
+Message-ID: <20261207130458.1402943-2-thierry.reding@kernel.org>
 X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261207130458.1402943-1-thierry.reding@kernel.org>
+References: <20261207130458.1402943-1-thierry.reding@kernel.org>
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: soc@lists.linux.dev
 List-Id: <soc.lists.linux.dev>
@@ -75,28 +77,47 @@ The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 
 are available in the Git repository at:
 
-  git://git.kernel.org/pub/scm/linux/kernel/git/tegra/linux.git tags/tegra-for-7.4-soc-fixes
+  git://git.kernel.org/pub/scm/linux/kernel/git/tegra/linux.git tags/tegra-for-7.4-arm64-dt-fixes
 
-for you to fetch changes up to c810a7d641c5daea788fd1e6e88cd9ca6d393006:
+for you to fetch changes up to 8ba5d858f3477d70ac5da09b7b887e79f5fa6cea:
 
-  soc/tegra: pmc: Fix NULL pointer dereference in powergate debugfs file (2026-12-07 03:02:01 +0100)
+  arm64: tegra: Override ethernet FIFO sizes on Tegra194 (2026-11-26 11:52:25 +0100)
 
 Thanks,
 Thierry
 
 ----------------------------------------------------------------
-soc/tegra: Fixes for v7.4
+arm64: tegra: Fixes for v7.4
 
-This contains a NULL pointer dereference in the PMC's debugfs and adds
-support for nested power domains that are needed to properly boot up the
-NVDEC hardware unit on Tegra210.
+Fix several errors due to missing power supplies for EEPROM chips found
+on various Jetson boards. Address range translations are corrected on
+the Tegra264 SoC and the NVDEC power domain is parented to the NVJPG
+power domain on Tegra210. To round things off, the RX and TX FIFO depths
+of the Ethernet controller on Tegra194 is overridden via DT because the
+registers report them wrongly.
 
 ----------------------------------------------------------------
-Artur Kowalski (1):
-      soc/tegra: pmc: Fix NULL pointer dereference in powergate debugfs file
+Jon Hunter (3):
+      arm64: tegra: Add regulator for Jetson AGX Thor thermal sensor
+      arm64: tegra: Add regulator for Jetson AGX Thor system EEPROM
+      arm64: tegra: Add regulator for Jetson AGX Thor module EEPROM
 
-Mikko Perttunen (1):
+Mikko Perttunen (3):
       soc/tegra: pmc: Support nested PMC power domains
+      arm64: tegra: Make the NVDEC power domain a subdomain of NVJPG on Tegra210
+      arm64: tegra: Override ethernet FIFO sizes on Tegra194
 
- drivers/soc/tegra/pmc.c | 23 +++++++++++++++++++++--
- 1 file changed, 21 insertions(+), 2 deletions(-)
+Thierry Reding (4):
+      arm64: tegra: Fix address translation on Tegra264
+      arm64: tegra: Fix memory size unit in comment
+      arm64: tegra: Remove PCI ranges from VISION chiplet
+      Merge branch 'for-7.4/soc-fixes' into for-7.4/arm64/dt-fixes
+
+ arch/arm64/boot/dts/nvidia/tegra194.dtsi            |  3 +++
+ arch/arm64/boot/dts/nvidia/tegra210.dtsi            |  1 +
+ arch/arm64/boot/dts/nvidia/tegra264-p3834.dtsi      | 19 +++++++++++++++++++
+ .../dts/nvidia/tegra264-p4071-0000+p3834-0008.dts   |  4 ++++
+ .../boot/dts/nvidia/tegra264-p4071-0000+p3834.dtsi  | 18 ++++++++++++++++++
+ arch/arm64/boot/dts/nvidia/tegra264.dtsi            | 14 ++++++--------
+ drivers/soc/tegra/pmc.c                             | 21 ++++++++++++++++++++-
+ 7 files changed, 71 insertions(+), 9 deletions(-)
