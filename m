@@ -1,106 +1,134 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796608545;
-	b=aQNWR5svBsMYNtY8Oe3oaueIVRTYTXB3dpE7/MMSfVS9DnooZ2rbso45VRCjV6dCvm7x
-	 Y/Z0z5vdj93qn+1ZjI0Gy99AUif6QHG6yLdnH6Hos9eFKcNaThYC75hDnBHfhk+Sps48l
-	 ZObS9uWhi81eyoPgBDO/X3Ep4w2hwuq4YSrVASq5oxyDjcavCBSnw7T6SSV1ZISW0Lfi3
-	 YHZ0Ok0RcdJ2AEG9Zsj0eFccS9SkTHKNvbzQ3B8VKxmLjYyxE3lAFdmhwTdocBVV+utYT
-	 BZjQuaeLGrqk2l/GgZub/cU4QdnQL+fBhCiJilMrh3MCkWcvREszoOzLwklmlnf9hNA==
+	t=1796610630;
+	b=wMXnp7IHoZy//Auuw1+Mn5spiiOEAP+p0WY+8YfzaMWNovhnwWVEStPRcSsZlVWZOtwQ
+	 9PXrMmUHQ1xI31mEFHssK6YKIMQX2xhFACPgVckKXRH4Tcv0cdH9vHheyNYzuaQy3Nd4N
+	 n6hLPreV+95gY1XD1Q8dwWR1LBx+2n2cBVvQTfzcruwffkCUwKxWEvxdvAW2ch0oYGqPQ
+	 L7MolvFOy6OVpsDHfh0YtGgDrvyvrhXWH227w+/TNUKhjK7qcEX5/6tvLvonI2pVhiqKl
+	 KD2uQqycbJwnKJUTzCJTH9K9pKDxJvburHUc5Tk1U3x/CkANo0zVUv8NDcIqdp+5Qnw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796608545;
-	h=Received:Delivered-To:Received:DMARC-Filter:X-SpamFilter-By:
-	 DKIM-Signature:Received:Received:Received:Received:From:To:CC:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type;
-	bh=0Zhdw7M2hnDZG2X9DX7mlly6qSxCcxXLE3xZD8vt9/A=;
-	b=aRS+ukQKyUFU+zcdQRxV4fteP5fAslO7hSdhFWPPgoVWb8px3YzFxYO5lliLFPfbqaj/
-	 bLgX9LFzRYdRGe6lQgUeltSE6ootFtX3oFPo4N1qcZ15ipTyjSQLptymZ9dJpWUI23Hal
-	 BMdUhuAOvrFxM14Vs/gFWjmYkqph6DbJ4rlcGVN1JvVBbnyT68PQAwvPJzqstNZaCAtst
-	 S8gyRLCoy2bmRXeFx9qJ6ltDPhz2qPBu1OUjfsweGIdu2zn7TNh7IV1CLtNWXmRIZYVZq
-	 xUnqNJJ3f7zepVjoZCcQirClxnrB0lrEdTarSWYM2oi6oXz8OaAR1JtwRyu7iebIK5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796610630;
+	h=Received:Delivered-To:Received:DMARC-Filter:Received:DKIM-Signature:
+	 X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding;
+	bh=+kDD/eJIBgJNJeZSuuswv98vqISq1XdsvCxiolVexbY=;
+	b=IKx7HPlp0xNu7aOuYoZFxtqiQ7cDXwzx0S/PLQ9DFYmxD3UhZKlFbnOtQXjYq5T9wCfe
+	 44MdUgjOe7yGo6kseljbWYY/z2U++bbX/UpCtnNOL5pHcrh+TGs9iG445oC1l5p8NTzC3
+	 h1Cts9L8iV49OVipB4nrGSqnZkS4oD22EbEqUqUTorbV3NcQ0q4j7OrNVkVMn0++775uQ
+	 Fh6y4fSSbw3/C+t+mLHmHITFl9aMDr83hNvhVLJ4G42fYxHJO6gL6TNvZCYd4y1Vz+6Eu
+	 x4gm+j6IwExuaWg7tH8xEDPCavse4O1l7sDqKCbtrNAntT+OJ9YAhZuHgI0G+xyvTpw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=JQzrI53k;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xXVVjg6H;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EEB9606A31F
-	for <soc@lists.linux.dev>; Mon,  7 Dec 2026 01:55:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BDFA606A333
+	for <soc@lists.linux.dev>; Mon,  7 Dec 2026 02:30:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=JQzrI53k
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xXVVjg6H
 Received: by smtp.kernel.org (Postfix)
-	id 351A01F00A07; Mon,  7 Dec 2026 01:55:45 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=211.75.126.72
+	id 1C74A1F00A12; Mon,  7 Dec 2026 02:30:30 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=209.85.215.181
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796608545;
-	b=Hm7ELf8QoQ/cRHFi2voJ4dpuvYr2KZiIOHDFesc6JVptas0BKKHW+pDSMN3Ng7rZ3Odm
-	 s8UO5qeUa+FcnGxr3WJ2/yO+WHYb3CPxBGE6CkpIUqPF5hkBgcbuowyu8HyvNMxJqBpQw
-	 GtQeQYzh2eSgUMVexXRmutKUi63RTA5+9phUBE9AaOqFLkETggjozXGST0e8Qh2xe/anw
-	 CmLUMTJGTnuxRYpKvK5BvVm0z2FWipEvdYZwFtmuWTjuKik4mG9o89U9jnDFtBR8VwWD+
-	 WvY7B3ZMKBT606yr5q5Xugkdb+79iE6YJS2hW+fuVpYkW4HXD4xokFzB7oECGPDcd2g==
+	t=1796610630;
+	b=dENS756CxOb5ND4NrqoPRaEJTrWl+YDjH9L8anTZZ5wTb79FifX5tZyXmv5TwgQcZ7gd
+	 yQcaqplnv9bhZv/ME2jRuJu/8xydUq/mAROMpdnwGfrF8eGO6FcnaCtIKFd3nD0RHlJfV
+	 iDkAG1CUeN00OcIDCdmvq1ulO+vAJHiEJH4OUVUJgiD0+lNGT9FnPvPWQhBnEBEZwWn6L
+	 iAWBwlOGUYZKrmVp7nZvsjbTV+ime/YBv29pU2WQ48wMDfYv6g8veKQVYbhuTUt0EiWX8
+	 XPB6aANewrgZsg28dxPYoy7GwA2GTipKSIFx8HA/NzCa2dbi/NVARXbaihX265YUuHw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796608545;
-	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type;
-	bh=0Zhdw7M2hnDZG2X9DX7mlly6qSxCcxXLE3xZD8vt9/A=;
-	b=2sdOhG1mnITPAaIH4xE7IqiMXdPb+oCUK01G6dGhnQGWxloAWhVp8Nu5uKNoGlWHASnT
-	 Iu2A2w1ZzFQEX1oGSTE6ohsIMMWw1XetSD9wDjG+PXxf8LbYlKvtvqHVinqA7YZ8PIEns
-	 KSNrblB2E69xZqupj2sH75AYVlzIs6PxhZ8jeDe+UmQVs6Guw6/gzxw7rrQctae3Wr2b/
-	 NoodgzZbLULS4rXY4lu0CwhRjFlL6eui4e++nVaQ5X/cOf0dglyitSkXJS23jIMbCFGnk
-	 +IeTm+sD7Y5qzoViNV2MbS+WiaKNDOWToKMn6zhz/rl5LzKqp7z6PYFCZKlbPNBD8NQ==
+	c=relaxed/relaxed; t=1796610630;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=+kDD/eJIBgJNJeZSuuswv98vqISq1XdsvCxiolVexbY=;
+	b=UGNJWR2rCY4ULX5RO+XxuX99LTkh05Tnv2rBVIi9UCdDfLU7YOJ9XeOLaFQ99eqalCu3
+	 fpHaN2285m/t5wa2f90559qVbh7kF8qt+9Sd18CyRo/Sk9nFiI3Bb28o4Qy3TKdesFycX
+	 MSJIb8KG/rHuu+9RuWGhQQE4aipJkGNt9CpN/td5DrSPbnh55DjR05EMkM6nIlEefU5b+
+	 pEeYLDN93HqZtk55XhyyPnr7B8tdvk33YPhZU/mHs3misT3CtAr2cbgCYJDsFExTQjt8l
+	 bZSPO+JeAz08/7ZYvoB/2Wve/E9lmtRknqBVV2eyBs6KH3MzCBjNJBmVjHYPYHYNeVw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=JQzrI53k;
-	dmarc=pass header.from=realtek.com;
-	spf=pass smtp.mailfrom=realtek.com;
-	arc=none smtp.remote-ip=211.75.126.72
-Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xXVVjg6H;
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=209.85.215.181
+Received: from mail-pg1-f181.google.com (mail-pg1-f181.google.com [209.85.215.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 610FB1F00936
-	for <soc@kernel.org>; Mon,  7 Dec 2026 01:55:43 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 825431F00936
+	for <soc@kernel.org>; Mon,  7 Dec 2026 02:30:29 +0000 (UTC)
 Authentication-Results: smtp.kernel.org;
-	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=JQzrI53k
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org 610FB1F00936
-Authentication-Results: smtp.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
-Authentication-Results: smtp.kernel.org; spf=pass smtp.mailfrom=realtek.com
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6B71tbfeF547393, This message is accepted by code: ctloc85258
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1796608537; bh=0Zhdw7M2hnDZG2X9DX7mlly6qSxCcxXLE3xZD8vt9/A=;
-	h=From:To:CC:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type;
-	b=JQzrI53kFyiwNSDIRkyEf3G1bYx2Ju9n89mIjdb4I7wCjL/9B5/mGUz6HDrgLjfG1
-	 ww/9jlavL8mktYStiyVcVBpqN4HasGRA2IK+Lqt4hOycow/BFgusak8UEQJJiXVWk3
-	 shUacL9cXeu8JRUj/3kFL4QC9LUILJCHv+Mdkd9IefeChCusXyx+ltvA7PkhO2SH0O
-	 IibrXSAk5qjpHWLQLg+418zBbAQCKjgf9/c8dNnbkQORdcIWFlGdvqCH0GFlfozK/x
-	 MGexFmqBl9LfXGhk3BeZV6T7PhVWTKiAkbnahjMZOJjm8jIO/AF3J01DIWKRRrywnU
-	 U88x7lbV04eOQ==
-Received: from mail.realtek.com (rtkexhmbs02.realtek.com.tw[172.21.6.41])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6B71tbfeF547393
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Mon, 7 Dec 2026 09:55:37 +0800
-Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
- RTKEXHMBS02.realtek.com.tw (172.21.6.41) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Mon, 7 Dec 2026 09:55:37 +0800
-Received: from RTKEXHMBS05.realtek.com.tw (10.21.1.55) by
- RTKEXHMBS06.realtek.com.tw (10.21.1.56) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Mon, 7 Dec 2026 09:55:37 +0800
-Received: from cn1dhc-k02 (172.21.252.101) by RTKEXHMBS05.realtek.com.tw
- (10.21.1.55) with Microsoft SMTP Server id 15.2.2562.56 via Frontend
- Transport; Mon, 7 Dec 2026 09:55:36 +0800
-From: Yu-Chun Lin <eleanor.lin@realtek.com>
-To: <soc@kernel.org>
-CC: <james.tai@realtek.com>, <eleanor.lin@realtek.com>,
-	<linux-kernel@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
-	<linux-realtek-soc@lists.infradead.org>
-Subject: [GIT PULL] arm64: realtek: Device tree updates for v7.5
-Date: Mon, 7 Dec 2026 09:55:36 +0800
-Message-ID: <20261207015536.3176338-1-eleanor.lin@realtek.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xXVVjg6H
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org 825431F00936
+Authentication-Results: smtp.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-pg1-f181.google.com with SMTP id 41be03b00d2f7-cdac6d19ddaso1099801a12.2
+        for <soc@kernel.org>; Sun, 06 Dec 2026 18:30:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796610629; x=1797215429; darn=kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+kDD/eJIBgJNJeZSuuswv98vqISq1XdsvCxiolVexbY=;
+        b=xXVVjg6HPe/UpeLituUNtFeDsjJRVZJCKEbpnOtB4+nk7Vj1HtR8nxv83ZQgbKXfmj
+         qY7793LZJOdKYFAvAOdygXa1qVYqBg7S0V6AHJSzfCbMmqKZayHQdviN8lLHDIIqf/lK
+         vQsBY2hp4pJQAnr3ppaHRS5x1yP0/Zy23+aGEBYAUkLlaJvl4jBj6nGscbm5wTz9ohLA
+         ftXn6Sem+7+4Kbt69ld7A+zYgfa2TjBv6r9z+Hh57qd8yrtW/N1UitYU0PLf5Tc5hnVA
+         Up/CCeO00Yx3iNHKhUEmgKvAGHCGmxThr2MXZ+cEtbQ0usS9s4iKSQyvfMw5sfia63en
+         SSyw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796610629; x=1797215429;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+kDD/eJIBgJNJeZSuuswv98vqISq1XdsvCxiolVexbY=;
+        b=oM9mFbf7nce+PqIaWIoCljcxdq2X/cHsyqTiTpXeKvDUfxEX+X4hoZpGFKKVVykj+q
+         QUYUA0aZlH3gXyeFVYV5lb/WTycJkCFNGALNu/xSzxYN1VtJyHnllrrAn9h/p5vf0T3z
+         Ur/NrsYspTzFYkgrL3XAjwLSJTt03JATSDHXBAQJ7xMesj5BDzC8VnGOCBPreYV2mNmd
+         NmjAHh7jpQKnxpHr7H4ttqv8OXTVKsjCTpgk5AYBL7KJY+92E0OyhigwVFl5YMpNFzio
+         4A3wToiqnJ+pgVg61MGxWvnb5tCbrivXyA3CatCXn5f4AmLiBnzzLM+yplqMnn2nh+Gw
+         zLJw==
+X-Gm-Message-State: APuU4Z9/93MTa+ZFDkCmxYCXYu/WTmLTw81O8TdP9NE8EXwYegn/Xqhx
+	0j2H/U9kzU2cwL9LbvpKuxKHYr8zsw33z//RylGJkOsSDFk/+M5n26z6
+X-Gm-Gg: AZFdTZenfwYS6QHPRRU7BH7mmR2dC36yMFDTkTMmoC9nnfUXrAEm30BTKFbeWifwetT
+	mSmjDvCocpZDR1DJDIXOY+qaTLSYAwTZLmEzKyqCeY7a3GxIkt143mVDQ8Iz/IFeqDbLkZGfrgc
+	e3WrSLzhwnpJaQruVfZMY863Sgh8phpJq17PhUhp/hkOvj+W4KNeceOUKaWpKtNaTEbf6e1Xq2G
+	OjWEO6F64WodF9DLjavLg6FgAUV4Gyb2Az4T2vW6Dd7bL4Ozk2NumMFBX6W8GFhccUaxtODDV1s
+	KJ///Wf6GcaCDglTJ7NozJHAEkOFMBbChYJIRHi2Ac+XIoHebSHwBSp0AeVbKB+fHySlVmVYBR8
+	HbLbci2OKYXPU5aL0FS5rDMlCuVqJw6HKj8cUlf5xBeFm6P8EJSYszQhgDi73nMIhk+IclZMdDw
+	HBWyK7x/4QCys3Wta9QisaSJSD2l9J4WE4Is2WmEHq+IHNPhJKuxaN4K+VvFytaIElQa/uodcgY
+	fDIP1oYRRLKBDLVH69qEjY673Z1TefAPqd+JjYGl0zG7Ie9y6dymFlYwC+UYs+Gg4a0Tnc8RPbZ
+	bZvLJY0pfRmku3RB6fjI+94=
+X-Received: by 2002:a05:6a20:e607:b0:3f8:f792:2373 with SMTP id adf61e73a8af0-41561e2efa0mr9195876637.48.1796610628675;
+        Sun, 06 Dec 2026 18:30:28 -0800 (PST)
+Received: from m3pro ([192.227.246.212])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce156d381basm180279a12.11.2026.12.06.18.30.25
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 06 Dec 2026 18:30:28 -0800 (PST)
+From: Harry Bit <idleassetsd@gmail.com>
+To: Arnd Bergmann <arnd@arndb.de>
+Cc: soc@kernel.org,
+	Olof Johansson <olof@lixom.net>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	linux-arm-kernel@lists.infradead.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 0/9] arm64: phytium: add minimal PE2204 SoC and Phytium Pi V2.1 support
+Date: Mon,  7 Dec 2026 10:30:19 +0800
+Message-ID: <20261207023019.29732-1-idleassetsd@gmail.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <ad074052-c482-4dab-9fa8-fcbec73de1a5@app.fastmail.com>
+References: <20261204005905.29740-1-idleassetsd@gmail.com> <0791f7d3-67d7-4146-8f05-b70a7ece1a7f@app.fastmail.com> <20261204155938.29156-1-idleassetsd@gmail.com> <ad074052-c482-4dab-9fa8-fcbec73de1a5@app.fastmail.com>
 X-Mailing-List: soc@lists.linux.dev
 List-Id: <soc.lists.linux.dev>
 List-Post: <mailto:soc@lists.linux.dev>
@@ -111,32 +139,26 @@ List-Owner: <mailto:soc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
 
-The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
+Hi Arnd,
 
-  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+On Fri, Dec 4, 2026, at 11:46, Arnd Bergmann wrote:
+> Yes, that is probably a good idea. I see that they have been contributing
+> to the kernel in various places, but those patches seem to be mainly
+> for the server chips and I don't know what their plans are for embedded.
 
-are available in the Git repository at:
+Just a quick update on coordinating with Phytium: over the weekend I met
+a low-level CPU engineer from Phytium (Ms. Zhang) who came to give a
+technical talk at the embedded development competition.
 
-  git://git.kernel.org/pub/scm/linux/kernel/git/yu_chun/linux.git/ tags/realtek-dt-v7.5
+She confirmed that Phytium's embedded kernel tree is currently still on
+Linux 6.6, and welcomed the effort to upstream PE2204 support to mainline.
+She also mentioned that she plans to speak with her manager on Monday
+about coordinating and bringing this work to Phytium's open-source
+platform as well.
 
-for you to fetch changes up to fab8c0658782454266d6cae725b6683b23590608:
+If I get in touch with the relevant Phytium kernel maintainers, I will CC
+them on future series.
 
-  arm64: dts: realtek: Add RTD syscon compatibles (2026-11-06 15:04:25 +0800)
-
-----------------------------------------------------------------
-arm64: realtek: Device tree updates for v7.5
-
-This pull request contains a single patch from Rob Herring that adds
-SoC-specific syscon compatible strings to the RTD1295, RTD1395, and
-RTD1619 device trees, as already defined in the bindings.
-
-----------------------------------------------------------------
-Rob Herring (Arm) (1):
-      arm64: dts: realtek: Add RTD syscon compatibles
-
- arch/arm64/boot/dts/realtek/rtd129x.dtsi | 11 ++++++-----
- arch/arm64/boot/dts/realtek/rtd139x.dtsi | 11 ++++++-----
- arch/arm64/boot/dts/realtek/rtd16xx.dtsi | 11 ++++++-----
- 3 files changed, 18 insertions(+), 15 deletions(-)
+Best regards,
+Harry Bit
