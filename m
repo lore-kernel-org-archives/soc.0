@@ -1,62 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796754016;
-	b=aPv7ZGbGFpzfwuq73FN881VikWNjqxEV9xmHSiXRJfHNqMcYz1upfVQ6o8voj1C6Zrj6
-	 r36pED8i1seS1ttMJdpUjC+VQfxMMHHM1DiN1alpkykLmq8L3M0XAig5//PVF9redsKxh
-	 DECWAbw34AP8zYrcBJJUGsAOwbHbkBsj/GbjZsFcIaOS9eYAO0B/r1JVgBWlAAjb3rXfT
-	 JKQqeI8wKeYfbZ4LCWuSjt8cUhZ8a0eeNyQaIdm2f73zhjOUboUJK6s34yEVfjYFcoS5s
-	 +sQzt95nEL+c4hd2rqQzBvF+RrjE9Ox3T3hgmw3yueqPdBLeDO3dcDnklFQOIzn2VFg==
+	t=1796758287;
+	b=vrxfW0KNtpokdB/n92ioZu0EQjNYwELYo6JDtKSJB+/V2WMd3xrik2rrQLOhdPnBNOgq
+	 rRU3hMsmw/iyw4T810l4/jGWikQWPqmoXkS9gVO/rnUkZ11DwIvbigNHRqcpzrcCwG8TP
+	 cGr542dEIJj6ltnSl660kMTqxn4iJdYz5Cxvg5XALp/Dhe3CMXdIyBhqI8ZStZGstub/0
+	 Jeqa35YncCbebuN5yIZjQmHgpeO38ZS5f+bixYqvCjE3PbPbc6RQYPZmiYPoOdMvb+WOd
+	 EpJMxB5U60OiOttm5v9byMemAdBDBaF48elW0zmbWiCAaT5N3FjkjPSsppbJKJWFDwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796754016;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Izvguk0ySquxcQkfATm0WzQwZZCTAWYDIA7M32MTdWY=;
-	b=3eWjlk8aHTa6KUxG5u0Lg70la8+wsP/fyVTxvkXihL5+GdZNUim3DTwaro7Own8xVIgd
-	 63+AiiKsVQ7FUvIN/R8LNKmAtiHhbD4impTjXE7C2ASm7XjFp4faU9LYg2NDUlTJbDjef
-	 4fobR6zq67MWtn0Xvu5UEzPS2pZAML9nLZaxCje1ihB4IGFNfm0JwiR/9ngvx52G3EWqB
-	 hXHYA+0kLovGAW+7+kFXdQswGLqeUMWcCLBw8T/LV8mgWBnzIGaUFSRkD3x9VHfBpDErf
-	 Hto9xncZWqMjt3y5HmEFvc6gG31rzycN0f8MbLAuv6zadBw8deRBpC5T2Ig0Mx8Omhg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796758287;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer;
+	bh=8wNYiJkmMmo6pwJPEs5d84UkRXe/2x0aBIyhe12wlNk=;
+	b=i/q5eixA0gHM7g5b5tOUAPtEz5CWHaURHczT58sxEwn0sZm4ONyUujYQYte6EWiEX8k9
+	 /oJpztOo8/UyyrVkfNH5eK6S7PW2infrrcJZkVp5g4ASeCi9QUl66nykwp6dhlU5G/nNR
+	 YjqdzpeNz05aAo/RxA85pCSCiZuuzP+3sI0POo/W7s/S2MUg/uoCpRhmuPOcGjwcSTCtT
+	 gdovPHjiO+eCJsIt3zXkIUC0Uh0PUWnJCnZJh2L9sTe9KwuyI1aN0ZiNmpPhhEv2DgoNZ
+	 Pp1AwccdwHEYdLGUEaY2/LTZ1iEyHxwCZLnEKGQA8g5SS8psdb9aBgyzEvqTERl3B1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YRyWB4ml;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=igalia.com;
+	spf=pass smtp.mailfrom=igalia.com;
+	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=LmPkVHBC;
+	arc=none smtp.remote-ip=213.97.179.56
+Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D0C9606A31D;
-	Tue,  8 Dec 2026 18:20:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6298606A68A
+	for <soc@lists.linux.dev>; Tue,  8 Dec 2026 19:31:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6298606A68A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YRyWB4ml
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C07E1F0092B;
-	Tue,  8 Dec 2026 18:20:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796754016;
-	bh=Izvguk0ySquxcQkfATm0WzQwZZCTAWYDIA7M32MTdWY=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YRyWB4mlBjZWz3c6fc+0zWzV4nh0tdIKjHd4whIHcOFTF21sApuYMULqoP55WLpvd
-	 b80rY0HRGngcuLpoe9sN5t4x/TFvtQTs2S+FBaYg/daMWJ1a06i30k4sE8NdKegmUr
-	 rNjtABSGjbq//DQaJzU2yqvXwBvNWyO3sxv14Pa+E+1NjniaXe7mu42bbHx0K6wUQZ
-	 draSb08u6wZaPGHfKisbY4nsp8VBZr4L+4lXK3coJoob4WpJhOjg6ZOnXJFNTIpQ/I
-	 smWt+fysZH1Jw9ifOfKo3VDxmjE1g2sfaA+5/3l7qYp65n3CsHod8kfCC5P2BkDFMX
-	 IBAM6Gm0qMQaw==
-From: Sasha Levin <sashal@kernel.org>
-To: Mark Brown <broonie@kernel.org>
-Cc: Bjorn Helgaas <bhelgaas@google.com>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Arnd Bergmann <arnd@arndb.de>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	Linux Next Mailing List <linux-next@vger.kernel.org>,
-	soc@lists.linux.dev
-Subject: Re: linux-next: manual merge of the pci tree with the arm-soc tree
-Date: Tue,  8 Dec 2026 13:20:13 -0500
-Message-ID: <20261208182013.3354589-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <axgEYSkgZi2EXzGJ@sirena.org.uk>
-References: <axgEYSkgZi2EXzGJ@sirena.org.uk>
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=LmPkVHBC
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
+	s=20170329; h=Cc:To:Content-Transfer-Encoding:Content-Type:MIME-Version:
+	Message-Id:Date:Subject:From:From:Reply-To;
+	bh=8wNYiJkmMmo6pwJPEs5d84UkRXe/2x0aBIyhe12wlNk=; t=1796758286; x=2112118286; 
+	b=LmPkVHBC4jVXn82EZC8jh3P0zot6sr1SBgwHFm3snZB7kbpW8Vd3cY52MAAFMCE60udLzmE3uFI
+	kMI9hCgSVEwQgBd25DZ311KUPT4QFcsV2rSejYmKlW5vgrj5wrhhsLIeervppiRp0tjHi4ZJ4+oG+
+	Ez+xp6iHaOK+EuncPdeEZ0jiylBd3uiH79iqxKCwgniUo+73zP8YzddOMsNJHtjvGUJU7Bp+ttjmw
+	tUTXj/yV94rOh5L6YSNZSA9g6jtt+J4kjzI/lSAgSZ9/zBplUGA7NZdvrAWzzyC67H8c8TeYMRj2k
+	+4u4rvvOs83sm/FJEAObDPaf7T7yYo0LbX2w==;
+Received: from [191.19.134.178] (helo=[192.168.15.100])
+	by fanzine2.igalia.com with esmtpsa 
+	(Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
+	(envelope-from <andrealmeid@igalia.com>)
+	id 1xb0uH-00000003cRA-0TX9;
+	Tue, 08 Dec 2026 20:31:21 +0100
+From: =?utf-8?q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>
+Subject: [PATCH v11 00/16] syscalls: Add a shared table for all archs
+Date: Tue, 08 Dec 2026 16:31:24 -0300
+Message-Id: <20261208-tonyk-syscall_table-v11-0-6785839ca190@igalia.com>
 X-Mailing-List: soc@lists.linux.dev
 List-Id: <soc.lists.linux.dev>
 List-Post: <mailto:soc@lists.linux.dev>
@@ -66,52 +61,199 @@ List-Unsubscribe: <mailto:soc+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:soc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/43S207DMAwG4FdBvaYodk4OV7wHQiinboGyorZUT
+ NPenXRIrCgt4tKR8/2W5VM1xD7Fobq/OVV9nNKQukMuAG5vKr+3h12sU8gPFTJUTKOox+5wfK2
+ H4+Bt2z6P1rWxNkjOOXConKvyz/c+Nunzwj4+fdfDh3uJfpypuWOfhrHrj5fcCea+vxMmqFltv
+ ORAJJAH+5B2tk32zndv1Rwx4RLR6wjOiAyigRiFhqZA+BUhtoHwjGgvpEXuJXOyQMQCAVxHxIw
+ ICgzR2CBYgch/IDIjPHDiBrVXzBSIWiBI64jKSBMClySk8g0UiL4iBjZ2omdE+EANRY6q3Aktk
+ Y1JKCMsYlDM2wA8Foj5QQCYXEdMRigAakkkg/EFAmyhgNm4tjxJbbU30QXDWKN+Mefz+QupKgV
+ XOQMAAA==
+X-Change-ID: 20260724-tonyk-syscall_table-928bbb1b26bb
+To: Masami Hiramatsu <mhiramat@kernel.org>, Arnd Bergmanon <arnd@arndb.de>
+Cc: Christian Brauner <brauner@kernel.org>, linux-kernel@vger.kernel.org, 
+ linux-kbuild@vger.kernel.org, kernel-dev@igalia.com, 
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
+ linux-alpha@vger.kernel.org, linux-s390@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, soc@lists.linux.dev, 
+ linux-mips@vger.kernel.org, sparclinux@vger.kernel.org, 
+ Arnaldo Carvalho de Melo <acme@kernel.org>, 
+ linux-perf-users@vger.kernel.org, Ingo Molnar <mingo@redhat.com>, 
+ Magnus Lindholm <linmag7@gmail.com>, 
+ =?utf-8?q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>
+X-Mailer: b4 0.15.2
 
-On Tue, Dec 08, 2026 at 01:21:37PM +0000, Mark Brown wrote:
-> Today's linux-next merge of the pci tree got a conflict in:
->
->   arch/arm/kernel/bios32.c
+While implementing a new syscall, we need to wire up it's number to the arch
+table. Since syscall number 403, all architectures are on sync regarding the
+number (except alpha), which make things a lot easier but more repetitive as
+well. Have a look at commit b36d4b6aa88 ("arch: hookup listns() system call"),
+with 15 lines of mostly:
 
-316c5d0daac1 ("ARM: orion5x: fold plat-orion/pcie.c and hw_pci into
-pci.c") folded pci_common_init_dev() into arch/arm/mach-orion5x/pci.c,
-so the bios32.c hunk of c72fca32f8d1 ("PCI: Add
-pci_bus_size_and_assign_resources()") has to follow it there. The pci
-tree also removes pci_bus_assign_resources(), so as it is
-multi_v5_defconfig doesn't build in next-20261208:
+  +470    common  listns                          sys_listns
 
-  arch/arm/mach-orion5x/pci.c:1016:4: error: call to undeclared function 'pci_bus_assign_resources'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+There's already a "common" table shared with a bunch of archs at
+`scripts/syscall.tbl`, but due to historical reasons some archs will never be
+able to move to this table and share all the numbers.
 
-It builds again with this on top. It will need a mention to Linus in
-the pull requests too.
+The generic table starts from 403 (clock_gettime64), the first common syscall.
 
-Reported-by: kernelci.org bot <bot@kernelci.org>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+I've compile tested for arm32, arm64, s390, mips, sparc and alpha by comparing
+the syscalls_*.h and unistd_*.h files generated before and after this patchset.
+For most of cases the files are identical, for the few cases that they are not,
+there's a note in the commit explaining why they are equivalent.
 
-diff --git a/arch/arm/mach-orion5x/pci.c b/arch/arm/mach-orion5x/pci.c
-index 2da278b94661f..f70a187c02e96 100644
---- a/arch/arm/mach-orion5x/pci.c
-+++ b/arch/arm/mach-orion5x/pci.c
-@@ -1005,15 +1005,14 @@ void pci_common_init(struct hw_pci *hw)
- 		/*
- 		 * We insert PCI resources into the iomem_resource and
- 		 * ioport_resource trees in either pci_bus_claim_resources()
--		 * or pci_bus_assign_resources().
-+		 * or pci_bus_size_and_assign_resources().
- 		 */
- 		if (pci_has_flag(PCI_PROBE_ONLY)) {
- 			pci_bus_claim_resources(bus);
- 		} else {
- 			struct pci_bus *child;
- 
--			pci_bus_size_bridges(bus);
--			pci_bus_assign_resources(bus);
-+			pci_bus_size_and_assign_resources(bus);
- 
- 			list_for_each_entry(child, &bus->children, node)
- 				pcie_bus_configure_settings(child);
+This patchset depends on recent alpha commits (from "alpha: fix saved registers
+in page-fault oops dumps" till "alpha: use generic CPU device registration
+until") that can be found at:
 
--- 
-Thanks,
-Sasha
+  https://git.kernel.org/pub/scm/linux/kernel/git/lindholm/alpha.git
+  branch: for-next
+
+Thanks!
+	André
+
+Changes in v11:
+- Fix typos at syscall_common.tbl
+- Fix bug in the ABI regex, where when no --abi was giving as argument, no line
+  would be matched in the file.
+- Added syscall_common.tbl to perf build files, for incremental builds
+- Link to v10: https://patch.msgid.link/20261119-tonyk-syscall_table-v10-0-a7c9ebd900f6@igalia.com
+
+Changes in v10:
+- New patch for synchronizing perf with the new common table
+- Fixed missing oabic entry for sys_syscall
+- Reworked --common-offset option to make the syscall numbers look like #define
+  syscall (<offset> + <nr>) instead of the final number
+- Rebased on top of new syscall alpha patches
+- Link to v9: https://patch.msgid.link/20261105-tonyk-syscall_table-v9-0-8d1275885d9c@igalia.com
+
+Changes in v9:
+- arm: get arm32 back. The local syscall table entries was splitted making
+easier to deal with OABI, OABI with compat and EABI.
+- Link to v8: https://patch.msgid.link/20260918-tonyk-syscall_table-v8-0-0e2d60cad13e@igalia.com
+
+Changes in v8:
+- syscall.tbl: Fix clone3 entries for nios2 and openrisc.
+- arm: Dropped arm32 from patchset for now, till we figure a good way to deal
+  with OABI issues
+- mips: Removed common file (syscall_n.tbl) for syscall_n32.tbl and
+  syscall_n64.tbl
+- alpha: Fix __clone3 entry
+- Link to v7: https://patch.msgid.link/20260917-tonyk-syscall_table-v7-0-f4cd8f8e3265@igalia.com
+
+Changes in v7:
+- mips: Fix rules to make it rebuild when tables file change
+- mips: Update unistd_%.h rule to new table files
+- arm: Add back syscalls from 403 to 423. arm can't use the common table
+definition for those syscalls, because the common table defines compat entry
+point for some of them, and arm32 does not. On arm32 with OABI, this will cause
+linking issues.
+- Replace mktemp -p with mktemp, to make it more portable
+- Link to v6: https://patch.msgid.link/20260828-tonyk-syscall_table-v6-0-fdd358456cf1@igalia.com
+
+Changes in v6:
+- Rebased on top of 7.3-rc0: new syscall fchroot()
+- Fix compliance with POSIX shells
+- Add $(syscalltbl_common) to the prereq build files, so the build is triggered
+if the common table changes
+- v5: https://patch.msgid.link/20260812-tonyk-syscall_table-v5-0-3d383927c609@igalia.com
+
+Changes in v5:
+- Add archs lists to Cc
+- alpha: Change custom alpha_syscall to __syscall
+- mips: Use "common" for all ABI tables
+- mips: Kept it as a single table for n32/n64
+- Fix bug introduced by mixing --offset and --compat-offset
+- v4: https://patch.msgid.link/20260812-tonyk-syscall_table-v4-0-748d0229ad40@igalia.com
+
+Changes in v4:
+- Replace cln3 with clone3 in the ABIs
+- mips: Get rid of custom mips ABIs (o32, n32, n64) and use 32 and 64
+- mips: Unify n32 and n64 tables
+- Add alpha to the syscall party, along with it's adaptations
+- Remove --no-compat option and define SYSCALL_WITH_COMPAT() macro for archs
+that need it
+- v3: https://patch.msgid.link/20260807-tonyk-syscall_table-v3-0-7c45a23c50b5@igalia.com
+
+Changes in v3:
+- Removed x86 for now, let's wait till x32 is dropped
+- Added much more archs
+- v2: https://patch.msgid.link/20260727-tonyk-syscall_table-v2-0-95d4f1ee471f@igalia.com
+
+Changes in v2:
+- Managed to move to the real first common syscall: 403 (clock_gettime64)
+- Added -no-compat option to be used with x86_64
+- v1: https://patch.msgid.link/20260724-tonyk-syscall_table-v1-0-9c53188423da@igalia.com
+
+---
+André Almeida (16):
+      syscalls: Make --abis parsing more robust
+      syscalls: Create unified partial table for all archs
+      scripts/syscall.tbl: Use the common table
+      s390: Use the common syscall table
+      sparc: Use the common syscall table
+      mips: Remove duplicated syscallnr.sh
+      mips: Get rid of custom mips ABIs for syscall tables
+      mips: Use the common syscall table
+      syscalls: Add an option for offsetting the common table
+      alpha: Define entry point for set_mempolicy_home_node syscall
+      alpha: Use the common syscall table
+      syscalls: Avoid matching substrings in the ABI parsing
+      arm: Reorganize syscall table and separated the ABIs
+      arm: Use common syscall table
+      perf: Add an option for common table for build_tables()
+      perf: Synchronize syscall tables with shared table
+
+ arch/alpha/kernel/syscalls/Makefile                |  14 +-
+ arch/alpha/kernel/syscalls/syscall.tbl             |  49 --
+ arch/alpha/kernel/systbls.S                        |   1 +
+ arch/arc/kernel/Makefile.syscalls                  |   2 +-
+ arch/arm/kernel/entry-common.S                     |   4 +-
+ arch/arm/tools/Makefile                            |  15 +-
+ arch/arm/tools/syscall.tbl                         | 153 ++--
+ arch/arm64/kernel/Makefile.syscalls                |   4 +-
+ arch/arm64/tools/syscall_32.tbl                    |  69 --
+ arch/csky/kernel/Makefile.syscalls                 |   3 +-
+ arch/hexagon/kernel/Makefile.syscalls              |   2 +-
+ arch/loongarch/kernel/Makefile.syscalls            |   4 +-
+ arch/mips/kernel/scall64-n32.S                     |   1 +
+ arch/mips/kernel/scall64-n64.S                     |   1 +
+ arch/mips/kernel/syscalls/Makefile                 |  28 +-
+ arch/mips/kernel/syscalls/syscall_n32.tbl          | 735 +++++++++---------
+ arch/mips/kernel/syscalls/syscall_n64.tbl          | 707 ++++++++----------
+ arch/mips/kernel/syscalls/syscall_o32.tbl          | 827 ++++++++++-----------
+ arch/mips/kernel/syscalls/syscallnr.sh             |  26 -
+ arch/nios2/kernel/Makefile.syscalls                |   2 +-
+ arch/nios2/kernel/syscall_table.c                  |   1 -
+ arch/openrisc/kernel/Makefile.syscalls             |   2 +-
+ arch/openrisc/kernel/sys_call_table.c              |   1 -
+ arch/riscv/kernel/Makefile.syscalls                |   4 +-
+ arch/s390/kernel/syscall.c                         |   2 +
+ arch/s390/kernel/syscalls/Makefile                 |  12 +-
+ arch/s390/kernel/syscalls/syscall.tbl              |  49 --
+ arch/sparc/kernel/syscalls/Makefile                |  12 +-
+ arch/sparc/kernel/syscalls/syscall.tbl             |  69 --
+ scripts/Makefile.asm-headers                       |  11 +-
+ scripts/syscall.tbl                                |  69 --
+ scripts/syscall_common.tbl                         |  84 +++
+ scripts/syscallhdr.sh                              |  86 ++-
+ scripts/syscalltbl.sh                              |  49 +-
+ tools/perf/arch/arm/entry/syscalls/syscall.tbl     | 153 ++--
+ .../perf/arch/mips/entry/syscalls/syscall_n64.tbl  | 707 ++++++++----------
+ tools/perf/arch/s390/entry/syscalls/syscall.tbl    |  49 --
+ tools/perf/arch/sparc/entry/syscalls/syscall.tbl   |  69 --
+ tools/perf/check-headers.sh                        |   1 +
+ tools/perf/trace/beauty/Build                      |   3 +-
+ tools/perf/trace/beauty/syscalltbl.sh              |  38 +-
+ tools/scripts/syscall.tbl                          |  69 --
+ tools/scripts/syscall_common.tbl                   |  84 +++
+ 43 files changed, 1883 insertions(+), 2388 deletions(-)
+---
+base-commit: 4f179e458484ddf7deb8b94eb406873304fae048
+change-id: 20260724-tonyk-syscall_table-928bbb1b26bb
+
+Best regards,
+--  
+André Almeida <andrealmeid@igalia.com>
+
