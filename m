@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796758334;
-	b=cbGQDB508uGTQP/XxCUaop/SeZ67V4FVhzbOSu1oRDn9zxjIYiAOz8G68tqrW9eFC1Re
-	 b6LL/oFYWAvYmwthR/SAIjup4ouqwMpgGc8FCQCo5RApR+xjT+kNFiY97E/8md9fQhS+0
-	 5CZbsSbSvfVw7Z4qvCXR7m9MQXbVIMIbtqJY7Q43U4kJDZIxCO+D0kMUuGuD2Gd/Fir8E
-	 6rSTnTl4DEga2Xz/MQ6CkfTffYGAS/O5otdwVBdDXvSkqkwbN3Dx6RCmtXWgTS/kDfXMa
-	 XeI0OivMNgaSHLk+Wj9My6scRgo1hkBFNgTjJYpDhLbnJpSeXxWSSMzZB6NjnaH/N7Q==
+	t=1796758338;
+	b=YRejPWvEtdmzJiriYwSRG3Q9eKwS/YOpHJWlXSrUdBZcie2SDaWnjT1iI1riLktAAfDI
+	 NY/K0Ee5PJsziAPsHA/q6j9+k9r29DYRLLjA9/YHH3LIiJoLXUp4pvN6UzNV+cuQhRWYX
+	 Xi76cvkuAjMcqnh7JeABRSuDBiYaZquxrZVCoc+n2XkVbSorx2RjyBei1P5TTFx0DIyXO
+	 ioSns1U3y8/4dzpXIjCe08LVeD4X1FHbjdvRvv4vBvnbCdtgPBycu+YKhj0pRYXtxXdiU
+	 0TFyE2bi0PP4NvLd88zH4eM5ZjXhe5NItqilDMTr9P0ZpX6Lbrh6v4SyYwPiWfkHdNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796758334;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796758338;
 	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer;
-	bh=+Jq2A0NnQEwVE/jTfpO1M0vsCQtPBhWy3vC8T9/2poE=;
-	b=kS+GTjRqCIDipFQCxJtLGQzIt4k1A6GSdu8peMp20udrUhSSu90F/7jmtYxdSkH2R4OJ
-	 x+wmI/g5Z7l2V6DIaqZeWdcnwjjytKfFRm59VowMQ2iu17ieU7UUnL9i3AYWWkkvTJaiN
-	 OrszohA66UtEtUvK11IC7s0Y91V1+0zLg4Ewfec0VS7fLtCfwzYAH7RIu5ZhQgoAyfjSI
-	 0yPhg0Y8pN2JkmMMxGqkja7izSIhVzvVJS5P+4pYUiwjSPyuthdc/Mee2ewqYQsmcCqj0
-	 aTp3SA4gwcJFjXivERcURomzFpukY9I+MarLJO6i3yXWX99rdr6szeDGcor6nZZWn3w==
+	bh=EP/BO/2X9u7Bg7zLVEUgg2Hzl2yIXV07KLbRQdUQvds=;
+	b=Jv2V72Qf1HaWZrjtyvn1RuRyxRn40XnXA+iuXL10ocJZcHgEyoLwG6tE1Z2GZqhsJwoM
+	 g+fafFSEBxX3Bt76Ei6PKz6U3toV9+4SXfeHsSgVTNTnSIuZZwuV6yvmOSxYTmsEUFQCJ
+	 dDWjc799FuBzYBJYvjfqnTjQtWBC0AVu5L31hLx7YmF0AaGfpgcmi0AV+AFcA+inmkQjQ
+	 nqnWWni+RbAkXKWNGkWCAfLhFTG7O7II8ggC5HOXlV8fwP/o/EWe9draGVcRFMsf2AsBB
+	 AvM1XDTj+E3v2X5FUMq2epi2fBgkV7oFmzPcw8OpnoD/SFLvlpTNlJG3iSkIeU+zOIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=igalia.com;
 	spf=pass smtp.mailfrom=igalia.com;
-	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=DsN7QE+A;
+	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=pXOOS9jE;
 	arc=none smtp.remote-ip=213.97.179.56
 Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A513D606A333
-	for <soc@lists.linux.dev>; Tue,  8 Dec 2026 19:32:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A513D606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 170E4606A68B
+	for <soc@lists.linux.dev>; Tue,  8 Dec 2026 19:32:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 170E4606A68B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=DsN7QE+A
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=pXOOS9jE
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
 	s=20170329; h=Cc:To:Message-Id:Content-Transfer-Encoding:Content-Type:
 	MIME-Version:Subject:Date:From:From:Reply-To;
-	bh=+Jq2A0NnQEwVE/jTfpO1M0vsCQtPBhWy3vC8T9/2poE=; t=1796758333; x=2112118333; 
-	b=DsN7QE+AgX7BgppIqdl33gyPSd1jLYNXQ6XnlljvUUd4IJALd3DaYBjth7zG29tqc2eDgpbl5Uz
-	mznqtallyNFH2KeWtg3FWnV8lkA0wlxQ+6G8SLD0g9JLEIxurWntFMDo64J1kM2AbUN2DhWK/5VfJ
-	hGwZSSDfP2Os+fRm5lHRCHhJM2rNFuAlVRl1MKUB+XIdiecft5Q+3DXo91uqKssZoDbQexcyG/FQc
-	eDFYeVGd36YeqOMSU6hSKCjSRoB33RHCebH9s8jBYjSrQgO9UbzJt1m0R+pogQs5aQjPGN/o+7/En
-	FFXhr2tBKLPb5CNx0vR08mHvVAZ0dSTOUfoA==;
+	bh=EP/BO/2X9u7Bg7zLVEUgg2Hzl2yIXV07KLbRQdUQvds=; t=1796758337; x=2112118337; 
+	b=pXOOS9jE54zOucbX6EzxvYnpnqAcpjI4EiDCw89F7Gwpp71M6c0nzw3mHOaYXDDuxdiqqMxSH9V
+	NYr3UC5xM+i7K/2v7uKw3DEtolPogM2eEuBeFNi6pebD14t8qssA4xsL1+6sBJsIjIu6KCVEjMaAZ
+	R/MQIW6Yc3bZTyicfBaq+L+HIcBMJrbDlv7/79P7lKoXqSY8MjLUoS+Jttao15wpX7LcFxweD6/CB
+	UR6/FCxB8d2dD+NvfUdLk2gPYtO+oHNPutZz9kSvP/uA9pnNIeVBA+l703h7sVI/v65dtaksaLSul
+	PuAKtzACxV9EheWN/AHKxEht1qkT4J4HaaHA==;
 Received: from [191.19.134.178] (helo=[192.168.15.100])
 	by fanzine2.igalia.com with esmtpsa 
 	(Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
 	(envelope-from <andrealmeid@igalia.com>)
-	id 1xb0v5-00000003cRA-0Ovz;
-	Tue, 08 Dec 2026 20:32:11 +0100
+	id 1xb0v9-00000003cRA-2VBy;
+	Tue, 08 Dec 2026 20:32:15 +0100
 From: =?utf-8?q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>
-Date: Tue, 08 Dec 2026 16:31:35 -0300
-Subject: [PATCH v11 11/16] alpha: Use the common syscall table
+Date: Tue, 08 Dec 2026 16:31:36 -0300
+Subject: [PATCH v11 12/16] syscalls: Avoid matching substrings in the ABI
+ parsing
 X-Mailing-List: soc@lists.linux.dev
 List-Id: <soc.lists.linux.dev>
 List-Post: <mailto:soc@lists.linux.dev>
@@ -62,7 +63,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261208-tonyk-syscall_table-v11-11-6785839ca190@igalia.com>
+Message-Id: <20261208-tonyk-syscall_table-v11-12-6785839ca190@igalia.com>
 References: <20261208-tonyk-syscall_table-v11-0-6785839ca190@igalia.com>
 In-Reply-To: <20261208-tonyk-syscall_table-v11-0-6785839ca190@igalia.com>
 To: Masami Hiramatsu <mhiramat@kernel.org>, Arnd Bergmanon <arnd@arndb.de>
@@ -78,118 +79,69 @@ Cc: Christian Brauner <brauner@kernel.org>, linux-kernel@vger.kernel.org,
  =?utf-8?q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>
 X-Mailer: b4 0.15.2
 
-Remove some of the duplicated code by using the common syscall number
-table.
+Currently, the abi parsing for grep will match substrings. For instance, an
+ABI called `abc` will match also the ABI called `abcde`. Use the space
+limiter to match a complete word and avoid matching substrings.
 
-Tested-by: Magnus Lindholm <linmag7@gmail.com>
+While here, threat the return of grep command to avoid the script exiting
+earlier and being able to do the cleanup.
+
+Acked-by: Arnd Bergmann <arnd@arndb.de>
 Signed-off-by: André Almeida <andrealmeid@igalia.com>
 ---
- arch/alpha/kernel/syscalls/Makefile    | 14 +++++++---
- arch/alpha/kernel/syscalls/syscall.tbl | 49 ----------------------------------
- arch/alpha/kernel/systbls.S            |  1 +
- 3 files changed, 11 insertions(+), 53 deletions(-)
+Change in v11:
+- Fix mathing all lines when ABI is not listed
+---
+ scripts/syscallhdr.sh | 5 ++++-
+ scripts/syscalltbl.sh | 5 ++++-
+ 2 files changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/arch/alpha/kernel/syscalls/Makefile b/arch/alpha/kernel/syscalls/Makefile
-index b265e4bc16c2..d12454986a0b 100644
---- a/arch/alpha/kernel/syscalls/Makefile
-+++ b/arch/alpha/kernel/syscalls/Makefile
-@@ -7,17 +7,23 @@ $(shell mkdir -p $(uapi) $(kapi))
- syscall := $(src)/syscall.tbl
- syshdr := $(srctree)/scripts/syscallhdr.sh
- systbl := $(srctree)/scripts/syscalltbl.sh
-+systbl_common := $(srctree)/scripts/syscall_common.tbl
-+abis := common,clone3
+diff --git a/scripts/syscallhdr.sh b/scripts/syscallhdr.sh
+index f2d670f45ec8..838acd4e8bb3 100755
+--- a/scripts/syscallhdr.sh
++++ b/scripts/syscallhdr.sh
+@@ -77,6 +77,9 @@ fi
+ infile="$1"
+ outfile="$2"
  
- quiet_cmd_syshdr = SYSHDR  $@
--      cmd_syshdr = $(CONFIG_SHELL) $(syshdr) --emit-nr $< $@
-+      cmd_syshdr = $(CONFIG_SHELL) $(syshdr) --emit-nr \
-+		   --common-tbl $(systbl_common) --common-offset 110 \
-+		   --abis $(abis) $< $@
++# regex for matching abis in the syscall table
++entry_re="^[0-9A-Fa-fXx]+[[:space:]]+(${abis:-[^[:space:]]+})[[:space:]]+"
++
+ guard=_UAPI_ASM_$(basename "$outfile" |
+ 	sed -e 'y/abcdefghijklmnopqrstuvwxyz/ABCDEFGHIJKLMNOPQRSTUVWXYZ/' \
+ 	-e 's/[^A-Z0-9_]/_/g' -e 's/__/_/g')
+@@ -109,7 +112,7 @@ gen_hdr() {
+ 	tmpfile=$(mktemp)
+ 	offset_nr=$2
  
- quiet_cmd_systbl = SYSTBL  $@
--      cmd_systbl = $(CONFIG_SHELL) $(systbl) $< $@
-+      cmd_systbl = $(CONFIG_SHELL) $(systbl) \
-+		   --common-tbl $(systbl_common) --common-offset 110 \
-+		   --abis $(abis) $< $@
+-	grep -E "^[0-9A-Fa-fXx]+[[:space:]]+$abis" "$input" > $tmpfile
++	grep -E "$entry_re" "$input" >"$tmpfile" || [ $? -eq 1 ]
+ 	while read nr abi name native compat; do
  
--$(uapi)/unistd_32.h: $(syscall) $(syshdr) FORCE
-+$(uapi)/unistd_32.h: $(syscall) $(systbl_common) $(syshdr) FORCE
- 	$(call if_changed,syshdr)
+ 		if [ -n "$offset_nr" ]; then
+diff --git a/scripts/syscalltbl.sh b/scripts/syscalltbl.sh
+index 1e9cac32c02d..419b9c44f0aa 100755
+--- a/scripts/syscalltbl.sh
++++ b/scripts/syscalltbl.sh
+@@ -62,6 +62,9 @@ fi
+ infile="$1"
+ outfile="$2"
  
--$(kapi)/syscall_table.h: $(syscall) $(systbl) FORCE
-+$(kapi)/syscall_table.h: $(syscall) $(systbl_common) $(systbl) FORCE
- 	$(call if_changed,systbl)
++# regex for matching abis in the syscall table
++entry_re="^[0-9A-Fa-fXx]+[[:space:]]+(${abis:-[^[:space:]]+})[[:space:]]+"
++
+ nxt=0
  
- uapisyshdr-y		+= unistd_32.h
-diff --git a/arch/alpha/kernel/syscalls/syscall.tbl b/arch/alpha/kernel/syscalls/syscall.tbl
-index d57c423026c3..c032fe7c87f0 100644
---- a/arch/alpha/kernel/syscalls/syscall.tbl
-+++ b/arch/alpha/kernel/syscalls/syscall.tbl
-@@ -463,52 +463,3 @@
- 532	common	getppid				sys_getppid
- # all other architectures have common numbers for new syscall, alpha
- # is the exception.
--534	common	pidfd_send_signal		sys_pidfd_send_signal
--535	common	io_uring_setup			sys_io_uring_setup
--536	common	io_uring_enter			sys_io_uring_enter
--537	common	io_uring_register		sys_io_uring_register
--538	common	open_tree			sys_open_tree
--539	common	move_mount			sys_move_mount
--540	common	fsopen				sys_fsopen
--541	common	fsconfig			sys_fsconfig
--542	common	fsmount				sys_fsmount
--543	common	fspick				sys_fspick
--544	common	pidfd_open			sys_pidfd_open
--545	common	clone3				sys_clone3
--546	common	close_range			sys_close_range
--547	common	openat2				sys_openat2
--548	common	pidfd_getfd			sys_pidfd_getfd
--549	common	faccessat2			sys_faccessat2
--550	common	process_madvise			sys_process_madvise
--551	common	epoll_pwait2			sys_epoll_pwait2
--552	common	mount_setattr			sys_mount_setattr
--553	common	quotactl_fd			sys_quotactl_fd
--554	common	landlock_create_ruleset		sys_landlock_create_ruleset
--555	common	landlock_add_rule		sys_landlock_add_rule
--556	common	landlock_restrict_self		sys_landlock_restrict_self
--# 557 reserved for memfd_secret
--558	common	process_mrelease		sys_process_mrelease
--559	common  futex_waitv                     sys_futex_waitv
--560	common	set_mempolicy_home_node		sys_set_mempolicy_home_node
--561	common	cachestat			sys_cachestat
--562	common	fchmodat2			sys_fchmodat2
--563	common	map_shadow_stack		sys_map_shadow_stack
--564	common	futex_wake			sys_futex_wake
--565	common	futex_wait			sys_futex_wait
--566	common	futex_requeue			sys_futex_requeue
--567	common	statmount			sys_statmount
--568	common	listmount			sys_listmount
--569	common	lsm_get_self_attr		sys_lsm_get_self_attr
--570	common	lsm_set_self_attr		sys_lsm_set_self_attr
--571	common	lsm_list_modules		sys_lsm_list_modules
--572	common  mseal				sys_mseal
--573	common	setxattrat			sys_setxattrat
--574	common	getxattrat			sys_getxattrat
--575	common	listxattrat			sys_listxattrat
--576	common	removexattrat			sys_removexattrat
--577	common	open_tree_attr			sys_open_tree_attr
--578	common	file_getattr			sys_file_getattr
--579	common	file_setattr			sys_file_setattr
--580	common	listns				sys_listns
--581	common	rseq_slice_yield		sys_rseq_slice_yield
--582	common	fchroot				sys_fchroot
-diff --git a/arch/alpha/kernel/systbls.S b/arch/alpha/kernel/systbls.S
-index 68f3e4f329eb..9a67d29f7818 100644
---- a/arch/alpha/kernel/systbls.S
-+++ b/arch/alpha/kernel/systbls.S
-@@ -7,6 +7,7 @@
+ # gen_tbl(infile, offset_nr)
+@@ -70,7 +73,7 @@ gen_tbl() {
+ 	tmpfile=$(mktemp)
+ 	offset_nr=$2
  
- #include <asm/unistd.h>
+-	grep -E "^[0-9A-Fa-fXx]+[[:space:]]+$abis" "$input" > $tmpfile
++	grep -E "$entry_re" "$input" >"$tmpfile" || [ $? -eq 1 ]
+ 	while read nr abi name native compat noreturn; do
  
-+#define __SYSCALL_WITH_COMPAT(nr, native, compat)        __SYSCALL(nr, native)
- #define __SYSCALL(nr, entry) .quad entry
- 	.data
- 	.align 3
+                 if [ -n "$offset_nr" ]; then
 
 -- 
 2.56.1
