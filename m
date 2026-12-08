@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796758302;
-	b=aUgeDkO1vbyMjCpIjWi7LY1Jb4kX9gvQhO4GgQPV3zZnhfChsZy2Tjua/z01Bf4vGsXw
-	 9HeslCh/WgBAzvUH0qSK44wc/YJsFtWaNz5JtBu9wOHQnwWwyifyuG25dDI+l+dFXpzQw
-	 gYgp6zu2dt6gfF3Y5tiFT3/8DAqu1gbW2/OUabiuTWUtfvHB3RbfVo2wz2Z6uh4IvkPog
-	 dZpluYWg8zN+Gi9aUHfoQshlvLtC6MIgQTxJUa45fMMIfMsLESCpN1niSQASTa3rpVtNi
-	 H4OIZ4z+PdmFr/iQq1UGd4Fil5OzUffqntHiTk9+/GXf0Pk2l499yOu59CrdcZYM5FA==
+	t=1796758309;
+	b=2y265cpdrp7zo0I4pHRB44ocwWdBEoNGYQaDMB1Mgpr8ju/mG0AQAE4aXhYrJXd7B+7v
+	 FF5d1Imb1gdLr79vdpMjsrrujNMIOkcsLs4Xdc0fEGS8Ib4BmyZ2H055cKl9Bgr+kQIoP
+	 gZflAnmkVRqU3yRgIiMG88YgtGVfToRUC6/ySNPYk5S2ONuBSUcqmPhki+xNC20+DaZjg
+	 OaqeEON3dPfrDYl4/jVEF9yKZgOdEfhMqXfQ800PCFJdCgCZXU1QjRSyW/t8gXGY06Q3W
+	 cOctqKI5nMD/Nzo+TPrDpnAPpSBZZvsLbq97qtkPgfHCIgFp15NOqP9+RzMPETo1AVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796758302;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796758309;
 	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer;
-	bh=mdNqgxVTrHwzK3UypYrP+k9e1+c/IhLkWJbjY+uMgSk=;
-	b=TnYnATX+lqrQB4msbznkmzLntD6NcC73qf5/3/Zbq81NcaVWEJxr+zEgzwejWrx87lmc
-	 Tjs43kCN80eOIwD3eVpqA+/2zmz5TbU1FoYkzu/2uZGBBNJ2y6+Mc++a/4I+P7xwp4QCb
-	 FMd/DJGtBqSTOdLlHINiolCbYwgyM42Obo3jBJc3Wygdc7TkcoRjGMw8RdkTQvNnIY3XL
-	 T9NA+xukv4Z66UQI7lvkiHh4E/WuglI6L5zlNc9Y9KEue3b/MnGoxMP/hjb3+ecTSBvij
-	 dUZEvJF3lqH1PgUkKG6NNyQqV79kKcr3MCdCmod+F8iOf1fmd1fuknhsAIzKi3apYhQ==
+	bh=41I6LJPd2Dg2PzRdIUxDPKGd6PGG84ikXDOYghLQhlo=;
+	b=n3+E9TvYeXe3KwkykQ8DlcmmFZvrQrpyLuAIFYsMSKfFTx/gmOl+F4FKc8sDuAa93Ppo
+	 dYCOgx9ZccjEo/jW8d5RHKL78j7QIgUHEAix9Tzc2bbpIs2ZtJe2Us1W1sG114RCQ5yTJ
+	 Dt9QLUuioYhOMNq1jDo3gk45Qnq58r9TyZh3F/mFMvIbfdONusMXUqsHfEYZUJqLuQQVq
+	 naxHTgw8g0z+cCQY5wLjcjDampaFEGh5qAm5lc4O7BDawcB7BG5STx5d3x4nfBmeTSpt3
+	 hnwGrsXkpC0jSToNkAGHQLABNLOYIflPotRmJ6S6go8x9VmSOnMG2D8CUtaEh9CLavQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=igalia.com;
 	spf=pass smtp.mailfrom=igalia.com;
-	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=pMkqH6CN;
+	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=aUyPwB85;
 	arc=none smtp.remote-ip=213.97.179.56
 Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5231606A69F
-	for <soc@lists.linux.dev>; Tue,  8 Dec 2026 19:31:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5231606A69F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1016C606A6AE
+	for <soc@lists.linux.dev>; Tue,  8 Dec 2026 19:31:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1016C606A6AE
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=pMkqH6CN
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=aUyPwB85
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
 	s=20170329; h=Cc:To:Message-Id:Content-Transfer-Encoding:Content-Type:
 	MIME-Version:Subject:Date:From:From:Reply-To;
-	bh=mdNqgxVTrHwzK3UypYrP+k9e1+c/IhLkWJbjY+uMgSk=; t=1796758301; x=2112118301; 
-	b=pMkqH6CNZJoVH60oNi+suXayReBxVexIMia1qpc+qsDzbi71kOSv1Oju+Em+7TSAzm/5nvfY/Ir
-	peZHlw4theD5pw6dF6YnFBCSoXE81WcV84LW/rT1/OXCynGdf+e5nAWqYED0CD8m0xzvK1IJ19Mjv
-	RnZZQ314egFzqEsKgoijRrkiXp1MAphHTDQvPU2EviPFl5I58pCFKXeoxbdOhUQmISYp2kLO7p8p/
-	hduWaOJa/uuAxqa+yrUSpuW3tBI0HI7RunZA0BfsUYhd3JbTzvIzpBgdIEfaucPy6e+IxPCPILNyv
-	kg6/Nhf2ipjfSPh95C6HJi8nZgC9bX4cG60w==;
+	bh=41I6LJPd2Dg2PzRdIUxDPKGd6PGG84ikXDOYghLQhlo=; t=1796758307; x=2112118307; 
+	b=aUyPwB85vHu02Fqw86ZVa2h1Cey9VhHL1dL0CngfaTMJLweGxgMluK6LL991eTmLCKHO32fuulF
+	pgqDaL5ez9GzLt1CGfOK5v5gGUcayMG6MSWJfvIL8PtHyEBz++ttpPKrPBjql0BWno7RCArLJbcvx
+	HM2tQ8a8cPJ47wT3cdrCQe4MhT1kI+Xocar+bRXAJpPqHafjSJpZP2DdksAPK/NBLF7BGFc5CooU9
+	m2Cke6+JQ7UAreaLzkWkaduvEUOfsqjNwa0mgFD5GIg+nr3vDul1/slMSEuhcQdxSC9cYPnpMqTR2
+	j2Y65pp6EasoXQNKNuoVo2eFIjoihlyCiO2g==;
 Received: from [191.19.134.178] (helo=[192.168.15.100])
 	by fanzine2.igalia.com with esmtpsa 
 	(Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
 	(envelope-from <andrealmeid@igalia.com>)
-	id 1xb0uZ-00000003cRA-0Xyb;
-	Tue, 08 Dec 2026 20:31:39 +0100
+	id 1xb0ud-00000003cRA-2f6u;
+	Tue, 08 Dec 2026 20:31:43 +0100
 From: =?utf-8?q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>
-Date: Tue, 08 Dec 2026 16:31:28 -0300
-Subject: [PATCH v11 04/16] s390: Use the common syscall table
+Date: Tue, 08 Dec 2026 16:31:29 -0300
+Subject: [PATCH v11 05/16] sparc: Use the common syscall table
 X-Mailing-List: soc@lists.linux.dev
 List-Id: <soc.lists.linux.dev>
 List-Post: <mailto:soc@lists.linux.dev>
@@ -62,7 +62,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261208-tonyk-syscall_table-v11-4-6785839ca190@igalia.com>
+Message-Id: <20261208-tonyk-syscall_table-v11-5-6785839ca190@igalia.com>
 References: <20261208-tonyk-syscall_table-v11-0-6785839ca190@igalia.com>
 In-Reply-To: <20261208-tonyk-syscall_table-v11-0-6785839ca190@igalia.com>
 To: Masami Hiramatsu <mhiramat@kernel.org>, Arnd Bergmanon <arnd@arndb.de>
@@ -81,31 +81,24 @@ X-Mailer: b4 0.15.2
 Remove some of the duplicated code by using the common syscall number
 table.
 
+The generated files are not exactly the same as before, but they have no
+functional changes:
+
+ - syscall_table_32.h would generated lines like the following
+   __SYSCALL_WITH_COMPAT(422, sys_futex, sys_futex), which is equivalent to
+   __SYSCALL(422, sys_futex)
+
 Acked-by: Arnd Bergmann <arnd@arndb.de>
 Signed-off-by: André Almeida <andrealmeid@igalia.com>
 ---
- arch/s390/kernel/syscall.c            |  2 ++
- arch/s390/kernel/syscalls/Makefile    | 12 ++++++---
- arch/s390/kernel/syscalls/syscall.tbl | 49 -----------------------------------
- 3 files changed, 10 insertions(+), 53 deletions(-)
+ arch/sparc/kernel/syscalls/Makefile    | 12 ++++--
+ arch/sparc/kernel/syscalls/syscall.tbl | 69 ----------------------------------
+ 2 files changed, 8 insertions(+), 73 deletions(-)
 
-diff --git a/arch/s390/kernel/syscall.c b/arch/s390/kernel/syscall.c
-index bcc0b76bd868..d4b5c30e1cbe 100644
---- a/arch/s390/kernel/syscall.c
-+++ b/arch/s390/kernel/syscall.c
-@@ -40,6 +40,8 @@
- 
- #include "entry.h"
- 
-+#define __SYSCALL_WITH_COMPAT(nr, native, compat)	__SYSCALL(nr, native)
-+
- #define __SYSCALL(nr, sym) long __s390x_##sym(struct pt_regs *);
- #include <asm/syscall_table.h>
- #undef __SYSCALL
-diff --git a/arch/s390/kernel/syscalls/Makefile b/arch/s390/kernel/syscalls/Makefile
-index d5fca0ca0890..4b4490f80467 100644
---- a/arch/s390/kernel/syscalls/Makefile
-+++ b/arch/s390/kernel/syscalls/Makefile
+diff --git a/arch/sparc/kernel/syscalls/Makefile b/arch/sparc/kernel/syscalls/Makefile
+index 8440c16dfb22..35ea0834aef3 100644
+--- a/arch/sparc/kernel/syscalls/Makefile
++++ b/arch/sparc/kernel/syscalls/Makefile
 @@ -5,19 +5,23 @@ uapi := arch/$(SRCARCH)/include/generated/uapi/asm
  $(shell mkdir -p $(uapi) $(kapi))
  
@@ -113,7 +106,7 @@ index d5fca0ca0890..4b4490f80467 100644
 +syscalltbl_common := $(srctree)/scripts/syscall_common.tbl
  syshdr := $(srctree)/scripts/syscallhdr.sh
  systbl := $(srctree)/scripts/syscalltbl.sh
-+abis := common,clone3,memfd_secret
++abis := __clone3,common
  
  quiet_cmd_syshdr = SYSHDR  $@
 -      cmd_syshdr = $(CONFIG_SHELL) $(syshdr) --emit-nr --abis common,$* $< $@
@@ -129,19 +122,39 @@ index d5fca0ca0890..4b4490f80467 100644
 +$(uapi)/unistd_%.h: $(syscall) $(syscalltbl_common) $(syshdr) FORCE
  	$(call if_changed,syshdr)
  
--$(kapi)/syscall_table.h: $(syscall) $(systbl) FORCE
-+$(kapi)/syscall_table.h: $(syscall) $(syscalltbl_common) $(systbl) FORCE
+-$(kapi)/syscall_table_%.h: $(syscall) $(systbl) FORCE
++$(kapi)/syscall_table_%.h: $(syscall) $(syscalltbl_common) $(systbl) FORCE
  	$(call if_changed,systbl)
  
- uapisyshdr-y		+= unistd_64.h
-diff --git a/arch/s390/kernel/syscalls/syscall.tbl b/arch/s390/kernel/syscalls/syscall.tbl
-index 1b45e68a217b..ce6d15260dd1 100644
---- a/arch/s390/kernel/syscalls/syscall.tbl
-+++ b/arch/s390/kernel/syscalls/syscall.tbl
-@@ -350,52 +350,3 @@
- 400	common	msgsnd				sys_msgsnd
- 401	common	msgrcv				sys_msgrcv
- 402	common	msgctl				sys_msgctl
+ uapisyshdr-y		+= unistd_32.h unistd_64.h
+diff --git a/arch/sparc/kernel/syscalls/syscall.tbl b/arch/sparc/kernel/syscalls/syscall.tbl
+index 5b9fe0e8140f..5f407da6b9da 100644
+--- a/arch/sparc/kernel/syscalls/syscall.tbl
++++ b/arch/sparc/kernel/syscalls/syscall.tbl
+@@ -449,72 +449,3 @@
+ 400	common	msgsnd			sys_msgsnd			compat_sys_msgsnd
+ 401	common	msgrcv			sys_msgrcv			compat_sys_msgrcv
+ 402	common	msgctl			sys_msgctl			compat_sys_msgctl
+-403	32	clock_gettime64			sys_clock_gettime		sys_clock_gettime
+-404	32	clock_settime64			sys_clock_settime		sys_clock_settime
+-405	32	clock_adjtime64			sys_clock_adjtime		sys_clock_adjtime
+-406	32	clock_getres_time64		sys_clock_getres		sys_clock_getres
+-407	32	clock_nanosleep_time64		sys_clock_nanosleep		sys_clock_nanosleep
+-408	32	timer_gettime64			sys_timer_gettime		sys_timer_gettime
+-409	32	timer_settime64			sys_timer_settime		sys_timer_settime
+-410	32	timerfd_gettime64		sys_timerfd_gettime		sys_timerfd_gettime
+-411	32	timerfd_settime64		sys_timerfd_settime		sys_timerfd_settime
+-412	32	utimensat_time64		sys_utimensat			sys_utimensat
+-413	32	pselect6_time64			sys_pselect6			compat_sys_pselect6_time64
+-414	32	ppoll_time64			sys_ppoll			compat_sys_ppoll_time64
+-416	32	io_pgetevents_time64		sys_io_pgetevents		compat_sys_io_pgetevents_time64
+-417	32	recvmmsg_time64			sys_recvmmsg			compat_sys_recvmmsg_time64
+-418	32	mq_timedsend_time64		sys_mq_timedsend		sys_mq_timedsend
+-419	32	mq_timedreceive_time64		sys_mq_timedreceive		sys_mq_timedreceive
+-420	32	semtimedop_time64		sys_semtimedop			sys_semtimedop
+-421	32	rt_sigtimedwait_time64		sys_rt_sigtimedwait		compat_sys_rt_sigtimedwait_time64
+-422	32	futex_time64			sys_futex			sys_futex
+-423	32	sched_rr_get_interval_time64	sys_sched_rr_get_interval	sys_sched_rr_get_interval
 -424	common	pidfd_send_signal		sys_pidfd_send_signal
 -425	common	io_uring_setup			sys_io_uring_setup
 -426	common	io_uring_enter			sys_io_uring_enter
@@ -153,21 +166,21 @@ index 1b45e68a217b..ce6d15260dd1 100644
 -432	common	fsmount				sys_fsmount
 -433	common	fspick				sys_fspick
 -434	common	pidfd_open			sys_pidfd_open
--435	common	clone3				sys_clone3
+-435	common	clone3				__sys_clone3
 -436	common	close_range			sys_close_range
--437	common	openat2				sys_openat2
+-437	common	openat2			sys_openat2
 -438	common	pidfd_getfd			sys_pidfd_getfd
 -439	common	faccessat2			sys_faccessat2
 -440	common	process_madvise			sys_process_madvise
--441	common	epoll_pwait2			sys_epoll_pwait2
+-441	common	epoll_pwait2			sys_epoll_pwait2		compat_sys_epoll_pwait2
 -442	common	mount_setattr			sys_mount_setattr
 -443	common	quotactl_fd			sys_quotactl_fd
 -444	common	landlock_create_ruleset		sys_landlock_create_ruleset
 -445	common	landlock_add_rule		sys_landlock_add_rule
 -446	common	landlock_restrict_self		sys_landlock_restrict_self
--447	common	memfd_secret			sys_memfd_secret
+-# 447 reserved for memfd_secret
 -448	common	process_mrelease		sys_process_mrelease
--449	common	futex_waitv			sys_futex_waitv
+-449	common  futex_waitv                     sys_futex_waitv
 -450	common	set_mempolicy_home_node		sys_set_mempolicy_home_node
 -451	common	cachestat			sys_cachestat
 -452	common	fchmodat2			sys_fchmodat2
@@ -180,7 +193,7 @@ index 1b45e68a217b..ce6d15260dd1 100644
 -459	common	lsm_get_self_attr		sys_lsm_get_self_attr
 -460	common	lsm_set_self_attr		sys_lsm_set_self_attr
 -461	common	lsm_list_modules		sys_lsm_list_modules
--462	common	mseal				sys_mseal
+-462	common	mseal 				sys_mseal
 -463	common	setxattrat			sys_setxattrat
 -464	common	getxattrat			sys_getxattrat
 -465	common	listxattrat			sys_listxattrat
