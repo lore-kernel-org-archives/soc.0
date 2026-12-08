@@ -1,111 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.143
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796731444;
-	b=wN0nEtaLs6B+WCRnO9ZQ+AJoS5fol8uFmdLGaicYnDykxhGY+ghAWe3oYg+QyKWFsxVd
-	 yoQ+cTDKDbFbz4P6krFMdDFt6Ndgsx7V9mNu6XNseSudtXE/bDCQOzTFBOTuGkLpY0rpP
-	 Ke/e7mKSZRzKiIxficv0ZUsUK0911K2nQl5ROaKTK6fR0TimQbHpqUIKw1ANMDGRollTc
-	 Mz8lwXZQxN0qVBhO6yvkMQCAmQFdg0McFg7nw0lBkelpWYIhqzMjG4C6TdSKvwJ24O55L
-	 /NQg3s90y31CCIkD3dNLm0/M9IwG6kyXTcQdMlscUFLjkcFQZHX0st61dCtfeyweb5g==
+	t=1796736102;
+	b=g7jn05t+ZarJOLO3zYcCm35HJqjpflSHwEPY04sU7MzixEz9xlhkM9H4+IFoArX9UdPp
+	 aV6y+K9aVr/OkQOgcZRFnOid5p6ulSCE9axB1HNYX2SNQidwD1tdM5Pguwr6eg9dQiclC
+	 kExEDhrXbZeB/M8s7j95as8h1TCDWER6xw0N6uJR+8ivEauiRuGKPwRcflBd9seLmohHR
+	 It3xkafdGrOe1/P7yOT4NWUn+J2FlnY32kJBARDfNmu45/p8uDWdde5wVXFOUWMuPVtQj
+	 mT65Z1APZyD7GTOuE/ldP/P59HoD6+bR9ZhKeeN+ooirqsAOX4XJpyQqGX9iIaq8+Ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796731444;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=T+LCS3ReyvsPDDWMOPsw7FgeY0ujNKcMfSiTAPAeP94=;
-	b=YBeKXsHV2BJiztlEERzsp2NN7qdZyCbRNRj6mC2exzjz9eRvrgDOf4BiPnXYdH6aqGNX
-	 GFuhbWCBIxPJ7FrgZXueYV/SOy/3/j4kWMvDIRm/90E2x9DgLNm53ZBAi7bZRvCVqKIUu
-	 ojNZDa7oRWCyB56gZKXaXHVzFw3zimHwKlAgi1ehWVMzJwzl2EC5SBrjTpYAKKUyOJGhc
-	 3eJU7RKvGFxQdmODUcJCJgFXkARLy9nng6vvO58WSZo317b0pryqnNsaX8GvoUQdVg02U
-	 8oTS90VY2swwvq5M9o3F0ABkg1KhzjOP3DwoHIQMCtN1bEaM5mU5q1T9bPnz44KKmfw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796736102;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=ZWZjmgmCpXUB3ZRj9lV1Fl1GcZds6WKpshlsirM+ECo=;
+	b=jUKhctFDJxGDLj6eCYasMaD+yjHn6QNRGayTZXd3K/wygcosJgXNKFp+HMtRbBkWODTd
+	 x6opoRo/so31e4Xq67OULABM39I7EVUy4xrwhvqhHrK18nfdQ4beqa4+coWv3aX2/x6Qn
+	 QmwjODPLxsRCUrr5zjS4+ZCs5Zwor7FT5EU0nfF4VARhPXvZygT7Y5/a0gOzNxmKRmEgD
+	 vPHI6t8Jqxc1sn2M/6DaCNp3glgVArScIqzGDQBmPL29jcHj8raLFnGZwbp5K6hPH8Xze
+	 Vb5djaWWyfzyn6m0Btp957bQfDfxT3UVnt7DaI/Ee9jvYXMTGzkLwLc4aztN+Igyq1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=glider.be;
-	spf=pass smtp.mailfrom=glider.be;
-	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=DC9LhQu5;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Zl3WTJSB;
-	arc=none smtp.remote-ip=103.168.172.143
-Received: from flow-a8-smtp.messagingengine.com (flow-a8-smtp.messagingengine.com [103.168.172.143])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i2hOrUZ4;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34F95606A32D
-	for <soc@lists.linux.dev>; Tue,  8 Dec 2026 12:04:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34F95606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5F66606A31D;
+	Tue,  8 Dec 2026 13:21:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=DC9LhQu5;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Zl3WTJSB
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.phl.internal (Postfix) with ESMTP id ECEC71380337
-	for <soc@lists.linux.dev>; Tue,  8 Dec 2026 07:04:01 -0500 (EST)
-Received: from ams-imap-13 ([10.64.2.33])
-  by ams-compute-02.internal (MEProxy); Tue, 08 Dec 2026 07:04:02 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1796731439;
-	 x=1796735039; bh=T+LCS3ReyvsPDDWMOPsw7FgeY0ujNKcMfSiTAPAeP94=; b=
-	DC9LhQu5tNec/QG3NCRGSz6FsMXT5B92beg0mndzsRCVc7N63x2osmFkIwuBC1Xg
-	6UW+REEaIZxEipPbB2mOqPd+i8ewCsbh4sq57qqSA+lbrdAgHAhQXl5EzCLsPmIV
-	/J8alDYog3MQITgAlb03q4j1pq5yLdh9cxUcpWpB+BkjWAK3XfnDU3TbO1g26U6c
-	+Z529CGzIpFnz9vHYlpyLLrPWLpKz603pEVUroxu+0PpHPjtt5CWCJEvTQI1WkkQ
-	MDXt3JiEzT9bs0Eljqnp+NT6x/CXDjh9fUrAH+wMM08AUd/7dZqMdE87L8svAyh+
-	1FH0kruy4BdOuEHR7J+5CQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796731439; x=
-	1796735039; bh=T+LCS3ReyvsPDDWMOPsw7FgeY0ujNKcMfSiTAPAeP94=; b=Z
-	l3WTJSBi14wuOkA8mGYmg3G9IisaO5hziouSfOyy4AmjGWnRa49g2GqGPGb5fC/u
-	e4pum5AGd3nH3myVyM4LgOO/F1fE6D7Um9umgvl23oSWbVZVV2aAfdGqmHAWTg/I
-	agoVqQgHQSE4FDeoDWDSHEwBgBL4rmMxQGS7RUVS4YZZ9U0QUJgZU2fvE6DYJ7cz
-	QWhvsoZSDLLSOuurEIm3c86H4nFjfinxDRwX0v8ahDwkb3DCy2/Z+0CS6IPa0iZ+
-	K2c19B2bThYq8BiLVY9qrHO4RR56zo0G0MJ0JSK9SJex8xXDNtkeOhfrnW7YhKnZ
-	Njyrhaf+PajtIKFFNm3Eg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=glider.be a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796731439; d=glider.be;
-	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
-	rt=PHNvY0BsaXN0cy5saW51eC5kZXY+;
-	s=fm1:rsa-sha256:Mh4B3mf36NDtg10mNZ4Dw+H/GEHtncT3x9PIqcczKn6Fy/P
-	rY2x/a2Y3wjAP6tq9veLTi0e1x6jTjtXVEv0nYtScnHklC8lOfOCgCynjHB3Ef2M
-	g3s68Ew53IzF8g4IpHTvKLgWdiclLQw0+A7y8Ch2DuREvJVDdXmC9C6qUOkuucyZ
-	6SHTRMb48hte1iM+HAJpLqd+pel1VdvdHAMJ7smm1fcx0rlrin9PbOfmf4TqFEPe
-	+zb0TvgovPbtCBu5d5b7gUplSgb8U2Nq2jjq+7+b86i+J4lGkdplVIK3RSYzWFV2
-	3YkvLlOCvFnQPgEknuQetkiYvXLXSflguZhjYKQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:kvM3lJlFhHy6vlOK7GeLa27twdNM0ZMLwr48I5/7jGU=:lAzKbCz/UZ2HyyEFUqjgfWafcM27wZAigS06/XCUxt4=;
-X-ME-Sender: <xms:LPIXa-X6VbpqPvQj0PzcqXJ9-0UycznsKk7G3ktIBIXQVm0hFO0BUQ>
-    <xme:LPIXa1ZlsFJjIiYyApIP2ER0lgx9pqFpK5Mpz1B1aTBZwHCO28nKzTuSpRgP7CgRh
-    Rgk80YVUN5kbGgl7Sx0ykSlsCUkdMkLSo3MlwNj_tx5DzX4lVD134Q>
-X-ME-Proxy-Cause: dmFkZTGnYLAb9fRX1dhbIymHwS4dk8JyBZT2PS4ZxH9/Cum2wnH+zDqCuKuu7N6pl/oOoE
-    01u7j/CmRjxq0sZdvf5mDEELf64e00yIvSjPqLAybmAdn38ilN3VaM5opkNeJwaNY4PoaO
-    O2OpmVefWAGlsGntBjAZwHrEfKjwoR6ZwX8tdG9ky969dkXf3Lk5BMrF7gZ+7zTT3QS4BN
-    bOBp0g8ku9Kpf1PAClNqFgGkoYMOk9MA0tR7XO+2HiJNnPWJtpGskV6nlxceexNvYxgeVA
-    Dc1cRZZ+O30KKX9rF99KlYeWMib6MbaV9ale9yqzpLSLc/HDQoVfztsx9aPkq56jQdtrXU
-    RPZ2hYuBurOG+d//uRseTGl8XEiXooYsVXIWq9ahZhL5DprDkmau0T8p0RQVDgzkoaxK/p
-    FoCdB9vy0Rq31HnavxSiFso2vGhim56a7b6RfG2dnzz1cnxkduEgtlOqdTa1L+icm8tAgD
-    RsgFXwR4DegqMVibMdWrAvU1+y4XOf81T7XTdtO2W4+P53Fsbi/sfzGuPSfEqIbDyCWDG1
-    e9mo0DFxXlBdOcgJsOOxXxvyAziI6haExcFQdOJwxeHnRz/Pcwy6LisWPH5Dhrsb2RSNcD
-    4GUbUIL9gDd3ljkx22fl1IjJO7dsv97g5TTGwvHT1v98ZwPC2t22Bvl6HF1Q
-X-ME-Proxy: <xmx:LvIXa1pp-9XC3tv4XRfTOm72tBBtyd48D6L6NcEsOzminYxHLaS_gw>
-    <xmx:LvIXa7X4Gx_O4zwe_hE8ii1r-TfJh7ib3lIeUU30VOqEXdctQYKgBg>
-    <xmx:LvIXa8Dd-uVpF3OexnqRxlvQO-3NcJaNgFtFaePqc4UDV7DJDkq1hA>
-    <xmx:LvIXa31a-B_O16_xYKb5P8zxZCaSQR21CFhf6-YjLgX2rPrAHp964g>
-    <xmx:L_IXa6zY9Jik6790K1kjPUXadNeRiDJr7g23r4JGpxbGBVXwUPLJx1tv>
-Feedback-ID: ia0f84a9e:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 406B1F8009C; Tue,  8 Dec 2026 07:03:56 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i2hOrUZ4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7667F1F0092B;
+	Tue,  8 Dec 2026 13:21:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796736102;
+	bh=ZWZjmgmCpXUB3ZRj9lV1Fl1GcZds6WKpshlsirM+ECo=;
+	h=Date:From:To:Cc:Subject;
+	b=i2hOrUZ4F8/QRtCJ4hSxGarLO3EL35Pt+sji5xzQ49sioz+NtuFOhZfi360ms4mTE
+	 LheXwTLhrqQPvEdVbXOJjEopSnnSuwYfeevdDRr6/lxC6tSIfDvj2ajXK7qQBz6tZq
+	 l5Kifn8oB5qh4HEc1ZGznFW0JtqFl6u0A+/RxCMqRLutqcHbAbeX4bJmBt861u0hxG
+	 T+bmPpQzGVaShZJjC7zPr+4JYxxcSje0QMxqsBbVqv22E6w7gj3YNfdxCjYqM9MBJG
+	 443lh0psTr0ROcnhJGueyLvtQCKg4+9L5ZRophmPQYGTxIsqvOt36C+nuBrEYcnOKx
+	 3+3JSxfFWF52Q==
+Date: Tue, 8 Dec 2026 13:21:37 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Manivannan Sadhasivam <mani@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>
+Cc: Arnd Bergmann <arnd@arndb.de>,
+	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>,
+	soc@lists.linux.dev
+Subject: linux-next: manual merge of the pci tree with the arm-soc tree
+Message-ID: <axgEYSkgZi2EXzGJ@sirena.org.uk>
 X-Mailing-List: soc@lists.linux.dev
 List-Id: <soc.lists.linux.dev>
 List-Post: <mailto:soc@lists.linux.dev>
@@ -115,73 +61,356 @@ List-Unsubscribe: <mailto:soc+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:soc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AgJH47soSk6o
-Date: Tue, 08 Dec 2026 13:03:36 +0100
-From: "Geert Uytterhoeven" <geert+renesas@glider.be>
-To: "Rob Herring" <robh@kernel.org>
-Cc: soc@lists.linux.dev, "Magnus Damm" <magnus.damm@gmail.com>,
- linux-arm-kernel@lists.infradead.org, linux-renesas-soc@vger.kernel.org
-Message-Id: <4445fed2-6078-4966-8170-a368c7415350@app.fastmail.com>
-In-Reply-To: <20261207180339.GA1439594-robh@kernel.org>
-References: <cover.1796654055.git.geert+renesas@glider.be>
- <cover.1796654059.git.geert+renesas@glider.be>
- <20261207180339.GA1439594-robh@kernel.org>
-Subject: Re: [GIT PULL 2/2] Renesas DTS updates for v7.5 (take two)
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="/aGm89wYv61fHaK5"
+Content-Disposition: inline
 
-Hi Rob,
 
-On Mon, Dec 7, 2026, at 19:03, Rob Herring wrote:
-> On Mon, Dec 07, 2026 at 03:58:32PM +0100, Geert Uytterhoeven wrote:
->> From: Geert Uytterhoeven <geert+renesas@glider.be>
->> 
->> The following changes since commit df85c8ee22391046200bb057c85717eb906e464a:
->> 
->>   arm64: dts: renesas: rzg3s-smarc: Enable CAN-FD (2026-11-23 11:05:32 +0100)
->> 
->> are available in the Git repository at:
->> 
->>   git://git.kernel.org/pub/scm/linux/kernel/git/geert/renesas-devel.git tags/renesas-dts-for-v7.5-tag2
->> 
->> for you to fetch changes up to 5eca4bca6022171c1e985373542996d17df498a6:
->> 
->>   arm64: dts: renesas: r8a78000: Add GPIO controller nodes (2026-12-03 17:33:12 +0100)
->> 
->> ----------------------------------------------------------------
->> Renesas DTS updates for v7.5 (take two)
+--/aGm89wYv61fHaK5
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
->>   - Add GPIO support for the R-Car X5H SoC,
+Hi all,
 
->> Marek Vasut (1):
->>       arm64: dts: renesas: r8a78000: Add GPIO controller nodes
+Today's linux-next merge of the pci tree got a conflict in:
 
-> This adds warnings:
->
->       1 gpio@c9b00910 (renesas,gpio-r8a78000): "gpio-ranges" is a 
-> required property
+  arch/arm/kernel/bios32.c
 
-[...]
+between commits:
 
-> Please adjust the binding or add "gpio-ranges". Clearly not required if 
-> working.
+  e6f3817ff3caf ("ARM: remove footbridge")
+  316c5d0daac12 ("ARM: orion5x: fold plat-orion/pcie.c and hw_pci into pci.=
+c")
 
-This can indeed work, iff the pins used are still configured
-for GPIO operation, which is the power-on default for many pins.
-Unfortunately one cannot add a pin control node yet, as there is no
-upstream DT binding or driver support, and a placeholder node would
-cause the GPIO driver probe to be deferred forever.
+=66rom the arm-soc tree and commits:
 
-I have sent a patch to adjust the binding:
-https://lore.kernel.org/82760d1d522636f24cf48c451cc29acabf7a59b9.1796730892.git.geert+renesas@glider.be
+  c72fca32f8d16 ("PCI: Add pci_bus_size_and_assign_resources()")
+  ef77ff91a784e ("PCI: Honor alignment overrides")
 
-Gr{oetje,eeting}s,
+=66rom the pci tree.
 
-                                                Geert
+I fixed it up (see below) and can carry the fix as necessary. This
+is now fixed as far as linux-next is concerned, but any non trivial
+conflicts should be mentioned to your upstream maintainer when your tree
+is submitted for merging.  You may also want to consider cooperating
+with the maintainer of the conflicting tree to minimise any particularly
+complex conflicts.
 
---
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
+diff --combined arch/arm/kernel/bios32.c
+index a6c7f271e31a4,80d3e33b914c0..0000000000000
+--- a/arch/arm/kernel/bios32.c
++++ b/arch/arm/kernel/bios32.c
+@@@ -16,6 -16,54 +16,6 @@@
+ =20
+  #include <asm/mach-types.h>
+  #include <asm/mach/map.h>
+ -#include <asm/mach/pci.h>
+ -
+ -static int debug_pci;
+ -
+ -/*
+ - * We can't use pci_get_device() here since we are
+ - * called from interrupt context.
+ - */
+ -static void pcibios_bus_report_status(struct pci_bus *bus, u_int status_m=
+ask, int warn)
+ -{
+ -	struct pci_dev *dev;
+ -
+ -	list_for_each_entry(dev, &bus->devices, bus_list) {
+ -		u16 status;
+ -
+ -		/*
+ -		 * ignore host bridge - we handle
+ -		 * that separately
+ -		 */
+ -		if (dev->bus->number =3D=3D 0 && dev->devfn =3D=3D 0)
+ -			continue;
+ -
+ -		pci_read_config_word(dev, PCI_STATUS, &status);
+ -		if (status =3D=3D 0xffff)
+ -			continue;
+ -
+ -		if ((status & status_mask) =3D=3D 0)
+ -			continue;
+ -
+ -		/* clear the status errors */
+ -		pci_write_config_word(dev, PCI_STATUS, status & status_mask);
+ -
+ -		if (warn)
+ -			printk("(%s: %04X) ", pci_name(dev), status);
+ -	}
+ -
+ -	list_for_each_entry(dev, &bus->devices, bus_list)
+ -		if (dev->subordinate)
+ -			pcibios_bus_report_status(dev->subordinate, status_mask, warn);
+ -}
+ -
+ -void pcibios_report_status(u_int status_mask, int warn)
+ -{
+ -	struct pci_bus *bus;
+ -
+ -	list_for_each_entry(bus, &pci_root_buses, node)
+ -		pcibios_bus_report_status(bus, status_mask, warn);
+ -}
+ =20
+  /*
+   * We don't use this to fix the device, but initialisation of it.
+@@@ -295,6 -343,190 +295,6 @@@ void pcibios_fixup_bus(struct pci_bus *
+  }
+  EXPORT_SYMBOL(pcibios_fixup_bus);
+ =20
+ -/*
+ - * Swizzle the device pin each time we cross a bridge.  If a platform does
+ - * not provide a swizzle function, we perform the standard PCI swizzling.
+ - *
+ - * The default swizzling walks up the bus tree one level at a time, apply=
+ing
+ - * the standard swizzle function at each step, stopping when it finds the=
+ PCI
+ - * root bus.  This will return the slot number of the bridge device on the
+ - * root bus and the interrupt pin on that device which should correspond
+ - * with the downstream device interrupt.
+ - *
+ - * Platforms may override this, in which case the slot and pin returned
+ - * depend entirely on the platform code.  However, please note that the
+ - * PCI standard swizzle is implemented on plug-in cards and Cardbus based
+ - * PCI extenders, so it can not be ignored.
+ - */
+ -static u8 pcibios_swizzle(struct pci_dev *dev, u8 *pin)
+ -{
+ -	struct pci_sys_data *sys =3D dev->sysdata;
+ -	int slot, oldpin =3D *pin;
+ -
+ -	if (sys->swizzle)
+ -		slot =3D sys->swizzle(dev, pin);
+ -	else
+ -		slot =3D pci_common_swizzle(dev, pin);
+ -
+ -	if (debug_pci)
+ -		printk("PCI: %s swizzling pin %d =3D> pin %d slot %d\n",
+ -			pci_name(dev), oldpin, *pin, slot);
+ -
+ -	return slot;
+ -}
+ -
+ -/*
+ - * Map a slot/pin to an IRQ.
+ - */
+ -static int pcibios_map_irq(const struct pci_dev *dev, u8 slot, u8 pin)
+ -{
+ -	struct pci_sys_data *sys =3D dev->sysdata;
+ -	int irq =3D -1;
+ -
+ -	if (sys->map_irq)
+ -		irq =3D sys->map_irq(dev, slot, pin);
+ -
+ -	if (debug_pci)
+ -		printk("PCI: %s mapping slot %d pin %d =3D> irq %d\n",
+ -			pci_name(dev), slot, pin, irq);
+ -
+ -	return irq;
+ -}
+ -
+ -static int pcibios_init_resource(int busnr, struct pci_sys_data *sys)
+ -{
+ -	int ret;
+ -	struct resource_entry *window;
+ -
+ -	if (list_empty(&sys->resources)) {
+ -		pci_add_resource_offset(&sys->resources,
+ -			 &iomem_resource, sys->mem_offset);
+ -	}
+ -
+ -	resource_list_for_each_entry(window, &sys->resources)
+ -		if (resource_type(window->res) =3D=3D IORESOURCE_IO)
+ -			return 0;
+ -
+ -	sys->io_res.start =3D (busnr * SZ_64K) ?  : pcibios_min_io;
+ -	sys->io_res.end =3D (busnr + 1) * SZ_64K - 1;
+ -	sys->io_res.flags =3D IORESOURCE_IO;
+ -	sys->io_res.name =3D sys->io_res_name;
+ -	sprintf(sys->io_res_name, "PCI%d I/O", busnr);
+ -
+ -	ret =3D request_resource(&ioport_resource, &sys->io_res);
+ -	if (ret) {
+ -		pr_err("PCI: unable to allocate I/O port region (%d)\n", ret);
+ -		return ret;
+ -	}
+ -	pci_add_resource_offset(&sys->resources, &sys->io_res,
+ -				sys->io_offset);
+ -
+ -	return 0;
+ -}
+ -
+ -static void pcibios_init_hw(struct device *parent, struct hw_pci *hw,
+ -			    struct list_head *head)
+ -{
+ -	struct pci_sys_data *sys =3D NULL;
+ -	int ret;
+ -	int nr, busnr;
+ -
+ -	for (nr =3D busnr =3D 0; nr < hw->nr_controllers; nr++) {
+ -		struct pci_host_bridge *bridge;
+ -
+ -		bridge =3D pci_alloc_host_bridge(sizeof(struct pci_sys_data));
+ -		if (WARN(!bridge, "PCI: unable to allocate bridge!"))
+ -			break;
+ -
+ -		sys =3D pci_host_bridge_priv(bridge);
+ -
+ -		sys->busnr   =3D busnr;
+ -		sys->swizzle =3D hw->swizzle;
+ -		sys->map_irq =3D hw->map_irq;
+ -		INIT_LIST_HEAD(&sys->resources);
+ -
+ -		if (hw->private_data)
+ -			sys->private_data =3D hw->private_data[nr];
+ -
+ -		ret =3D hw->setup(nr, sys);
+ -
+ -		if (ret > 0) {
+ -
+ -			ret =3D pcibios_init_resource(nr, sys);
+ -			if (ret)  {
+ -				pci_free_host_bridge(bridge);
+ -				break;
+ -			}
+ -
+ -			bridge->map_irq =3D pcibios_map_irq;
+ -			bridge->swizzle_irq =3D pcibios_swizzle;
+ -
+ -			if (hw->scan)
+ -				ret =3D hw->scan(nr, bridge);
+ -			else {
+ -				list_splice_init(&sys->resources,
+ -						 &bridge->windows);
+ -				bridge->dev.parent =3D parent;
+ -				bridge->sysdata =3D sys;
+ -				bridge->busnr =3D sys->busnr;
+ -				bridge->ops =3D hw->ops;
+ -
+ -				ret =3D pci_scan_root_bus_bridge(bridge);
+ -			}
+ -
+ -			if (WARN(ret < 0, "PCI: unable to scan bus!")) {
+ -				pci_free_host_bridge(bridge);
+ -				break;
+ -			}
+ -
+ -			sys->bus =3D bridge->bus;
+ -
+ -			busnr =3D sys->bus->busn_res.end + 1;
+ -
+ -			list_add(&sys->node, head);
+ -		} else {
+ -			pci_free_host_bridge(bridge);
+ -			if (ret < 0)
+ -				break;
+ -		}
+ -	}
+ -}
+ -
+ -void pci_common_init_dev(struct device *parent, struct hw_pci *hw)
+ -{
+ -	struct pci_sys_data *sys;
+ -	LIST_HEAD(head);
+ -
+ -	pci_add_flags(PCI_REASSIGN_ALL_BUS);
+ -	if (hw->preinit)
+ -		hw->preinit();
+ -	pcibios_init_hw(parent, hw, &head);
+ -	if (hw->postinit)
+ -		hw->postinit();
+ -
+ -	list_for_each_entry(sys, &head, node) {
+ -		struct pci_bus *bus =3D sys->bus;
+ -
+ -		/*
+ -		 * We insert PCI resources into the iomem_resource and
+ -		 * ioport_resource trees in either pci_bus_claim_resources()
+ -		 * or pci_bus_size_and_assign_resources().
+ -		 */
+ -		if (pci_has_flag(PCI_PROBE_ONLY)) {
+ -			pci_bus_claim_resources(bus);
+ -		} else {
+ -			struct pci_bus *child;
+ -
+ -			pci_bus_size_and_assign_resources(bus);
+ -
+ -			list_for_each_entry(child, &bus->children, node)
+ -				pcie_bus_configure_settings(child);
+ -		}
+ -
+ -		pci_bus_add_devices(bus);
+ -	}
+ -}
+ -
+  #ifndef CONFIG_PCI_HOST_ITE8152
+  void pcibios_set_master(struct pci_dev *dev)
+  {
+@@@ -302,6 -534,15 +302,6 @@@
+  }
+  #endif
+ =20
+ -char * __init pcibios_setup(char *str)
+ -{
+ -	if (!strcmp(str, "debug")) {
+ -		debug_pci =3D 1;
+ -		return NULL;
+ -	}
+ -	return str;
+ -}
+ -
+  /*
+   * From arch/i386/kernel/pci-i386.c:
+   *
+@@@ -322,7 -563,8 +322,8 @@@ resource_size_t pcibios_align_resource(
+  				       resource_size_t size,
+  				       resource_size_t align)
+  {
+- 	struct pci_dev *dev =3D data;
++ 	struct pci_resreq_data *rr =3D data;
++ 	struct pci_dev *dev =3D rr->dev;
+  	resource_size_t start =3D res->start;
+  	struct pci_host_bridge *host_bridge;
+ =20
+@@@ -336,7 -578,19 +337,7 @@@
+  				start, size, align);
+ =20
+  	if (res->flags & IORESOURCE_MEM)
+- 		return pci_align_resource(dev, res, empty_res, size, align);
++ 		return pci_align_resource(rr, res, empty_res, size, align);
+ =20
+  	return start;
+  }
+ -
+ -void __init pci_map_io_early(unsigned long pfn)
+ -{
+ -	struct map_desc pci_io_desc =3D {
+ -		.virtual	=3D PCI_IO_VIRT_BASE,
+ -		.type		=3D MT_DEVICE,
+ -		.length		=3D SZ_64K,
+ -	};
+ -
+ -	pci_io_desc.pfn =3D pfn;
+ -	iotable_init(&pci_io_desc, 1);
+ -}
 
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                                            -- Linus Torvalds
+--/aGm89wYv61fHaK5
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsYBGEACgkQJNaLcl1U
+h9CwnQf+NQYx7FRjki65lhxzC31oRemgdtFyD85SBecNHmkV3j05o35QZBJtag7R
++pBeKcxZ+i7OIiEn7Irl95VFFRpNSaTZDYPa6ROGbEwPxUw630I/G+pksZRtGeGC
+4a6DkFf6sJ9VGijGIYTJtk27izmEFZevgOasjcQjtw0un1Ngq120KKyJjBuCkWLo
+81s5idunHunU33Sw/Z0Zr0we0xTz58obx06RQ5RLsqX3z/KkVeHmjwExd2tsC02V
+3omUmwcWpC7a5AUXnbCQKRQDrvuMlIpXc9CB2nbanly11gg5UgOxPEr0KNqTkQ5l
+tEaG+R4Ast0lQGpSul3K8RjwDoDagg==
+=fBHj
+-----END PGP SIGNATURE-----
+
+--/aGm89wYv61fHaK5--
