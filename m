@@ -1,85 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796726052;
-	b=fu2FPjePQwUC9KicxEwCaLUtEvO9g0sKpVliXCVy6czjLl+QnbgZdZfHh6OU1vfryZHN
-	 VR53Ctc0lFV5P69RK60XWrHzmPpqBC6+ITd27DIaqOfIDreitdZ8NA1DK3rNQuDV4lcOb
-	 /55QBbVHXL+RO3vHxd5yJ8LGRrC3w4OF0CSQfYWrWyY/pTHUC2Dh28qhY9nZbJyUFJxKR
-	 0r2+3M2klFw/VkvpNpHpUl7mpUT0N2qXdmHQTcO8mu3fW3zqo4yigrVqUP9DSj0t/0qSF
-	 AuJL76DA/Uy5nauHczP86LijCeN2DxWoxCcSPfL4oQ624NCNUkVBKf+rmgLPo3mLAdQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796726052;
-	h=Received:Delivered-To:Received:DMARC-Filter:DKIM-Signature:From:To:
-	 Cc:Subject:Date:Message-ID:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type;
-	bh=fSxSYjR0G01ozYyzumOK7qg797d3+vVOKOrDbaxM2pU=;
-	b=1p2ToCWYFH9ab2gAFgq70OKmM7BR+qjRJUvM4Jjr6mtsW3ffAFywKEVR0PsiQgeIUVt4
-	 M/f5HFPF9yz6pskz3ciFl+a5+bxD9/DGzK1CHSZtjHYsnlEwtSI01Two3nNWnqUP3duuO
-	 SOTg9C7aHU9xxth1y7zKwsYIJz/01gZvZQNRk7g2SfWPc+PGzUETC5zKigX8p/IyUrWuK
-	 39TULgnK1uUrJPYM+vL64yizFLl4HMsfiBKJ1LZb9a+59qaUpCTdMOMMObGzdZElxAt4t
-	 5PDykTwYmEy7v1/9xy/e1b7asYMNHlrEplbQoX+4Wwr7TjiOcHXY/6AaV6CSNMEHKyA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=pbR8FzoK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.143
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796731444;
+	b=wN0nEtaLs6B+WCRnO9ZQ+AJoS5fol8uFmdLGaicYnDykxhGY+ghAWe3oYg+QyKWFsxVd
+	 yoQ+cTDKDbFbz4P6krFMdDFt6Ndgsx7V9mNu6XNseSudtXE/bDCQOzTFBOTuGkLpY0rpP
+	 Ke/e7mKSZRzKiIxficv0ZUsUK0911K2nQl5ROaKTK6fR0TimQbHpqUIKw1ANMDGRollTc
+	 Mz8lwXZQxN0qVBhO6yvkMQCAmQFdg0McFg7nw0lBkelpWYIhqzMjG4C6TdSKvwJ24O55L
+	 /NQg3s90y31CCIkD3dNLm0/M9IwG6kyXTcQdMlscUFLjkcFQZHX0st61dCtfeyweb5g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796731444;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=T+LCS3ReyvsPDDWMOPsw7FgeY0ujNKcMfSiTAPAeP94=;
+	b=YBeKXsHV2BJiztlEERzsp2NN7qdZyCbRNRj6mC2exzjz9eRvrgDOf4BiPnXYdH6aqGNX
+	 GFuhbWCBIxPJ7FrgZXueYV/SOy/3/j4kWMvDIRm/90E2x9DgLNm53ZBAi7bZRvCVqKIUu
+	 ojNZDa7oRWCyB56gZKXaXHVzFw3zimHwKlAgi1ehWVMzJwzl2EC5SBrjTpYAKKUyOJGhc
+	 3eJU7RKvGFxQdmODUcJCJgFXkARLy9nng6vvO58WSZo317b0pryqnNsaX8GvoUQdVg02U
+	 8oTS90VY2swwvq5M9o3F0ABkg1KhzjOP3DwoHIQMCtN1bEaM5mU5q1T9bPnz44KKmfw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=glider.be;
+	spf=pass smtp.mailfrom=glider.be;
+	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=DC9LhQu5;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Zl3WTJSB;
+	arc=none smtp.remote-ip=103.168.172.143
+Received: from flow-a8-smtp.messagingengine.com (flow-a8-smtp.messagingengine.com [103.168.172.143])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FCC0606A31D
-	for <soc@lists.linux.dev>; Tue,  8 Dec 2026 10:34:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34F95606A32D
+	for <soc@lists.linux.dev>; Tue,  8 Dec 2026 12:04:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34F95606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=pbR8FzoK
-Received: by smtp.kernel.org (Postfix)
-	id BE61D1F00A06; Tue,  8 Dec 2026 10:34:11 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=185.11.138.130
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796726051;
-	b=uT/A4IHOvqEL2wPpSvJjhIt5HlxgFRLMIAzW5F7a1uliXfNF6gZDB/oUo/DbvDqHbJfh
-	 51dtKrnyXSzNLI6Kd0Otin1XkUXGEb6NHDCceBGkP+Gy+CRE4BqeET6x+WVdkuBz6clFY
-	 8qdaFwNHHWWwzPIajb3lL4yLEdoW0g1IEhfPiPeP62rhwf0We9/ZHmGsD7thbzllmqTfQ
-	 RAKE8BOqV0xqKT6k9djibRu9qYjdE9s8z2nSmT/4APM8lKZ2q3DjBG2HlU6eX/kPURYBp
-	 GB7eRZQSU2QOT6vNCn7mCr1MMq73f1/RYJ48IAOus5w0RGhy9kk3cHxSb2Mdpd9NSHA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796726051;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type;
-	bh=fSxSYjR0G01ozYyzumOK7qg797d3+vVOKOrDbaxM2pU=;
-	b=CjB49j4kcY9zR/o1g3ogNsNAxwobBbSmjsOF+yHuAIq+fOE03e7U3IZJHaxSI21qhcz+
-	 DcvbF5JIDVTeYo5h5pnUMt2l/b0RDK1r7oT4LYg32ndgmbhFm3gUeCDHZVC/0qCakUGeU
-	 Hp37zD/5ihVs9BDt2SVbPTUGktA75xC+/T0KlY5GR/udGDYjylfxmONwPu3SO+ftCuWVi
-	 tf68ed1tmUfMoQ0D0HFKPQAE/1XuPEVK0IQqTL8r1/d1i8H+kD66N9+DgVf0axjiKKAI+
-	 RuOJPvjDfjxauyGYIbI6YK3UGKjSWUKJtbtA/8gDVVbsZ6TRx4y1JJyyzds9pdPEJeQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=pbR8FzoK;
-	dmarc=pass header.from=sntech.de;
-	spf=pass smtp.mailfrom=sntech.de;
-	arc=none smtp.remote-ip=185.11.138.130
-Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3CF071F0092B;
-	Tue,  8 Dec 2026 10:34:09 +0000 (UTC)
-Authentication-Results: smtp.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=pbR8FzoK
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org 3CF071F0092B
-Authentication-Results: smtp.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
-Authentication-Results: smtp.kernel.org; spf=pass smtp.mailfrom=sntech.de
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
-	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:In-Reply-To:References;
-	bh=fSxSYjR0G01ozYyzumOK7qg797d3+vVOKOrDbaxM2pU=; b=pbR8FzoKUFaojrXZ218lqPGUzm
-	wbSmXbANdCd0ynng9pWDXj6D9aPVzT3VrS+oxXQuFDm2Ht//zd+JAeHOF3b7Cxm3KkiZs5Ok7Vkhe
-	LRvAl98IBRCPyTmor0Gd523kazMXR1ICdBiR1yMrVYotQ1hGihK0JH9MUJs+jF8VfPOqfPT/wSZaV
-	R+/E6QJXmDkIa6ISaQJeSvS6lCZv97F4LvrWf1sz0nItKHkY87ELPzfFX6p2R9FeUkyllvaWZH/ga
-	Jn11i+ulD5JepdNlI7Tu3Fub4vSv4ksodFEvXhlSIuDLpKZhw4jJY5lQIHZ9SVyHHGE9DbHH/tqJC
-	snAEN38Q==;
-From: Heiko Stuebner <heiko@sntech.de>
-To: arm@kernel.org
-Cc: soc@kernel.org, linux-rockchip@lists.infradead.org,
- linux-arm-kernel@lists.infradead.org
-Subject: [GIT PULL] Rockchip dts64 changes for 7.5 #2
-Date: Tue, 08 Dec 2026 11:34:06 +0100
-Message-ID: <xsEQq-QpSdeml0THAvavCQ@sntech.de>
+	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=DC9LhQu5;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Zl3WTJSB
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailflow.phl.internal (Postfix) with ESMTP id ECEC71380337
+	for <soc@lists.linux.dev>; Tue,  8 Dec 2026 07:04:01 -0500 (EST)
+Received: from ams-imap-13 ([10.64.2.33])
+  by ams-compute-02.internal (MEProxy); Tue, 08 Dec 2026 07:04:02 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1796731439;
+	 x=1796735039; bh=T+LCS3ReyvsPDDWMOPsw7FgeY0ujNKcMfSiTAPAeP94=; b=
+	DC9LhQu5tNec/QG3NCRGSz6FsMXT5B92beg0mndzsRCVc7N63x2osmFkIwuBC1Xg
+	6UW+REEaIZxEipPbB2mOqPd+i8ewCsbh4sq57qqSA+lbrdAgHAhQXl5EzCLsPmIV
+	/J8alDYog3MQITgAlb03q4j1pq5yLdh9cxUcpWpB+BkjWAK3XfnDU3TbO1g26U6c
+	+Z529CGzIpFnz9vHYlpyLLrPWLpKz603pEVUroxu+0PpHPjtt5CWCJEvTQI1WkkQ
+	MDXt3JiEzT9bs0Eljqnp+NT6x/CXDjh9fUrAH+wMM08AUd/7dZqMdE87L8svAyh+
+	1FH0kruy4BdOuEHR7J+5CQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796731439; x=
+	1796735039; bh=T+LCS3ReyvsPDDWMOPsw7FgeY0ujNKcMfSiTAPAeP94=; b=Z
+	l3WTJSBi14wuOkA8mGYmg3G9IisaO5hziouSfOyy4AmjGWnRa49g2GqGPGb5fC/u
+	e4pum5AGd3nH3myVyM4LgOO/F1fE6D7Um9umgvl23oSWbVZVV2aAfdGqmHAWTg/I
+	agoVqQgHQSE4FDeoDWDSHEwBgBL4rmMxQGS7RUVS4YZZ9U0QUJgZU2fvE6DYJ7cz
+	QWhvsoZSDLLSOuurEIm3c86H4nFjfinxDRwX0v8ahDwkb3DCy2/Z+0CS6IPa0iZ+
+	K2c19B2bThYq8BiLVY9qrHO4RR56zo0G0MJ0JSK9SJex8xXDNtkeOhfrnW7YhKnZ
+	Njyrhaf+PajtIKFFNm3Eg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=glider.be a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796731439; d=glider.be;
+	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
+	rt=PHNvY0BsaXN0cy5saW51eC5kZXY+;
+	s=fm1:rsa-sha256:Mh4B3mf36NDtg10mNZ4Dw+H/GEHtncT3x9PIqcczKn6Fy/P
+	rY2x/a2Y3wjAP6tq9veLTi0e1x6jTjtXVEv0nYtScnHklC8lOfOCgCynjHB3Ef2M
+	g3s68Ew53IzF8g4IpHTvKLgWdiclLQw0+A7y8Ch2DuREvJVDdXmC9C6qUOkuucyZ
+	6SHTRMb48hte1iM+HAJpLqd+pel1VdvdHAMJ7smm1fcx0rlrin9PbOfmf4TqFEPe
+	+zb0TvgovPbtCBu5d5b7gUplSgb8U2Nq2jjq+7+b86i+J4lGkdplVIK3RSYzWFV2
+	3YkvLlOCvFnQPgEknuQetkiYvXLXSflguZhjYKQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:kvM3lJlFhHy6vlOK7GeLa27twdNM0ZMLwr48I5/7jGU=:lAzKbCz/UZ2HyyEFUqjgfWafcM27wZAigS06/XCUxt4=;
+X-ME-Sender: <xms:LPIXa-X6VbpqPvQj0PzcqXJ9-0UycznsKk7G3ktIBIXQVm0hFO0BUQ>
+    <xme:LPIXa1ZlsFJjIiYyApIP2ER0lgx9pqFpK5Mpz1B1aTBZwHCO28nKzTuSpRgP7CgRh
+    Rgk80YVUN5kbGgl7Sx0ykSlsCUkdMkLSo3MlwNj_tx5DzX4lVD134Q>
+X-ME-Proxy-Cause: dmFkZTGnYLAb9fRX1dhbIymHwS4dk8JyBZT2PS4ZxH9/Cum2wnH+zDqCuKuu7N6pl/oOoE
+    01u7j/CmRjxq0sZdvf5mDEELf64e00yIvSjPqLAybmAdn38ilN3VaM5opkNeJwaNY4PoaO
+    O2OpmVefWAGlsGntBjAZwHrEfKjwoR6ZwX8tdG9ky969dkXf3Lk5BMrF7gZ+7zTT3QS4BN
+    bOBp0g8ku9Kpf1PAClNqFgGkoYMOk9MA0tR7XO+2HiJNnPWJtpGskV6nlxceexNvYxgeVA
+    Dc1cRZZ+O30KKX9rF99KlYeWMib6MbaV9ale9yqzpLSLc/HDQoVfztsx9aPkq56jQdtrXU
+    RPZ2hYuBurOG+d//uRseTGl8XEiXooYsVXIWq9ahZhL5DprDkmau0T8p0RQVDgzkoaxK/p
+    FoCdB9vy0Rq31HnavxSiFso2vGhim56a7b6RfG2dnzz1cnxkduEgtlOqdTa1L+icm8tAgD
+    RsgFXwR4DegqMVibMdWrAvU1+y4XOf81T7XTdtO2W4+P53Fsbi/sfzGuPSfEqIbDyCWDG1
+    e9mo0DFxXlBdOcgJsOOxXxvyAziI6haExcFQdOJwxeHnRz/Pcwy6LisWPH5Dhrsb2RSNcD
+    4GUbUIL9gDd3ljkx22fl1IjJO7dsv97g5TTGwvHT1v98ZwPC2t22Bvl6HF1Q
+X-ME-Proxy: <xmx:LvIXa1pp-9XC3tv4XRfTOm72tBBtyd48D6L6NcEsOzminYxHLaS_gw>
+    <xmx:LvIXa7X4Gx_O4zwe_hE8ii1r-TfJh7ib3lIeUU30VOqEXdctQYKgBg>
+    <xmx:LvIXa8Dd-uVpF3OexnqRxlvQO-3NcJaNgFtFaePqc4UDV7DJDkq1hA>
+    <xmx:LvIXa31a-B_O16_xYKb5P8zxZCaSQR21CFhf6-YjLgX2rPrAHp964g>
+    <xmx:L_IXa6zY9Jik6790K1kjPUXadNeRiDJr7g23r4JGpxbGBVXwUPLJx1tv>
+Feedback-ID: ia0f84a9e:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 406B1F8009C; Tue,  8 Dec 2026 07:03:56 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: soc@lists.linux.dev
 List-Id: <soc.lists.linux.dev>
 List-Post: <mailto:soc@lists.linux.dev>
@@ -89,149 +115,73 @@ List-Unsubscribe: <mailto:soc+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:soc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
+X-ThreadId: AgJH47soSk6o
+Date: Tue, 08 Dec 2026 13:03:36 +0100
+From: "Geert Uytterhoeven" <geert+renesas@glider.be>
+To: "Rob Herring" <robh@kernel.org>
+Cc: soc@lists.linux.dev, "Magnus Damm" <magnus.damm@gmail.com>,
+ linux-arm-kernel@lists.infradead.org, linux-renesas-soc@vger.kernel.org
+Message-Id: <4445fed2-6078-4966-8170-a368c7415350@app.fastmail.com>
+In-Reply-To: <20261207180339.GA1439594-robh@kernel.org>
+References: <cover.1796654055.git.geert+renesas@glider.be>
+ <cover.1796654059.git.geert+renesas@glider.be>
+ <20261207180339.GA1439594-robh@kernel.org>
+Subject: Re: [GIT PULL 2/2] Renesas DTS updates for v7.5 (take two)
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Hi soc maintainers,
+Hi Rob,
 
-please find below a 2nd part of Rockchip dt changes for arm64
-for the next merge window.
+On Mon, Dec 7, 2026, at 19:03, Rob Herring wrote:
+> On Mon, Dec 07, 2026 at 03:58:32PM +0100, Geert Uytterhoeven wrote:
+>> From: Geert Uytterhoeven <geert+renesas@glider.be>
+>> 
+>> The following changes since commit df85c8ee22391046200bb057c85717eb906e464a:
+>> 
+>>   arm64: dts: renesas: rzg3s-smarc: Enable CAN-FD (2026-11-23 11:05:32 +0100)
+>> 
+>> are available in the Git repository at:
+>> 
+>>   git://git.kernel.org/pub/scm/linux/kernel/git/geert/renesas-devel.git tags/renesas-dts-for-v7.5-tag2
+>> 
+>> for you to fetch changes up to 5eca4bca6022171c1e985373542996d17df498a6:
+>> 
+>>   arm64: dts: renesas: r8a78000: Add GPIO controller nodes (2026-12-03 17:33:12 +0100)
+>> 
+>> ----------------------------------------------------------------
+>> Renesas DTS updates for v7.5 (take two)
 
+>>   - Add GPIO support for the R-Car X5H SoC,
 
-Please pull.
+>> Marek Vasut (1):
+>>       arm64: dts: renesas: r8a78000: Add GPIO controller nodes
 
-Thanks
-Heiko
+> This adds warnings:
+>
+>       1 gpio@c9b00910 (renesas,gpio-r8a78000): "gpio-ranges" is a 
+> required property
 
+[...]
 
-The following changes since commit 30eb5fd93649928b9e4149d24fa182c8521fdc20:
+> Please adjust the binding or add "gpio-ranges". Clearly not required if 
+> working.
 
-  arm64: dts: rockchip: Enable all CPU OPPs on Kobol Helios64 (2026-11-13 2=
-1:35:29 +0100)
+This can indeed work, iff the pins used are still configured
+for GPIO operation, which is the power-on default for many pins.
+Unfortunately one cannot add a pin control node yet, as there is no
+upstream DT binding or driver support, and a placeholder node would
+cause the GPIO driver probe to be deferred forever.
 
-are available in the Git repository at:
+I have sent a patch to adjust the binding:
+https://lore.kernel.org/82760d1d522636f24cf48c451cc29acabf7a59b9.1796730892.git.geert+renesas@glider.be
 
-  https://git.kernel.org/pub/scm/linux/kernel/git/mmind/linux-rockchip.git =
-tags/v7.5-rockchip-dts64-2
+Gr{oetje,eeting}s,
 
-for you to fetch changes up to e42edb4815efdd4bc402d99c409ae494d0f52c53:
+                                                Geert
 
-  arm64: dts: rockchip: Add rk356x eDP controller and phy nodes (2026-12-04=
- 14:45:29 +0100)
+--
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
 
-=2D---------------------------------------------------------------
-New boards: Forlinx OK3568-C on Forlinx FET3568-C SoM, FriendlyElec
-NanoPi NEO3 Plus, Axelera Embedded 111c
-
-New peripherals: RK3566/RK3568 eDP, DFI (DDR load monitoring) on RK3576
-
-And of course a number of board-specific bits and pieces.
-
-=2D---------------------------------------------------------------
-Alexey Charkov (4):
-      arm64: dts: rockchip: Describe the Type-C port on RK3576 EVB1
-      arm64: dts: rockchip: Describe NanoPi M5 Ethernet PHYs by their ID
-      arm64: dts: rockchip: Drop NanoPi M5 PHY reference clocks
-      arm64: dts: rockchip: Enable ALDPS on NanoPi M5 Ethernet PHYs
-
-Chris Morgan (2):
-      arm64: dts: rockchip: Add cpu-idle-states for RK356x
-      arm64: dts: rockchip: describe PCIe RTL8111 ethernet on Indiedroid No=
-va
-
-Coia Prant (5):
-      arm64: dts: rockchip: fix GMAC clock parents on 9Tripod X3568 v4
-      arm64: dts: rockchip: fix GMAC clock parents on Graperain G3568 v2
-      arm64: dts: rockchip: fix GMAC clock setup on BPI-R2 Pro
-      arm64: dts: rockchip: fix GMAC clock parent on Photonicat
-      arm64: dts: rockchip: fix modem power supply topology on Photonicat
-
-Damon Ding (1):
-      arm64: dts: rockchip: Add rk356x eDP controller and phy nodes
-
-Dmitry Yashin (4):
-      dt-bindings: arm: rockchip: add Forlinx FET3568-C
-      arm64: dts: rockchip: add Forlinx FET3568-C
-      arm64: dts: rockchip: add Forlinx OK3568-C
-      arm64: dts: rockchip: add FIT-PCIE-SATA overlay
-
-Heiko Stuebner (1):
-      Merge branch 'v7.5-shared/clkids' into v7.5-armsoc/dts64
-
-Igor Velkov (2):
-      arm64: dts: rockchip: Name the GPIO lines on Kobol Helios64
-      arm64: dts: rockchip: Enable SD UHS-I modes on ROCK Pi 4
-
-Jan Sch=C3=A4r (1):
-      arm64: dts: rockchip: Enable HDMI RX for Orange Pi 5 Ultra
-
-Jonas Karlman (2):
-      dt-bindings: arm: rockchip: Add FriendlyElec NanoPi NEO3 Plus
-      arm64: dts: rockchip: Add FriendlyElec NanoPi NEO3 Plus board
-
-Krzysztof Kozlowski (1):
-      arm64: dts: rockchip: Correct double space in rk3576-anbernic-rg
-
-Leonard Lausen (1):
-      arm64: dts: rockchip: Fix GPU domain supply on NanoPi M5
-
-Midgy BALON (1):
-      arm64: dts: rockchip: describe the Ethernet PHY LEDs on rk3568-rock-3b
-
-Nicolas Frattaroli (4):
-      dt-bindings: clock: rk3588: add PCLK_DDR_MON_CH clocks
-      dt-bindings: clock: rk3576: add more DFI clocks
-      arm64: dts: rockchip: add dfi clocks on RK3588
-      arm64: dts: rockchip: add DFI node to RK3576
-
-Patrick Barsanti (3):
-      dt-bindings: vendor-prefixes: Add Axelera AI
-      dt-bindings: arm: rockchip: Add Axelera Embedded 111c
-      arm64: dts: rockchip: Add Axelera Embedded 111c
-
-Pufan Jin (2):
-      arm64: dts: rockchip: add USB-C PD support to LubanCat 4
-      arm64: dts: rockchip: add USB-C DP altmode support to LubanCat 4
-
-Tim Surber (1):
-      arm64: dts: rockchip: Fix HDMI RX 5V detection pin on CM3588 NAS
-
- .../devicetree/bindings/arm/rockchip.yaml          |  13 +
- .../devicetree/bindings/vendor-prefixes.yaml       |   2 +
- arch/arm64/boot/dts/rockchip/Makefile              |   8 +
- .../boot/dts/rockchip/rk3399-kobol-helios64.dts    |  74 ++
- arch/arm64/boot/dts/rockchip/rk3399-rock-pi-4.dtsi |   7 +-
- .../boot/dts/rockchip/rk3528-nanopi-neo3-plus.dts  |  96 +++
- .../boot/dts/rockchip/rk3568-9tripod-x3568-v4.dts  |   4 +-
- arch/arm64/boot/dts/rockchip/rk3568-bpi-r2-pro.dts |   4 +-
- arch/arm64/boot/dts/rockchip/rk3568-fet3568-c.dtsi | 332 +++++++++
- .../dts/rockchip/rk3568-graperain-g3568-v2.dts     |   4 +-
- .../rockchip/rk3568-ok3568-c-fit-pcie-sata.dtso    |  16 +
- arch/arm64/boot/dts/rockchip/rk3568-ok3568-c.dts   | 566 ++++++++++++++
- arch/arm64/boot/dts/rockchip/rk3568-photonicat.dts |   4 +-
- arch/arm64/boot/dts/rockchip/rk3568-rock-3b.dts    |  34 +
- arch/arm64/boot/dts/rockchip/rk356x-base.dtsi      |  61 ++
- .../dts/rockchip/rk3576-anbernic-rg-vita-pro.dts   |   2 +-
- arch/arm64/boot/dts/rockchip/rk3576-evb1-v10.dts   | 150 +++-
- arch/arm64/boot/dts/rockchip/rk3576-nanopi-m5.dts  |  16 +-
- arch/arm64/boot/dts/rockchip/rk3576.dtsi           |  13 +-
- .../dts/rockchip/rk3588-axelera-embedded-111c.dts  | 810 +++++++++++++++++=
-++++
- arch/arm64/boot/dts/rockchip/rk3588-base.dtsi      |   4 +
- .../rockchip/rk3588-friendlyelec-cm3588-nas.dts    |   4 +-
- .../boot/dts/rockchip/rk3588-orangepi-5-ultra.dts  |  17 +
- .../boot/dts/rockchip/rk3588s-indiedroid-nova.dts  |  15 +
- .../arm64/boot/dts/rockchip/rk3588s-lubancat-4.dts | 172 ++++-
- include/dt-bindings/clock/rockchip,rk3576-cru.h    |   6 +
- include/dt-bindings/clock/rockchip,rk3588-cru.h    |   4 +
- 27 files changed, 2416 insertions(+), 22 deletions(-)
- create mode 100644 arch/arm64/boot/dts/rockchip/rk3528-nanopi-neo3-plus.dts
- create mode 100644 arch/arm64/boot/dts/rockchip/rk3568-fet3568-c.dtsi
- create mode 100644 arch/arm64/boot/dts/rockchip/rk3568-ok3568-c-fit-pcie-s=
-ata.dtso
- create mode 100644 arch/arm64/boot/dts/rockchip/rk3568-ok3568-c.dts
- create mode 100644 arch/arm64/boot/dts/rockchip/rk3588-axelera-embedded-11=
-1c.dts
-
-
-
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                                            -- Linus Torvalds
