@@ -1,86 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796782886;
-	b=k4lFD4+DPIHEE8yEYghjx7gqjUiMHTLUeSf+noOggavgQMMaIAWnfR6qkSzdXbmd5iJW
-	 wNocU2CdnHeWwqYpLzVGTUKcsg00Jf6S5PgZtiu9/FolFVJAu9OVvrEpiOMiJuHnECkFG
-	 suG+4bWVHrLzXAvb6bbjl6IUzA4w6EK5KN+tH/ihwVzVip+A83An8zhS2rdjbWkir6mR1
-	 TSl6a2r0P2BTQpjD0ueggQB2t0DJ37YVsv7vCLHX8arKEsbMRbCe6ZRlLC261pnhz8/Uq
-	 MmAmcoTe1apy2O8VdxLOUZxkK3fea+lsx4ULMj3qX8nDyw28XdiJL+dbqR5CP/0TS3w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796782886;
-	h=Received:Delivered-To:Received:DMARC-Filter:X-Envelope-To:
-	 DKIM-Signature:X-Envelope-To:Received:X-Mizu-Trace-ID:X-Migadu-Flow:
-	 Message-ID:Date:MIME-Version:User-Agent:To:Cc:From:Subject:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=0CpIZsV9rrd7vzMx9HQm6YHQV1QGKtw5T5oFzqnTFAc=;
-	b=5WJCpEZW1p6AOn5/EQAkLfDQh9NswkDR3fdQqBE7uN+f8ByBBJa66RZc14v9yRVn2CoU
-	 6iwxGymsxM4eHVd7uwRES2dzgYqhxQQ7pjcSAEYg+OvsnnSDxQCZJNGvp0WQPiPAaXXPn
-	 JY5Az/Yh+D7s6KpV+TwHTp5njNYORVW///mIfwODE6nwFkBDTXPFucSXBhfpOAYkKAag4
-	 X7CBavlBst1REbyjMzr/teqtK1D3Af2nqHY5rPJVqnlrwbtS3tqWrzJPWLzSVwy/0QIEC
-	 KEVlOAf+GJZcYr5til+T6hn4FXpMjeVkJdaKTaXZj4hhW94AO0hxwmO8shqaFgUKZkA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=K6bGRGP5;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BDFB606A31D
-	for <soc@lists.linux.dev>; Wed,  9 Dec 2026 02:21:26 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=K6bGRGP5
-Received: by smtp.kernel.org (Postfix)
-	id 63B271F00936; Wed,  9 Dec 2026 02:21:26 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=91.218.175.198
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796782886;
-	b=LMG/fu1TUFtUyrNfkzTEMb41gMtSIfmGQNCn/HqKcadJVbgIYZmkOBMOAr51LQq8RZ6m
-	 5IGpcDMUdJmxACVl2UarQd/nspfyukBlG9JkLN4u4Y6eQy0KFc0ZY//yRPiHzJMHz5ZWP
-	 jxL9N6FWzILNQGo1qfEppxXh7OUUl4Wi2zUN05m9jvo2EQU+zb6lfTI/i4Ary1iaiXnSB
-	 +Bd3f1zitFziAObGj3wlVsyeLPDARYDSD0zyQyof/cQCp9xKUxLtU3WPxuan0GYr3jTUP
-	 ClcXl+qrKOZbgcL1sDadDLz+fFmMfN8fmmwsasmF6jTOyZBUSzpQ1Jfy9r9GnYd7BJA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796782886;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 To:Cc:From:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=0CpIZsV9rrd7vzMx9HQm6YHQV1QGKtw5T5oFzqnTFAc=;
-	b=sTkkj01DOZos+tQ87u9ARcpR8SkYLf47ju/KJvBqYYJf97LjsFEkqpEKvJQHMO+rOOnM
-	 U0Z5S0m31wAOM45ZuQQIstIn4auPc9ZA9nUEZCQ1fpxlaMy8eYPxQe9BFl9NVyIRLXqem
-	 EcWJo4a2B2gcF1F9iQ8XrsdnHfU9uNwF1Oj/PJJ/yPW0Cy2B25JWT17/yawgoijnP6tBT
-	 WTmY0aU9webpMIEYjRI34NsB+rBPWb3xkpqpm5IgkVjFqg1NdKXdBehnb6aFfiH/nMrKe
-	 GE5jCgKiM7OIhHx3QoXq5GJdLcCckP5YWlzVqGu56YdkZ5YN+GLimIkGBcORg5MYz0A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=K6bGRGP5;
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	arc=none smtp.remote-ip=91.218.175.198
-Received: from mta0.migadu.com (out-198.mta0.migadu.com [91.218.175.198])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.176
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796784167;
+	b=L9uWlZZStAzCcC0LABVA9xiVJIW39eozPR9/aF5gr3K6EciDfzDwuj4PLp1BDk2VH3m2
+	 C3YCcdweYftjSweEWEujAMdziZ5c27fa4GS7HY9aKJq7pUu5iZA4Ze3Cwv3RUCgDeFuef
+	 4Fd+GC9G26SQRkx8F8s2eMBYmltRsoFGMjORjyExCwlMtzD7wyI6zU8EqKm6+rc5offHQ
+	 d+V6e/FOgztSOrCsxg54mw1O11VYZQ+TnwRxrl99GT9WTjL7+TetrECuVRTuECbDu/TVA
+	 QWeTuem6lxk++Vu02vGZ5yLEog5UeUZPtlWhTdmeY0MRNH+PYKzJl4Pz1Px/BwE9Y9A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796784167;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Cmsk6FWHlaHISPsz9+6VyMD3OQnyVGhCiualu6PNAvU=;
+	b=v71av5Echn1fO+pz948x2fUBiDa2AtVYSvTD9ExF/SetRbqX5dhtBX6kCsCqbE5t4AD4
+	 FSrthM6XDK9X7UtX638uXkSjSpVomYOAJCXMzvgGVDCYAR8I5VGT3KQEkiGJ8QCR87JgI
+	 JKNu9QETkg+FXZWFkOyfz2uiGiHKvHsA2Or8Tj8Sq2cUm0HA0RQYvMBpNoZU7Fsr6go1j
+	 c72rgZ78OMO8vxJwN1IIBP5ElYa20epbAk82g3kBI0swSPnvs8nXG3ypmmaJpAFidqOW2
+	 Myqnd6T6p2kfMClHyEm/4Oi8XLuwtz4CTfRvNB7QCHNi/KWXoPH/UUFH9WzWXo1hV5g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iPod1R3s;
+	arc=none smtp.remote-ip=209.85.210.176
+Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 87C351F0092B
-	for <soc@kernel.org>; Wed,  9 Dec 2026 02:21:25 +0000 (UTC)
-Authentication-Results: smtp.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=K6bGRGP5
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org 87C351F0092B
-Authentication-Results: smtp.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.kernel.org; spf=pass smtp.mailfrom=linux.dev
-X-Envelope-To: soc@kernel.org
-DKIM-Signature: a=rsa-sha256; bh=teUAbOUHCXU8pI67f5Cp8Q72+rKVFFTXA4w+7SQS4x4=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796782883; v=1; x=1797387683;
- b=K6bGRGP5Y2NcoC9GXHOV4LEIhqgbbGKl8omiLJiORPcrlhmyNS/q9XohZ28MMtpDEILLzU1w
- gmzVVMcbrheA4CT8nDH/eenWMy5WuDAX4oCnWD62pk6PftDxjepScVu7g3ykjW4u0qzGKMCiwJC
- KFHiFY4fDVJBpN62xEIn6xJw=
-X-Envelope-To: soc@kernel.org
-Received: by smtp.migadu.com with ESMTPS id 1d3db24e48ec3e68;
-	Wed, 09 Dec 2026 02:21:23 +0000
-X-Mizu-Trace-ID: 1d3db24e48ec3e68
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <eef5147c-f5e0-4337-aa16-b5a5f58e6e48@linux.dev>
-Date: Wed, 9 Dec 2026 10:21:18 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E68D606A32D
+	for <soc@lists.linux.dev>; Wed,  9 Dec 2026 02:42:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E68D606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iPod1R3s
+Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8dc85e3adb1so185307b3a.0
+        for <soc@lists.linux.dev>; Tue, 08 Dec 2026 18:42:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796784167; x=1797388967; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Cmsk6FWHlaHISPsz9+6VyMD3OQnyVGhCiualu6PNAvU=;
+        b=iPod1R3sQdk0pHIbaPVfX7ZpnBjldx7iXVEmvsThGnDska1/Pi1HFsOVr3YiJKpS5y
+         T837HPum57NbvwfZzVXAz9rGCmK94c8HXk6pv+QL36x09PBhFa7rc14VhTg7/Wx+7zNm
+         qJvxmohfzDAdFrPqOx+CG7aGvrI1nsMHEePHHkFSnpgT3rambTp0PskJwr7o8KAQxZP2
+         ssjPUNS1RlHVWkVq16QRnE8/h/CxFGyP7TPt1cof8pSTQSCHI4p0ZAyWYK12e/n7PURA
+         93Dat7HadfFwaYVozJs4fCoZT5dSqpSP4XhTTvgaC0ASKMH5MJiO4xp+Dg7sPigZ9eSt
+         YEig==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796784167; x=1797388967;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Cmsk6FWHlaHISPsz9+6VyMD3OQnyVGhCiualu6PNAvU=;
+        b=JEPc6mWSGGyAB/sv0FbAqCjhRi2TNdnBhZnGXY6roQn1GGpW0xwaDI2j490nTk9/mn
+         VH3RZqsgsCqQZhCZKQsQI2EPtZfVHbHuNumnUpfiCDRskOFiTcjyfqByybqZQZ9nPoxa
+         fUtTtIUadfKQTI8qaNZs1hHogDXau85UchPVXxUwP9c+28l1V3mIc5vpLYltoEuTY2iC
+         tZe1DJwJYgHW5JC+9ABKg4UH+yBUu/n/T+IcP44v7OMsLmEhRYyNcQg68x2Wd4w58/LP
+         +vs2sA7CmjgncQJtHP3Xs49Lup1H94vEerJYeQ8z4fQBkw6fm4pDmBlpudUsk6pjPFVw
+         7JMQ==
+X-Forwarded-Encrypted: i=1; AL+hErHBbF584TypKrXTUKrD2Q/axUeOzBEBm9EfDdv+jU5PIz2Dbhb1i1q5n7WbC9IlzvQ4IvA=@lists.linux.dev
+X-Gm-Message-State: AB4q+uFkPQnwyxPdJaX02JhPjw5eJz1Bvel5gF5N7rigYqCT469Upyuk
+	lqTNl4vE0vHOUS1B2Ltb0a+zhnKGP8mVIOOsBGuT+Qg0mB9OCO8HJs5y
+X-Gm-Gg: AZFdTZcP6H3weKzUiyjcnFhCUb0Z6PtxViuizavWj5A7kv0s0wmmL829rKwhVP9BSkv
+	G1DwBBqsmVF9xpZ/0HkRHVqMbpELpGoL4SlRpiO/RGTzceiMcvSybnmstqiN6Iq3RPhUFlH2utP
+	0Um1ZiRp6NiJpN/UZwRJyeryI5nBIdM8f8cgD3L3hwYiaDrx+Ap3F4r02Jg08vPX5tTxTfUJIuX
+	MnDJrUq15zuOFhMzs0Yx44nFcCZCiIQVDdy6EGcCSzgjbmOZFFbl9BHh2iG0PXeIGrm+GLxYjUO
+	6lhwQV0TsdfrTOX5+YqwvB9KsX1nogRMf4HfYJRKgsEi+KUoYqsatA/mzHU+POJXlekUiuTdJC3
+	K5FJ3ugchS9XxaYh/E6OdCeVZYlb5NiSln9/hmzwdVgkR+EiUYyX6g/rdJ5U+/w5Z+/jLrN3u5h
+	A0fvx72SUa0H41QbLQzgWtFWHqN7iWHgO3jyj5ux4vc3I1Ak3k4Qx4Hl7W8BZvBq8MGbNbJdESt
+	w4DR/uxBGRqUjBNJaXpOPT46Mnrbcmz91OJuCrbc468CkuAkpxXUmkO5vXTTU7jnlnsxnoglCAQ
+	egyFnbBrsWaNrkBv4G/59u6JD+mMnM9zMir8Ocf7tn+53f3JjBCchJAY+gI=
+X-Received: by 2002:a17:90b:4d02:b0:3b7:e593:f98a with SMTP id 98e67ed59e1d1-3b86f7529famr1734550a91.57.1796784166767;
+        Tue, 08 Dec 2026 18:42:46 -0800 (PST)
+Received: from m3pro ([36.110.14.169])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84bd8cc85sm6772125a91.4.2026.12.08.18.42.42
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 08 Dec 2026 18:42:46 -0800 (PST)
+From: Harry Bit <idleassetsd@gmail.com>
+To: Krzysztof Kozlowski <krzk@kernel.org>,
+	Arnd Bergmann <arnd@arndb.de>
+Cc: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Drew Fustini <fustini@kernel.org>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-perf-users@vger.kernel.org,
+	soc@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 7/9] arm64: dts: phytium: add PE2204 SoC and Phytium Pi V2.1 board dts
+Date: Wed,  9 Dec 2026 10:42:39 +0800
+Message-ID: <20261209024239.38122-1-idleassetsd@gmail.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <179662867069.586375.1845603699771499087.b4-reply@b4>
+References: <20261204005905.29740-1-idleassetsd@gmail.com> <20261204005905.29740-8-idleassetsd@gmail.com> <179662867069.586375.1845603699771499087.b4-reply@b4>
 X-Mailing-List: soc@lists.linux.dev
 List-Id: <soc.lists.linux.dev>
 List-Post: <mailto:soc@lists.linux.dev>
@@ -90,75 +111,33 @@ List-Unsubscribe: <mailto:soc+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:soc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-To: soc@kernel.org, Arnd Bergmann <arnd@arndb.de>
-Cc: Conor Dooley <conor+dt@kernel.org>, Inochi Amaoto <inochiama@gmail.com>,
- linux-riscv <linux-riscv@lists.infradead.org>, Han Gao <gaohan@iscas.ac.cn>,
- Hiago De Franco <hfranco@baylibre.com>,
- "sophgo@lists.linux.dev" <sophgo@lists.linux.dev>
-From: Chen Wang <chen.wang@linux.dev>
-Subject: [GIT PULL] RISC-V Sophgo Devicetrees for v7.5
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-Hey Arnd,
+Hi,
 
-Please pull this dt changes for RISC-V/Sophgo.
+I previously wrote the DTS from bare-metal testing and the vendor SDK
+and Gitee kernel tree, which carry this mistake. After getting access
+to the E2000 programming manual (V0.8, Table 2-2) today and testing on
+hardware, I found that 0x30840000-0x3087ffff is reserved and reads as
+zero. Listing 0x30840000, 0x30850000, and 0x30860000 (GICC/GICH/GICV)
+in the GIC node causes KVM to register vgic-v2@30860000 against a
+reserved region.
 
-Thanks,
+In arch/arm64/boot/dts/phytium/pe2204.dtsi (gic: interrupt-controller@30800000):
 
-Chen
+-			reg = <0x0 0x30800000 0x0 0x20000>,
+-			      <0x0 0x30880000 0x0 0x80000>,
+-			      <0x0 0x30840000 0x0 0x10000>,
+-			      <0x0 0x30850000 0x0 0x10000>,
+-			      <0x0 0x30860000 0x0 0x10000>;
++			reg = <0x0 0x30800000 0x0 0x20000>,
++			      <0x0 0x30880000 0x0 0x80000>;
 
-The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
+I plan to send a v4 updating only patch 7/9 with this change. Before I
+send it:
+- Should I drop the Reviewed-by on patch 7/9?
+- Would you prefer v4 to keep all 9 patches together, or split patch
+  6/9 (perf) out separately?
 
-   Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
-
-are available in the Git repository at:
-
-   https://github.com/sophgo/linux.git tags/riscv-sophgo-dt-for-v7.5
-
-for you to fetch changes up to 3280c59d9c37d27f7fe0b327f1d54c9b932dc0c3:
-
-   riscv: dts: sophgo: sophgo-srd3-10: Increase PHY reset deassert delay 
-(2026-12-07 09:10:59 +0800)
-
-----------------------------------------------------------------
-RISC-V Devicetrees for v7.5
-
-Sophgo:
-
-For CV18xx serials:
-- Reuse the Ethernet overlay from the Duo 256M for
-   the Duo.
-
-For SG2042:
-- Enable the RTC on SG2042 EVB v1/v2.
-
-For SG2044:
-- For SRD3-10 board, increase reset-deassert-us
-   to 50 ms so that the PHY is ready before its
-   registers are accessed.
-
-Signed-off-by: Chen Wang <chen.wang@linux.dev>
-
-----------------------------------------------------------------
-Han Gao (3):
-       riscv: dts: sophgo: Enable the RTC on SG2042 EVB v1
-       riscv: dts: sophgo: Enable the RTC on SG2042 EVB v2
-       riscv: dts: sophgo: sophgo-srd3-10: Increase PHY reset deassert delay
-
-Hiago De Franco (2):
-       riscv: dts: sophgo: make sg2002-milkv-duo256m-eth overlay generic
-       riscv: dts: sophgo: add Milk-V Duo ethernet DTB
-
-  arch/riscv/boot/dts/sophgo/Makefile                 |  6 ++++--
-  ...g2002-milkv-duo256m-eth.dtso => cv18xx-eth.dtso} |  3 ++-
-  arch/riscv/boot/dts/sophgo/sg2042-evb-v1.dts        | 21 
-+++++++++++++++++++++
-  arch/riscv/boot/dts/sophgo/sg2042-evb-v2.dts        | 21 
-+++++++++++++++++++++
-  .../riscv/boot/dts/sophgo/sg2044-sophgo-srd3-10.dts |  2 +-
-  5 files changed, 49 insertions(+), 4 deletions(-)
-  rename arch/riscv/boot/dts/sophgo/{sg2002-milkv-duo256m-eth.dtso => 
-cv18xx-eth.dtso} (66%)
-
+Best regards,
+Harry
