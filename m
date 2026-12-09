@@ -1,120 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=3; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796834770;
-	b=rcpKdFvF+vjNH7dihvcSo5d2eMAKX1naC6J2ZN1pxSG/wiNiDdSkSdA71PIzEbtmMewX
-	 TvbOkx81AGdGJp7pBkZ8ZMDteFdEcxY0EZ/hjjnmFHnXymtkudOO8O84L1X24fXIz5kB9
-	 1Oo0Sqk3qf6s9+e6Sm+UKDF1+ubZj1oYfI4VU1jknHr5lJnZ0U5qKFE8wE1Q5J/eD+hhB
-	 lXHGaM5kvMxuSJcXpoNJ8mXO9ujhmJ0qS21kjjoYrM8bIOsSZQ/mElRIcGz5rVvugJIwU
-	 509HLeuqNKt4TuhWWtmpdvkNP3Utli6WO/Cj+Ej7hXKMQqWoh+5P67GzCzEY+wLZo9Q==
-ARC-Message-Signature: i=3; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796834770;
-	h=Received:Delivered-To:Received:DMARC-Filter:Received:DKIM-Signature:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=x7OQ34HO7ruewE4jkwuulageSbJrUe/bkORqotuZl0I=;
-	b=0F/wT0Fe97yP5oeoQLzxAV5PrGd+8+8rUboXOe+BeQPFNOf2Y/POdnVb6kyBwQD9uEMf
-	 gDT9aOHE38zxAV8akFX2IpafMZRjNwmyvKTwO5OZ1u1AWZifUPYg8DBR8PMeTGVj+nzMl
-	 Oa+eGrkcX9W3TF2mFL6mYLpRk06/rPyy0Wqf8CE4trvrz61MskgA5yWhRi6uLLL1V65yn
-	 kDaeGWir5k7iJRctGdaVasDP7xvK/1OqFnD4M6TOSiCm+2CKxZBjMXkBZZd2ATtOMobpu
-	 KDxTFyjSkMbv+yZhfKI6MYzmtn9Z6a9ETOrT8+06WcxvYGgj9CCXrLNPT6r00Fp2e4w==
-ARC-Authentication-Results: i=3; smtp.subspace.kernel.org; 
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=AI4WDMYg;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3750F606A31D
-	for <soc@lists.linux.dev>; Wed,  9 Dec 2026 16:46:09 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=AI4WDMYg
-Received: by smtp.kernel.org (Postfix)
-	id D85261F00A04; Wed,  9 Dec 2026 16:46:09 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=pass;
-	t=1796834769;
-	b=lAI3kBCEcp+1t7js+jNx+GYNzX9gJEIrJW5JMeJCPAy2+q3QMy0yLS4sgwZXKoNC0h6e
-	 vXB0b1aMPPf+XaXZSNWSW4lgHKW52+BBBEMfT0SWQkZqBrnzg65v39UWJ32HTxFb+R1XI
-	 izfzrrYh0DD5xFVHS6S6FwCzbDsp6RCqKnm6G6xtSm+wWUARxc1+yQCSThFkOK+NBrzDi
-	 Zw9VTGQcD7dcX7ArXEekAjovA55HiayPZLl2dBrMZd7k+p6Ldj0pNeLCrX4qT7EJLMd2t
-	 mbjQZEYz9a3fUTEL+pE5ii8MIFS1dp5DcGTLd0WOC0fXfiDwXrBl3Ny5JIY5DhgUDlg==
-ARC-Message-Signature: i=2; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796834769;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.2
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796850310;
+	b=g+2kQkD3gb06b2IjCKhJ/Dg19dwuyh3lc2YMPoxDdqEuoPn8eJYJTJ1UIqF+tr8pYI4s
+	 YKH6NYKZAW6eRiZdMSC/1gsf4PIsggH5Evi25Q7/G/vGtpR+2q0AjHIeXtnQwR7IQ62hn
+	 24aPe3Va6fVWDsTGln40EW5/fv7TssG45TxBagzII06X4N7jOc95AI+Bg1h9ifPfg0IKF
+	 jCLIOyYabxPp7thbj0LYBWwIePV6Th32EHOR4Vd2fAfQSQgReorxsbfAqF6onL2P3ctHe
+	 mAdtb6nCS2neYT3mKqJ9Maqcvou+CTQL2fdTMKWtv7MQiiuK7nwxtS5vX3uejeR6+tg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796850310;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=x7OQ34HO7ruewE4jkwuulageSbJrUe/bkORqotuZl0I=;
-	b=rUPf/AIjcHi7tOwWygy7XwAPoxgDHkNkcjSzAZdQUlDlZfzfARvc88gGdeMi97qtPwCc
-	 hK080qe/sWNUPODlbptK++t9HV4oBT/ysCHHndm9fvZfMzKwhMPB+p8rmTBFw8/EzZ8by
-	 hVWqUQV9iLN1MffC7zCa0fYk2ZEa3f8ka/nltwb1S9+0no2c61Y9KsBAhjDoCHqoqPNkP
-	 494ROc9RhtFr7gS3QCm+eDWAbV91Ltuhcbl/WIk4owekw1p6PF3jZFcDEY64OWCsntTD/
-	 9eFKOymC9peU7OUCzGsDDANutUd5X9n4GffXRLxEEZVAjAnVjdDALgcz/448DzIZRGA==
-ARC-Authentication-Results: i=2; smtp.kernel.org; 
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=AI4WDMYg;
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	bh=f60nKPQA0eUYJe6ckGc9yR7FBEjTLviBNTol7UbHd7U=;
+	b=avLTutleZhDolCBRWXd9mWhk6BITbfk1scnc5JJcncraebU5+T6Tq1kdLjORBauNgqDV
+	 Lj6fVRJo9jEn24LgJhfO7dVAKsHEqS9wrWk0o2NI1FK+qQe4voDhuPknXQSs9+JReCVqF
+	 w5jkmUzxfREahSP7ditElzvEWubUtupz8EzgPJKXuGcgsAUiWYOqvzBB2SZEMBEQ9y0hj
+	 aveU6wiXMWWmCfPHaeyzhfG4GzkvPvXyCgIffv9uIiRUQgEcncVmdLguTwt3FSVJOc9Pv
+	 pGEbwSAfmgkDBLf5YI7mJRb/WT7Gs6wpz+DHi7vRqSLQxkJgMy019qy0PS/+uE1K0aA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FYCNgBtG;
+	arc=none smtp.remote-ip=74.125.229.2
+Received: from mail-dy2-f2.google.com (mail-dy2-f2.google.com [74.125.229.2])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 847F41F0092B
-	for <soc@kernel.org>; Wed,  9 Dec 2026 16:46:08 +0000 (UTC)
-Authentication-Results: smtp.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=AI4WDMYg
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org 847F41F0092B
-Authentication-Results: smtp.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
-Received: from drehscheibe.grey.stw.pengutronix.de (drehscheibe.grey.stw.pengutronix.de [IPv6:2a0a:edc0:0:c01:1d::a2])
-	(Authenticated sender: relay-from-drehscheibe.grey.stw.pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 43694202155;
-	Wed, 09 Dec 2026 17:46:02 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796834762;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=x7OQ34HO7ruewE4jkwuulageSbJrUe/bkORqotuZl0I=;
-	b=AI4WDMYgEjyIlvH96T5PrMlPTrZpmKuapHzVvGZomw+NMHPcyZ9UNCvQuKwlynyX6/50zu
-	iF0GR47DkDHCfextQWVQK/Fs0geBYNOceyUF+ZMWkFlN1i9M9CwM88+9G1wzgK2Ph+QIWJ
-	3jYwghxOIcrWpe4RbzVl2CNYwTZTKQM8bzlZH9eotgrqioGpf/N0ExtlHfYBdinleYcTU/
-	d86fnhvTriHl27PicgiirfmZyYrnmCiJa6eMPjNIoiKEZ9PyNZ0HykAGDdd85kw9BqTQlE
-	bAOizzqrGmG8vqYkAwCeBVtnOKlpUub5z18kLdyYfeFyGcwrmElxHY8lmi1kPA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796834762;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=x7OQ34HO7ruewE4jkwuulageSbJrUe/bkORqotuZl0I=;
-	b=EnFfHegMa8Rd2enQoYBNz0Ig4CKTJRVjymi0N5nLO050iDO1v0ilU4kBJgZn3Jhvsu66k7
-	n4uOtnQO+ebLT7BCjFxPbZSnAebsTiop9/ilXrwdx5vBYZ4im/LM6HMQHroOXi4qXHdh+2
-	8f3HQhUoe8U4Ul447lMR+LefEQnAi0xKSZ6Rsm/IGxJtvGSfAAzpL9xPDSPW5JqGRTeEYT
-	Mx4DJcGBPab0Uena2AljfBCn1+0Tp1tntLllXbHCSTkSgTLW7mYSRKZRylUtrFiadHEwS9
-	dwXaKWSTnT/SpC0LVodQgynAEEZMwqyysWq84Nm5pR1RYIkwSDt9OhKzuMiXPw==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=relay-from-drehscheibe.grey.stw.pengutronix.de smtp.mailfrom=p.zabel@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796834762; a=rsa-sha256;
-	cv=none;
-	b=QSA8JTjLVe4O6FWmh0KdlkREsMiIfUeTZbQzq2iGgymiaMHTYU+QSnMXRZ9npBJhB/vaa+
-	oMSs3M3YZvICSFR1a6s4x4LAI+obERkm5riVgbkzshYlGv0OGf+H6BkPj26hVfyL/U/ZwD
-	HeFaUQeUFucbFadtWfsSGZWO5did/pCMm5deK4OvKWsBQfDoM1Vd7jQHqX6mZ0cta+sQ7l
-	L6yTzhdn0JzsJ6H/JiMw8Fxb2blB+uIyxup/QjvM1q7UAxNl6VVRuKTXmg6h1ee+Ja2twN
-	JLh9x4+Dgns7xusl+fFi2sz0Z+plAwi3Sej9+tb0V9ToLKbkI5oUzb+OENW5hw==
-Received: from dude05.red.stw.pengutronix.de ([2a0a:edc0:0:1101:1d::54])
-	by drehscheibe.grey.stw.pengutronix.de with esmtp (Exim 4.96)
-	(envelope-from <p.zabel@pengutronix.de>)
-	id 1xbKnq-0006PV-0c;
-	Wed, 09 Dec 2026 17:46:02 +0100
-From: Philipp Zabel <p.zabel@pengutronix.de>
-To: soc@kernel.org
-Cc: linux-arm-kernel@lists.infradead.org,
-	kernel@pengutronix.de,
-	Philipp Zabel <p.zabel@pengutronix.de>
-Subject: [GIT PULL] Reset controller updates for v7.5
-Date: Wed,  9 Dec 2026 17:45:51 +0100
-Message-ID: <20261209164557.373207-1-p.zabel@pengutronix.de>
-X-Mailer: git-send-email 2.47.3
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73F55606A680
+	for <soc@lists.linux.dev>; Wed,  9 Dec 2026 21:05:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73F55606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FYCNgBtG
+Received: by mail-dy2-f2.google.com with SMTP id 5a478bee46e88-327b1d5824fso749339eec.1
+        for <soc@lists.linux.dev>; Wed, 09 Dec 2026 13:05:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796850309; x=1797455109; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=f60nKPQA0eUYJe6ckGc9yR7FBEjTLviBNTol7UbHd7U=;
+        b=FYCNgBtGHc0y5xD5+hh+fWeBfW9kjGwHUsRjBdAySeJvY0tfXkMYLf6hVXOaK9f2DY
+         laJIolV23nhvqfHeijbb/EhmL93fZ5gBi8WY4WLiGMaY3/uj9vrJ9EbWyyRCIHoYAUWF
+         FauCpZPKVe/m28mvzhrbJbTN2APlwY8zIqrpnvO3B81fXXOQvJb+OlXOmluW0M2ZTQDs
+         YNtAGC4nhsJRWe1IzNqspZDJ3B7lz5jqE2XfiA/fvA+55Pg+AnHLoSIPcPSt+o+i4T9y
+         tYKwS0HFgDysTSfoklDK0aikMiFs1R1dByjQDTP8qQgIw6VRHauK9cgFSC4sTiL2O3cv
+         p7Zw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796850309; x=1797455109;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=f60nKPQA0eUYJe6ckGc9yR7FBEjTLviBNTol7UbHd7U=;
+        b=kHTTjduzR0M+vJ2mqtc2WY62bXXCtEmwKduQds8nWxuC6+jRadB8y8gAb9kisas+sv
+         EOLGuEj331mWne5aONCxk8xC/X4MZZw2N8yNxiWPWIDQelE8/Bmwhy5dRBZ/Bw0mtVAE
+         myT4HoFBYacv0/vWDwdJzRr9Y1wza4CmWsL61eD1fWE439gk/et+tVUl5Ddq5XmMcAyO
+         sL3edE9noGVsCwWP40FzVCmESU5kEDKJvy7Y75XdnJwnyFg7a80MH1IUTEV0Utehc9yt
+         tll4TicUTnrkZlZ0t73ERQGDIwApaFC8IgzKNsc3uo7X9GwrTQPKNqQcy+RvOMKQrTY8
+         LcvA==
+X-Forwarded-Encrypted: i=1; AL+hErGJzOXmfkkqR5tUosOvjxonnkNuA9rErFKxHUQINsf94x7/4igwH0EF8NbSkCoOqSjMG7A=@lists.linux.dev
+X-Gm-Message-State: AB4q+uE37N4PvAzLvh5uUusbWQZh7AkuarJaKMC7gEaoMhuOA1uFLbz+
+	1gZh6m65mt1ClE+GnqTuT2qpndD9wV5Py/p6svXjg3+rhthMH31vG1Hm
+X-Gm-Gg: AZFdTZfGA7BnmndIZP35UWEeao0Lrjo0ENaHLXUK+ArxjEodFcAJS+9a7TzGuMWBdKu
+	RlDQSezeZptiq052UJhdT34/uqU/8xKNMsay+pl9rlVmYdxD3SB7DXqhEcJL+Zv6214hyTlfrmZ
+	g7WO4V3mW/1GIh+jf03XS4H0PmvthQx62ZI9TC2Cfa3NRKJInspXHQto+rNYbJswIpts4TdvBVo
+	fm+007jNo3/JqCOR8XSvF/r1CS+uBlfcDKw+Gjy+mlVVZUS0j+qcG8FuhLDLmZrgc34tEXaKmTZ
+	CtRtekr2n4ELG0ulmUM8Hh947VY2zlXZt7R2APvGisly7F72XCG1q1s7Y1zj/EceeVrPSxVnASc
+	30eqmAs47ewMcM5C6K3YpIenxL/mJ8XZmJlui+IhcfaJKt8ME3WWhfpSdGPFPiDi/zxgt70l+iu
+	fCV+DsnnOuFgtS1l7ImpHZWQnrgE1Lk+qddLN8okXEer8QMzCwWcb9VG56JMaWwScE0h/yg6kR2
+	u+XBFMIbsA8GnNr79NN43lGzG5abmJuoGT1F2gf/5GS1XNp7kHh/+UDXXELEGekB6s8DFW6gfmn
+	KHYHsG1QWyGAVg+qqsKjs1aBWTDCc1NTP5EVmyA9/6urgzi7bxr5+13wsRfzBIzff56VQa+QRiC
+	6mrJBt0DjHdhnEY4EKqQRppJXQFdT1cw94zX5MM+uA/0oRDNwwQyo8AoKhCucgWSw1TKjtn2AAv
+	82fuSYqD/qEQ==
+X-Received: by 2002:a05:693c:87da:20b0:386:c850:1f25 with SMTP id 5a478bee46e88-389bc522ed0mr3894410eec.21.1796850309391;
+        Wed, 09 Dec 2026 13:05:09 -0800 (PST)
+Received: from [192.168.1.16] (host-127-24.cafrjco.fresno.ca.us.clients.pavlovmedia.net. [68.180.127.24])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389becab538sm11630136eec.1.2026.12.09.13.05.08
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 09 Dec 2026 13:05:09 -0800 (PST)
+Message-ID: <913e4546-2d70-41f8-8e05-1a68d74abbe8@gmail.com>
+Date: Wed, 9 Dec 2026 13:05:07 -0800
 X-Mailing-List: soc@lists.linux.dev
 List-Id: <soc.lists.linux.dev>
 List-Post: <mailto:soc@lists.linux.dev>
@@ -124,117 +94,92 @@ List-Unsubscribe: <mailto:soc+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:soc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [GIT PULL] soc: deprecated platform removal for 7.5
+To: Arnd Bergmann <arnd@arndb.de>, soc@lists.linux.dev
+Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ Russell King <rmk+kernel@armlinux.org.uk>, Vladimir Zapolskiy
+ <vz@mleia.com>, Aaro Koskinen <aaro.koskinen@iki.fi>,
+ Andreas Kemnade <andreas@kemnade.info>, Kevin Hilman <khilman@baylibre.com>,
+ Roger Quadros <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>,
+ Andrew Lunn <andrew@lunn.ch>,
+ Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
+ Gregory Clement <gregory.clement@bootlin.com>,
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, Frank Li
+ <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
+ Daniel Mack <daniel@zonque.org>, Haojian Zhuang <haojian.zhuang@gmail.com>,
+ Robert Jarzmik <robert.jarzmik@free.fr>
+References: <7d052ff3-6d0a-47ff-a1cb-b7864ad2c248@app.fastmail.com>
+ <6e65b544-ac64-42b4-a204-8bb2ea0008a7@gmail.com>
+ <bc0047b7-b1ea-47a0-b73c-2e7302952189@gmail.com>
+ <d071a834-353b-4552-bbeb-19bf4ffae3d1@app.fastmail.com>
+Content-Language: en-US
+From: Ethan Nelson-Moore <enelsonmoore@gmail.com>
+In-Reply-To: <d071a834-353b-4552-bbeb-19bf4ffae3d1@app.fastmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Dear arm-soc maintainers,
+Hi, Arnd,
 
-The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
+On 12/9/26 06:28, Arnd Bergmann wrote:
+> I moved the riscpc patches to the end of my series when you sent your
+> patches originally, with the plan to upstream the other patches first
+> before restarting the discussion on riscpc.
 
-  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+That makes sense. Thanks for explaining.
 
-are available in the Git repository at:
+> I personally don't think there is any point in keeping riscpc alive
+> when gcc-8 drops out of the list of supported toolchains even if
+> you have a patched gcc-16, as those patches are unlikely to get
+> upstreamed. The lack of atomic stores to 16-bit integers breaks
+> assumptions that both kernel and userspace depend on these days,
+> which is also the main reason we don't support Alpha EV5 or
+> earlier any more.
+> 
+> Paul McKenney was particularly keen on phasing out riscpc from
+> the kernel in order to get to a more consistent memory model that
+> applies to all CPUs and have the ability to rely on 16-bit atomic
+> stores in architecture-independent code. The SCSI maintainers
+> in turn want to drop the acorn specific drivers because these
+> keep getting in the way of treewide cleanups.
 
-  git://git.kernel.org/pub/scm/linux/kernel/git/pza/linux.git tags/reset-for-v7.5
+That is a very good point. I was just thinking of this issue in terms of 
+missing instructions, but I just realized that code could get preempted 
+in the middle of the replacement instruction sequence. I'm not sure how 
+I didn't think of that before.
 
-for you to fetch changes up to b2098946f4c319abf6ddbb5dea434f94cf040961:
+I was not aware that the Acorn SCSI drivers were making cleanups harder. 
+Thanks for letting me know.
 
-  reset: imx8mp-audiomix: select REGMAP_MMIO (2026-12-09 17:08:42 +0100)
+> I was also hoping we could remove riscpc along with sa1100 and
+> footbridge because that frees up a number of features that are
+> only used by either the CPU or the platforms (OABI, nwfpe, ISA
+> DMA, Acorn SCSI/network drivers -- the total is 30k lines of code).
+> If you actually use yours, I'm happy to wait with sending
+> my removal patches until the next gcc update forces it out.
 
-----------------------------------------------------------------
-Reset controller updates for v7.5
+Neither I nor, AFAIK, Karl Mehltretter (who wrote the Risc PC emulator 
+capable of running Linux, using an LLM) own a Risc PC. Risc PC hardware 
+is vanishingly rare, and when it is available, it is very expensive. I 
+was doing this for the historical significance/coolness factor.
 
-* Serialize concurrent operations on shared GPIO resets to make sure API
-  promises are upheld.
-* Fix acquisition race for exclusive reset controls.
-* Add RZ/G3L support to the rzg2l-usbphy-ctrl and
-  renesas-usb-vbus-regulator drivers.
-* Add Apple SoC CIO reset controller driver.
-* Add suspend/resume support to the rzv2h-usb2phy driver.
-* Add KUnit test cases for the reset controller framework.
-* Add Realtek RTD1625 reset controller driver.
-* Add ZTE zx297520v3 reset controller driver.
-* Add POWER_SEQUENCING dependency to the rzg2l-usbphy-ctrl driver.
-* Select REGMAP_MMIO for the reset-eic7700 and reset-imx8mp-audiomix
-  drivers.
+I was planning to ask people to test on real hardware before merging 
+more significant changes. (There is an active Acorn forum where I could 
+have done so.)
 
-----------------------------------------------------------------
-Alvin Šipraga (1):
-      reset: fix racy acquisition of exclusive reset controls
+Given the fact that the lack of ldrh/strh likely causes things to be 
+broken in subtle ways, that none of this has been tested on physical 
+hardware, and the associated baggage such as OABI and SCSI drivers, I 
+say it should all just be removed as soon as possible, preferably at the 
+same time as Footbridge.
 
-Arnd Bergmann (1):
-      reset: rzg2l-usbphy-ctrl: add power sequencing dependency
+Sorry for the noise caused by this pipe-dream retrocomputing project.
 
-Biju Das (5):
-      regulator: renesas-usb-vbus-regulator: Rename platform device to rzg2l-vbus-regulator
-      dt-bindings: reset: renesas,rzg2l-usbphy-ctrl: Document RZ/G3L support
-      reset: rzg2l-usbphy-ctrl: Introduce info struct for match data
-      reset: rzg2l-usbphy-ctrl: Add RZ/G3L support
-      regulator: renesas-usb-vbus-regulator: Add RZ/G3L VBUS regulator support
-
-Cheng-Yu Lee (3):
-      dt-bindings: reset: Add Realtek RTD1625 reset IDs
-      reset: Add Realtek basic reset support
-      reset: realtek: Add RTD1625 reset controller driver
-
-Geert Uytterhoeven (1):
-      reset: rzg2l-usbphy-ctrl: Permit disabling POWER_SEQUENCING again
-
-Pengpeng Hou (2):
-      reset: eswin: eic7700: select REGMAP_MMIO
-      reset: imx8mp-audiomix: select REGMAP_MMIO
-
-Rob Herring (Arm) (1):
-      dt-bindings: reset: Remove orphan bt1-ccu.h
-
-Shengjiu Wang (2):
-      reset: core: Serialize concurrent deassert/reset of shared resets
-      reset: gpio: Set can_sleep for the shared reset serialization
-
-Stefan Dösinger (1):
-      reset: zte: Add a zx297520v3 reset driver
-
-Sven Peter (2):
-      dt-bindings: reset: Add Apple SoC CIO reset
-      reset: Add Apple SoC CIO reset driver
-
-Tommaso Merciai (1):
-      reset: rzv2h-usb2phy: Add suspend/resume support
-
-Tzung-Bi Shih (1):
-      reset: Add KUnit test cases
-
- .../devicetree/bindings/arm/apple/apple,pmgr.yaml  |  12 +
- .../bindings/reset/apple,t8103-cio-reset.yaml      |  61 ++++
- .../bindings/reset/renesas,rzg2l-usbphy-ctrl.yaml  |  41 ++-
- MAINTAINERS                                        |   9 +
- drivers/regulator/renesas-usb-vbus-regulator.c     |  75 ++++-
- drivers/reset/Kconfig                              |  32 ++
- drivers/reset/Makefile                             |   5 +
- drivers/reset/core-test.c                          | 365 +++++++++++++++++++++
- drivers/reset/core.c                               | 241 ++++++++------
- drivers/reset/realtek/Kconfig                      |  19 ++
- drivers/reset/realtek/Makefile                     |   3 +
- drivers/reset/realtek/reset-rtd1625.c              | 262 +++++++++++++++
- drivers/reset/realtek/reset-rtk-common.c           |  73 +++++
- drivers/reset/realtek/reset-rtk-common.h           |  29 ++
- drivers/reset/reset-apple-cio.c                    | 200 +++++++++++
- drivers/reset/reset-gpio.c                         |   1 +
- drivers/reset/reset-rzg2l-usbphy-ctrl.c            |  92 +++++-
- drivers/reset/reset-rzv2h-usb2phy.c                |  61 +++-
- drivers/reset/reset-zte-zx297520v3.c               | 237 +++++++++++++
- include/dt-bindings/reset/bt1-ccu.h                |  34 --
- include/dt-bindings/reset/realtek,rtd1625.h        | 171 ++++++++++
- include/linux/reset-controller.h                   |   4 +
- 22 files changed, 1877 insertions(+), 150 deletions(-)
- create mode 100644 Documentation/devicetree/bindings/reset/apple,t8103-cio-reset.yaml
- create mode 100644 drivers/reset/core-test.c
- create mode 100644 drivers/reset/realtek/Kconfig
- create mode 100644 drivers/reset/realtek/Makefile
- create mode 100644 drivers/reset/realtek/reset-rtd1625.c
- create mode 100644 drivers/reset/realtek/reset-rtk-common.c
- create mode 100644 drivers/reset/realtek/reset-rtk-common.h
- create mode 100644 drivers/reset/reset-apple-cio.c
- create mode 100644 drivers/reset/reset-zte-zx297520v3.c
- delete mode 100644 include/dt-bindings/reset/bt1-ccu.h
- create mode 100644 include/dt-bindings/reset/realtek,rtd1625.h
+(Side note: there is a third-party CPU card called the Kinetic which has 
+its own bus and memory and is therefore not subject to this issue, but 
+it is even rarer than stock Risc PCs. Linux also does not currently work 
+on it because it does not know that the card's memory can't be used for 
+DMA, and the fact that no one has fixed this in the entire history of 
+ARM Linux indicates that there are very few users of Kinetic cards.)
+Ethan
