@@ -1,55 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910693;
-	b=5beD08e5FoUvnOwkJHmx3BkTjA+l3Ax4s7bl2KjN6s6IGoVwe7H9Bx4OiOSX+LH5BOIi
-	 r5+GMVtS/+dfLvdy3Vg6OZSitE1+55nF9HARw3SGs1WZiqoXn6RfttjikHuwotNjf/+qd
-	 XH3rz4pAwm+/73y4J9U6fgcciFoMiushm2qWNEYxq/vYSNQqGA962ppyLF9MsqzBKra/V
-	 V/1RD8rGoAeLHpm5cW0qdCCPEsavu9yTYv0WDz2Ge0T5n05t3FaJiz1oLfObNbJc3xJ8Z
-	 nQlma78IFQh8tYcnoAikyr3O78KPrg+yq3neaLey0Cq58qYCIknWrqHh6sxwaEoC7Wg==
+	t=1796913329;
+	b=plNbQS5P7lU0JaqNzeBzVpPI5TKM5iUa/HEh3zzvZmB0poHsEwsGjL0LBbADcyGSGLZ3
+	 pPZbhFLfGSopS/e/0F+LFOgS5895l3+zQcbnWHD97V0183CDvhXrTzti9RCyn/8bTANip
+	 /Vk05DkX/szE6Xp+sZyluDFcfv5B4+hmIfkk0MEGH7z0DKSBm4e8aRsnxSsM6wxYB0Tf7
+	 sa7ZlYIm6F2qDhkfy0fxDoKk2J1sW8VQ2igvqtpwu0pfag+/YFw8MtHp8gTH83f/+9EZa
+	 2uDHj+yBTtP1UlCvma3XxxYuyQSxXsYqkwpAKxLcIQdnnMf4/GemMv++Y6ZwGcV/ArQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910693;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=cKWXjFuMu6mbOpfT08fgXIMyX9pEYt7AgxEXQPfNINc=;
-	b=IwNj4m2ENbZJVCffD100JP9kba6lyrP106NBaQb5N21K2gY3h1RofqEUvkJBvxlo/o0c
-	 u3RBxZFUFj7xlljg1k4xBqNR6KT3cntHwOXkfoV7dg/AY1hwqTV1jmOZJX/UeBz3UxgMt
-	 Z2ie3g8qrhH3PBa3gkrmH5I7J7J4jeKVQtg49rq+Wckc5GFGfIarRSgeSZJhAKEQVLD6v
-	 1doWXSukj1C2/peP5ViBgvDqxLnquEF0FMKVrdNgWjcKnRYraYGervTTt5uHzWIYxItrZ
-	 odQqsV55/KQKPxaVhjHq/pCMCrvoNV6J+4YQEW7Kb71UIbDLJv3RxcweG9Ww2guvxzQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913329;
+	h=Received:Delivered-To:Received:DKIM-Signature:Received:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:MIME-Version:
+	 References:In-Reply-To:From:Date:X-Gmail-Original-Message-ID:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=+15jOH87+4wEdpck4NlcQpNkcblzbgvacJYNwaEGnOU=;
+	b=vrtVyorlPDmB0R5VG7fdYtzY4YPBZ1K5LEAZ9vmiHwaW1A1yVti2lZGuRUTeR2yaJmpK
+	 RyPqhukLo87iPNAXylR+7oajw4ggfw0WjjicBgm3hVryUDZfn2LIgrQM87JKIO1tD87WU
+	 OHEaTlo8E197qJ/hbh/S2CicQQCdO7lctwHfQKH07oseekWXPbd/F6mMDoyUj6XFzMgu9
+	 N8g16lerKMd+4JF3aJsRLhhQ5sRkRB8coMzxF3DWYnxNvsAavCXKsfjO0LRiusR1dfM+U
+	 o6NI2+HPDDKrUNqDNhMvFUm+iDkE7sxuYW1UTxWw7bTQsEyzD+9vfyI5ETTZIfpEjoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="f5/AGfUh";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Eulvq6hr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86729606A69C
-	for <soc@lists.linux.dev>; Thu, 10 Dec 2026 13:51:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAC51606A325
+	for <soc@lists.linux.dev>; Thu, 10 Dec 2026 14:35:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f5/AGfUh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29C791F00A18
-	for <soc@lists.linux.dev>; Thu, 10 Dec 2026 13:51:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Eulvq6hr
+Received: by smtp.kernel.org (Postfix)
+	id 9BE941F00A06; Thu, 10 Dec 2026 14:35:29 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8399E1F0092B
+	for <soc@kernel.org>; Thu, 10 Dec 2026 14:35:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796910693;
-	bh=cKWXjFuMu6mbOpfT08fgXIMyX9pEYt7AgxEXQPfNINc=;
+	s=k20260515; t=1796913329;
+	bh=+15jOH87+4wEdpck4NlcQpNkcblzbgvacJYNwaEGnOU=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=f5/AGfUhLqMctaBhvIldyHXbCeueIrhCNNw4QRucDgFDE6IErSvly/jX4xnD/xAU4
-	 PZTIw8NE2GA6Pj9Z9gWPhGAGAp5p7mrEyrPElzn7CFiJvvbBbyvn3gzrMZ/m1uQeI4
-	 ntdwL6YPoS8ka/VqSiSy6z7LkjiTCBsmbotX981+ewQIcX/N+JO1b4YhsPnQr3HqKs
-	 oQPez80BjbuKmAFBGj8SMN8FaE9Jxp0cJKkeBbrdxXGIWiCR9o8eVbpRqJoRpSJphj
-	 JpKeliuV2DSt/SGRvdiztOrYLxLNe3sqggKXIS6NoT9QzwCKU79pEjhSwkd7GFuQ0X
-	 wbINT0fJGq8fA==
-Received: by mail-lj1-f173.google.com with SMTP id 38308e7fff4ca-3b02c6ae58cso15938191fa.2
-        for <soc@lists.linux.dev>; Thu, 10 Dec 2026 05:51:33 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFenTjsVu79aGrHwfKgp4MsmvRTqAnagyiH5CdgdUugOvJqhB91WY+kPcxOGKsl7ZdtvXY=@lists.linux.dev
-X-Gm-Message-State: AB4q+uEcfI7fUOOu193V2v81CA/bcjAdWntiHApYGshk+b9eswax5fnx
-	FIBwZokap9MT7PRoKVtJnA/kQxKy5xVYn78voxptCVmAvDm1MFB3DaKtMoZ1jWGm1BS5jZ3AYFv
-	l6Yraof2tLhjRiZJ8/KuPf6+PjnaRYfQ=
-X-Received: by 2002:a05:6512:2348:b0:5c3:9af1:3558 with SMTP id
- 2adb3069b0e04-5c3b4bc6424mr1479691e87.22.1796910691988; Thu, 10 Dec 2026
- 05:51:31 -0800 (PST)
+	b=Eulvq6hrl6P+dH/6+tSUEz2hJWWQEfwD0Olsdi3Xjjo2tGWrH38DU53TeEkv7yAUD
+	 8odLJHg16X1eFQqH5UGK17oqxwoWMTi4hHqabUh5VZs8FVpt7lExw/00xeDq4N0a1+
+	 mdCeAQvvrZnofB0ozoO09GVTZCboftm6n6Mu2VOQ+QUOMMCmTBVCWlK1RR29m21Kwj
+	 lkwg61jsY/F/5ISBU11CQIrcvfW+hV/eDXdk6gNgx++O96Vjch+oOPnOxlR0bjdXlp
+	 VBL+iF9BKBTHOvu5zrRD/iPtCw7bmytf5PqwnJrQH8V805yoJpnxjRQwt7GyudK5HA
+	 v7Bpx19dzQLUg==
+Received: by mail-lj1-f181.google.com with SMTP id 38308e7fff4ca-3b01cbdd3c5so6245401fa.2
+        for <soc@kernel.org>; Thu, 10 Dec 2026 06:35:29 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErF7Az4+BEjYz4KnWfu1ZJqmBpMFyMdaBJzHR0C4GVAO3ENRhvL66LTRrFDmzfougFgNerk=@kernel.org
+X-Gm-Message-State: AB4q+uGslzoyEQigEKTHZUmrdl9yo8+I6XknYqjKkDPcb9aCPPb3ul3n
+	vQ5qD++yPrRxKutofXicb+CbXgzIUeBE3SokKVIyHGmQ/uPDpE8L0x1nIqwZDnVj04ZrDK41feS
+	BxNHMKBc5xa24AK/yDquHkjC+LcvKIZ8=
+X-Received: by 2002:a05:6512:6c3:b0:5c3:3a1b:68f9 with SMTP id
+ 2adb3069b0e04-5c3b4c266demr1518411e87.64.1796913328344; Thu, 10 Dec 2026
+ 06:35:28 -0800 (PST)
 X-Mailing-List: soc@lists.linux.dev
 List-Id: <soc.lists.linux.dev>
 List-Post: <mailto:soc@lists.linux.dev>
@@ -59,42 +62,26 @@ List-Unsubscribe: <mailto:soc+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:soc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <cover.1796227386.git.evan.zean@fastmail.com>
-In-Reply-To: <cover.1796227386.git.evan.zean@fastmail.com>
+References: <20261206214649.216303-1-enelsonmoore@gmail.com> <179667721614.252489.14671221503119127896.git-patchwork-notify@kernel.org>
+In-Reply-To: <179667721614.252489.14671221503119127896.git-patchwork-notify@kernel.org>
 From: Linus Walleij <linusw@kernel.org>
-Date: Thu, 10 Dec 2026 14:51:19 +0100
-X-Gmail-Original-Message-ID: <CAD++jLn335W23mGW9J=qj70TomSf2m7dY8oJsby1qxd=Q0WEiA@mail.gmail.com>
-X-Gm-Features: Aa3M54pJ20Y3MDNB_44b-MEVS2ZxAorrgOGCpbeZZBx0zR78xDjFbOM_fq72Q-U
-Message-ID: <CAD++jLn335W23mGW9J=qj70TomSf2m7dY8oJsby1qxd=Q0WEiA@mail.gmail.com>
-Subject: Re: [RFC PATCH 0/3] ARM: Add initial support for the Novatek NA51089 SoC
-To: Evan Zane <evan.zean@fastmail.com>
-Cc: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
-	arnd@arndb.de, linux@armlinux.org.uk, robh@kernel.org, krzk+dt@kernel.org, 
-	conor+dt@kernel.org, alexandre.belloni@bootlin.com, fustini@kernel.org, 
-	soc@lists.linux.dev, linux-kernel@vger.kernel.org
+Date: Thu, 10 Dec 2026 15:35:12 +0100
+X-Gmail-Original-Message-ID: <CAD++jLn34v-TjfQ+vrUG8CBM18x4-4WORXkEbZgERzwWVaSYpQ@mail.gmail.com>
+X-Gm-Features: Aa3M54qzt1qfB9sYgr8BgwPz0ZvfVeBU9Sq8uS4Vus3TOTDxEvcx6j3pZ-fj4u4
+Message-ID: <CAD++jLn34v-TjfQ+vrUG8CBM18x4-4WORXkEbZgERzwWVaSYpQ@mail.gmail.com>
+Subject: Re: [PATCH] pinctrl: spear: replace GPLv2 license headers with SPDX-License-Identifier
+To: patchwork-bot+linux-soc@kernel.org
+Cc: Ethan Nelson-Moore <enelsonmoore@gmail.com>, soc@kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 2, 2026 at 5:15=E2=80=AFPM Evan Zane <evan.zean@fastmail.com> w=
-rote:
+On Mon, Dec 7, 2026 at 10:00=E2=80=AFPM <patchwork-bot+linux-soc@kernel.org=
+> wrote:
 
-> The Novatek NA51089 is a 32-bit Cortex-A9 SoC in the NT9856x family.
-> This series adds its root compatible, ARM platform selection and a shared
-> DTSI describing the CPU, PMU, GIC, PL310 cache, global timer and UART0.
-> A board can enable UART0 using the existing ns16550a driver.
+> This patch was applied to soc/soc.git (arm/fixes)
+> by Arnd Bergmann <arnd@arndb.de>:
 
-What is it used for? Something display, since Novatek is usually
-this display driver company?
-
-(...)
-
-> Evan Zane (3):
->   dt-bindings: arm: novatek: Add NA51089 SoC
->   arm: novatek: Add NA51089 SoC support
->   arm: dts: novatek: Add NA51089 SoC
-
-Looks good to me. The series:
-Reviewed-by: Linus Walleij <linusw@kernel.org>
+All right then, less problems for me :D
 
 Yours,
 Linus Walleij
