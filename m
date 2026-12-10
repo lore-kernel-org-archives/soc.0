@@ -1,56 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796924266;
-	b=jSlTbPnNfLN6g06EmCl2pMG2B/6wLkRT7fczhllhM4vcoXxpqx2GvRvwiKHCHiF9lie/
-	 MVl80OtnQVCCOiM6NIWLJTg/N7PDjTN9HqLuqSzjgrWgjzlAvtNqMRhzHGwyHvleyC/5P
-	 Lpfg+hy/emS8JUfODxrgYLiFGLJ2YtIy0HuLSjkRfjwM5dArbKNbPjiPAXPmPczGcF9w7
-	 GIEYCMXDR9d4pIJyY419t+2X+jSgfOFAPaHS1zmn/ZyZHW+EQ5msB6K5dFjym2y3I+qG3
-	 89578y/W/xoVHzdJwjjaJf34S79Th3+ZepAf1o+AEdgcGxFN4RwfMkVrlkvkbNfxT/A==
+	t=1796925648;
+	b=I1VB6kxsKtlCRknH9NugdP0xA7Ro+QNtp/bozJoojBu9ZSMz2EzZzo5U26rmetJvT/Kz
+	 0gQo40PgX7l5wcuK4RGsXQ+zKs84Z1ywgwmQ9w9TUSkOtFQi872wkuSa9xO0/5M4AuNis
+	 fziCaC0nEJTgNTCwluTPEOb3yGJgAlj/SCl58QOWu5raglrwwHa7aYx7pmzMeMvTatgKN
+	 Tk92D7vBaBn7de9rCelGckhXcdID26cTXj0GnTe608qaRUYYuPby9AYGxKDDWdY2YImxP
+	 5gF/DjSEZPx5ZVgIEeKx3Xb4ZLaaZT6Xc6KqPJM9Hwt2KYEh/B9PrtWcQk29kh2DI8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796924266;
-	h=Received:Delivered-To:Received:DKIM-Signature:Received:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=JjiDeir0sJ/0X9nEx9Ay4KUcCqX1Xe1mjYtrFVW8NK4=;
-	b=Et0FbCa8PGHBCxLJdyrb0q70FwyGudvT6FL8ii7l/PWvlPsCrH/jHJl3dK3oSzXFXHbh
-	 TYKa9aWdKCHHpC5JYQeN9KdAfSXUPzBAb6kgBdLAt9Qhe6WrNlOmHatODHM49/AWzJcZP
-	 sMchZoqQD1+T3Oz687rKqDzT8nciYaOqYBIfX34EG+Q1VEypE66WS1hnF73w88DMNsSnK
-	 OCIHRGHyWHU08bEPpMHjopqxBHBTl9wN8kVi4T3gSq6hNI8Rlp12OEi/H8Ce9c0XqT7j2
-	 k2xPm/jra+ioCkghfRe6E/zBrPy07ugvZSPhtV8DN0Fcm17CRTOaEXhpsC6gO56JNoA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796925648;
+	h=Received:Delivered-To:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
+	bh=juNdSw4IHlzjQlIaHfsdlD26fnbOtzy+FfBTtt85sBo=;
+	b=4GLCa5gL0CH7rbe1CU430ZBfxLRUoqBlk9utLYtPec9I93Lm/oOrCaqyMBqNYs+DNVnx
+	 Pi1Rb98mMQd+M2Si5ET858UOpq6oWfI9L/MVO8fBZHRzeydjGKX8H3E1A36Uztmb+D7s9
+	 hBc3eOfYYWTbUgn2fOIx41RQ+5cmuktdkcCo1cZo8b1HTBu+lK6ys2utt6snDV9fgEtYq
+	 YPPsOBLFgn9zkOuIaHrjaEfJlDP8+NG8uqH5KydclqD2im1AyE2mm39e8L54GevyFNZcN
+	 2Y9NE4HSTn/dE/ocKLi6D+Q43unRgbUVGgUSrFLAGYlA/Cx7AWG+4qR46LIXXG7y6sw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VC4X8zuw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Je9FYE54;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4515606A32F
-	for <soc@lists.linux.dev>; Thu, 10 Dec 2026 17:37:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30DF1606A329
+	for <soc@lists.linux.dev>; Thu, 10 Dec 2026 18:00:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VC4X8zuw
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Je9FYE54
 Received: by smtp.kernel.org (Postfix)
-	id C65CB1F00A1A; Thu, 10 Dec 2026 17:37:46 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE6431F00A13
-	for <soc@kernel.org>; Thu, 10 Dec 2026 17:37:46 +0000 (UTC)
+	id 22CEC1F00A04; Thu, 10 Dec 2026 18:00:48 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BBAF11F00A07;
+	Thu, 10 Dec 2026 18:00:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796924266;
-	bh=JjiDeir0sJ/0X9nEx9Ay4KUcCqX1Xe1mjYtrFVW8NK4=;
-	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
-	b=VC4X8zuwUGtsUtGTLyV6BnvngU9u1ioIdIA3Yizx1J+mGpQQb9abiHsJPn8JTHfvT
-	 +HitjdC3nDbESeaF2iodYGEV8BxQr6T1H2xPtCFiKgtbW2chBfnEfvQ62BzLbjIZHs
-	 fp/Yshw1HctUudqlmvAbzhhSWKOh/DqEgQ+WSz3IdZIk6gWTZAxtRi+d1atlKF+OXp
-	 7DHQq4DaDLT/YvVfz45+P3Em5xFOo3F2ueoeiWUD9VSayJbgp/Az8C5acEbFzDUWBl
-	 yAnoGd6wGi3vWnGDhneiBYPZTrEPESO+t2AV4QsMSIAatvXhIoYSU/cOqY9uLRKWdb
-	 TrGZKa8D4jayw==
-Received: by mail-lj1-f170.google.com with SMTP id 38308e7fff4ca-3ae854fd0f5so693741fa.3
-        for <soc@kernel.org>; Thu, 10 Dec 2026 09:37:46 -0800 (PST)
-X-Gm-Message-State: AB4q+uElZZtb2ZpGazQPHAsHqGdBS0BQ89LVeIHDxip+XJTn67iStK2C
-	maUOEgA+p8B+J0P0Xzf7q8IGZ2FLmz6rxKwXVpiGwh0UEVewUSlJgSeqrxVGYXIa7ZMGqPcea0e
-	lFjUBbX7Z/rapmTDC+294Ua+l48N2qoE=
-X-Received: by 2002:a2e:a99b:0:b0:3b0:2810:8c63 with SMTP id
- 38308e7fff4ca-3b0447fd125mr15219921fa.13.1796924265138; Thu, 10 Dec 2026
- 09:37:45 -0800 (PST)
+	s=k20260515; t=1796925648;
+	bh=juNdSw4IHlzjQlIaHfsdlD26fnbOtzy+FfBTtt85sBo=;
+	h=Date:From:To:Cc:Subject;
+	b=Je9FYE542+DJm+pZpPhA+HXG6ylR/KOy1QdcK9DUdFyB4LBIsEcaUHYEPgbjZjeJA
+	 QadaxfZSnUt5mXEWkOwrUZWQpjr0dauw+Ach4u8kzGaRryOkxwOyIx3oP3oOcRxmX+
+	 UYML2iTzZr4D08DdjlLuw+yz52L8UFeiXREBL/3HMQjpjE4EOReh1fUuEb9i74SBnm
+	 uSMhwhDAyRhX7TjurE5togY46N8jS4Ec4RaByVlkTM3dyQlpyE5IQw6w2ZDC7WgXC0
+	 INrP0/3M92JWU96HjnZgDW6klsldf6l0lCpQAlIgtp8sNPpVRCel1iGv8+7hlUz8xG
+	 4mBOpIgp8zEAA==
+Date: Fri, 11 Dec 2026 02:00:43 +0800
+From: Chen-Yu Tsai <wens@kernel.org>
+To: soc@kernel.org
+Cc: Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej@kernel.org>,
+	Samuel Holland <samuel@sholland.org>, linux-sunxi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org
+Subject: [GIT PULL 1/2] Allwinner driver changes for 7.5
+Message-ID: <axroy3xDDCfHJRFT@home.wens.tw>
 X-Mailing-List: soc@lists.linux.dev
 List-Id: <soc.lists.linux.dev>
 List-Post: <mailto:soc@lists.linux.dev>
@@ -60,71 +58,58 @@ List-Unsubscribe: <mailto:soc+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:soc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210152926.355111-1-pmazzini@gmail.com> <20261210152926.355111-4-pmazzini@gmail.com>
-In-Reply-To: <20261210152926.355111-4-pmazzini@gmail.com>
-Reply-To: wens@kernel.org
-From: Chen-Yu Tsai <wens@kernel.org>
-Date: Fri, 11 Dec 2026 01:37:30 +0800
-X-Gmail-Original-Message-ID: <CAGb2v64f8h56SH2D5JrpdHiczDy1q4=CUW4cyNHeKVT3_P+zEA@mail.gmail.com>
-X-Gm-Features: Aa3M54qePlwOLV0hn080-CwwQ7yzzANRWqwwEDfrnHiW9jEfRpCfGByDq7ZaE3c
-Message-ID: <CAGb2v64f8h56SH2D5JrpdHiczDy1q4=CUW4cyNHeKVT3_P+zEA@mail.gmail.com>
-Subject: Re: [PATCH v5 3/3] arm64: dts: allwinner: a523: drop the PA GPIO interrupt
-To: SoC Team <soc@kernel.org>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
-	Samuel Holland <samuel@sholland.org>, "Alastair D'Silva" <alastair@d-silva.org>, 
-	Andre Przywara <andre.przywara@arm.com>, Norman Herms <dockseed@proton.me>, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	linux-sunxi@lists.linux.dev, Pablo Mazzini <pmazzini@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-Dear soc maintainers,
-
-On Thu, Dec 10, 2026 at 11:29=E2=80=AFPM Pablo Mazzini <pmazzini@gmail.com>=
- wrote:
->
-> The binding now lists one interrupt per implemented IRQ bank, and the
-> A523 has no PA IRQ bank. Drop its interrupt.
->
-> Fixes: 6b81aa0c8a4f ("arm64: dts: allwinner: a523: Add missing GPIO inter=
-rupt")
-> Signed-off-by: Pablo Mazzini <pmazzini@gmail.com>
-> Reviewed-by: Alastair D'Silva <alastair@d-silva.org>
-> Reviewed-by: Andre Przywara <andre.przywara@arm.com>
-
-Could this patch go through the pinctrl tree together with the two other
-patches?
-
-This series is a DT ABI breaking change, so the three patches need to land
-in the same release. As we're close to the release, having this one go in
-through a different tree adds coordination delays, raising the risk that
-we actually release a broken DT.
-
-I have no other fixes for the current cycle.
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="FzqgyoTFqPX7s1WG"
+Content-Disposition: inline
 
 
-Acked-by: Chen-Yu Tsai <wens@kernel.org>
+--FzqgyoTFqPX7s1WG
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-> ---
->  arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi | 3 +--
->  1 file changed, 1 insertion(+), 2 deletions(-)
->
-> diff --git a/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi b/arch/arm64/=
-boot/dts/allwinner/sun55i-a523.dtsi
-> index 85ef492ffeae..fc4d714a96ea 100644
-> --- a/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi
-> +++ b/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi
-> @@ -129,8 +129,7 @@ gpu: gpu@1800000 {
->                 pio: pinctrl@2000000 {
->                         compatible =3D "allwinner,sun55i-a523-pinctrl";
->                         reg =3D <0x2000000 0x800>;
-> -                       interrupts =3D <GIC_SPI 67 IRQ_TYPE_LEVEL_HIGH>,
-> -                                    <GIC_SPI 69 IRQ_TYPE_LEVEL_HIGH>,
-> +                       interrupts =3D <GIC_SPI 69 IRQ_TYPE_LEVEL_HIGH>,
->                                      <GIC_SPI 71 IRQ_TYPE_LEVEL_HIGH>,
->                                      <GIC_SPI 73 IRQ_TYPE_LEVEL_HIGH>,
->                                      <GIC_SPI 75 IRQ_TYPE_LEVEL_HIGH>,
-> --
-> 2.53.1
->
+The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
+
+  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+
+are available in the Git repository at:
+
+  https://git.kernel.org/pub/scm/linux/kernel/git/sunxi/linux.git tags/sunxi-drivers-for-7.5
+
+for you to fetch changes up to 0579c829dab1bcc328a2b31cc4d39a4205d10c9b:
+
+  soc: sunxi: sram: Release node references when claims fail (2026-12-08 01:53:19 +0800)
+
+----------------------------------------------------------------
+Allwinner driver changes for 7.5
+
+One non-urgent fix to the SRAM driver to release OF node references
+in some error paths.
+
+----------------------------------------------------------------
+Zhu Jun (1):
+      soc: sunxi: sram: Release node references when claims fail
+
+ drivers/soc/sunxi/sunxi_sram.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+--FzqgyoTFqPX7s1WG
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEE2nN1m/hhnkhOWjtHOJpUIZwPJDAFAmsa6MsACgkQOJpUIZwP
+JDDQ2xAAkhiVphkCNRkq2FcxhY0yknbti1zFiQ9RIRXJEERKW+21S+a1nx6gU3Nu
+P2Aqw9A2ASolJRBBf6/1ruFI24SF0UuOUjDkPwklSlj/W2QIrw8GL/9qqCwKRoek
+RJavosKs7ixiTiC1/prOv5OaBQ7AsZjq5OTsIGtKdo2RKFK9EuxDlNdIpP4YDnKP
+RRrOy3Rw3GY/i2f0cxe+k7V/ZJ9qaemW7sR04lF2GwUZha5OpQuN04flI7TNknQn
+uuATvN4ax7tRI/u1Sy1s4D4/wenuUCRCy71gjEi6MWmjEeKg4lb0xxrTWG7TM0He
++VJgkO7BXbwUVVQ5BpCYMu2JYv6lHmIeuAhHgPl03pX+W1gTiwjHQnDlWLwDycXy
+EsK2zEN4axSlWeoFZbs34yx9BFpA6XpZ/A1gXNYpOBEbtHmRWrhTC0ka2wdzrWfr
+UXBNfffbGWV3RoZ+YA6qq7G1oDwX58kzhPfVrC18J7288sPcvVpeLdsFcxR0GZNN
+0disZEOn0UdbI3DS9JVXc0FcxojOTo3hq7b1227Nn/qr4/bspPL0cfndvxfkyvy7
+8p5FnEIIV62JafThqt3OVstje+ThTr4XqK3gAjxYVWnnuNzaqkOLYp6vSowyeALo
+BJRax62DE9NtakuwrqHJaugLz1m0NQp91WGLlsmaPmx5lvqATEk=
+=KrFd
+-----END PGP SIGNATURE-----
+
+--FzqgyoTFqPX7s1WG--
