@@ -1,90 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796850310;
-	b=g+2kQkD3gb06b2IjCKhJ/Dg19dwuyh3lc2YMPoxDdqEuoPn8eJYJTJ1UIqF+tr8pYI4s
-	 YKH6NYKZAW6eRiZdMSC/1gsf4PIsggH5Evi25Q7/G/vGtpR+2q0AjHIeXtnQwR7IQ62hn
-	 24aPe3Va6fVWDsTGln40EW5/fv7TssG45TxBagzII06X4N7jOc95AI+Bg1h9ifPfg0IKF
-	 jCLIOyYabxPp7thbj0LYBWwIePV6Th32EHOR4Vd2fAfQSQgReorxsbfAqF6onL2P3ctHe
-	 mAdtb6nCS2neYT3mKqJ9Maqcvou+CTQL2fdTMKWtv7MQiiuK7nwxtS5vX3uejeR6+tg==
+	t=1796862693;
+	b=P7ivy3+kpGuwEivN6s1dZlVrgDkudSGhEFfxEz0OLuivr/rJWr2i2UJZ4gw2/im/+SY8
+	 pi0fnK0g6a2RQgHEZjtWAw1CnPn77fpkPXQzzgBAAqPNIyj0AoOjLg2dWExdw/0eDs8Dk
+	 X0ID7gD5icWcZN8wQ6n1bnzrafn6bdhVCZY/UJci5E/yKv5tN5A/XSwqEOH+U1kcxZrFk
+	 8MgY2BOjYDEDy/0PJkKLejiRjPn/r4eGGyoh9KOM/xsERIR7PZVnBaknALNGH/JYr+3cN
+	 tYJl3Ji4DZVCi0Aoirnkzs6TQlPXWLoBXDM/AwZeEd35Ujgy5OrcA8URG2qEq2Q6hiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796850310;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=f60nKPQA0eUYJe6ckGc9yR7FBEjTLviBNTol7UbHd7U=;
-	b=avLTutleZhDolCBRWXd9mWhk6BITbfk1scnc5JJcncraebU5+T6Tq1kdLjORBauNgqDV
-	 Lj6fVRJo9jEn24LgJhfO7dVAKsHEqS9wrWk0o2NI1FK+qQe4voDhuPknXQSs9+JReCVqF
-	 w5jkmUzxfREahSP7ditElzvEWubUtupz8EzgPJKXuGcgsAUiWYOqvzBB2SZEMBEQ9y0hj
-	 aveU6wiXMWWmCfPHaeyzhfG4GzkvPvXyCgIffv9uIiRUQgEcncVmdLguTwt3FSVJOc9Pv
-	 pGEbwSAfmgkDBLf5YI7mJRb/WT7Gs6wpz+DHi7vRqSLQxkJgMy019qy0PS/+uE1K0aA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796862693;
+	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
+	 MIME-Version:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=fvKJRAqOGQkbT9kDSLlTCI37mrIpS37v4cLC74HkEdo=;
+	b=euSOLq8Pg/YT5x7yAZdDZeKKJ5BpPFZz9QtHpDnwc9Pk6RwHkRRV14Ynor3bOB6Ig2At
+	 oLtSSolIPPrXPM9sfXM+FXSpZEVnzJWMC4qPn5VokLzO6Ukx7PF+FyxX9Yv1B7p6YI7C2
+	 MZt0CcE9MXYPQOv8p7rm2A3M+IyXQ7cK7RO89OOMS0SYDqNnIHsPD80BmKtLF2DjiEUYw
+	 fyPurcdN0oKYcT+GNLdQF3hOZ4tHb0RdGm9vH3uBcf/4d/eLvZniJRHN4eSuEk5xWT5oo
+	 CO7n8bjlxK/UmGdIKBHK40ZFty+k9Qnawciy5PpgOTjhxA1garwvYsiFAnvjvoVzH3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FYCNgBtG;
-	arc=none smtp.remote-ip=74.125.229.2
-Received: from mail-dy2-f2.google.com (mail-dy2-f2.google.com [74.125.229.2])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ei9JKmwm;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73F55606A680
-	for <soc@lists.linux.dev>; Wed,  9 Dec 2026 21:05:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73F55606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 172BE606A31D
+	for <soc@lists.linux.dev>; Thu, 10 Dec 2026 00:31:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FYCNgBtG
-Received: by mail-dy2-f2.google.com with SMTP id 5a478bee46e88-327b1d5824fso749339eec.1
-        for <soc@lists.linux.dev>; Wed, 09 Dec 2026 13:05:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796850309; x=1797455109; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=f60nKPQA0eUYJe6ckGc9yR7FBEjTLviBNTol7UbHd7U=;
-        b=FYCNgBtGHc0y5xD5+hh+fWeBfW9kjGwHUsRjBdAySeJvY0tfXkMYLf6hVXOaK9f2DY
-         laJIolV23nhvqfHeijbb/EhmL93fZ5gBi8WY4WLiGMaY3/uj9vrJ9EbWyyRCIHoYAUWF
-         FauCpZPKVe/m28mvzhrbJbTN2APlwY8zIqrpnvO3B81fXXOQvJb+OlXOmluW0M2ZTQDs
-         YNtAGC4nhsJRWe1IzNqspZDJ3B7lz5jqE2XfiA/fvA+55Pg+AnHLoSIPcPSt+o+i4T9y
-         tYKwS0HFgDysTSfoklDK0aikMiFs1R1dByjQDTP8qQgIw6VRHauK9cgFSC4sTiL2O3cv
-         p7Zw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796850309; x=1797455109;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=f60nKPQA0eUYJe6ckGc9yR7FBEjTLviBNTol7UbHd7U=;
-        b=kHTTjduzR0M+vJ2mqtc2WY62bXXCtEmwKduQds8nWxuC6+jRadB8y8gAb9kisas+sv
-         EOLGuEj331mWne5aONCxk8xC/X4MZZw2N8yNxiWPWIDQelE8/Bmwhy5dRBZ/Bw0mtVAE
-         myT4HoFBYacv0/vWDwdJzRr9Y1wza4CmWsL61eD1fWE439gk/et+tVUl5Ddq5XmMcAyO
-         sL3edE9noGVsCwWP40FzVCmESU5kEDKJvy7Y75XdnJwnyFg7a80MH1IUTEV0Utehc9yt
-         tll4TicUTnrkZlZ0t73ERQGDIwApaFC8IgzKNsc3uo7X9GwrTQPKNqQcy+RvOMKQrTY8
-         LcvA==
-X-Forwarded-Encrypted: i=1; AL+hErGJzOXmfkkqR5tUosOvjxonnkNuA9rErFKxHUQINsf94x7/4igwH0EF8NbSkCoOqSjMG7A=@lists.linux.dev
-X-Gm-Message-State: AB4q+uE37N4PvAzLvh5uUusbWQZh7AkuarJaKMC7gEaoMhuOA1uFLbz+
-	1gZh6m65mt1ClE+GnqTuT2qpndD9wV5Py/p6svXjg3+rhthMH31vG1Hm
-X-Gm-Gg: AZFdTZfGA7BnmndIZP35UWEeao0Lrjo0ENaHLXUK+ArxjEodFcAJS+9a7TzGuMWBdKu
-	RlDQSezeZptiq052UJhdT34/uqU/8xKNMsay+pl9rlVmYdxD3SB7DXqhEcJL+Zv6214hyTlfrmZ
-	g7WO4V3mW/1GIh+jf03XS4H0PmvthQx62ZI9TC2Cfa3NRKJInspXHQto+rNYbJswIpts4TdvBVo
-	fm+007jNo3/JqCOR8XSvF/r1CS+uBlfcDKw+Gjy+mlVVZUS0j+qcG8FuhLDLmZrgc34tEXaKmTZ
-	CtRtekr2n4ELG0ulmUM8Hh947VY2zlXZt7R2APvGisly7F72XCG1q1s7Y1zj/EceeVrPSxVnASc
-	30eqmAs47ewMcM5C6K3YpIenxL/mJ8XZmJlui+IhcfaJKt8ME3WWhfpSdGPFPiDi/zxgt70l+iu
-	fCV+DsnnOuFgtS1l7ImpHZWQnrgE1Lk+qddLN8okXEer8QMzCwWcb9VG56JMaWwScE0h/yg6kR2
-	u+XBFMIbsA8GnNr79NN43lGzG5abmJuoGT1F2gf/5GS1XNp7kHh/+UDXXELEGekB6s8DFW6gfmn
-	KHYHsG1QWyGAVg+qqsKjs1aBWTDCc1NTP5EVmyA9/6urgzi7bxr5+13wsRfzBIzff56VQa+QRiC
-	6mrJBt0DjHdhnEY4EKqQRppJXQFdT1cw94zX5MM+uA/0oRDNwwQyo8AoKhCucgWSw1TKjtn2AAv
-	82fuSYqD/qEQ==
-X-Received: by 2002:a05:693c:87da:20b0:386:c850:1f25 with SMTP id 5a478bee46e88-389bc522ed0mr3894410eec.21.1796850309391;
-        Wed, 09 Dec 2026 13:05:09 -0800 (PST)
-Received: from [192.168.1.16] (host-127-24.cafrjco.fresno.ca.us.clients.pavlovmedia.net. [68.180.127.24])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389becab538sm11630136eec.1.2026.12.09.13.05.08
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 13:05:09 -0800 (PST)
-Message-ID: <913e4546-2d70-41f8-8e05-1a68d74abbe8@gmail.com>
-Date: Wed, 9 Dec 2026 13:05:07 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ei9JKmwm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8A371F00A04
+	for <soc@lists.linux.dev>; Thu, 10 Dec 2026 00:31:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796862692;
+	bh=fvKJRAqOGQkbT9kDSLlTCI37mrIpS37v4cLC74HkEdo=;
+	h=From:Date:Subject:To:Cc;
+	b=Ei9JKmwmO0+RDHJyfMFBXQFoQy1nJzGUA2ugBdL2kuUmdC72Iqc/5MdpfBCMshdoN
+	 wApFn+J8zprx3gzDPfrKdiyXiZ9UjQPmwj78pBz7u40iVK37bmlcmF1g2W3nj0/xoL
+	 HqfgxVgOQiuBcJLaAKRxmQIoayLmHRmopguJrPLhbgTNb6cWLnk+T43ZgIczfVQ3TA
+	 dW7JAFgub9oIX0Kk2GuzTq5OmppROlFQWQgMZkDkxymMjRFxt6334sbxVkYzfHTWYD
+	 n2ftSyu9PgArkY53SsTPnYSVWmdMKjmEcY74TYibTm8z4/5mNMRyiwAJIix7rLI79R
+	 oBR83s2twYqIw==
+Received: by mail-lj1-f172.google.com with SMTP id 38308e7fff4ca-3b04c79c9b6so3653751fa.0
+        for <soc@lists.linux.dev>; Wed, 09 Dec 2026 16:31:32 -0800 (PST)
+X-Gm-Message-State: AB4q+uGx5esr+R8sOxhfUK0IcrVDkZynqHma660R+dZzJkxu6NrSqFxo
+	RVSaQDWmBLATs5NGF/7shMvgnj0f074TBOnpALwLFjH/mVwzlYN1qsfwB0qct8bFZatVMrbN74S
+	0QohqvcG3/YZyvh66tonKLITFLqYHN8M=
+X-Received: by 2002:a05:6512:3983:b0:5c3:9ff6:9b72 with SMTP id
+ 2adb3069b0e04-5c418fd65afmr191000e87.22.1796862691642; Wed, 09 Dec 2026
+ 16:31:31 -0800 (PST)
 X-Mailing-List: soc@lists.linux.dev
 List-Id: <soc.lists.linux.dev>
 List-Post: <mailto:soc@lists.linux.dev>
@@ -94,92 +57,123 @@ List-Unsubscribe: <mailto:soc+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:soc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [GIT PULL] soc: deprecated platform removal for 7.5
-To: Arnd Bergmann <arnd@arndb.de>, soc@lists.linux.dev
-Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- Russell King <rmk+kernel@armlinux.org.uk>, Vladimir Zapolskiy
- <vz@mleia.com>, Aaro Koskinen <aaro.koskinen@iki.fi>,
- Andreas Kemnade <andreas@kemnade.info>, Kevin Hilman <khilman@baylibre.com>,
- Roger Quadros <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>,
- Andrew Lunn <andrew@lunn.ch>,
- Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
- Gregory Clement <gregory.clement@bootlin.com>,
- Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>, Frank Li
- <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
- Daniel Mack <daniel@zonque.org>, Haojian Zhuang <haojian.zhuang@gmail.com>,
- Robert Jarzmik <robert.jarzmik@free.fr>
-References: <7d052ff3-6d0a-47ff-a1cb-b7864ad2c248@app.fastmail.com>
- <6e65b544-ac64-42b4-a204-8bb2ea0008a7@gmail.com>
- <bc0047b7-b1ea-47a0-b73c-2e7302952189@gmail.com>
- <d071a834-353b-4552-bbeb-19bf4ffae3d1@app.fastmail.com>
-Content-Language: en-US
-From: Ethan Nelson-Moore <enelsonmoore@gmail.com>
-In-Reply-To: <d071a834-353b-4552-bbeb-19bf4ffae3d1@app.fastmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+From: Linus Walleij <linusw@kernel.org>
+Date: Thu, 10 Dec 2026 01:31:19 +0100
+X-Gmail-Original-Message-ID: <CAD++jLngBhDPkAFb12-VXAQWesX9Yg94Q8wNDwC_RxcgGYL9Mg@mail.gmail.com>
+X-Gm-Features: Aa3M54pRltFb2-uKf8lvurKxcl7j5hK1Cea8_FjVlgdqayZkfl_jtSLpPLDp3iU
+Message-ID: <CAD++jLngBhDPkAFb12-VXAQWesX9Yg94Q8wNDwC_RxcgGYL9Mg@mail.gmail.com>
+Subject: [GIT PULL] Ux500 DTS cleanups for v7.5
+To: soc@lists.linux.dev
+Cc: Linux ARM <linux-arm-kernel@lists.infradead.org>
+Content-Type: text/plain; charset="UTF-8"
 
-Hi, Arnd,
+Hi SoC maintainers,
 
-On 12/9/26 06:28, Arnd Bergmann wrote:
-> I moved the riscpc patches to the end of my series when you sent your
-> patches originally, with the plan to upstream the other patches first
-> before restarting the discussion on riscpc.
+I am trying to get these old device trees (some of the oldest) free from
+warnings iteratively.
 
-That makes sense. Thanks for explaining.
+This is a big set which makes the kernel a better place.
 
-> I personally don't think there is any point in keeping riscpc alive
-> when gcc-8 drops out of the list of supported toolchains even if
-> you have a patched gcc-16, as those patches are unlikely to get
-> upstreamed. The lack of atomic stores to 16-bit integers breaks
-> assumptions that both kernel and userspace depend on these days,
-> which is also the main reason we don't support Alpha EV5 or
-> earlier any more.
-> 
-> Paul McKenney was particularly keen on phasing out riscpc from
-> the kernel in order to get to a more consistent memory model that
-> applies to all CPUs and have the ability to rely on 16-bit atomic
-> stores in architecture-independent code. The SCSI maintainers
-> in turn want to drop the acorn specific drivers because these
-> keep getting in the way of treewide cleanups.
+Details in the signed tag. Intended to be pulled on top of earlier
+DTS changes to these files, which I guess is the DTS branch
+anyway.
 
-That is a very good point. I was just thinking of this issue in terms of 
-missing instructions, but I just realized that code could get preempted 
-in the middle of the replacement instruction sequence. I'm not sure how 
-I didn't think of that before.
+Please pull it in!
 
-I was not aware that the Acorn SCSI drivers were making cleanups harder. 
-Thanks for letting me know.
+Yours,
+Linus Walleij
 
-> I was also hoping we could remove riscpc along with sa1100 and
-> footbridge because that frees up a number of features that are
-> only used by either the CPU or the platforms (OABI, nwfpe, ISA
-> DMA, Acorn SCSI/network drivers -- the total is 30k lines of code).
-> If you actually use yours, I'm happy to wait with sending
-> my removal patches until the next gcc update forces it out.
+The following changes since commit ce2efbd2e360243deaf4b2a7502714da1a50d06d:
 
-Neither I nor, AFAIK, Karl Mehltretter (who wrote the Risc PC emulator 
-capable of running Linux, using an LLM) own a Risc PC. Risc PC hardware 
-is vanishingly rare, and when it is available, it is very expensive. I 
-was doing this for the historical significance/coolness factor.
+  ARM: dts: ux500: Remove DB8500 EPOD regulators (2026-11-22 10:23:53 +0100)
 
-I was planning to ask people to test on real hardware before merging 
-more significant changes. (There is an active Acorn forum where I could 
-have done so.)
+are available in the Git repository at:
 
-Given the fact that the lack of ldrh/strh likely causes things to be 
-broken in subtle ways, that none of this has been tested on physical 
-hardware, and the associated baggage such as OABI and SCSI drivers, I 
-say it should all just be removed as soon as possible, preferably at the 
-same time as Footbridge.
+  git://git.kernel.org/pub/scm/linux/kernel/git/linusw/linux-nomadik.git
+tags/ux500-dts-cleanup-v7.5
 
-Sorry for the noise caused by this pipe-dream retrocomputing project.
+for you to fetch changes up to 297560cb32428b48a594f1f812d8d2f46b4f3a59:
 
-(Side note: there is a third-party CPU card called the Kinetic which has 
-its own bus and memory and is therefore not subject to this issue, but 
-it is even rarer than stock Risc PCs. Linux also does not currently work 
-on it because it does not know that the card's memory can't be used for 
-DMA, and the fact that no one has fixed this in the entire history of 
-ARM Linux indicates that there are very few users of Kinetic cards.)
-Ethan
+  ARM: dts: ux500: Connect the AB8500 ULP PLL supply (2026-12-10 01:10:20 +0100)
+
+----------------------------------------------------------------
+Ux500 DTS file changes for v7.5
+
+This set is essentially starting to remove device tree
+warnings that bother us in the Ux500 device trees.
+
+- Unit addresses on memory nodes.
+- CPU cooling in a map node.
+- Thermistor names and dangling pins (using reserved
+  word "gpios")
+- Drop unused clock-frequency from all I2C peripherals.
+- device-chemistry rather than battery-type for simple-battery.
+- Sharp proximity hysteresis shall be bytes.
+- Unit addresses on DSI panels.
+- Drop unused io-channel-ranges.
+- Rename SD regulator nodes so as to avoid reserved "gpio" names.
+- Drop unit addresses on GPIO keys.
+- Correct clock names on the PL011.
+- pins rather than ste,pins spelling error.
+- Fix camera unit address.
+- Use proper I2C bus node names.
+- Unit addresses on some memory-mapped peripherals.
+- Fix all Nomadik clock node names.
+- Move the pin controller out of the simple bus, it does
+  not have an address and no unit name.
+- Move other addressless devices out of the simple bus.
+
+The final patch adds a missing supply.
+
+This is applied on top of the previous power domain pull
+request.
+
+----------------------------------------------------------------
+Linus Walleij (20):
+      ARM: dts: ux500: Give memory nodes their unit address
+      ARM: dts: ux500: Put CPU cooling properties in a map node
+      ARM: dts: ux500: Correct HREF thermistor and pin group names
+      ARM: dts: ux500: Remove bus clock rates from I2C peripheral nodes
+      ARM: dts: ux500: Use the standard battery chemistry property
+      ARM: dts: ux500: Correct STUIB magnetometer supply names
+      ARM: dts: ux500: Encode Sharp proximity hysteresis as bytes
+      ARM: dts: ux500: Give DSI panels their unit addresses
+      ARM: dts: ux500: Remove unused IIO channel inheritance on Janice
+      ARM: dts: ux500: Fix SD regulator node validation
+      ARM: dts: ux500: Correct GPIO key descriptions
+      ARM: dts: ux500: Correct the PL011 functional clock names
+      ARM: dts: ux500: Correct the STMPE interrupt pin property
+      ARM: dts: nomadik: Correct the camera I2C unit address
+      ARM: dts: ste: Use valid I2C bus node names
+      ARM: dts: ux500: Correct memory-mapped controller unit addresses
+      ARM: dts: nomadik: Correct cache controller and clock unit addresses
+      ARM: dts: ux500: Move the pin controller out of the simple bus
+      ARM: dts: ux500: Move addressless devices out of the simple bus
+      ARM: dts: ux500: Connect the AB8500 ULP PLL supply
+
+ arch/arm/boot/dts/st/ste-ab8500.dtsi               |   1 +
+ arch/arm/boot/dts/st/ste-dbx5x0.dtsi               | 147 ++++----
+ arch/arm/boot/dts/st/ste-href-family-pinctrl.dtsi  | 369 ++++++++++-----------
+ arch/arm/boot/dts/st/ste-href-stuib.dtsi           | 151 +++++----
+ arch/arm/boot/dts/st/ste-href-tvk1281618-r2.dtsi   | 136 ++++----
+ arch/arm/boot/dts/st/ste-href-tvk1281618-r3.dtsi   | 110 +++---
+ arch/arm/boot/dts/st/ste-href.dtsi                 |  19 +-
+ arch/arm/boot/dts/st/ste-href520-tvk.dts           |   2 +-
+ arch/arm/boot/dts/st/ste-hrefprev60-stuib.dts      |  10 +-
+ arch/arm/boot/dts/st/ste-hrefprev60-tvk.dts        |  10 +-
+ arch/arm/boot/dts/st/ste-hrefprev60.dtsi           | 107 +++---
+ arch/arm/boot/dts/st/ste-hrefv60plus-stuib.dts     |   2 +-
+ arch/arm/boot/dts/st/ste-hrefv60plus-tvk.dts       |   2 +-
+ arch/arm/boot/dts/st/ste-hrefv60plus.dtsi          | 363 ++++++++++----------
+ arch/arm/boot/dts/st/ste-nomadik-nhk15.dts         |   4 +-
+ arch/arm/boot/dts/st/ste-nomadik-s8815.dts         |   6 +-
+ arch/arm/boot/dts/st/ste-nomadik-stn8815.dtsi      | 152 ++++-----
+ arch/arm/boot/dts/st/ste-snowball.dts              | 363 ++++++++++----------
+ .../boot/dts/st/ste-ux500-samsung-codina-tmo.dts   |  13 +-
+ arch/arm/boot/dts/st/ste-ux500-samsung-codina.dts  |  14 +-
+ arch/arm/boot/dts/st/ste-ux500-samsung-gavini.dts  |  16 +-
+ arch/arm/boot/dts/st/ste-ux500-samsung-golden.dts  |  18 +-
+ arch/arm/boot/dts/st/ste-ux500-samsung-janice.dts  |  19 +-
+ arch/arm/boot/dts/st/ste-ux500-samsung-kyle.dts    |  15 +-
+ arch/arm/boot/dts/st/ste-ux500-samsung-skomer.dts  |  15 +-
+ 25 files changed, 1028 insertions(+), 1036 deletions(-)
