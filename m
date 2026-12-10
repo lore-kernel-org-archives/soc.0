@@ -1,109 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796895707;
-	b=bbcxcD7is38caTNsBRGY6Q+QylCbIKAj6Ieq0umkOzVlfdoSEZUzWeerAPrvQBVr8oFF
-	 bpFbGY1SCC1Xenbh0nMHYxaYjZmKDL7vbfLnbhAM7DnBs6xc5jS5kAhJQeyER6y7MqOFJ
-	 OuGDuvVD7YHL0xS0DUdzQp4EfC9b8yBKsIwFQ8j2x016s2ayjZzIjXwgaGKZ9M1kKx8nD
-	 gArBe9/ELeWqtJREbG3XpnAGEOkhTb1WK01y5N7SH8eCBgnTa9BJ1vPERl3jROKWbMPlt
-	 b1XOrqOpNnSV9ufyKvqbET+RQ8Pux8LIZ/NGrQTFFsIT0iBiHrz+o40QCX7Gf7Ogmig==
+	t=1796895804;
+	b=Jes2iwpyYxEx/+7p30TQw/F+d8dBtykxvBLMmIT4EcqGL5TaV/1FyiBz3DwjQ432y7cp
+	 hRWceJ0YL9OtYx3NtDSyxOuJrLIsBwJk2cAWUPuvq7we4aPC9HVIeCey1Uygyv3A+Mb0d
+	 4RTPMWbmIcVDeGd4zEC9GH56QEFaB8BZnx4FqvEabU5ow1NrMzFEynB209SOhyz/S+O3c
+	 /NYp3A8+xfUH1+c5gia2/ISKoZ9Pwd+ADeYpKwTN0cZRgW/xxb6AvD7VbzXdyh1qI3/pn
+	 vL6Ek3oJJ7VIJLoP4fxxoCFEejbjEOYIU7HFcalsOZbbgcUyfzMtVQxGOmz09x+8BMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796895707;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=5iy2Aj8aSVpQ+mUZfRy6CyXYvgmGdZoSVFXcEDSqrIs=;
-	b=aKIBCKsAog4U9tppn6KDokGtAM/4UXYZsNDWn4Q/pIsmXsibg8I8GjboUbRnCi0xsPWQ
-	 ZE9OGLJkjd1kUBp4XPdgk15eaMM/l19LSY5Z9nOmkYa6P3Q5lwIBxsqkGk3f/VpCCn4tp
-	 Y2o96QW8TpyWfDBPKeJN9uQa5pSeikhTlPHKnFyPGhHs2EL61vkVypN1/seiauXFlTI0/
-	 0/LnFM7djuW2cdEyftyU1p2JFhAkl6Qxj3imfdxQ5Wwjg/IF0NN4VqV9BdmmmdNF8qCsC
-	 GTpDMZLzt0wzeHxzHA5zFz5yVO5Dl+CKm6xIbkVtKZWtjD0x9MmYgC7Bm7fNwzEiiDw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796895804;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=tYa4yxeN9EQw+0Gw0J6yNZ5SLBN/4zu1WX2O0Ox9EsA=;
+	b=N9QAzC5YV/hsPVLPnKnFLAHw3H396piq8EKIduzqmZeVOqyBFQWrbY5qU+pMH5dYVEE/
+	 hneLZFy1afWNE506OQtczl06dPfNfxNiYbSTIpv4+iXnb9eApYah96VKlrF5ze2FfBPUT
+	 7NDZyfAqhbot6IZI/jnfgAa/OAVIg30SfAnQVmUMNHyvf3Yi4L3dwdlj+j3iqfJVF1IhQ
+	 AAntEQEhKpuGlh18tQkYNi2QzBXOZC4uSLluZuLTVv1XO9NaPHHHu4kIJDbwhciQuZCp5
+	 c7cDaqv4Wu6Z9/58w/hZmb06OdUTdsA7kXoYogwKbtD0VJEWEAIom4leGA+TkEK2VaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=jclark.com;
-	spf=pass smtp.mailfrom=jclark.com;
-	dkim=pass header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=fHHeDC9P;
-	arc=none smtp.remote-ip=209.85.214.177
-Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gNEoRvMs;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CDFD606A31D
-	for <soc@lists.linux.dev>; Thu, 10 Dec 2026 09:41:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CDFD606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jclark.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jclark.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 7BE90606A31A;
+	Thu, 10 Dec 2026 09:43:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=fHHeDC9P
-Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f052ae3c86so11433625ad.1
-        for <soc@lists.linux.dev>; Thu, 10 Dec 2026 01:41:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=jclark-com.20260707.gappssmtp.com; s=20260707; t=1796895706; x=1797500506; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=5iy2Aj8aSVpQ+mUZfRy6CyXYvgmGdZoSVFXcEDSqrIs=;
-        b=fHHeDC9PLdkQN4quj6Uxkk3sPrcQBBfm0nkjo/mYBx7M4kUN8vkR4inykf1v1xq6mj
-         bS+uUxRGGr2Z3ZMYRUT45DvmITH7gekFkqE0C+hLEzLpss7A+kJqe/CydgRlVtseSmeA
-         xAziNfs0/pmZcafZGS4J2hgi/bYa+Lgov5EYcc9PcokQVkAwCWrAtZNhnDPuHIlllBUT
-         nk3BaM0wjCVtVQzb8ByfkTVbTwnWQPJ7yOlR6pAt8uQRI8qayTkIxgVhNH+9sN55MkoS
-         XurVih0oVj2k3tS+csIX1L4gD9BtvZB7GYsJO4L+yx2Ppi1jDr6AKyf9UjjXulatMDHg
-         8N0A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796895706; x=1797500506;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5iy2Aj8aSVpQ+mUZfRy6CyXYvgmGdZoSVFXcEDSqrIs=;
-        b=b8tNcAMdUIoBivdrJ/70yULR6I4MyR/IMRaioxvvBEmKiTH17Yy7/pgEveOhKXj22N
-         Pe2BKBbtx6gLBoDbnFbXyiSvQn8cpj1kzy/I0HYuGqaBu91KszXal/QiMjLmMXSyViZ1
-         lJypx7RDuY5RfsKXy7sTK9gUImqR9XQ6/GIRGCLik6LetJLhxrZwfm43C361v3Civ4IX
-         0X4dREbWBgqlnRt0Ua++XetqTqrqZFvcwMYHdlv3KiEtpapGZl5jXgZqaJmlVsv5NqKg
-         32LZYeXv55dyZyYC9+WetOPybna2W+Bayy3opu1lom7E5MDVUFr0U6HWQW4rtsIelOiK
-         1NrA==
-X-Forwarded-Encrypted: i=1; AL+hErEDQ7gwRnZVTDYKxSma5o7gvWcEUdiwQptW4Al6B4rPX0ggOKosP+BBjQFEg7JeKrdwH9k=@lists.linux.dev
-X-Gm-Message-State: AB4q+uG+2tdxOTIYBBvx2jBrwN95YVoCgPbbHnwEmpSTRI9AuP9Iukmc
-	neAjJ2mho2515l1YqmO8fkyVzlw1wEAyLmpD24CAJdvVaWr2h70z98QTxXM8Lx4DjQ==
-X-Gm-Gg: AZFdTZdKWrKMVlzVpiN5V+EcxjYLbK7La8zZv8pZ01IJC0t9NUhEMh84JNvTEkO5AKw
-	60tiVEUY2eoXSkc79Dq5QiuLdEYFTe055F3UgLteSi+h59GTAsFNVeWvxYNY0sCiQReks+J94G0
-	i8TC9ydz8h8ne+ilzAVJe7SDonpJTv1Z7u+PABao4U50jJv1RT1gi+lIkDxMwuUIlweB83AV3Df
-	/OftYkS9FLrITtL7oqasZJFvaocMB6WWzetLF/AbTpL8X7V/6sgVB8rxXBk3bHt/acLj3+ujIT+
-	rvBU+Y/mwgXk+x93SuCls8MGtbaAANyQ6aVLkgK10sGG7VWbwLYeweiywCQqRyZP6jMkI20wY0U
-	7TIrORtS/ZfLMMtK/mfM6PlVuPG3IX1+1gS075l8HLaltzAo1H1NNjd7+59YmbR7kb5v5yPJ6je
-	fzr8eH4uJIFzDFmHlVd71n3cftjUBtx+dbWWolEnIM7ZHQg7Qz4qokcDm11lttRf+XbAVXCUPQz
-	k+GzlCaINvx4yVhIBdHlaX+oyTt9BtYjCHnHkvfjiPe+rhr4+wSxKKXKTHT76NajzGAvB6QiII0
-	B/qiT/goy9vEsUGkJIm8pA0zPafV2bBz295baNk8/k+n1zbz3gpGMPaZoVQxufAqMxyePdYh6LP
-	eStjyf5CNSA6UWRty3p1Rk2VxRm36DNKj3MI58EU8
-X-Received: by 2002:a17:902:e788:b0:2f0:25ea:8fa8 with SMTP id d9443c01a7336-2f42c55e88fmr54329695ad.19.1796895706593;
-        Thu, 10 Dec 2026 01:41:46 -0800 (PST)
-Received: from cantal.lan ([58.136.231.126])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c331b65sm36450655ad.8.2026.12.10.01.41.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 01:41:45 -0800 (PST)
-From: James Clark <jjc@jclark.com>
-To: Thorsten Leemhuis <regressions@leemhuis.info>,
-	Bartosz Golaszewski <brgl@kernel.org>
-Cc: Arnd Bergmann <arnd@arndb.de>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Linus Walleij <linusw@kernel.org>,
-	Frank Li <Frank.Li@nxp.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Matthias Kaehlcke <mka@chromium.org>,
-	Robert Nelson <robertcnelson@gmail.com>,
-	soc@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-gpio@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	regressions@lists.linux.dev
-Subject: Re: [PATCH] Revert "arm64: enable HAVE_SHARED_GPIOS for all ARM64 platforms"
-Date: Thu, 10 Dec 2026 16:41:39 +0700
-Message-ID: <20261210094139.870791-1-jjc@jclark.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <c6316630-b3be-462e-9ac0-293b0be99dcd@leemhuis.info>
-References: <20261202103853.3885406-1-jjc@jclark.com> <rn5onpjymzbdzemuxa6qd7jbm4kpm5stpqv6z3mtozizavmmqu@nibvjcnwtu7h> <axFXhmo9SIPVT_F0@arm.com> <20261209080241.628879-1-jjc@jclark.com> <2d4fdbbe-39dd-4a4d-b19a-08b6d8ece81a@leemhuis.info> <pfnvfic3dxtcldlfmlmiatnutnmwcx2ghydbyxsdrfuiwqokb6@dmcssndl4qau> <c6316630-b3be-462e-9ac0-293b0be99dcd@leemhuis.info>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gNEoRvMs
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 40EED1F0092B;
+	Thu, 10 Dec 2026 09:43:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796895804;
+	bh=tYa4yxeN9EQw+0Gw0J6yNZ5SLBN/4zu1WX2O0Ox9EsA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=gNEoRvMsetkAx1nYoxZ7zZFM8GIAPB80Iq7bapGm7zjA+2U5kJRUxcdM6oLFaKpex
+	 /V+tkUGncnVYFCFr8ZunxheU/4CkZr8j8KHEpwgnbg1cJW5deR/qgnc4B/82SEqWLg
+	 zdXbX3TcFJaFEisqp6FntD50+zlWvH7xQXnoGkuN60fjths/b2YIvyn5AhcMOSPtce
+	 BNskY6wt1TkemR2WLlg6nJRP+qDh2rWrzyFwtroiccd89Kl2Syi9ilusjIhad86b6T
+	 ghYA65hAFIFiisPIO6uwRzKpzX2BiDhBKX+RV6CK7m6oBzH536/QUOXADLLMlRsJFf
+	 rHmfv1cYwll1w==
+Date: Thu, 10 Dec 2026 10:43:20 +0100
+From: Bartosz Golaszewski <brgl@kernel.org>
+To: James Clark <jjc@jclark.com>
+Cc: Thorsten Leemhuis <regressions@leemhuis.info>, 
+	Arnd Bergmann <arnd@arndb.de>, Catalin Marinas <catalin.marinas@arm.com>, 
+	Will Deacon <will@kernel.org>, Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Linus Walleij <linusw@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
+	Mark Rutland <mark.rutland@arm.com>, Matthias Kaehlcke <mka@chromium.org>, 
+	Robert Nelson <robertcnelson@gmail.com>, soc@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+	linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org, regressions@lists.linux.dev
+Subject: Re: [PATCH] Revert "arm64: enable HAVE_SHARED_GPIOS for all ARM64
+ platforms"
+Message-ID: <ms3rjh6wzagmtxgz65rc7szs4m4t4gczxkuq2ifhgow7s7zbnm@c4abevgyjfhc>
+References: <20261202103853.3885406-1-jjc@jclark.com>
+ <rn5onpjymzbdzemuxa6qd7jbm4kpm5stpqv6z3mtozizavmmqu@nibvjcnwtu7h>
+ <axFXhmo9SIPVT_F0@arm.com>
+ <20261209080241.628879-1-jjc@jclark.com>
+ <2d4fdbbe-39dd-4a4d-b19a-08b6d8ece81a@leemhuis.info>
+ <pfnvfic3dxtcldlfmlmiatnutnmwcx2ghydbyxsdrfuiwqokb6@dmcssndl4qau>
+ <c6316630-b3be-462e-9ac0-293b0be99dcd@leemhuis.info>
+ <20261210094139.870791-1-jjc@jclark.com>
 X-Mailing-List: soc@lists.linux.dev
 List-Id: <soc.lists.linux.dev>
 List-Post: <mailto:soc@lists.linux.dev>
@@ -113,32 +69,38 @@ List-Unsubscribe: <mailto:soc+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:soc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261210094139.870791-1-jjc@jclark.com>
 
-On Thu, Dec 10, 2026 at 10:24:57 +0100, Thorsten Leemhuis wrote:
-> > If a revert is what happens: can I ask whomever will take care of
-> > getting the actual fix upstream to Cc me on any discussions and
-> > preferably include a patch re-reverting the defconfig change in their
-> > series?
+On Thu, Dec 10, 2026 at 04:41:39PM +0700, James Clark wrote:
+> On Thu, Dec 10, 2026 at 10:24:57 +0100, Thorsten Leemhuis wrote:
+> > > If a revert is what happens: can I ask whomever will take care of
+> > > getting the actual fix upstream to Cc me on any discussions and
+> > > preferably include a patch re-reverting the defconfig change in their
+> > > series?
+> >
+> > Sure. Can you maybe quickly mention which "defconfig change" you mean
+> > exactly, I looked and was not totally sure which one your meant. Or
+> > James: do you known which one Bart meant exactly? Then it would likely
+> > be good if you could submit a v2 that with a second patch that reverts
+> > said defconfig change for now.
+> 
+> Hi Thorsten,
+> 
+> Arnd has already applied the revert to soc arm/fixes (2b7dcba3ac9b).
+> 
+> I think Bart was wanting me to include a revert of this revert in a v2
+> of my onboard_usb_dev patches, but I don't think that works: the
+> onboard_usb_dev fix goes through the USB tree and is a candidate for
+> stable, whereas the re-revert belongs in the soc tree and should not
+> go to stable.
+> 
+> I'm happy to send the re-revert to the soc tree myself, once the
+> onboard_usb_dev fix is in mainline.
 >
-> Sure. Can you maybe quickly mention which "defconfig change" you mean
-> exactly, I looked and was not totally sure which one your meant. Or
-> James: do you known which one Bart meant exactly? Then it would likely
-> be good if you could submit a v2 that with a second patch that reverts
-> said defconfig change for now.
 
-Hi Thorsten,
+Yes, I meant to say Kconfig, not defconfig. And yes, please do re-revert
+and Cc me once the fix is upstream.
 
-Arnd has already applied the revert to soc arm/fixes (2b7dcba3ac9b).
-
-I think Bart was wanting me to include a revert of this revert in a v2
-of my onboard_usb_dev patches, but I don't think that works: the
-onboard_usb_dev fix goes through the USB tree and is a candidate for
-stable, whereas the re-revert belongs in the soc tree and should not
-go to stable.
-
-I'm happy to send the re-revert to the soc tree myself, once the
-onboard_usb_dev fix is in mainline.
-
-James
+Bart
