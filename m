@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796944168;
-	b=ChJp4fJiSLUAzEI7eSnfGDf/mkiX7I4TeoU3NCJEyFa2B4t5VG4LNPd7TAoxQDAeYpCX
-	 cVJwLpuPL3G3CAF4tO35sT9hCQbuo1OEsgEBJJEVP1tTL8cYArJlEcDxA83v6u1qT2F1a
-	 54rNoJwIRB6IR6ORx68KAM6qG5q58zkYDBuLljDrgMqULTt1xsURTxOEj9kFuGh1GU57A
-	 yI9QRKrQj1GsMogDA8aCWsRi49o5e/jFlJCEx3YuA5Z5mGoRWameSj3Dh2C+WB+sNl40w
-	 jTr6TTq8LzCK0xuAg2mmbQb+tnndAwYXEbY9mpETa1GL7wuxgZ9SY/cadngaTJPY7Pw==
+	t=1796944490;
+	b=QWC7jL3+b76iXGPwuH8WGawQVl9IXooZqtZCmL6+aFgBaX+T6+3+CIc8Vo4fJ4wSayH3
+	 F6LfQ+Ktt71iUYERfX1RU5IG/siLtD9vZ1NGqeoOZFGI/fKmzLIx8fDdiUXBeBsS1Rf9U
+	 J44QkvkylAXMBKXcYGD69LnMn5zPIACxWHNb7q8IljInDyUylfcRzMejLs1Cv2TK81/MO
+	 jTNDmlJxowqVOCnYiWFP+vYIlMVymWs2w1zhmxV2B9t6rMWpeA1ObqEEuE3/FykbHRwxE
+	 Rw1B4MdjyHAJQBnrqYLN9CvravtIFUp+A7uOUscCrKXkv/ipw0z2INNqVT2sh+bTtCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796944168;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796944490;
 	h=Received:Delivered-To:Received:DKIM-Signature:Date:From:To:Cc:
 	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
-	bh=6ZNDlzOo5ONFIz/l1Wfu30CkqkqyY031AgEUctMJpRo=;
-	b=UWHNMGnaGEbk8blp3xHvDbxnqF51SMGxpIczixdJiUMefKHgNs5uA/n4GzUS45LIGele
-	 QNNeYvJpfdyt+czrwPWNj9F01Rg082/hCvu8estkE6aqIFoyujjWhZgy2ESTAuiQ9ovWM
-	 KUILAXzZJQqwUSs8Xu+aKSRW421Zkuv2WSmpnp9J7bDBxKcvTIarPKB+Ko9xDHWEDPIVJ
-	 Q+rPltq978ABtH5brPcm7GoL3q63KzsOi4Fr7FYR1pHvaQ5oNT3revFcfXvn5VjtZ0ykW
-	 U9FYW9CbewvWA/RoIsrBkgRSMKBYNQiR0WTGhmioDRwxnI8kjHGK3xuhANRYT9jqbfA==
+	bh=fPQZj+6fT7CbBs3zIziFqIS+HNqxj9ozf946fGfNuAs=;
+	b=OwlBtL28OnBkAAE09PC29ScsSbbwuPv1zrUIjvTTYAO8LSLvKwmFopvaDoU/22+d4y3A
+	 XF+KUVubusE1l40mp7D7aMEYgr7X3E/gXklE4x+xK0ka+5AsGFKNQcWCI1BpNnYY+RHi8
+	 JQZCH06HbDwgLtylzXF/W6IqdNFtxfD7LHEM4h71Z9/Tj3qbWIZlcrokp+OJd0kr0oLGF
+	 LCWtbLP/qhGxVNA1v2sGwj5uCFVGT1aURh0JxnPTb2MEgRHEv89q8v8OGl0V1iP4IdqTC
+	 lRiT34tEFtcH4vcVW7MqXboLB4FmAnCkggV0qGPfjTu0xqy95nUFaiC2cLN0+Lf674A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c+btPi9U;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QAIGSvPj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4D8D606A31A
-	for <soc@lists.linux.dev>; Thu, 10 Dec 2026 23:09:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57546606A31D
+	for <soc@lists.linux.dev>; Thu, 10 Dec 2026 23:14:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c+btPi9U
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QAIGSvPj
 Received: by smtp.kernel.org (Postfix)
-	id C73D81F0092B; Thu, 10 Dec 2026 23:09:28 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 91ADC1F00A04;
-	Thu, 10 Dec 2026 23:09:27 +0000 (UTC)
+	id 0B4E31F0092B; Thu, 10 Dec 2026 23:14:50 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB7931F00936;
+	Thu, 10 Dec 2026 23:14:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796944168;
-	bh=6ZNDlzOo5ONFIz/l1Wfu30CkqkqyY031AgEUctMJpRo=;
+	s=k20260515; t=1796944489;
+	bh=fPQZj+6fT7CbBs3zIziFqIS+HNqxj9ozf946fGfNuAs=;
 	h=Date:From:To:Cc:Subject;
-	b=c+btPi9UM8WJ1E1kZw1pcsLXmKiSu7o+/JnrLf4DEPkBNQR3LxEieoE1JImpSX21T
-	 q85qgx72oUJ0go0XESMjiu729dscpmUbopZddYBn5BCD4vlzZuvo14KiPD4NvI8pwg
-	 h1inZjm0Xcy2wEMCSqywiHZily96hFkJ0V2nrzIgt+jCt/EUlsUGGlMpboVhu+3eZP
-	 PDX2f3i1TfxMo2Qwczq4efh2Td7Eu/dHIRIOhhXmZs6V8Tcfi2rqhqgsncqhDUIJMq
-	 9YJiOQMtLJXY6LOpKTu1Id9mVJLAKb2T244qX7KPXbt6IxLVt5p5GcTkhN98Xjuyat
-	 WNSQfZrZJ5OCg==
-Date: Thu, 10 Dec 2026 23:09:25 +0000
+	b=QAIGSvPjphyeErRQrn7BFnP+rYY9v4xnysksVielQpukY/lQOVCDo7w+8bGTuF+K/
+	 sBdVLfT8IXYs39dleCZ9us5UjJ0i1BjqZ9Q7u34c3wJPhd/Vr6+lF6iHhRX/DzolOY
+	 nVWN0RFfsEjzLapbPQrXV4Tc50tODsnjGybAOjuasehM0BAb0IBcwv+mzk1O0vjjSq
+	 /RutU5fWhIjIUVoewqzAIerIBs8M2YKM0A9A/InfJ0P4vXaDrn3V9Abu6xwywwZsoN
+	 08c47g1cF5sxYOQT6Meal41GhFK6XLwfeJViY0NLE3HfeVTcj4wvqZpa5T14fzzNLo
+	 9Q6X0pXrJZ9+A==
+Date: Thu, 10 Dec 2026 23:14:46 +0000
 From: Conor Dooley <conor@kernel.org>
 To: soc@kernel.org
 Cc: conor@kernel.org, jic23@kernel.org, linux-riscv@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [GIT PULL 1/5?] RISC-V soc fixes for v7.5
-Message-ID: <20261210-skillful-opt-ab6b1eb1680b@spud>
+Subject: [GIT PULL 2/5?] standalone cache drivers for v7.5
+Message-ID: <20261210-copy-dizzy-4b95b571e308@spud>
 X-Mailing-List: soc@lists.linux.dev
 List-Id: <soc.lists.linux.dev>
 List-Post: <mailto:soc@lists.linux.dev>
@@ -58,20 +58,20 @@ List-Owner: <mailto:soc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="NKk1K59A1tZce7Px"
+	protocol="application/pgp-signature"; boundary="m42tVaf30HFejGnM"
 Content-Disposition: inline
 
---NKk1K59A1tZce7Px
+--m42tVaf30HFejGnM
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 
 Hey folks,
 
-This is basically a fixes PR that never got sent because I never got a fix
-that I deemed required sending the PR post-haste, and can be merged as a
-normal part of the merge window.
+I feel like I am constantly repeating myself every release, because I
+seem to expect stuff to land that does not land and my PRs are tiny.
+This time around, it's a "big" patchset for the ax45mp cache that I
+thought would be ready but isn't, leaving us with just one patch..
 
-Cheers,
 Conor.
 
 The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
@@ -80,44 +80,36 @@ The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 
 are available in the Git repository at:
 
-  https://git.kernel.org/pub/scm/linux/kernel/git/conor/linux.git/ riscv-soc-fixes-for-v7.5
+  https://git.kernel.org/pub/scm/linux/kernel/git/conor/linux.git/ cache-for-v7.5
 
-for you to fetch changes up to 6fdd47bf37367d2b5fa4318a8ab5b7477e71c8f0:
+for you to fetch changes up to 4d61dc7a31fababc1cc19d147a6f0951ef5980be:
 
-  soc: microchip: mpfs-sys-controller: put the flash device reference (2026-11-05 18:38:35 +0000)
+  cache: sifive_ccache: Enable all ways on EIC7700 (2026-11-05 18:44:26 +0000)
 
 ----------------------------------------------------------------
-RISC-V soc fixes for v7.5
+standalone cache drivers for v7.5
 
-Couple of fixes for drivers that probably came people using LLMs or
-other tools, hence I judged to be low priority. Two for SiFive's ccache,
-one for the system controller bits on Microchip's PolarFire SoC.
+A solitary patch to enable all cache ways on the Eswin EIC7700,
+because firmware does not do it.
 
 Signed-off-by: Conor Dooley <conor.dooley@microchip.com>
 
 ----------------------------------------------------------------
-Avi Weiss (1):
-      cache: sifive_ccache: propagate IRQ count errors
+Pinkesh Vaghela (1):
+      cache: sifive_ccache: Enable all ways on EIC7700
 
-Wentao Liang (1):
-      soc: microchip: mpfs-sys-controller: put the flash device reference
+ drivers/cache/sifive_ccache.c | 26 +++++++++++++++++++++++++-
+ 1 file changed, 25 insertions(+), 1 deletion(-)
 
-zhang jiao (1):
-      cache: sifive: Add bounds check for interrupt count in probe
-
- drivers/cache/sifive_ccache.c               | 10 ++++++++--
- drivers/soc/microchip/mpfs-sys-controller.c |  4 ++++
- 2 files changed, 12 insertions(+), 2 deletions(-)
-
---NKk1K59A1tZce7Px
+--m42tVaf30HFejGnM
 Content-Type: application/pgp-signature; name=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxsxJQAKCRB4tDGHoIJi
-0mqKAQCGpWfGNzsESFVJ8wKQ4LR1Jc8DwqEqY2vvQ9EaJwCSvgD9GhHdf/eXi27u
-MmYqz74phiQamSndZJx9oKYrEqcQiQc=
-=FyBp
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxsyZgAKCRB4tDGHoIJi
+0o1qAQC+aZMlFBDIzVqvr1/ULjKHL1rgLE3B/sUIEmHur7+mKwD/Qa5aGQ8KDZwV
+n91qedE+b+R+vXCWU8waQbwB1dkfAg0=
+=B7Ta
 -----END PGP SIGNATURE-----
 
---NKk1K59A1tZce7Px--
+--m42tVaf30HFejGnM--
