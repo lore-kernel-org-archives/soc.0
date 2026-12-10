@@ -1,55 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796896035;
-	b=b22WL4dD5AFjUr53MQCJ+YCEuXoZLKvnp9QWIE4Uzk3nOMEcVvjfT+sMAnkJOb4406hB
-	 cF5WVAZfrZIIB+GYHmkgcQJcZA3sTcJmUSCe/HySmkqimYPK7yhNaMcpmdqsO1GNlm3zy
-	 12FJd+kntGcyHEIgF4wwPpfhpQEFHAlI83lVAPD6+hhLVLCOR6T2EM6cQuElpGulscuYI
-	 XsD0d872IpIi6Di6crDSj1nkp9lE9y4yljgtRZ1MV1/8XRWwHl4oqBp8TQ/SQFDC9lNzu
-	 iQmZQvnHTUgOgguM5CM+fyxZnhQqiK088d5qeTiqwFbh4tZOGIFj9nVf2YMO8g7WV1A==
+	t=1796904409;
+	b=TYCe4EO+twDS5dLyA3LB94CM7tIMKoDtjnvVq1V6wezj5lnFfLBpsYJWJ/FUZJoQjbux
+	 fC8B4RTER8whiIurhO0SnYj/HaedT+4+RRGzPb+9y04NLfaaLVCMFFWGDa6wmgFxEkObQ
+	 CM5A4TLfmo9ROLwuhjcOUTxyO3HJPYNPmiiwOHYrPuzjEQkMUdYv77W2A1tVVG90QrGN9
+	 kN38Xj4RcvaKqtS7vBhCk3LcRXKe+ztKXVPrtLs67AQatiKn6x0VPwzj8kFqWkhVp+kCO
+	 lN99j+ow2kIWBWj7rbzi4tttXmV60d+1HFQPIhBRyrz+uYJaz+5AzvssFYhxrtH0LTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796896035;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=d252zlJeW28k/sFH/uqU8jyTKHrLke77vcAOIToFG4o=;
-	b=WqasqJ9Bw1MBEkkVVYAj6bGtNk+Srm1GCAK0Etm/+oq9Xq1bVHLhMC7op0UeHx3OtHhq
-	 EcWWKYK6jspg9bSB6JVHZ8VqlAX1Ycv4DOtD6D73gViPM4+Jan9wyAFEust08TcIkO9NW
-	 PNWHhm/WGVPb3Czb0tN1A1z94103+dCS/r13lIqBOSamKUSmJfq2e/5gfOO/FK0463KyB
-	 zud1hdjA9dBi4mKyhfGd8cX9btdM+sXfiVrITuo6N0ASfQ4GckIZ3GrmBA5F1JtM9Aswk
-	 jrYHyQ8/mR0ty4F7RGoqC0v8a92VVZEw5Uv/WQ1yD9EVP95WNlEaM7tonW10+iqDeBA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796904409;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=pMEM0b83D84is3dEJ42ct7u/kWyzXfwN/Ip/BBtFQXw=;
+	b=421L52zIsXR/7Fg05th24QbVwsdHM5s8pFTWS6if924SPQUb8N42MtKwnaoWKQn6E2/v
+	 GSHzWOxuvsKtEykf1a5K3OTJyexlzp0KAdoR6zvRvflA1svmflGcP5M2K87vu5Rl/Mg2u
+	 ry62FRL6wY5aMMsmyOSypFTQOUO/vRqol19TCQphgwMZAG/2TjRtQYScC6cA8MKhCn3Hn
+	 rtX0WMeqqF3y1sQtraCLk/grkId0jdVR2vo3waCI+f1Vi420Soi3bdi0ULQSzHjhQ4Eux
+	 KK84hdt8rxaLPECkgrvcsyG1ZKN9py7QLRXzgjg1X/5A8UBNXH31XKy8+aqbCQJYswQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CYxIsQuN;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IwF122je;
+	arc=none smtp.remote-ip=209.85.210.169
+Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91BF5606A327
-	for <soc@lists.linux.dev>; Thu, 10 Dec 2026 09:47:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CF70606A329
+	for <soc@lists.linux.dev>; Thu, 10 Dec 2026 12:06:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CF70606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CYxIsQuN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 319CB1F00A10
-	for <soc@lists.linux.dev>; Thu, 10 Dec 2026 09:47:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796896035;
-	bh=d252zlJeW28k/sFH/uqU8jyTKHrLke77vcAOIToFG4o=;
-	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
-	b=CYxIsQuNUy+2lJau4SLOsHcHqDPr9m2I0j0UGsKJ1yd8sLnooDjub7fKljnCdCEmW
-	 ghGvJTuesL4qJ5vYDhoC+NEGd0f0SQwsN7uZfb6TIXCSJl+N6Df95VbBkoIU9UByB2
-	 9+DvJ9pp/TbzJF5kixoquTXzbBqVnKBihNxvoTsJihxGizXQXci7uNTTeo0Fjq0X9s
-	 9I0xobg/sAhZMAggrtQEs3Y98kuKREyT1n8BqF8lzlz+QbwtBWPp7nfVJlH1f5QzMm
-	 t/MPi13rUNmgAE+4/TDkLXnTYi7fZVNCj2boe6mpLCCVWLGhjF0Z3KB4BOFZC3Gxht
-	 5cSseUYixw5Iw==
-Received: by mail-lj1-f176.google.com with SMTP id 38308e7fff4ca-3b0323f5ac2so7317161fa.0
-        for <soc@lists.linux.dev>; Thu, 10 Dec 2026 01:47:15 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEgtwcCNEXzjlWu+LkIXfrVCCjUYJqQxLZdoC0G2VUtCwQS+II0c/pSVYYvMgV3iuVE+sQ=@lists.linux.dev
-X-Gm-Message-State: AB4q+uEEV5fpnyJ1u/hqS1jWiNyNsgew0bD3M0PBHofNoB3ns+C0O3TC
-	QEvw9NzGuxk1+oUfsM9m3LzobDss4uEieSV1ff9BPyZpq2BfARnCbedx7UiFwGDc1KeAO13a6uH
-	PPSr2iemGUfBLDlIR+JuUIdQVv0FSeGE=
-X-Received: by 2002:a05:651c:199f:b0:3af:ef88:e442 with SMTP id
- 38308e7fff4ca-3b079d68d0bmr4816861fa.1.1796896033659; Thu, 10 Dec 2026
- 01:47:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IwF122je
+Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8e0bcaeed37so468525b3a.0
+        for <soc@lists.linux.dev>; Thu, 10 Dec 2026 04:06:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796904408; x=1797509208; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=pMEM0b83D84is3dEJ42ct7u/kWyzXfwN/Ip/BBtFQXw=;
+        b=IwF122jeIzy7UYFJkymnL3j/OO0+9hTu0JmG/3AUKZDOe9nNHYQ6fPxailztHBysuB
+         tT7HqEdhr6ReXaLdWtbLmOofNweV0rjhSDR3DB3F8JGKRpf18L1VbZsrBMLa4CaHnwIm
+         IDseQmg2OQvhlEBPa/kgllbOcBHYyvLqwgOhyK18L1LVXOettRmBecm0+b47iA17bRIs
+         3GWRQXinifITnmnM2/95B7F8WNOIIZPlTtTUMYN0FyBHicPhYoQ0qVDjCdbIdv8ON/J9
+         uKJQWRJw/1JKJlORHViDDkCnbhx0Tl5JgPIDzUhQFs7i+ZQSYVP9HpY7B3c7n/2cl05h
+         PeKg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796904408; x=1797509208;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=pMEM0b83D84is3dEJ42ct7u/kWyzXfwN/Ip/BBtFQXw=;
+        b=Uu4/jN7dSV4at8nINNBqgwgEsj+zCqEQ2vllBThrMm5KMNCKDZfSwdZAWg+iLkyDH/
+         Iu2IbVu24IowVfM38cMAzBCMFO54rHdlDdz/WYVN6TZCuL/y1ByskMKPRt6ztm9cX060
+         iYvWaWMGaUekPIzv9WS30KbPsvJzUpIifONvjq4eIK0dN+hUA6fXhdvtr3WlPttN5r5Q
+         vtuGjOLypJgyDO/q1vi2RjGhXEpHIpfujLOrhBR5gvQaHnzjkjmZQCWt3oTRh4pDGQiF
+         IssrJ/0TabHJL9ngpFHpb9Xfxzh7BS0tk3H/vmliakV+2fAteQWZnNMaIP2gEzjp1hkx
+         0tgw==
+X-Forwarded-Encrypted: i=1; AL+hErFiPghz+Z6ct5iX/E7kBDjNz3Nsz43NfMV33vxTTGl8sWgJv/R8e3Yad3bH136jTZHLNbQ=@lists.linux.dev
+X-Gm-Message-State: AB4q+uGuo38ael4Q90Ra+T+6Z8/p1Q2c6JOsWphhLHiINzX8pHV2vPYL
+	st+EhHQuaJS2ca3pE8NQ2r/D5mE6Xz9wciAhPDqaW9cAxi+DjrnvlAuh
+X-Gm-Gg: AZFdTZe7oi4hdaVgKIAsn6WAk17w9D1FdaM4xXOqPzevSkd1+BP2KzuJXcdbXcZl6rX
+	yH02zuPoED8SA83e0OLCJt6WwRMNh7DtJfnmw5hZKNNtYf/zMFbMeG1AHX37sZ5nhvVtMCiUvEU
+	wWBSQo8ZJRd5oB/lGCOSgddud7uZv2In8sUYzkGbrletij75v6tTkyyb+dGy9kpZVgp4z9PmG43
+	SedgdUDA5eh7cuTSfJ5XszWxrZ/0PTHzSaSy94VAb3f5cJ5D+uSF3FkqJbf78NahIesxOm/9/OZ
+	Elau4GnbmKebrXXvNkBwshLUxQUEiDBp0HEJXy3GDiPT4/6dZUdnuWwcVzUrT9MSc8JUXL4stm7
+	bNUjyTRcFfiVfgsgXUWV6DTX7ZAxHKb/GuZri5BxUrTfCknOR6U9mOlX2+4MWU9JM8iAHyUzWWI
+	NYgKuTEc2qZHXTZe36TQerLkYkLXZ0S7QxzQhrsehiOBKH+ZXAqvXVeLoFwuHmi1oqLy1lL1sep
+	5k3KZ7ahoWAGXAbRgmst1pD4r+0COWnjN2wsrhSPNBG/1JWEoQVhWu0NEpEevZNpFEjy8lyrsps
+	m+AnuamJ4iOZLCKZDyBziBYY+nv9WfYlqI9FGBDPbWW62+qYcwf+Pu8D0WJ3Fl+Cm6bgd5lOxSS
+	L1fRJlHWAvysa2LM2FVc2nE5TfwnLJ7OdOEgRprlW+W2hg/b3PrVw
+X-Received: by 2002:a05:6a00:2ea7:b0:8e3:8df6:2d86 with SMTP id d2e1a72fcca58-8e4fb4c04e0mr6372036b3a.6.1796904408129;
+        Thu, 10 Dec 2026 04:06:48 -0800 (PST)
+Received: from [192.168.10.194] (M014010134098.v4.enabler.ne.jp. [14.10.134.98])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e653220303sm1832968b3a.17.2026.12.10.04.06.43
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 04:06:47 -0800 (PST)
+Message-ID: <acd10066-fc1c-4095-838d-f31f5b74eb9e@gmail.com>
+Date: Thu, 10 Dec 2026 21:06:42 +0900
 X-Mailing-List: soc@lists.linux.dev
 List-Id: <soc.lists.linux.dev>
 List-Post: <mailto:soc@lists.linux.dev>
@@ -59,98 +93,175 @@ List-Unsubscribe: <mailto:soc+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:soc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261202103853.3885406-1-jjc@jclark.com> <rn5onpjymzbdzemuxa6qd7jbm4kpm5stpqv6z3mtozizavmmqu@nibvjcnwtu7h>
- <axFXhmo9SIPVT_F0@arm.com> <20261209080241.628879-1-jjc@jclark.com>
- <axlxU3dL_SMTyOGo@arm.com> <CAGb2v67yz2bZE_fL4zDSgig0mDjmz2bqXROiTvw6MCorwK--0Q@mail.gmail.com>
- <tx6ogborh3xlrz24giltsf3zjadqdwd6welanb73yalymalyol@zsyiixck4dyt>
-In-Reply-To: <tx6ogborh3xlrz24giltsf3zjadqdwd6welanb73yalymalyol@zsyiixck4dyt>
-Reply-To: wens@kernel.org
-From: Chen-Yu Tsai <wens@kernel.org>
-Date: Thu, 10 Dec 2026 17:46:59 +0800
-X-Gmail-Original-Message-ID: <CAGb2v64uc-ZSbqTZp_4mnv-y7D3qe+zQDGxCV+yoceDoO5Em9w@mail.gmail.com>
-X-Gm-Features: Aa3M54pqURIi_OylA-KGXpAxJ7uVJWvVO52E6ad3-u2I9Mgcy51tiWNncHHlgIk
-Message-ID: <CAGb2v64uc-ZSbqTZp_4mnv-y7D3qe+zQDGxCV+yoceDoO5Em9w@mail.gmail.com>
-Subject: Re: [PATCH] Revert "arm64: enable HAVE_SHARED_GPIOS for all ARM64 platforms"
-To: Bartosz Golaszewski <brgl@kernel.org>
-Cc: Catalin Marinas <catalin.marinas@arm.com>, James Clark <jjc@jclark.com>, 
-	Arnd Bergmann <arnd@arndb.de>, Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
-	Will Deacon <will@kernel.org>, Thorsten Leemhuis <regressions@leemhuis.info>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Linus Walleij <linusw@kernel.org>, 
-	Frank Li <Frank.Li@nxp.com>, Mark Rutland <mark.rutland@arm.com>, 
-	Matthias Kaehlcke <mka@chromium.org>, Robert Nelson <robertcnelson@gmail.com>, soc@lists.linux.dev, 
-	linux-arm-kernel@lists.infradead.org, linux-gpio@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, regressions@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC v3 10/13] mmc: sdhci-at550: add SiRF AT550
+ programmed-I/O host driver
+To: Adrian Hunter <adrian.hunter@intel.com>,
+ linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>,
+ Radu Rendec <radu@rendec.net>, Daniel Lezcano <daniel.lezcano@kernel.org>,
+ Dmitry Torokhov <dmitry.torokhov@gmail.com>, Ulf Hansson <ulfh@kernel.org>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>, Russell King <linux@armlinux.org.uk>,
+ Arnd Bergmann <arnd@arndb.de>,
+ Alexandre Belloni <alexandre.belloni@bootlin.com>,
+ Linus Walleij <linusw@kernel.org>, Drew Fustini <fustini@kernel.org>,
+ =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
+ linux-kernel@vger.kernel.org, linux-input@vger.kernel.org,
+ linux-mmc@vger.kernel.org, linux-doc@vger.kernel.org, soc@lists.linux.dev
+References: <20261127-at550-rfc-v1-v3-0-f2221008912b@gmail.com>
+ <20261127-at550-rfc-v1-v3-10-f2221008912b@gmail.com>
+ <4c6e8177-bd68-4ee9-8554-abacf1e2039f@intel.com>
+Content-Language: en-US
+From: Yogo Yoneda <yogo.0917.sabu@gmail.com>
+In-Reply-To: <4c6e8177-bd68-4ee9-8554-abacf1e2039f@intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 10, 2026 at 5:44=E2=80=AFPM Bartosz Golaszewski <brgl@kernel.or=
-g> wrote:
+Hi Adrian,
+
+thanks for the review.
+
+On 03/12/2026 ..., Adrian Hunter wrote:
+ >> +/* Standard SDHCI PIO only: do not assume CPU/PCI DMA address 
+equivalence. */
+ >
+ > What has it got to do with PCI?
+
+Nothing, the comment was wrong. For v4 I've rewritten it to say only why
+DMA is not used: I have not verified yet at which addresses the
+controller sees system memory, so the driver uses PIO for now.
+
+ >> +    .quirks2 = SDHCI_QUIRK2_NO_1_8_V,
+ >
+ > But you are already using "no-1-8-v" property
+
+Right, sdhci_get_property() already turns that into
+SDHCI_QUIRK2_NO_1_8_V. As whether the IO lines can do 1.8 V is a board
+property, I've dropped the quirk from the driver and kept no-1-8-v in the
+board devicetree.
+
+Thanks,
+Yuugo
+
+On 2026/12/03 17:16, Adrian Hunter wrote:
+> On 27/11/2026 12:13, Yuugo Yoneda via B4 Relay wrote:
+>> From: Yuugo Yoneda <yogo.0917.sabu@gmail.com>
+>>
+>> Add a platform SDHCI host driver for the SiRF AT550 using programmed
+>> I/O, as CPU-to-controller DMA address translation is not yet validated.
+>>
+>> Use sdhci_pltfm_init() with default platform ops and
+>> sdhci_pltfm_remove(), leaving bus width, clock limits, and
+>> card-discovery constraints to the device tree.
+>>
+>> Signed-off-by: Yuugo Yoneda <yogo.0917.sabu@gmail.com>
+>> ---
+>>   MAINTAINERS                    |  1 +
+>>   drivers/mmc/host/Kconfig       | 10 +++++++++
+>>   drivers/mmc/host/Makefile      |  2 ++
+>>   drivers/mmc/host/sdhci-at550.c | 50 ++++++++++++++++++++++++++++++++++++++++++
+>>   4 files changed, 63 insertions(+)
+>>
+>> diff --git a/MAINTAINERS b/MAINTAINERS
+>> index 1164152dc..9d02a79a2 100644
+>> --- a/MAINTAINERS
+>> +++ b/MAINTAINERS
+>> @@ -25858,6 +25858,7 @@ F:	Documentation/devicetree/bindings/timer/sirf,at550-timer.yaml
+>>   F:	drivers/clocksource/timer-at550.c
+>>   F:	drivers/input/touchscreen/at550-ts.c
+>>   F:	drivers/irqchip/irq-at550.c
+>> +F:	drivers/mmc/host/sdhci-at550.c
+>>   
+>>   SIS 190 ETHERNET DRIVER
+>>   M:	Francois Romieu <romieu@fr.zoreil.com>
+>> diff --git a/drivers/mmc/host/Kconfig b/drivers/mmc/host/Kconfig
+>> index 79bfc425e..72e7c279a 100644
+>> --- a/drivers/mmc/host/Kconfig
+>> +++ b/drivers/mmc/host/Kconfig
+>> @@ -1125,3 +1125,13 @@ config MMC_LITEX
+>>   	  module will be called litex_mmc.
+>>   
+>>   	  If unsure, say N.
+>> +
+>> +config MMC_SDHCI_AT550
+>> +	tristate "SiRF AT550 SDHCI host"
+>> +	depends on MMC_SDHCI_PLTFM && OF
+>> +	help
+>> +	  Say Y to enable the AT550 removable SD host using programmed I/O.
+>> +	  Firmware must configure the peripheral clock and pin multiplexing.
+>> +	  DMA address translation is not supported by this initial driver.
+>> +	  Card discovery and bus frequency are configured by the device tree.
+>> +	  To build as a module, choose M; it will be called sdhci-at550.
+>> diff --git a/drivers/mmc/host/Makefile b/drivers/mmc/host/Makefile
+>> index fd043afab..6f7b0dd14 100644
+>> --- a/drivers/mmc/host/Makefile
+>> +++ b/drivers/mmc/host/Makefile
+>> @@ -115,3 +115,5 @@ endif
+>>   
+>>   obj-$(CONFIG_MMC_SDHCI_XENON)	+= sdhci-xenon-driver.o
+>>   sdhci-xenon-driver-y		+= sdhci-xenon.o sdhci-xenon-phy.o
+>> +
+>> +obj-$(CONFIG_MMC_SDHCI_AT550) += sdhci-at550.o
+>> diff --git a/drivers/mmc/host/sdhci-at550.c b/drivers/mmc/host/sdhci-at550.c
+>> new file mode 100644
+>> index 000000000..c1f7399ad
+>> --- /dev/null
+>> +++ b/drivers/mmc/host/sdhci-at550.c
+>> @@ -0,0 +1,50 @@
+>> +// SPDX-License-Identifier: GPL-2.0-only
+>> +/* Standard SDHCI PIO only: do not assume CPU/PCI DMA address equivalence. */
+> What has it got to do with PCI?
 >
-> On Thu, Dec 10, 2026 at 05:35:54PM +0800, Chen-Yu Tsai wrote:
-> > On Wed, Dec 9, 2026 at 11:18=E2=80=AFPM Catalin Marinas <catalin.marina=
-s@arm.com> wrote:
-> > >
-> > > On Wed, Dec 09, 2026 at 03:02:41PM +0700, James Clark wrote:
-> > > > On Thu, Dec 03, 2026 at 11:50:30AM +0000, Catalin Marinas wrote:
-> > > > > I agree. Before this commit, HAVE_SHARED_GPIOS was already select=
-ed by
-> > > > > ARCH_QCOM and ARCH_APPLE, both enabled in the arm64 defconfig (an=
-d
-> > > > > likely in most distro kernels). So I'd expect the BeagleY-AI to h=
-it the
-> > > > > same problem with a 7.3 defconfig kernel.
-> > > >
-> > > > That is true of defconfig, but not of kernels built without ARCH_QC=
-OM
-> > > > and ARCH_APPLE: a 7.3 kernel built without them boots fine on the
-> > > > BeagleY-AI, and a 7.4 one does not. For those kernels this is a
-> > > > regression in 7.4.
-> > > >
-> > > > Where the onboard_usb_dev fix [1] stands: Alan acked 1/2 and was OK
-> > > > with the basic approach; 2/2 does what Johan suggested, dropping
-> > > > generic_subclass so that the driver's probe can defer before the
-> > > > device is configured; Sashiko found no issues; I have been running =
-it
-> > > > for several weeks; and it is in BeagleBoard's 7.4 kernels. But 2/2 =
-has
-> > > > not been reviewed by a USB developer, and USB is not my area of
-> > > > expertise.
-> > > >
-> > > > Bartosz and Catalin would rather not revert, Arnd has not commented=
-,
-> > > > and Greg offered, as a fallback, to take the onboard_usb_dev fix fo=
-r
-> > > > -final. But nothing is queued yet, neither the revert nor the fix.
-> > > > Thorsten, could you help get a decision?
-> > >
-> > > Before deciding on the revert, have you tried setting
-> > > CONFIG_GPIO_SHARED_PROXY=3Dy (default m)? It should remove the wait f=
-or
-> > > udev to load it.
-> >
-> > I think that would equally work. That is what I did in my local config.
-> >
-> > The problem with CONFIG_GPIO_SHARED_PROXY=3Dm is that USB when builtin
-> > scans and enumerates everything, and if say a USB hub has a shared rese=
-t
-> > GPIO, then the onboard device driver is going to request that and get
-> > deferred probe. The USB core then fails the whole USB port / parent hub
-> > probe, and retries again (almost instantly). This gives you an USB mess=
-age
-> > storm and probably never gets to mounting the rootfs to get the shared
-> > proxy driver.
-> >
-> > I did send an email asking about this, but no one answered.
-> >
+>> +#include <linux/mmc/host.h>
+>> +#include <linux/module.h>
+>> +#include <linux/platform_device.h>
+>> +
+>> +#include "sdhci-pltfm.h"
+>> +
+>> +static const struct sdhci_pltfm_data at550_sdhci_data = {
+>> +	.quirks = SDHCI_QUIRK_BROKEN_DMA | SDHCI_QUIRK_BROKEN_ADMA,
+>> +	.quirks2 = SDHCI_QUIRK2_NO_1_8_V,
+> But you are already using "no-1-8-v" property
 >
-> Would you mind pasting a lore link to that email?
-
-This was in mid-October. Here you go:
-
-https://lore.kernel.org/all/CAGXv+5GFRCvWf7ahXyGcQHhth2yyOfGuknV1MM5-L2HjEQ=
-4-Ew@mail.gmail.com/
-
-I got sucked into some other work and didn't follow up on it.
-
-
-ChenYu
+>> +};
+>> +
+>> +static int at550_sdhci_probe(struct platform_device *pdev)
+>> +{
+>> +	struct sdhci_host *host;
+>> +	int ret;
+>> +
+>> +	host = sdhci_pltfm_init(pdev, &at550_sdhci_data, 0);
+>> +	if (IS_ERR(host))
+>> +		return PTR_ERR(host);
+>> +
+>> +	ret = mmc_of_parse(host->mmc);
+>> +	if (ret)
+>> +		return ret;
+>> +
+>> +	sdhci_get_property(pdev);
+>> +
+>> +	return sdhci_add_host(host);
+>> +}
+>> +
+>> +static const struct of_device_id at550_sdhci_of_match[] = {
+>> +	{ .compatible = "sirf,at550-sdhci" },
+>> +	{ }
+>> +};
+>> +MODULE_DEVICE_TABLE(of, at550_sdhci_of_match);
+>> +
+>> +static struct platform_driver at550_sdhci_driver = {
+>> +	.probe = at550_sdhci_probe,
+>> +	.remove = sdhci_pltfm_remove,
+>> +	.driver = {
+>> +		.name = "sdhci-at550",
+>> +		.of_match_table = at550_sdhci_of_match,
+>> +		.pm = &sdhci_pltfm_pmops,
+>> +	},
+>> +};
+>> +module_platform_driver(at550_sdhci_driver);
+>> +
+>> +MODULE_DESCRIPTION("SiRF AT550 SDHCI PIO host");
+>> +MODULE_LICENSE("GPL");
+>>
