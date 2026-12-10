@@ -1,108 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916523;
-	b=jOqEgn9rq2YMmJ7G14G8XVTUPhZ3ri9V9Rq1dLEWoqHxmXKqgMTEIftnfDqsUW332jIx
-	 a6FXVMHYcGjX5+lD9YrH1EW2JzyzKZjE282qIUh4wHsahcbia7AeVsjlDpCNDdu7mIlqr
-	 hjDmm0xGsWgjrMlEcnYJ5miNnSs+bgPzK5KdR5uzRs2tJ/+BbQX5OfjgBEenxlXrGSYYr
-	 Ik6FChhecPUq/Hdx/RuEjetpi6cRM+neXedO2rQ6f+Aacmgknzg0lThonSG24/og7gQaL
-	 QV2iQHCNECuPbh6J3qjXBcYwHguZB4QA2EyPW2VJXnlLMUq3s9ZQaLr9W54r3Rou0AQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916523;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=/SFAZTJPuqYpnVwjhzvHI60lXd9Bz+6dYE9iyEfVxhU=;
-	b=ftEMdDghNvqaEGWm0xO0w4XCoA9mGdHyjFJ0SJR3Q43E8MulzWay0fm51tTTMJw75jPo
-	 nGiY4k2x/Dm9Tauk3IVbMlhF/5r2Yco96XUj61icXrG6NK7Ny3cG38vShhuFwTORoVbAx
-	 6T6eog2jBo8hNu5UsQc0H/s6xdHmtrpIyKSUXAvY5RWvQWj8EqQoW9O7SiBH64BwKpaex
-	 ezFF1hUf3k2wZYC5yVRArX9ZTG46w6tn9dBBT8TJ2k8ICVukA029Koub0IbAqtdlhjQFu
-	 lpYA9gM0JF8LSFzSlFlwi3Vl/Z4vVTOukBz4BHSLsYDJojZm6HnsaO7xTraSrKxpLKw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kEotZsyG;
-	arc=none smtp.remote-ip=209.85.214.179
-Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796917609;
+	b=lgee/y6ydSZXK/F/ymeLtDob2S/4mbfS3TWsPianx/eQ8OgTSFd4JYc4k4vCXNoiAE1e
+	 Iy1HAiKcaIdEksiChl3q6gvTt0Nro/5kUtbu03uqqWVusR85ya6wUuMDg0vdboydu9xgc
+	 2DEUUfGTXS6oa6lAr5e+CTCze6u1Gf7rcIrT3n2uHPP8k5934v8wk5r2I6JHzqUP6vsDq
+	 n7IBDWlM1on+iGdfAZ2YEAr6bbwtkwz7oRQEvULxiuO9UvqEQDsLy94ChBn1k4AERXT4o
+	 Pbh7ZOG2nU3P9FDxad3NX9OPeleGSMyw/UGU2atcVwAPhpykdCDeKtU58khvxP8SWMw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917609;
+	h=Received:Delivered-To:Received:DMARC-Filter:DKIM-Signature:From:To:
+	 Cc:Subject:Date:Message-ID:MIME-Version:Content-Transfer-Encoding:
+	 Content-Type;
+	bh=OItf/lyX8g0+zGDlXLMiv4J4001lqvNvYAylm+x6iNQ=;
+	b=ccsZUB6LBPvnOYcrret1g66cL8z031HEB5g1pXFGYpasTTBNEBgjIqHtKuBvhtAJOpXk
+	 SM6OhWybXwypX16UZTyJ6ooXAaz/qQ/AJP8R9OGWLqMRf9pZvwgX2DUYoaE1wb1tKOfaI
+	 OA+47+OZoWU2Kw3yh9O9iE1h0KpMzxt5e5wfYROKJLn6QI8CjeNadP66+KTltfrAKtMe9
+	 Hjdi8+IX2HP6Pui9y9rGwIzmW55N+MqpxgOGoNCJLwe+hzkJ9ni2Hc22T+7QFzPGAXeam
+	 BRL01zXnhkfy1eq+0JSG/mIQzbGL92YjKT9vNJKCH7UWQJdGvlX/tAHrIAvdsY4zoMA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=srw1CtvE;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E75B606A32F
-	for <soc@lists.linux.dev>; Thu, 10 Dec 2026 15:28:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E75B606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 355B5606A31A
+	for <soc@lists.linux.dev>; Thu, 10 Dec 2026 15:46:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kEotZsyG
-Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f07a960666so20252775ad.1
-        for <soc@lists.linux.dev>; Thu, 10 Dec 2026 07:28:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796916522; x=1797521322; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=/SFAZTJPuqYpnVwjhzvHI60lXd9Bz+6dYE9iyEfVxhU=;
-        b=kEotZsyGWyOBpuez1QHnpMatSWrxpzns1LEi4QU3CUvpY0EflryD3coeKXCoJjl9u9
-         HVaAJuQxFkqknJwn1FMFPps7ZFpcRCBLr3y6Nt2RxQYik2C5DD2VrXdrjle3AASX0q17
-         wwybr096wvqzLX9p3grOHD8Qx/36Je1ayj7+Qf5XR0DKz93Zpoqk6b8wFUSBcK2ytTBj
-         XYqaV7QM8ufITtNzEdzJ/utotirbZV8t9tcBrtrgrBOBmLLzVzUcQnFPh5duSq47pfaJ
-         waVLsAYjztPzVbfa8CS8YQXBRbQ7tSQ2Z7bQnLUtmx4XaMd+voFfy0mOL7KLb/Hm2A0J
-         TVng==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796916522; x=1797521322;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/SFAZTJPuqYpnVwjhzvHI60lXd9Bz+6dYE9iyEfVxhU=;
-        b=yFzhjePwAj5aCh4Xk4tM9/SYW1KgMPzDZQtHGHTwE7eslBQww5tfSrtrtWpUBrEd3t
-         Vr/4mWhEL827ma1x3iOnPRMuEGBkFNWliQgaI92m+s2/H8tUgSi3LQ8hcfAgmJ9k2IyN
-         aE4qpgbw7tGnm2jK+GnAPcjuIiXe5cYIf/kB6RYoyKINdpP7BV6PCHIp3vUSL4J6eBCv
-         1b7ow/3Gq/MI0GAaayPi99zHwxU4GntiFs+puKMFsjrWhL3EqzVPr+4VIM+cZGn/IAnq
-         xOPOu1Dt/LyptiETjSpD0O9onK7SUpq8XgBj3tutWG3ea0agK3/pLXoD0LV0UsB7SNJX
-         LbSw==
-X-Forwarded-Encrypted: i=1; AL+hErEFVctvgaKheZ9OoEEFnpUGlyLCYX5LIvaZeBJAdXIeHmLabl3GjQt6u6cbFXLTXYBBvJY=@lists.linux.dev
-X-Gm-Message-State: AB4q+uHc2yO/OoGvhrjYIzj56pSAo5sCsbQO923yGdCy99WVIJvAde0f
-	iIP0qGGuGPtxezQ8OIvtjJXTtLqJs3n5dl5EHCcShZ8skSbzt8td5H5JCVn5ZBT0l/hv/g==
-X-Gm-Gg: AZFdTZehLe36ztS1ztHWtZ3F1djCE//Zh9FT/SV74zluH/4jYGo8gw3iCURbGSGjARY
-	tB7wTJJKTsmh40EYZVnvhOhfcLxQSsNtWNQTCtc1KeXzkdbH1k0LbwvCc2Xg0bJGY2+c+woeKlC
-	WB7FOS7jsF9/rN8kS4pXRSyV6Wv77TR0fhpr8EHWlndlPC8rdpD26o7B5alOUB3nxvCQRQz3jbU
-	Q3q+WzfdtcyanRdySYbpZj1q7FS6yjufAKQLfnBvPMp8N3VzsNczwAoZSo+k24bFd/pGIK9sd9o
-	CaONWe5aUtXuOaMYQOSxRLcqeFUXh52zFl2QEX0BKMlgEDD+LX3NtGL0puO/zCGtzv6JCm2JGfN
-	6sDsc4GIIQXTRaxDJzF0aj40ebblLg+O3sDrmdJ6Yso2730s7zxfqULlO0EW1BdaelC6fal9nlw
-	2nK09rL15vVU5FdX/9vVyPQZzYhaY7BrXtHUYvtx2i/2xN4wJPyktZu8f/vc8pxkJOx5cXRMyDz
-	u9/QF61inHLpq9dBnsMg+mo5//jb4m2oQyH2Ld3AI2agAv5OFSGrHaBjSeguMSa3IJZ0kvE41Qd
-	AslYhBvYVW0PCecmoNPqac8=
-X-Received: by 2002:a17:902:f647:b0:2f0:2547:a302 with SMTP id d9443c01a7336-2f42c40d3fdmr61959985ad.28.1796916521641;
-        Thu, 10 Dec 2026 07:28:41 -0800 (PST)
-Received: from m3pro ([192.227.246.212])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3b587dsm42142135ad.26.2026.12.10.07.28.35
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 10 Dec 2026 07:28:40 -0800 (PST)
-From: Harry Bit <idleassetsd@gmail.com>
-To: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Linus Walleij <linusw@kernel.org>
-Cc: Drew Fustini <fustini@kernel.org>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-perf-users@vger.kernel.org,
-	soc@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Harry Bit <idleassetsd@gmail.com>,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Subject: [PATCH v4 9/9] MAINTAINERS: add ARM/PHYTIUM ARCHITECTURE entry
-Date: Thu, 10 Dec 2026 23:27:31 +0800
-Message-ID: <20261210152731.95070-10-idleassetsd@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261210152731.95070-1-idleassetsd@gmail.com>
-References: <20261210152731.95070-1-idleassetsd@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=srw1CtvE
+Received: by smtp.kernel.org (Postfix)
+	id 192461F00A04; Thu, 10 Dec 2026 15:46:49 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=185.11.138.130
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796917609;
+	b=s+zRRfkzQ0B7XN3HPoKVeruRTjjugesEMZSSyPo60UFtgdeNG9fHI/X8/J9Tb9rHX5MF
+	 idoSpK82SEctI633OJQZbiwHVNKk4WIExdT4CJE/QsNDDF8iEWmiNsxWI9v8kGoDWN9kC
+	 LYHUkzXA3RAN65UV4iv0+q5elYKV/IMlowmGVIwnzHeCHoCU3b2g4v0GcmWVi4g7Gib06
+	 gH7HY+ltVHOq0or+C3a84Igr+IbpsASyviXYF73U7VZBnMuZl0TFERJAjNJtBjUG97sv0
+	 dgnZuYeYu1nLiXqizLugzP9MqEy3LMQqL1rSVszyIXHGZnO5i4INxheZD6QuXeXRrUA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796917609;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type;
+	bh=OItf/lyX8g0+zGDlXLMiv4J4001lqvNvYAylm+x6iNQ=;
+	b=rR+kjdMHmxKFCq2T1bbVNvk0zDCoNEp4NaWIcO8e72Qe9GOQjCqwrYCiBwzFYgkDWXRc
+	 6bE77L1/VvwUj9qjcchMimyJUcaOrDMA9GXS2/nMlP1WJAJkxgdygWeuMFHMPLVRzr8ii
+	 LcBWEB8bOiS4HkdscayOnfzZEqiGtdGOcyEBcIPIn04cmMqkF1Q4TT6U/G0VFw8giGtJc
+	 0Hl9NCrtVLDGXDKBlASSOPpyqkSLDtAkVVIYBNXraBAn7BkUR5avujzfj2lafT2YfrwcQ
+	 2AFXE1/ad/Uc/bLGdVHiSSCMElRH7dB9ayzkFGXyrttMQXf0/ZIogt4CwciOWMv0GLA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=srw1CtvE;
+	dmarc=pass header.from=sntech.de;
+	spf=pass smtp.mailfrom=sntech.de;
+	arc=none smtp.remote-ip=185.11.138.130
+Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 68CCE1F00936;
+	Thu, 10 Dec 2026 15:46:46 +0000 (UTC)
+Authentication-Results: smtp.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=srw1CtvE
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org 68CCE1F00936
+Authentication-Results: smtp.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
+Authentication-Results: smtp.kernel.org; spf=pass smtp.mailfrom=sntech.de
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
+	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
+	Message-ID:Date:Subject:Cc:To:From:Reply-To:In-Reply-To:References;
+	bh=OItf/lyX8g0+zGDlXLMiv4J4001lqvNvYAylm+x6iNQ=; b=srw1CtvEU30Q1qTY5yY9StaCZs
+	dX9JOPbC1AMCFtdFj2dq/zh1OggXGpHz7TaKQ4Xkv3a1OqFXElJ/GA5oR9ER8E+wymaqnSB1gy2hv
+	Bj0oLCNzoX9tPp3tZ3pu6lllv0zpCOo3UbVbi+x45iWjjzPVF4dybefAP5N9VMS5jdRfB8T6vI5cH
+	nA54UYnb60OTL9CsZutzEXXDcEjCL833RhE9kCDUz7RfdcfMpbaSHcR59bDOiGFnuXL0hhBOHCtek
+	3QSZSw+MuXUzF59+SmXojSLvSFZOvlVvheBstBuPwDJ4MNurvzKhf3dZIO8ceU3KO4MBgefO+xaVf
+	pQYFYH/g==;
+From: Heiko Stuebner <heiko@sntech.de>
+To: arm@kernel.org
+Cc: soc@kernel.org, linux-rockchip@lists.infradead.org,
+ linux-arm-kernel@lists.infradead.org
+Subject: [GIT PULL] Rockchip dts32 changes for 7.5
+Date: Thu, 10 Dec 2026 16:46:44 +0100
+Message-ID: <Oux4kJLHSvagSi-q1mRfHA@sntech.de>
 X-Mailing-List: soc@lists.linux.dev
 List-Id: <soc.lists.linux.dev>
 List-Post: <mailto:soc@lists.linux.dev>
@@ -112,36 +89,96 @@ List-Unsubscribe: <mailto:soc+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:soc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7Bit
+Content-Type: text/plain; charset="utf-8"
 
-Add MAINTAINERS entry for Phytium ARM64 platforms covering the platform
-Device Tree binding and Device Tree sources.
+Hi soc maintainers,
 
-Signed-off-by: Harry Bit <idleassetsd@gmail.com>
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
----
- MAINTAINERS | 8 ++++++++
- 1 file changed, 8 insertions(+)
+please find below a collection of 32bit devicetree changes for 7.5, so
+for the next merge window.
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 2f49dfb82fa26..50d7d9c04ed53 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -3463,6 +3463,14 @@ S:	Maintained
- W:	http://www.digriz.org.uk/ts78xx/kernel
- F:	arch/arm/mach-orion5x/ts78xx-*
- 
-+ARM/PHYTIUM ARCHITECTURE
-+M:	Harry Bit <idleassetsd@gmail.com>
-+L:	linux-arm-kernel@lists.infradead.org (moderated for non-subscribers)
-+S:	Maintained
-+F:	Documentation/devicetree/bindings/arm/phytium.yaml
-+F:	arch/arm64/boot/dts/phytium/
-+N:	phytium
-+
- ARM/QUALCOMM CHROMEBOOK SUPPORT
- R:	cros-qcom-dts-watchers@chromium.org
- F:	arch/arm64/boot/dts/qcom/sc7180*
--- 
-2.47.3
+I guess the most interesting addition here is the new RK3506 SoC with
+three Cortex-A7 cores and some boards using it.
+
+
+Please pull.
+
+Thanks
+Heiko
+
+
+The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
+
+  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+
+are available in the Git repository at:
+
+  https://git.kernel.org/pub/scm/linux/kernel/git/mmind/linux-rockchip.git tags/v7.5-rockchip-dts32-1
+
+for you to fetch changes up to 743ba54aef42bc937f304ec421e0dc8dd3368385:
+
+  ARM: dts: rockchip: Add virtual and hypervisor timer irqs to rv1103b (2026-12-09 15:43:32 +0100)
+
+----------------------------------------------------------------
+New SoC: RK3506 triple-core Cortex-A7
+New boards: ArmSoM Forge1, Luckfox Lyra variants
+
+Virtual+hypervisor irqs on rv1103b and a bunch of per-board changes
+and cleanups.
+
+----------------------------------------------------------------
+Detlev Casanova (3):
+      ARM: dts: rockchip: Rename rk3066a HDMI audio card
+      ARM: dts: rockchip: Rename rk3288-miqi HDMI audio card
+      ARM: dts: rockchip: Rename rk3288-tinker HDMI audio card
+
+Jonas Karlman (8):
+      dt-bindings: soc: rockchip: grf: Add RK3506 compatibles
+      ARM: dts: rockchip: Add support for RK3506
+      dt-bindings: arm: rockchip: Add Luckfox Lyra boards
+      ARM: dts: rockchip: Add Luckfox Lyra and Lyra Plus boards
+      ARM: dts: rockchip: Add Luckfox Lyra Ultra board
+      ARM: dts: rockchip: Add Luckfox Lyra Zero W board
+      dt-bindings: arm: rockchip: Add ArmSoM Forge1
+      ARM: dts: rockchip: Add ArmSoM Forge1 board
+
+Krzysztof Kozlowski (1):
+      ARM: dts: rockchip: Replace spaces indentation with tabs on rk3229-xms6
+
+Shawn Lin (1):
+      ARM: dts: rockchip: Remove cap-mmc-highspeed from Omega4 sdmmc0
+
+Weihong Guan (1):
+      ARM: dts: rockchip: Add virtual and hypervisor timer irqs to rv1103b
+
+ .../devicetree/bindings/arm/rockchip.yaml          |  14 +
+ .../devicetree/bindings/soc/rockchip/grf.yaml      |   6 +
+ arch/arm/boot/dts/rockchip/Makefile                |   7 +-
+ arch/arm/boot/dts/rockchip/rk3066a.dtsi            |   2 +-
+ arch/arm/boot/dts/rockchip/rk3229-xms6.dts         |   4 +-
+ arch/arm/boot/dts/rockchip/rk3288-miqi.dts         |   2 +-
+ arch/arm/boot/dts/rockchip/rk3288-tinker.dtsi      |   2 +-
+ .../boot/dts/rockchip/rk3506-luckfox-lyra-plus.dts |  31 ++
+ arch/arm/boot/dts/rockchip/rk3506-luckfox-lyra.dts |   9 +
+ .../arm/boot/dts/rockchip/rk3506-luckfox-lyra.dtsi | 123 +++++
+ arch/arm/boot/dts/rockchip/rk3506-pinctrl.dtsi     | 594 ++++++++++++++++++++
+ arch/arm/boot/dts/rockchip/rk3506.dtsi             | 614 +++++++++++++++++++++
+ .../dts/rockchip/rk3506b-luckfox-lyra-ultra.dts    |  31 ++
+ .../dts/rockchip/rk3506b-luckfox-lyra-zero-w.dts   |  23 +
+ .../boot/dts/rockchip/rk3506b-luckfox-lyra.dtsi    |  99 ++++
+ .../boot/dts/rockchip/rk3506j-armsom-forge1.dts    | 223 ++++++++
+ arch/arm/boot/dts/rockchip/rv1103b-omega4.dtsi     |   1 -
+ arch/arm/boot/dts/rockchip/rv1103b.dtsi            |   4 +-
+ 18 files changed, 1781 insertions(+), 8 deletions(-)
+ create mode 100644 arch/arm/boot/dts/rockchip/rk3506-luckfox-lyra-plus.dts
+ create mode 100644 arch/arm/boot/dts/rockchip/rk3506-luckfox-lyra.dts
+ create mode 100644 arch/arm/boot/dts/rockchip/rk3506-luckfox-lyra.dtsi
+ create mode 100644 arch/arm/boot/dts/rockchip/rk3506-pinctrl.dtsi
+ create mode 100644 arch/arm/boot/dts/rockchip/rk3506.dtsi
+ create mode 100644 arch/arm/boot/dts/rockchip/rk3506b-luckfox-lyra-ultra.dts
+ create mode 100644 arch/arm/boot/dts/rockchip/rk3506b-luckfox-lyra-zero-w.dts
+ create mode 100644 arch/arm/boot/dts/rockchip/rk3506b-luckfox-lyra.dtsi
+ create mode 100644 arch/arm/boot/dts/rockchip/rk3506j-armsom-forge1.dts
+
+
 
