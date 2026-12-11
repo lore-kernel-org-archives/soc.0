@@ -1,138 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.121
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797001292;
-	b=Rg1mJGW7+BvrPlwQJU1sBYakPu3cE++6B6KbE4piq9IpBcKqm4QqoTSZQZeUeu4zYG6C
-	 RZAKDgXXX0n1wil2mjcYeInu3npXbR2D+9juRfFNATd/Xc4WP/zsxQW22WKT8VemN8HzB
-	 RnBH1nS1qZeVp4LTzJmIoF8bwrJ4hPzc5TU+rZkkfv8/EdcOM7vha5VXGG94L6fWf2nZL
-	 WJ0EB9J7CIhCouqiRTcWJH2U2em1UXng7tlckCYL2D5wKwD3VXqPRG2/LU/7wobyfN7SX
-	 kNx+KqpZRi9eXuqgWIls0LUG+O3SqKde2Yt/UFkmTjK4cU3uJ6KXybqodB+nXJ3JF8A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797001292;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-traffictypediagnostic:x-ms-publictraffictype:client-request-id:
-	 request-id:x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=KrMiER1DsInXlSBXaPrpz2/7DsBrpzC36sWh4skda+M=;
-	b=GeGPni/APNJcGoPwmjUF0seFHeVLRfLMjB8JPgZpkOhUrZfvnAvE3WYre2jCWa6LZKv9
-	 jud9PqrvNZB00vfc93tKU37VWMV8b8aEptdsGB0AA4FIpDH5xNL1j6HV2htUph1qajpQC
-	 5Gz4NYWO/geMb+BiUATlTLiLOXa+IjORFhnQ2Y2VV5H4Z8FGyMs8/y8mlqkYNDz17pMWj
-	 BFWvdGtXJ6HpuLjJKFUwHdR+WEX12WZyFtbGZgBBpWPNejE4S+dDp9SsLi0HU29SMq5Vj
-	 DPXiCZLZuuHDQyObqcNd/u3ehodJWjS7i5InX6roVKTcm2/cSBeY9DtRBlrnUI0UGKA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=htecgroup.com;
-	spf=pass smtp.mailfrom=htecgroup.com;
-	dkim=pass header.d=htecgroup.com header.i=@htecgroup.com header.a=rsa-sha256 header.s=selector1 header.b=mQT94cA2;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.121
-Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazon11022121.outbound.protection.outlook.com [52.101.66.121])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.155
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797004512;
+	b=zn/n43oUB0FB9ciyVm38G5bs4O0RsfwK2OwEMEY/jLSqUYXLiZPWd8RnN7dymUehuuT4
+	 EIxxwyhOI0Qsz9/QV8T4l3lze2hJKHG288X/oWA/np58aYYjMWlgcqOQlFtIfCIoUCKnw
+	 gzVfXmoVOuOWiyfFNyG1la2056ttn8s2of+K95Iw+cb3GvKAprfHaEUmC1fetUvxgap51
+	 XDrKsFjcC9811vyq15CwfR0wNnqWfjZU52mrc8WMXB2sJMIh8dnyIM2ikeN+FpWj/10pS
+	 L5QGEfUBn619IGbXP7R5SgYJXzOE1mZkfGEfqVbFUFoH1DUc6NNkfgxi1a7fEEY3D3w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797004512;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:Date:From:To:Cc:Message-Id:Subject:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=h1Jtok9h6tgG74IhUopAEScWxzw4ibDo5pWptBUvkQ0=;
+	b=3gWEBmcK7ALA3OPFLxt7YWwFkZM71aHZ/FiGziuPfe2REDNW2qbXiU6hye9azsR3ap55
+	 Bh5wujzGi9prEchIqB2DhzRmooMRe+yIeOknaOZntHAqhz9eSZotK3xiJV70YfiEPUKm7
+	 IsXB4WzPCSgAVE720pyFGO9b6xrnyMCAnR2zo1iBVwQILBNHIO7x4x9ECSBIWNvy7QwPd
+	 vqUIe6YPy1QYSsNlctLI+tLpwncU9iBRaOp2Bv4b/uc8oh/QguqVZLrHFW2Y7VK8TYsAy
+	 pI+PkQEAQU/GpPIszG+5D8JEWw5Ys4Zw7ZPkXVx3xDHWGZiqvAsyYuxurjJJVAUq+qw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arndb.de;
+	spf=pass smtp.mailfrom=arndb.de;
+	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=GoC4zHQa;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=stqjTueW;
+	arc=none smtp.remote-ip=202.12.124.155
+Received: from fhigh-b4-smtp.messagingengine.com (fhigh-b4-smtp.messagingengine.com [202.12.124.155])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 265E1606A31A
-	for <soc@lists.linux.dev>; Fri, 11 Dec 2026 15:01:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 265E1606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=htecgroup.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=htecgroup.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55443606A32F
+	for <soc@lists.linux.dev>; Fri, 11 Dec 2026 15:55:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55443606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=htecgroup.com header.i=@htecgroup.com header.a=rsa-sha256 header.s=selector1 header.b=mQT94cA2
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=FlLIrKNFQx/jcvItvaK0fGVHHZzSWEOlreuqsR4/DaLo7nb4IQc8y8nVILDuqvmH68IkWrFWwfpIs9w9gG346jeb6C2EQ8pYJHaA9Y+2/3EyTiNxt/i7q9sNDAyOMfK8T3qiYWgQ40VF/bmyMD6rViQrtS9hHCfnPK77GtBZpqqaYJzx+GokxMzwK1JpNidUn29PZF4YYHT5rMs/X5re7TzY3OsugTzPpFiAgW25wfQW9gRklTfhXHZkqVVJjsfcpDQ45uYqVnSbkeWFeHTyR5DdjozVQx7WGji5HC+NXiR/wTAutoQH6d9FtBAsAZSBzC7nq2niw9ONvrDAKopAYA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=KrMiER1DsInXlSBXaPrpz2/7DsBrpzC36sWh4skda+M=;
- b=uasTnKH14kcgbhft8wVoKzko9CC/41Q+hHXrd2NzCCpq+YnC2e+13IpbDrZbevUHk11Ls7W5X9RsYDBsBxOmIAYe5CW84xMztq22BHV39GWabsk/SMWBbbcjgCL/sNWUiFDwv3k+L71xFebFBUi5BcLeZ4abZDOB3RCr4f/txWRmbmbEMN/MrQCcNv9K0uIzOC7GBQSp0vfcByJut7RXv+gjWJP4A4I45+ODTcg7+zIOpUo74Tr2kLRDPtKBhdwBhotkGEcKrDaIcEzWtZSXx++X+i3sEEmvZ6z+bAi6BRen0dIYooOXeQIH+k5G79Hj+Hov3QVdSZOEfkwr2XmRBw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=htecgroup.com; dmarc=pass action=none
- header.from=htecgroup.com; dkim=pass header.d=htecgroup.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=htecgroup.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=KrMiER1DsInXlSBXaPrpz2/7DsBrpzC36sWh4skda+M=;
- b=mQT94cA2c0KuRRs0Cz5mFBz7FldCsJ5mSDfuXB8WWxvBvBsATpu5kL5LysIg5xCHhxs7m76g6WBWb0ifm31DYNDV2H9T7I8+rFj8/wYeB6xEa0moHhxoO78skyP9n3282jre3PwXk/xgJNBocRYC3vktMz4j5WxtAptzZuwsfUWr3lDkTZT+HWYWnSGccCt4QC0wEfdHm0209lqz7IIqeR/VR/3x8cYnF7bTAb/lWaY+JvUxZSQNcVIoJGRMKtbUDS/sNtKxeVbLn8LauX5n1/LL2PsL7YEueRx45dC9lH5wBi7Ft6ee7qWrxJGfzBxCxL2y9erGLzIFvMrMu4Hxbw==
-Received: from MMZPR09MB547520.eurprd09.prod.outlook.com
- (2603:10a6:190:56::10) by PA2PR09MB7730.eurprd09.prod.outlook.com with HTTP
- via P2P; Fri, 11 Dec 2026 15:01:25 +0000
-Received: from MMZPR09MB547520.eurprd09.prod.outlook.com
- ([fe80::5b5:f191:1ccc:f9ee]) by MMZPR09MB547520.eurprd09.prod.outlook.com
- ([fe80::5b5:f191:1ccc:f9ee%7]) with mapi id 15.21.0709.009; Fri, 11 Dec 2026
- 15:01:25 +0000
-From: Aleksa Paunovic <aleksa.paunovic@htecgroup.com>
-To: "soc@lists.linux.dev" <soc@lists.linux.dev>, Arnd Bergmann <arnd@arndb.de>
-CC: Conor Dooley <conor@kernel.org>, "linux-riscv@lists.infradead.org"
-	<linux-riscv@lists.infradead.org>
-Subject: [GIT PULL] RISC-V MIPS devicetree for v7.5
-Thread-Topic: [GIT PULL] RISC-V MIPS devicetree for v7.5
-Thread-Index: AQHdiYB9Vg/1SzEA6ky/o8eEH3m8CQ==
-Date: Fri, 11 Dec 2026 15:01:25 +0000
-Message-ID: <20261211150110.4035296-1-aleksa.paunovic@htecgroup.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=htecgroup.com;
-x-ms-traffictypediagnostic: MMZPR09MB547520:EE_|PA2PR09MB7730:EE_
-x-ms-publictraffictype: Email
-client-request-id: eb8922da-50af-4c32-871e-178a7f541db9
-request-id: 2b086a74-3d99-4ccb-ded7-08df5797a046
-x-ms-office365-filtering-correlation-id: 2b086a74-3d99-4ccb-ded7-08df5797a046
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|1800799024|23010399003|366016|376014|18002099003|10067099003|38070700021|56012099006|261026121527099003|261028144727099003|261026140227099003|261021121427099003|261102123227099003|261022105027099003|261009223027099003|261009221227099003|11063799006;
-x-microsoft-antispam-message-info:
- EmTCQqhkaff/VUUFfrOubJuVAPHakIBwwLzD5hhEETQGYtw3eOmiYYdyXBODF9XsXWOME0wh2fbBFnHUBsRu7CMJ5rvZQUfJq/7PI/8dSpkpGfqyigZJO3g7LIyO353Ppel9h5ScGUUBTwOruGdgpjAFJk11FYEPOOvV9osJ/A5EXT4zXMmH7ZSrSMOgMCYQxHsOCd1Gx22KQ/6NJnT6DNOOlLEsMRjgIMdb6egPKTq3iJAsBq6VQKzTzL2usPuoVHVJovtWX8StboA+iZ6UNzcqzhBOBvyZPVFWIJe58rrcAhag/MUGyjIfSJVeSQt8VWMm0YaGMDzZF38VFqBnNmI6kFyAq6gYcMEDT/KWm64KyvRCKaf6jQEKwrFbSr40wuFdV1FhlgX1O5OupBShxFmnGkG4PqqW1AWCz1lrd8Fif4btbAvzN1mWnW5euV8jF8GypnSo/bpMmupaV+harYHDNh27CT5+mSlSJUClc758Yn9D05+PE8Bgsp9Wmx2a2qNWZM0g3ta5aXMpnJyrsGOhOPpPGL84YK5uYxLcbtdWuypUbhc5ZhE/fbo/+hnM6NSRe6TVLhwQ8OSvl89gtznmuvlVQVzOnTmT2+YgqCrRCIlRC9Bhak0HPK4t0zxdFPsLPvsDwxCyEkSqQ1SLMAdUrG98y5qb2IdEEvSQVpM=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(376014)(18002099003)(10067099003)(38070700021)(56012099006)(261026121527099003)(261028144727099003)(261026140227099003)(261021121427099003)(261102123227099003)(261022105027099003)(261009223027099003)(261009221227099003)(11063799006);DIR:OUT;SFP:1102;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?iso-8859-1?Q?+ocpb8D4u9xDJxy86jIp+R+iT0JOmOiaBoPENXsfqz2cw312mgi29nNDcX?=
- =?iso-8859-1?Q?BVnz04cqb3zzy0RdVVbBAl57+27FmKec3uLJryj7X+jcqPyIyqip22/PMa?=
- =?iso-8859-1?Q?WBGnXxPJGb05ADW1F4RjvBbnSdq7Z1oJ+0TpoeeHjAxkRz5CHvqVmggdPF?=
- =?iso-8859-1?Q?zKyfmQjHIIMqROZSxj613myC565rxdCDUINV/y+Yg5bhtWL2D08ftmTYhj?=
- =?iso-8859-1?Q?dkATPexss99HxFa0eQiJNCV2RnOLou9cePxA1eXIJm+XpS10xPbwmR9wTL?=
- =?iso-8859-1?Q?hyL9DCC21UNC1kkHunBfhZeiAePBd37Kd8yOmETanPPU05zsbFmVnhlx7x?=
- =?iso-8859-1?Q?YWbjBEC4IMBnWEetH4/QUkyxd06D5grdICq20TG8gcL6uGPGX8LcKd7Auu?=
- =?iso-8859-1?Q?v4AyYjLWTFcw1bgKYc319zYY4/9w1BEOFS/+GC5LtycejFs0xGcS4C0hCh?=
- =?iso-8859-1?Q?W7Tqznd/RIpJdYdTYDZnvD6qMo4TF22nXkRbOuq+HdZ/6pVAN37Bu4kJqO?=
- =?iso-8859-1?Q?1lurgMsY6Jtge9D6PiZq3CHJrYHxFAwlj7QYoqlEOkR7qiNSxrW9FSO6J+?=
- =?iso-8859-1?Q?uvfs8oxxapvBPrlYFWMDA5ITzK5/ZOD/8ylSi3/3D0tfC55WT3qrAoKOs/?=
- =?iso-8859-1?Q?5j2QlXPM9MEKIJz2H2LuV7NghHYzOTlhR4GpCpEhe5wJMLz80QjQczc+dp?=
- =?iso-8859-1?Q?evFcuKTcPsLly9Ryjzo+GeF0xCa2ZEzg7OdpDvMvFCnhyCT875D9LV37aD?=
- =?iso-8859-1?Q?E54obM9kj1Kn0q+ciXp8FUOwGg8G+/mOWtxeXOf3Bycel8GPY3/YejxWJK?=
- =?iso-8859-1?Q?rloBzPcmTDl5ju6l8LQsnsTI5qr79mEgjF5MbbCB7Ez+R9p46Kdn4dRWxu?=
- =?iso-8859-1?Q?Azweh7vHm6ITB8/pQwrZ0UXk8GfFaBDUL4w6DIZcP0dLZj6tkKnuop7pRr?=
- =?iso-8859-1?Q?sksk96MdNXeHetQ/jJK/9lvQLWC4mI06m+rMI4IjazGaQCHjpl/lVZMrMe?=
- =?iso-8859-1?Q?dQ8SEnbjaxaN6oEheIrAAvHDOKoObpE8UBgQ133qrJiPYjDJsBH8OV9U/V?=
- =?iso-8859-1?Q?lrTW1O/R9/krvin3u6S62of1gRw0RHBHohsrUjsJasCokT5JGKe75vFkNM?=
- =?iso-8859-1?Q?oGpDp6zATcsMuSVqJFEjLuAsylecTSXmjOsrKscZOam42fv72BspUkVviX?=
- =?iso-8859-1?Q?UxM+3ju6sJ/JYO8veWURUkhRZKZgFAYbEfJrxTMIDC8u6hAL3U47fXfv5T?=
- =?iso-8859-1?Q?T9ktyYX6euZjuJxQE7n7ehq53eKS+Zirowf4ZlMls8C7Yxp85+qvvSHRM/?=
- =?iso-8859-1?Q?QiXyQ157ojHlpeh+XzErrpTc9KG1Zh4ZmJXVcEqEHS//xlVDSRN9+kpyeQ?=
- =?iso-8859-1?Q?WvNEuxjKwaHQllpeROGEeiCvQ0HWN8iqs3p2lmQgIrBRoINDi9rUes3hvy?=
- =?iso-8859-1?Q?NsOmqwEonwmvUs5zwO6ZCQyywOeBFcgeaZszXICZEqAV7ydZO1aN0NFLEE?=
- =?iso-8859-1?Q?RSnzxjP4kfxOqiZH/kbMCIGRbac0PMS0Ym+Wc7pf760cbAwBVXQHXTJCFI?=
- =?iso-8859-1?Q?Quxt5xDf/B/WCv9ewCtKTQaGh5OtCGbIBgK0skFJnKg/Q8QrioZvEwFnZC?=
- =?iso-8859-1?Q?ohSSG787Zvxsj3lOeQcH+ptuZodEnXDiragHFCE6JG8otKp1VJAflkuxlH?=
- =?iso-8859-1?Q?mYwLn5TG3gKSqU2rC69lAboUrbtjwOirUoXctqlDDb90hWTvzZRSK/7Qkk?=
- =?iso-8859-1?Q?kru0spr0Ntn1M/FujTihE3dBsnL+tPkzPsEOB6wB0yy3cUeuYm0LE7egK5?=
- =?iso-8859-1?Q?xgzs5NCKSMPqQL+gcTCJvTBI4A00hpDKg7UZjWaJPhCHV8fyBke+?=
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=GoC4zHQa;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=stqjTueW
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 749777A0015
+	for <soc@lists.linux.dev>; Fri, 11 Dec 2026 10:55:11 -0500 (EST)
+Received: from ams-imap-03 ([10.64.2.23])
+  by ams-compute-02.internal (MEProxy); Fri, 11 Dec 2026 10:55:11 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:message-id:mime-version:reply-to
+	:subject:subject:to:to; s=fm3; t=1797004509; x=1797090909; bh=h1
+	Jtok9h6tgG74IhUopAEScWxzw4ibDo5pWptBUvkQ0=; b=GoC4zHQaoHlDeinD5Q
+	qM+N1nrlTDs2T2xYW1iuPku5zipmXcwUKUwD+oGeTY2PG8LPFc87apzddf0oGDsp
+	1vjihwJYzoOwNZfinWxCP7RVWPAdjYGD++ow8G8YvpHQZbjJUeYbRvMVXm6e+s+b
+	PeHTo0hi+/lj/AhKM/i32xeQ/jrOLkUIPxJ6DIhYS66yTF+vpXFJSOxTMIiGGUb3
+	gIqYpT4ZptY/28IciaIgpxNYkyOV/bBCGeBBVwTVEMALi0ljh1Cyiu5923GWsYY1
+	OhlDiV/jAx1ROAqJvrDhYa+Geb7NMtnEsBFwuqhp631mYrp2Bu8xpjp6dAzEEzxO
+	JewA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+	fm1; t=1797004509; x=1797090909; bh=h1Jtok9h6tgG74IhUopAEScWxzw4
+	ibDo5pWptBUvkQ0=; b=stqjTueWybyeBE1pK+cUptbe0z32FcalXwPKqWR287kT
+	9NbS66A2tu2VzL6V/7hBSrA4DMm5U4ZUVaPd1LUWkIGHES/ASx3r8OuAz/n94v0y
+	ZSfaVAYEXvWJYNb1UQplwSa9c9AT5Q12q4pXPSzEVOqHE13IirCtQlCcFpd7Gc8O
+	I2SGbBZCroixk4FNUPWvKC3P5TltHav3BkgmIpP1aRaH0xBj3/QR+LFV88DMgqT0
+	VZBzTqJOBH6oPSUVTti2r5pnq9fhkb0NzCjkjK8pmsn408xVPeoiotjz9TmPF+D0
+	C3fSq1XXMZe3BhGY68hQLBZiYPiXGPNA18XymKKh0w==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=arndb.de a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797004509; d=arndb.de;
+	mf=PGFybmRAYXJuZGIuZGU+; rt=PHNvY0BsaXN0cy5saW51eC5kZXY+;
+	s=fm3:rsa-sha256:eZXjonBWE+qA5UzOEFfhyTTgjP2+JV1VTVyGIttam14ku3+
+	ZrMMRah59mBKiT2ulRQgC6rsYYaUPaE0RcKhu/M4dl+LN4uRwBehNN8jl2YbPe/r
+	WDbbSl8EYHOKWYwpnFnJJZuqRV2T3m9VpHILy0suhd4eB3GuzxNRm1OSOmVOtW5L
+	GLMpuFE6cl1mX/49OE66X06ZpSBeRcVb7zmQnUweEStspGl4qDaGCvHrEKcQC+nU
+	c+Hct5k1fi2DhgHSAG+GHH08hVhnUrAayOpgP5TFO5q2a+eMYMEuPivzs1415hdy
+	wqF9oQxWbOZBliY91y9OQuPnNaeE1HdSkPD8iXg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=10;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:fTZRAB6xod7JX3qgs98dyJEDk+Y6J+K9c/RYcPZNDmk=:vTF++HFDxtNQe84XOIITZagaQ7dEKdHIV9wChsg7Aks=;
+X-ME-Sender: <xms:2hwca88YK4VQS2L7ZXdMfgyxD04EAjnz712daXGtwuyQHtvvqhqlQA>
+    <xme:2hwca_hdBqgAvp_-v78iBY8zZpux5fcsMoTuM7l72N19jr9FFHZ1tGFWMrCsjzR85
+    HD7hOQgclkTTPrXd8s5wDNZNKt3_ppSkNChgo-PUdsEdzPbR1Tu-HqD>
+X-ME-Proxy-Cause: dmFkZTGdwAZwymEfjp2Rv3jNgHHeVFih3aWkjmTnVse+Qct2JCNgvx77pGprGkW5L4NnJG
+    4rsiu8VvMV/UDlxoOaS0SeB1JBBDKDO/89F3CnsjWpO6LNUol0JJyVuEcTTNzAq4NP2sf1
+    FDhRbZi/r7jO9Jln0E0BEzNdgQc86+4/sRRJJB03yfbgVx6T71tx+179Ignb+nENyJ7oGo
+    a9go5EtjSft+gBt1aeyjTaKX9MRb8+TWCL4fu6DMGbD9HeSu3TXb1eZjZQ8bTPuRhGG7Wv
+    bRkaKMqhcmQlPcwwrY4Wqlzdm55RPsAnI9tlnqtHiSt9QdzxC0ki5TyRT7vGbl0w4TUbcE
+    zpACTBxmuCNJ+NL2zlYer8mUzV2q5+HIlVeunTnrOrwAgQIdUpNdxbZkSOY984634MByVl
+    AbDSN1WQvb+4NZPTamQdkQQvN1sCwwn7ZYyxt/HhmAwhH3w7eTa//6wujDQhFkq02S5uci
+    h915LGpWnO1IsBzvA0iKl+5pUPi73AEsLbvsbPcqfXuV0QHhuChk8D9yGO4HgCjaAJryVz
+    yZA+MUC9NMgpQzbjTnuOTARpIGURLJUj1StHT6VFW54iX4lwq5ro7q4m61vlv4tpCAYd5+
+    DIUYX8HGKtydi2Kw9H0FgsrNC+kgLJB/Qwf4vvG/ywpibyewTFQC4djLYypA
+X-ME-Proxy: <xmx:2xwca-rGksWgSJrqk2jIoLn7u5xWirBZ9BKc5_doIsIGHzLqit1nAg>
+    <xmx:2xwcazjUGWUOe5azZquMcWcfvjMSJZkyUdfwHscIszIDCRDdsqtYmw>
+    <xmx:2xwca7g-XBeAIP9w6A_LWB6-s8ZhTE_IB4tXy27F7wQnINGUz65qPQ>
+    <xmx:2xwca5gu4bnDuI9scpkvck3-rWisewEfhiaa-cZ2bZ28UC3_kpsFnA>
+    <xmx:3Rwcazw-h4Rgny-zEDskt3VOkDdFSh_aqKD0VI-5HKOXNew25zyZ_niL>
+Feedback-ID: i56a14606:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 251D732A009C; Fri, 11 Dec 2026 10:55:06 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: soc@lists.linux.dev
 List-Id: <soc.lists.linux.dev>
 List-Post: <mailto:soc@lists.linux.dev>
@@ -142,85 +113,160 @@ List-Unsubscribe: <mailto:soc+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:soc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: htecgroup.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: MMZPR09MB547520.eurprd09.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2b086a74-3d99-4ccb-ded7-08df5797a046
-X-MS-Exchange-CrossTenant-originalarrivaltime: 11 Dec 2026 15:01:25.0406
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 9f85665b-7efd-4776-9dfe-b6bfda2565ee
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: r0f1tNftDwsEY0jHdMdrgpOzSHZoJ2oeLeN0VRytj7IRq7mYXQH+vm7irS77yRdiAGLVjcQUcg8cLB8nOYaSy5ChBl1TKUX9qvB3gwvXPks=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA2PR09MB7730
+Date: Fri, 11 Dec 2026 16:53:10 +0100
+From: "Arnd Bergmann" <arnd@arndb.de>
+To: "Linus Torvalds" <torvalds@linux-foundation.org>
+Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ soc@lists.linux.dev
+Message-Id: <3cc368eb-e97f-427f-a6f6-b2903422c664@app.fastmail.com>
+Subject: [GIT PULL] soc: fixes for 7.4, part 2
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Hi Arnd,
+The following changes since commit fe6ff8d5d675c01793b9f051d16055dd4aa75244:
 
-Please pull these changes which add support for MIPS P8700 on
-the Boston board. All changes come from [1], which I posted.
-The binding patches were acked by Conor and I tested the series on the
-Boston board configured with a P8700 bitfile. In addition to the P8700
-dts and binding changes, a MAINTAINERS entry is added as well.
-
-Links:
-[1] https://lore.kernel.org/linux-riscv/20261202-p8700-dts-v5-0-9d8829ef484=
-1@htecgroup.com/
-
-Thanks,
-Aleksa
-
-The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4=
-:
-
-  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+  Linux 7.4-rc5 (2026-11-29 14:20:14 -0800)
 
 are available in the Git repository at:
 
-  https://github.com/aleksapaunovic-htec/linux.git tags/riscv-mips-dt-for-v=
-7.5
+  https://git.kernel.org/pub/scm/linux/kernel/git/soc/soc.git tags/soc-fixes-7.4-2
 
-for you to fetch changes up to 4cf7b5c60435489b4123631381633913711159d4:
+for you to fetch changes up to 3d2181855c9afbde630e876f204a0ad8038fe676:
 
-  riscv: defconfig: Enable MIPS SoCs (2026-12-11 12:17:57 +0100)
-
-----------------------------------------------------------------
-RISC-V MIPS devicetree for v7.5
-
-Add initial support for the MIPS P8700 on the MIPS Boston FPGA board,
-configured with a single-core P8700 bitfile.
-Add bindings for the P8700 CPU, the P8700 APLIC, ACLINT MSWI and MTIMER,
-and the Boston board.
-Add the P8700 SoC dtsi and the Boston board dts. Add a MAINTAINERS entry.
-Enable ARCH_MIPS in the RISC-V defconfig.
-
-Signed-off-by: Aleksa Paunovic <aleksa.paunovic@htecgroup.com>
+  Revert "arm64: enable HAVE_SHARED_GPIOS for all ARM64 platforms" (2026-12-11 14:48:50 +0100)
 
 ----------------------------------------------------------------
-Aleksa Paunovic (8):
-      dt-bindings: riscv: cpus: add mips,p8700
-      dt-bindings: riscv: Add MIPS Boston board compatible
-      dt-bindings: interrupt-controller: Add MIPS P8700 APLIC
-      dt-bindings: interrupt-controller: Add MIPS P8700 ACLINT MSWI
-      dt-bindings: timer: Add MIPS P8700 ACLINT MTIMER
-      riscv: dts: mips: Initial support for the P8700 Boston board
-      MAINTAINERS: Add entry for MIPS RISC-V SoC support
-      riscv: defconfig: Enable MIPS SoCs
+soc: fixes for 7.4, part 2
 
- .../bindings/interrupt-controller/riscv,aplic.yaml |   1 +
- .../thead,c900-aclint-mswi.yaml                    |  11 ++
- Documentation/devicetree/bindings/riscv/cpus.yaml  |   1 +
- Documentation/devicetree/bindings/riscv/mips.yaml  |  33 +++++
- .../bindings/timer/thead,c900-aclint-mtimer.yaml   |  39 ++++++
- MAINTAINERS                                        |   8 ++
- arch/riscv/Kconfig.socs                            |   6 +
- arch/riscv/boot/dts/Makefile                       |   1 +
- arch/riscv/boot/dts/mips/Makefile                  |   2 +
- arch/riscv/boot/dts/mips/p8700-boston.dts          | 141 +++++++++++++++++=
-++++
- arch/riscv/boot/dts/mips/p8700.dtsi                |  82 ++++++++++++
- arch/riscv/configs/defconfig                       |   1 +
- 12 files changed, 326 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/riscv/mips.yaml
- create mode 100644 arch/riscv/boot/dts/mips/Makefile
- create mode 100644 arch/riscv/boot/dts/mips/p8700-boston.dts
- create mode 100644 arch/riscv/boot/dts/mips/p8700.dtsi=
+The bug fixes this time are mainly for arm64 devicetree files (ti,
+nvidia and qualcomm) as well as TEE firmware drivers.
+
+Most of the devicetree fixes are for minor mistakes on board specific
+files to better match the hardware. The Qualcomm changes address
+a possible crash when the kernel accesses a firmware-controlled ADSP
+memory region, which could happen across a number of SoCs.
+
+The TEE driver changes address minor bugs that were mostly found
+through automation.
+
+On the SoC specific power management drivers, there are compatibility
+fixes on both Tegra and Qualcomm SoCs.
+
+Finally, a Kconfig revert addresses a boot time regression with
+on the Beagleboard, while the proper fix is still under discussion.
+
+----------------------------------------------------------------
+
+
+Amirreza Zarrabi (1):
+      tee: optee: allocate a bitmap for all valid notification keys
+
+Arnd Bergmann (11):
+      Merge tag 'qtee-fix-for-v7.4' of git://git.kernel.org/pub/scm/linux/kernel/git/jenswi/linux-tee into arm/fixes
+      Merge tag 'qcom-drivers-fixes-for-7.4' of https://git.kernel.org/pub/scm/linux/kernel/git/qcom/linux into arm/fixes
+      Merge tag 'qcom-arm64-fixes-for-7.4' of https://git.kernel.org/pub/scm/linux/kernel/git/qcom/linux into arm/fixes
+      Merge tag 'tee-fix-for-v7.4' of git://git.kernel.org/pub/scm/linux/kernel/git/jenswi/linux-tee into arm/fixes
+      Merge tag 'tee-fix2-for-v7.4' of git://git.kernel.org/pub/scm/linux/kernel/git/jenswi/linux-tee into arm/fixes
+      Merge tag 'tee-fix3-for-v7.4' of git://git.kernel.org/pub/scm/linux/kernel/git/jenswi/linux-tee into arm/fixes
+      Merge tag 'tee-fix4-for-v7.4' of git://git.kernel.org/pub/scm/linux/kernel/git/jenswi/linux-tee into arm/fixes
+      Merge tag 'optee-fix-for-v7.4' of git://git.kernel.org/pub/scm/linux/kernel/git/jenswi/linux-tee into arm/fixes
+      Merge tag 'tegra-for-7.4-soc-fixes' of git://git.kernel.org/pub/scm/linux/kernel/git/tegra/linux into arm/fixes
+      Merge tag 'tegra-for-7.4-arm64-dt-fixes' of git://git.kernel.org/pub/scm/linux/kernel/git/tegra/linux into arm/fixes
+      Merge tag 'ti-k3-dt-fixes-for-v7.4' of https://git.kernel.org/pub/scm/linux/kernel/git/ti/linux into arm/fixes
+
+Artur Kowalski (1):
+      soc/tegra: pmc: Fix NULL pointer dereference in powergate debugfs file
+
+Benjamin Kelenyi (1):
+      arm64: dts: qcom: agatti: Make the ADSP remote heap no-map
+
+Ekansh Gupta (1):
+      arm64: dts: qcom: glymur: Fix fastrpc compute-cb reg values for cdsp
+
+Francesco Dolcini (2):
+      arm64: dts: ti: k3-am69-aquila-dev: Keep DP_PWR always enabled
+      arm64: dts: ti: k3-am69-aquila-clover: Keep DP_PWR always enabled
+
+Georgiy Osokin (1):
+      tee: shm: don't warn on an oversized page array in register_shm_helper()
+
+Hongyan Xu (1):
+      tee: avoid accessing dma-buf shared memory after put
+
+HyeongJun An (1):
+      tee: qcomtee: user: check the parameter count from the supplicant
+
+James Clark (1):
+      Revert "arm64: enable HAVE_SHARED_GPIOS for all ARM64 platforms"
+
+Jianping Li (5):
+      arm64: dts: qcom: talos: Make the ADSP remote heap no-map
+      arm64: dts: qcom: kodiak: Make the ADSP remote heap no-map
+      arm64: dts: qcom: glymur: Make the ADSP remote heap no-map
+      arm64: dts: qcom: sm8250: Make the ADSP remote heap no-map
+      arm64: dts: qcom: sm8750: Make the ADSP remote heap no-map
+
+Jon Hunter (3):
+      arm64: tegra: Add regulator for Jetson AGX Thor thermal sensor
+      arm64: tegra: Add regulator for Jetson AGX Thor system EEPROM
+      arm64: tegra: Add regulator for Jetson AGX Thor module EEPROM
+
+Jorge Ramirez-Ortiz (1):
+      firmware: qcom: pas_tee: handle a NULL resource table
+
+Krzysztof Kozlowski (1):
+      arm64: dts: ti: k3-am625-var-som: Correct missing space
+
+MD Danish Anwar (1):
+      arm64: dts: ti: k3-j722s-evm: Fix USB2.0_MUX_SEL hog polarity for Type-C
+
+Maulik Shah (1):
+      soc: qcom: rpmh-rsc: Update CMD_MSGID_LEN to 4 bytes for read request
+
+Mikko Perttunen (3):
+      soc/tegra: pmc: Support nested PMC power domains
+      arm64: tegra: Make the NVDEC power domain a subdomain of NVJPG on Tegra210
+      arm64: tegra: Override ethernet FIFO sizes on Tegra194
+
+Rob Herring (Arm) (1):
+      arm64: dts: qcom: ipq6018: Drop undocumented 'qcom,ipq6018-wcss-pil'
+
+Shukai Ni (1):
+      tee: fix page count in register_shm_helper() error path
+
+Thierry Reding (4):
+      arm64: tegra: Fix address translation on Tegra264
+      arm64: tegra: Fix memory size unit in comment
+      arm64: tegra: Remove PCI ranges from VISION chiplet
+      Merge branch 'for-7.4/soc-fixes' into for-7.4/arm64/dt-fixes
+
+Tyler Baker (1):
+      tee: shm: sync DMA memory for the device before it is lent
+
+ arch/arm64/Kconfig                                 |  1 -
+ arch/arm64/Kconfig.platforms                       |  2 +
+ arch/arm64/boot/dts/nvidia/tegra194.dtsi           |  3 ++
+ arch/arm64/boot/dts/nvidia/tegra210.dtsi           |  1 +
+ arch/arm64/boot/dts/nvidia/tegra264-p3834.dtsi     | 19 +++++++++
+ .../dts/nvidia/tegra264-p4071-0000+p3834-0008.dts  |  4 ++
+ .../boot/dts/nvidia/tegra264-p4071-0000+p3834.dtsi | 18 ++++++++
+ arch/arm64/boot/dts/nvidia/tegra264.dtsi           | 14 +++----
+ arch/arm64/boot/dts/qcom/agatti.dtsi               |  2 +-
+ arch/arm64/boot/dts/qcom/glymur.dtsi               | 14 +++----
+ arch/arm64/boot/dts/qcom/ipq6018.dtsi              | 49 ----------------------
+ arch/arm64/boot/dts/qcom/kodiak.dtsi               |  2 +-
+ arch/arm64/boot/dts/qcom/sm8250.dtsi               |  2 +-
+ arch/arm64/boot/dts/qcom/sm8750.dtsi               |  2 +-
+ arch/arm64/boot/dts/qcom/talos.dtsi                |  2 +-
+ arch/arm64/boot/dts/ti/k3-am625-var-som.dtsi       |  2 +-
+ arch/arm64/boot/dts/ti/k3-am69-aquila-clover.dts   |  2 +
+ arch/arm64/boot/dts/ti/k3-am69-aquila-dev.dts      |  2 +
+ arch/arm64/boot/dts/ti/k3-j722s-evm.dts            |  2 +-
+ drivers/firmware/qcom/qcom_pas_tee.c               |  5 ++-
+ drivers/soc/qcom/rpmh-rsc.c                        | 14 +++++--
+ drivers/soc/tegra/pmc.c                            | 23 +++++++++-
+ drivers/tee/optee/notif.c                          |  2 +-
+ drivers/tee/qcomtee/user_obj.c                     |  4 ++
+ drivers/tee/tee_core.c                             |  8 ++--
+ drivers/tee/tee_shm.c                              |  8 +++-
+ 26 files changed, 123 insertions(+), 84 deletions(-)
