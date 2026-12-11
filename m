@@ -1,64 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797011064;
-	b=PnvswHMghF0XdLPG7SWqpUb2PXFBZZVDkwd1mfVneFHuzabkD5mQ2rWUOYwDylAAB33T
-	 z8xUii91BpEk23X0AxQ7PWgsZDTzoeHHDDXrrfoloIDy1cOrF873C2MTre80hk+pqj9K7
-	 PP3G4AMmDjjuZbHIz6M4A8D8o5FXC0Zclv5JqjaCGzcFnasIMwy+87Sb5jo/PobqgEkBB
-	 CNkIY1HLjKKSBSZ85Sk5pIpwphdDvffS5zfq21TL+dU0WJqne3BYoFMRc8yXCaXSxDcEW
-	 6t4piDUANATmINY5TS+jFEUXxoreqfz0jP78xvOmnC9sAFMLQj7EYaEJzjQ7v2B96yA==
+	t=1797021822;
+	b=yO0iF4vtKQX6Utw4RTRlTGuL5LbwP1mCSDGBXb2qvpfa88sz47Ap4Vcom/+F6ANWrF+p
+	 y2QXtO1uaJxtfVxpIeA5iPMRTnkLnaq/ZK5qBV9Omh9nAT0jl2cLSopFDpr84vWRCSwYR
+	 60HaXyntn1eWdMg1Zi8uZzFGDZTsO7POjXDUtdacb8n621mM5cFPcU7AL/tqJN738vapM
+	 6XDlWihVphaaUdbzWGl9aUJimMn7xVXblANBVoLoYh+VzLRPRmotLIGV2mvPgfonOOrux
+	 yfhDKbuO8j8E1hjceUG90XJSZjojDMh05CCFWak33gpEjVY/VXOg/053Pc+ZFe5bz4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797011064;
-	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
-	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
-	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
-	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
-	bh=VF9ESHYefRKsNlRZQwBo56lgZzAM+W/SimmbK8lUabg=;
-	b=SPzg4C/+wCGhEXVoVvCqMyoqa/pElxTXJQMVBvzEDjDDkbCT1RqLqk3uhYfKJkLJKCkh
-	 zzRPDLDGDk03eWbFxTiwtqBD1HvZJKK9fRHhiI264ZONBhQtf9Orwwbx/ilhgORR90DVb
-	 Xwltb5iLyj66kCzeDuvIWaZvQxqmy8Y61VcxxTprN/o9kLQlELYC3gWe5VqBtL0QAhNhA
-	 xqrwvjZObW5h/2tvrWveW1ETTrlQK0fyVYvdudfkVPpZRLhGp8k22dz302kSwjrC8FxQG
-	 E1MMU87qrTUCK2j+OEXfbXXhPwt3AiOz8XsU64aTDKQBX9rmkoLEsX75VtFvs9KtNcA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797021822;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer;
+	bh=/R6yEAvC07+YW1CX7YHQfnGl/2+qnuJkvOt80NICijs=;
+	b=j2oV0F/MLu0sVh+WzY57heil1i+iboadBCIxB+COikcZA3sTVzlzZRFLDO9YKOSOcYOC
+	 +AXKvXjkqkFOepItwpowgG1axnlxfhnURFOhTjiq4Dzce98IH+RLOU2tj/BEcC5Jw8mfH
+	 d3B0YHPMQEnxx72eTqTe3l7zw3b3GZ5PHEcpZZ4Ie9MeDiCPJPEvGNivbR93eqJxSV0bg
+	 /UQlA2IXtn3PBLEixKLoPU5icmsbwP2O24Q8v1NlUj4+aVrTz9Y2mIoARk1k8Jqx8xQC5
+	 T8IxyikaM0hnnGL4wgGQ8TIgK3ZBegaUitNIw3vYo5emdR/bWaz12ClpRVaC7jfXvUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ExYyrtDZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AOkEymR2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63DA1606A31A;
-	Fri, 11 Dec 2026 17:44:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6476606A31A;
+	Fri, 11 Dec 2026 20:43:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ExYyrtDZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F3071F01564;
-	Fri, 11 Dec 2026 17:44:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AOkEymR2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 73B881F01562;
+	Fri, 11 Dec 2026 20:43:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797011064;
-	bh=VF9ESHYefRKsNlRZQwBo56lgZzAM+W/SimmbK8lUabg=;
-	h=Subject:From:In-Reply-To:References:Date:To:Cc;
-	b=ExYyrtDZonIG+D9cyrJeYoN3CV9WYHm6DjzNaVVRxXDg8GCL15TPTwXxf7vBpVINo
-	 slOZKNIFnuSOaOcEngclBU96n6hGk2n1LVDa9oaA7KL7dYzZ+3MnhRY1tWgFyHgIks
-	 kyJqMF37gDlebIkroALi8ms4hKL1nJSb/uycVPNbNjKLCGEZdedA+WoSEusIdQ4Q0z
-	 WecoojdxEK9zVCW7qmCSFnH1iXeu+WrwE2pesRciFLtIYX9ePkoGgQ/kBnncv8R0Xk
-	 aOcmi8x8l2bHarhNLWCgATTLvofs96D9BoXdzwYU24fBY9iNgIW5go8yHdr70VvqCt
-	 eiQFDzfwBNNGw==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CB3A391B071;
-	Fri, 11 Dec 2026 17:44:24 +0000 (UTC)
-Subject: Re: [GIT PULL] soc: fixes for 7.4, part 2
-From: pr-tracker-bot@kernel.org
-In-Reply-To: <3cc368eb-e97f-427f-a6f6-b2903422c664@app.fastmail.com>
-References: <3cc368eb-e97f-427f-a6f6-b2903422c664@app.fastmail.com>
-X-PR-Tracked-List-Id: <soc.lists.linux.dev>
-X-PR-Tracked-Message-Id: <3cc368eb-e97f-427f-a6f6-b2903422c664@app.fastmail.com>
-X-PR-Tracked-Remote: https://git.kernel.org/pub/scm/linux/kernel/git/soc/soc.git tags/soc-fixes-7.4-2
-X-PR-Tracked-Commit-Id: 3d2181855c9afbde630e876f204a0ad8038fe676
-X-PR-Merge-Tree: torvalds/linux.git
-X-PR-Merge-Refname: refs/heads/master
-X-PR-Merge-Commit-Id: 80c9866ee460b253a89d97bb726e3d711b219d6b
-Message-Id: <179701106279.839526.6733639927837121407.pr-tracker-bot@kernel.org>
-Date: Fri, 11 Dec 2026 17:44:22 +0000
-To: Arnd Bergmann <arnd@arndb.de>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>, linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, soc@lists.linux.dev
+	s=k20260515; t=1797021822;
+	bh=/R6yEAvC07+YW1CX7YHQfnGl/2+qnuJkvOt80NICijs=;
+	h=From:Date:Subject:To:Cc;
+	b=AOkEymR2omIoq5/hyMbNXQ7DhkRmPGconEb29NNZOP0VL6zhvk32g/Ng/fMdrVm5H
+	 MiJkSZSLOAeL8KU/ZY+ZSZFM9KodbVyWL6wtLh78Eh7sagbHkuYvLNSEnH+VMpBSZJ
+	 8/D51DrrM33AE9VJBI6PY5Kb3+LJ3zcgfvuznkM7U2SinQmP4pIXVy2BdROHhvVyu7
+	 DR3rHOf8cpIQMAvVM0yK1O05Glx54HSHpSC9w++Tx0DWAkqAF8JNhP1SSYgObmjQek
+	 X4A6p3zSxz4Wpbvc74uPsw4nvd8slXRdp2ZQ+boRIW0INjr3NjTRnboLRSSssI7YuZ
+	 win2IBXKjUh9w==
+From: Linus Walleij <linusw@kernel.org>
+Date: Fri, 11 Dec 2026 21:43:40 +0100
+Subject: [PATCH] ARM: dts: ux500: Use the HASH1 peripheral clock for HASH1
 X-Mailing-List: soc@lists.linux.dev
 List-Id: <soc.lists.linux.dev>
 List-Post: <mailto:soc@lists.linux.dev>
@@ -67,16 +51,56 @@ List-Subscribe: <mailto:soc+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:soc+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:soc+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261211-ux500-hash-fixes-v1-1-1a63b837b51d@kernel.org>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3JPQqAMAwG0KuEbzbQVurQq4iDP6nNotKgCOLdB
+ d/6HphUFUOiB1UuNd03JPINYS7jtgrrgkQILnQ+eM/nHZ3jMlrhrLcYy9JGN0XJccpoCEeVP5C
+ oH973A0U4o19iAAAA
+X-Change-ID: 20261211-ux500-hash-fixes-ed350b5ef5bf
+To: Linus Walleij <linusw@kernel.org>, soc@lists.linux.dev
+Cc: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
+ stable@vger.kernel.org
+X-Mailer: b4 0.16.0
 
-The pull request you sent on Fri, 11 Dec 2026 16:53:10 +0100:
+The hash accelerator at 0xa03c2000 is HASH1. The ST-Ericsson clock
+lookup assigns PRCC6 gate 4 to this instance. Gate 2 supplies HASH0.
 
-> https://git.kernel.org/pub/scm/linux/kernel/git/soc/soc.git tags/soc-fixes-7.4-2
+With the HASH0 clock selected, DB8500 can return incorrect SHA-1 and
+SHA-256 digests, including HMAC, after unused clocks are disabled.
+Point the node at gate 4.
 
-has been merged into torvalds/linux.git:
-https://git.kernel.org/torvalds/c/80c9866ee460b253a89d97bb726e3d711b219d6b
+Cc: stable@vger.kernel.org
+Fixes: 024cfe880b4e ("ARM: ux500: Provide a clock lookup for the Hash driver")
+Signed-off-by: Linus Walleij <linusw@kernel.org>
+---
+SoC folks: please apply this patch directly for DTS fixes.
 
-Thank you!
+The patch was aided by an LLM.
+---
+ arch/arm/boot/dts/st/ste-dbx5x0.dtsi | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/prtracker.html
+diff --git a/arch/arm/boot/dts/st/ste-dbx5x0.dtsi b/arch/arm/boot/dts/st/ste-dbx5x0.dtsi
+index 912d2505318e..bdbfbf5a5ffd 100644
+--- a/arch/arm/boot/dts/st/ste-dbx5x0.dtsi
++++ b/arch/arm/boot/dts/st/ste-dbx5x0.dtsi
+@@ -1230,7 +1230,7 @@ cryp@a03cb000 {
+ 		hash@a03c2000 {
+ 			compatible = "stericsson,ux500-hash";
+ 			reg = <0xa03c2000 0x1000>;
+-			clocks = <&prcc_pclk 6 2>;
++			clocks = <&prcc_pclk 6 4>;
+ 			power-domains = <&pm_domains DOMAIN_VAPE>;
+ 		};
+ 	};
+
+---
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+change-id: 20261211-ux500-hash-fixes-ed350b5ef5bf
+
+Best regards,
+--  
+Linus Walleij <linusw@kernel.org>
+
