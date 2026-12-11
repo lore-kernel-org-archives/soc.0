@@ -1,57 +1,127 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796961853;
-	b=YaOUkxB+6Mphf6WirKcMkTgYdQOwEfhARx98/h0nqPOjYOCpVMyNG98Tso6q03qk4uzH
-	 aW+sxC8wTCmrGw+Snsw1YxwGfPZzsW2g2vXqBEEJKEvvswqGl5UFzp/ZSBjp2cGrImsiT
-	 K1XPftUwp9GEeRTwcP8sk6/1GPh29Xa3efen58iLyimjokpt2Y+kebIFStrzuU4uhlH66
-	 yN0xndxlTkiNvpTiAzAJ2pKfHXqBZwayj+unwu2B/o0aP4+c4btoW7UJlVjkkBn9SSZwB
-	 ThmC3NGN7yhtUXLoeWOOut3zXKofgjt2m4LkgzyzEIHs3SJLg/4f4kZ5TwefIp10bEA==
+	t=1796991863;
+	b=5YnkaWEm5se0618HKdKf4xowmKv38v2gLyiMvmQb8jC0YH0NcyUfHnzSk2mZTfOFj8Od
+	 c75S1thfZQCp+Lb0euANYi53KG7coF8mjMjCA4xUYzGBqB60saa4vZXanXhlzMuLJIeLe
+	 SZu4oGgBJ/lIm/Cz/6jRVybu6Sx1vrcNS0O1M8KPdn6xRHKYROQfU1cYO8VBktGNeEO6J
+	 KJBsES1nH+v/ndsyGYov7Xo92C/cQ0B2IN1jYkvDn7yx1juytXqc3/s1MYHrl72ZNoNfV
+	 EbtXs9d/hDwT/rf2qRQZjLmNTMlD5QiDLFHZiC6HWZNGI0kgrcnm+jXJdmppsrYxGeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796961853;
-	h=Received:Delivered-To:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=r/4qBx3DIGWWBytDm0/dy2Dzf8lWttaMTy2FlWW8gBU=;
-	b=z83kMf/AHc6rR4ZtILniucvcYUwaNCryekaYHvjNtJDtGMU9BVksPs3oItivNZ3wNBXT
-	 wZnZNXI7q3FKo6cikrG64UyTQ1hHVE2FL258YMZzVMRoP6e2fBXaumbLeAFB2dFRsHQpF
-	 98vzpSBSBiTl8BlmvylpdKhlaC+vcF/m2D5okCKaLQydFQbGg7arnxEUU3b0eVf93j7yx
-	 esUZRif20ZnL67Mkb3+U+/1WH/Xv53S3HcvA39y/12qnWjpYRg5/LJxIi+im1kpzgxxrs
-	 sL3ne+AdeHjKYFZ5SIbppyLKf48I0aofEFHiwYB6uWeuoiqaO401vtvKJpjESNvbbUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796991863;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=A3Jb8TmQOOw4btfsPqe7b5felhUE/OLTxO51c1tTNR0=;
+	b=ArPWAaeetvYzx2pXm9/h0KWdUKoT0X9Xy1QyFEU2WJ/Jy+WmgOcRouKZYFUTdbZDxfWa
+	 NysezBQHtUePACKs6wAyEEZp+rGhR+iqr8RYw66/7TppwAF6xTtUCizMnLppLVThB/ffR
+	 3C7E5Oh2q6GNOrHZgX7LRyNljM/gUdrmc7+gOJtckZe61eRqMzfivEQ3M/8BDdOr9HjJk
+	 I28qV3UTo8FUBIoxBTJ6LNvy6x1w082Lg0xohVLY7YFLIoUZeR/fLAgpmirQeU30Hq69x
+	 wyOdoqhbohuYJAHn2qmiCJDrbxUoGc8kREuWTFQEWXl0I+lgsKjTgNrrnW6+dJ2578g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b482Vo6e;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=fastmail.com;
+	spf=pass smtp.mailfrom=fastmail.com;
+	dkim=pass header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm1 header.b=GvYGVlbV;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=O3vXMQlN;
+	arc=none smtp.remote-ip=202.12.124.139
+Received: from flow-b4-smtp.messagingengine.com (flow-b4-smtp.messagingengine.com [202.12.124.139])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48F1A606A31A
-	for <soc@lists.linux.dev>; Fri, 11 Dec 2026 04:04:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC225606A336
+	for <soc@lists.linux.dev>; Fri, 11 Dec 2026 12:24:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC225606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b482Vo6e
-Received: by smtp.kernel.org (Postfix)
-	id EEBD61F00A04; Fri, 11 Dec 2026 04:04:12 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5CFD91F0093B;
-	Fri, 11 Dec 2026 04:04:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796961852;
-	bh=r/4qBx3DIGWWBytDm0/dy2Dzf8lWttaMTy2FlWW8gBU=;
-	h=From:To:Cc:Subject:Date;
-	b=b482Vo6ejb9lFQNetMEXWl22nQrmymINvx2j0Je37i4YKABbWZ+o89KLLpfFLL12v
-	 ZIKb23jaePXyP+zAFE2PElnxCDPkY75CvWG1M98rdbfC+HK52r6QaOPtdx5j8qi/+F
-	 ieBRL6PZglhP4Wh6KR76lfh5UAnsvoGAUEddfRIMWYq9W4bTqnx3lyH261QW1Ab9WU
-	 qsIW3KCrlqUFEPY50XsqPgxdscGZO4l2m+orK+FA0rAD2kgB3d8MVgKERQ19Rz4UCc
-	 cDir1VvCsyJKzsptfShrAe+gkkKOu1Zdwmu64RLprXHe2f2+LRO0m12l9/NtZr1+qW
-	 h4nqZDGyrmdyw==
-From: Bjorn Andersson <andersson@kernel.org>
-To: arm@kernel.org,
-	soc@kernel.org
-Cc: linux-arm-msm@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	Alexandre Rapaille <arapaille@atlr-engineering.com>,
-	Hardeep Sharma <hardeep.sharma@oss.qualcomm.com>
-Subject: [GIT PULL] More Qualcomm Arm32 DeviceTree fixes for v7.5
-Date: Thu, 10 Dec 2026 22:04:08 -0600
-Message-ID: <20261211040409.829149-1-andersson@kernel.org>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key, unprotected) header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm1 header.b=GvYGVlbV;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=O3vXMQlN
+Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
+	by mailflow.stl.internal (Postfix) with ESMTP id 6F9591301133
+	for <soc@lists.linux.dev>; Fri, 11 Dec 2026 07:24:22 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-05.internal (MEProxy); Fri, 11 Dec 2026 07:24:22 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.com; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1796991860;
+	 x=1796995460; bh=A3Jb8TmQOOw4btfsPqe7b5felhUE/OLTxO51c1tTNR0=; b=
+	GvYGVlbV0XDlSeLwc4Ry8HnNe4DaUR/UskvMpwEbag5wD2FvTp5mkMxKUsgAPNiC
+	ZaH8311/Pfmn1AgKN/qapGKrU7tabAt2+wV+e2ItYHz69y6/65fzAm+sKH6MKpfH
+	idUwLNzcvSeibti5QO8nmap+sL10vQY29MSzE3lTs4fHmXCMQRqDlSpeU2ebRn9I
+	NIxU81kH8RqgVCRIsvNn1WxsBdRTaXDrsFyQZhqsCrKiWrLofIp+HCSt+/JWtGjU
+	mCpAiBsFcH/C28SNp41A9G0Vy5PFzbEjKTbKl/+XGPEIm4xnZMTzH3eCkqugd7rS
+	bnVQlosT/Q47ySTwFSGqgA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796991860; x=
+	1796995460; bh=A3Jb8TmQOOw4btfsPqe7b5felhUE/OLTxO51c1tTNR0=; b=O
+	3vXMQlN7NSkegCCIU4TJX6hnBNxqa11R2JrIlQ1be1ykHLaXS6EfM3LaCzzUSYY6
+	26nhgv1RFbpbWAj8+mvsBvDVePsL0pFL85HAVEsHLlUMqbLOALG8phW5F/GHENnh
+	Jd9e4X87rqpzsm48c2bumfSNKwneX4CxuW8Lt8CeZXcN/MZBxcvaxUdhZAnExNzv
+	Yom3GHcdtGZJ05e4P1k0um6V6AyxyEuGY87630iD5+E5UrJQjFYDVYUE0zDit23p
+	n81I/9PFPX+w4RrJQoS97QovRfYxm7HHo4T8alN5qEFKmsidMGPIb8i59rKg9wS6
+	JqXnw3r5q3JEsuG+ol5cw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=fastmail.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796991860; d=fastmail.com;
+	mf=PGV2YW4uemVhbkBmYXN0bWFpbC5jb20+;
+	rt=PHNvY0BsaXN0cy5saW51eC5kZXY+;
+	s=fm1:rsa-sha256:U/PUa5FU5EVOm4TIGk/W9Iiy8gtBpRLiww5nDCX7mPWim2n
+	sRj6f8ipCSHElcGCU74qiF754CyNGYM8aUe5fcS3pEzWsdtC62zOUX5KWbXmAdoO
+	1C9nhR2KhIidmMq2OulTPUCeww47PvsLz7VoMbqyjofZhulUXfZbUc0wMXhxvG7+
+	oi4P6Ak+U+tubaKVnRlgPhdlZS/vgNuMgAireU1s6xPDmcWeX6DiGP5JCt29Ft+9
+	q3dfGHd/6Ed4PSarnHsWAcAQOe112KZHudCLVinLgvreG5ORGS7r1q+86dt6z3H0
+	HTHQ67Zoraj0DPE6CwHSV3eU/lwuibrTG4mSImw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:8fr0yZQ/XmI4yh3wdnTan+EY8zeJWirCm06KrPIelgM=:A3Jb8TmQOOw4btfsPqe7b5felhUE/OLTxO51c1tTNR0=;
+X-ME-Sender: <xms:dOsba_Fr8TuqMrnW75n3aG5n141ri6zKrHOgBNxEiB87sYqVWxB7mQ>
+    <xme:dOsbay0bX1K-X-nTXzTf_djo5eqzTKMt7U0dkEavyh4qiiy9MeeJ-Xlbf86ZMfNrR
+    lSG1rJJ5O2GS4meRBCaO-GRg7ascjTpOmBnUY4ibD5KV7uMsB4EUwBo>
+X-ME-Received: <xmr:dOsba_IKTzHBg-1_0aezksb_Q6NFyi2tfuEqyX-geW-qkXdz6nbl9X8wEfJYR3KRf0nV>
+X-ME-Proxy-Cause: dmFkZTFaHSqh65qs603Z6HR5bAzsF3h6+osMyujz42Mv1ZMUcSSS8XvZy+qTlRZcll5uJS
+    n4p2qAMBdXsArcUdB1s3oQWJSVd0xuZvKIHbE/rU7y3teMkKLFwbUK9xdDoEercfKcleuU
+    6GM+b4stKxjNhfjwoPLPCi29hg0H2+INtxS7h+yBaKGcciuBlYesvAUGHHHn38qJbLSzmL
+    Gd+knH8ib+zM6IWGIbNIUEME5FQq8XEgWco1wF14DtMAaQQ4zYEnAUr/7ED8yq4wivZ6hm
+    oFomb1EeJZthV3m1vjDLc4YgwsMsqIM0WWFwUVxtVyDXYWxZ8JesO3sBlOQ0OMw0JPeJL2
+    xscWA1cRLi4giXRmKSx8stcTZbaA231Qq2Mf2i9xu2AlGokyqEgGoTdPwC9jgq+DI5fjYr
+    f0P/Zq+akzHf7EuXWXJtOTDDSm1psVdmS5brPInvd9AcJ4LqxyGcn/1Kk1clV878UM3/ay
+    GM5R7oQvaKzrTTHHQXquzQroeindYmTpm97lF1vEwAnCUU+TlM1DFjS2ipSBv6GH7w03If
+    yvLMCAfWbyIHV7+HXoW9V4cDm2Ee2gVwozDyFmUC4S2N8j59HNDB6KKNFYSx0LMulJNzUb
+    8K0UhesvWo0V58ut3NgsewaRNqs4N/cHas4hcDWeC2VFvZ3Gu/HXAmzF59jg
+X-ME-Proxy: <xmx:dOsba_1gPwNZH5qXLyKgwailpBBhvJ8hXlniSc5IMsR-8CdOHHPDaw>
+    <xmx:dOsba7l8SZz4DHSwUhjKlZNJ188YI9zQIYy2-ZpLgbrQCle7cVZLeQ>
+    <xmx:dOsbayhEqpeUu87MYFmRcX2GZVs3PILnzSx_gv9XJRRCG1vSNoBsQw>
+    <xmx:dOsba6RCEtk7BKQc-wwPpPMZ2Ld439fECrvlRrfywUGA4BGZQt2WDw>
+    <xmx:dOsba_K1vtR6iL2lVYJ7QJzeA_OeWg0oiKt0yMMhtiNFK8-UzuDI2F96>
+Feedback-ID: i7c6e4a98:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
+ 11 Dec 2026 07:24:15 -0500 (EST)
+From: Evan Zane <evan.zean@fastmail.com>
+To: Linus Walleij <linusw@kernel.org>
+Cc: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
+ 	arnd@arndb.de, linux@armlinux.org.uk, robh@kernel.org, krzk+dt@kernel.org,
+ 	conor+dt@kernel.org, alexandre.belloni@bootlin.com, fustini@kernel.org,
+ 	soc@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject:
+ Re: [RFC PATCH 0/3] ARM: Add initial support for the Novatek NA51089 SoC
+Date: Fri, 11 Dec 2026 20:23:58 +0800
+Message-ID: <179699183827.4306.15549538950764489808@fastmail.com>
+In-Reply-To:
+ <CAD++jLn335W23mGW9J=qj70TomSf2m7dY8oJsby1qxd=Q0WEiA@mail.gmail.com>
+References: <cover.1796227386.git.evan.zean@fastmail.com>
+ <CAD++jLn335W23mGW9J=qj70TomSf2m7dY8oJsby1qxd=Q0WEiA@mail.gmail.com>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: soc@lists.linux.dev
 List-Id: <soc.lists.linux.dev>
 List-Post: <mailto:soc@lists.linux.dev>
@@ -61,38 +131,26 @@ List-Unsubscribe: <mailto:soc+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:soc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
+Hi Linus,
 
-The following changes since commit ae2005cea2e4f84692268e54199bb03f5c6f4558:
+> What is it used for? Something display, since Novatek is usually
+> this display driver company?
 
-  arm: dts: qcom: sdx65: Align multiple property data (2026-11-07 16:00:03 -0600)
+The NT9856x chips are designed for IP cameras. NA51089 is the name
+Novatek uses for this platform in its BSP.
 
-are available in the Git repository at:
+The NT98560 can encode 5 MP video at 30 fps. It comes in a 288-ball
+BGA (12 x 12 mm) and uses a separate DDR3 chip on the board. The
+memory bus is 16 bits wide, and the RAM capacity depends on which
+DDR3 chip the board uses.
 
-  https://git.kernel.org/pub/scm/linux/kernel/git/qcom/linux.git tags/qcom-arm32-for-7.5-2
+The NT98562 and NT98566 use pin-compatible 88-pin QFN packages
+(9 x 9 mm) with the DRAM inside the package. The NT98562 has 64 MiB
+of DDR2L and targets 2 to 4 MP cameras. The NT98566 has 128 MiB of
+DDR3 and targets 4 to 5 MP cameras.
 
-for you to fetch changes up to e610bb097b5d84dd4e988da2495753bfc67a77a7:
+Thanks for reviewing the series!
 
-  ARM: dts: qcom: kuno: Add unit address to memory node (2026-12-02 21:34:32 -0600)
-
-----------------------------------------------------------------
-More Qualcomm Arm32 DeviceTree fixes for v7.5
-
-Set the MSM8974 WCNSS Wi-Fi transmit and receive interrupts to
-level-high so the driver can probe again after a WCNSS restart.
-
-Add the missing unit address to the Kuno memory node to fix DeviceTree
-compiler and schema diagnostics without changing the placeholder that
-the bootloader fills in.
-
-----------------------------------------------------------------
-Alexandre Rapaille (1):
-      ARM: dts: qcom: msm8974: Fix WCNSS wifi interrupt trigger type
-
-Hardeep Sharma (1):
-      ARM: dts: qcom: kuno: Add unit address to memory node
-
- arch/arm/boot/dts/qcom/qcom-kuno.dtsi    | 2 +-
- arch/arm/boot/dts/qcom/qcom-msm8974.dtsi | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+Best regards,
+Evan
