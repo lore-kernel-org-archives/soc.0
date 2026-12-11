@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797000372;
-	b=Bq3l3ytqbfNQgt4vEoVHYG0KgJx76e1TxfVtU8UPK0HhTZJFMvw3FiAyZP3WLEia9kDk
-	 bgF7oQO3kha+BVOxms9VRLv40T6UToYAPZuLOlQYd8nVV+KIuvGIXV79vgZk7wzqJA9qG
-	 xkMY/Nzn31RA+dHEPthM6QzCY50w9Cb95iJQQP8rHUw8k+jnJmifxgqlNCrRAYlWmUyzJ
-	 8ymS1NJ5QMc/VfdOl3Giw8YWVaM9xNCLVDy/n5SeJm/ok1BCq69RM3SZ1XzeM4hNnCize
-	 I2CGlKpSqniB2XbyQyzLFVOVZdEQhElrONgGSMRM5utpEWJLawRFKThiWX9WlRG0fvQ==
+	t=1797000600;
+	b=HNDa4ME2WyYhEVFwZiPJSoX4eZo1Nl4UmPQoC5V90Ar4ihq1MzzU0PAAaMdGcqlUcIkT
+	 SNrm+qiiAWZGztUL+pU2xSXowGu62lkikYzkAtx2DvGrod8IYFacpmCzRrU8hxfzpb4rh
+	 5r6+AmFin2si07pfh+6Gl0Nb/RX1UPKSF1aVXXqa50qli1IyDi2K8T4G+snqVrJuKTHmY
+	 nJrLXUsPd2SkMzBHiD0ecWybhdFs2YSVZcFMVm3cmdP/1DBVLNG30TMJIEZvXkBZgWhNe
+	 qm2FLxmyzUfaa0SS5cYX/Se+Xt+Wwkq/5Enmne+IOSOOE4DeRNcD0wcKNAMl2FfOzqg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797000372;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797000600;
 	h=Received:Delivered-To:Received:DMARC-Filter:Received:Received:
 	 Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
 	 MIME-Version:Content-Type:X-Last-TLS-Session-Version;
-	bh=PJFioJUwHyyL49ci8OLKhSl9FiaJVPk5SVMBCtmEkwo=;
-	b=nWxXocR7ATup+d5a5/WWJq+ZR43P9QGvJav8qG7JrGSGrO+jsFkPxZwGeHctuERG5a2N
-	 uxviUhdIxslPal18pQeNsXessq9muCSBzbtV2LWWXL1kUCyFv+UxK/dXf60fTIUKuQSfb
-	 5eL9gblzmwVcT2LsWcpJV9Pu4zFHmetWCuaTdhJiyOrcF5mrckQlfhif1vr4ZUiS+czVQ
-	 OubAg0ESU6aWnN1axQq1YMehJZnxBZRKDEnVbZ4WLDphtG7o5BtZqldX6gTtox8QhUgEI
-	 r4TMgzsWNvK9wZlfDWmU4zHftJpqcwD2cnte2GPJGoMTe+Ye3rGphhJfYML0OoIj+Gg==
+	bh=C6jFydUwVTUKTiqUfWQJIkTDEu/aLv1B3+PZ4IQMuS4=;
+	b=L7S7Uqcw/AOPvavQVGXtHze6ch0y7M8X+m2Y6eJ/fB3jRW1z23Ewo8p1ROZy9yOZKxkA
+	 P1UktAziTROzI+WFi9K8ZDK6A9n9SMxRybsOdeNVRsLNo9N8EQPShQSsVgoZ3eh96GltT
+	 NZHgK0uU8n/5KBQkVuUwj4NGmYibydLogCfafi5oWfkOleOyl0YI5gMgMQrbUTMdNL8gz
+	 rjKCB6SOGEGO7eGy6maWsV9OCKb9Bakti9dVyA/Ot7k9vnVcJGYKB0TbczilCCF7ampiS
+	 6gEEhrzsnHzZImmbBLutZ5evkVsKy1Wwzi5ERI90ggbZNWbqYao7h7eTyTE7KACPotA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=EMoP6LQQ;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=r7iPsbIq;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2026F606A325
-	for <soc@lists.linux.dev>; Fri, 11 Dec 2026 14:46:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2DEF606A325
+	for <soc@lists.linux.dev>; Fri, 11 Dec 2026 14:49:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=EMoP6LQQ
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=r7iPsbIq
 Received: by smtp.kernel.org (Postfix)
-	id E4FA01F01562; Fri, 11 Dec 2026 14:46:11 +0000 (UTC)
+	id BE40D1F01562; Fri, 11 Dec 2026 14:49:59 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797000371;
-	b=PcrPXxuj44iqpwyB79ENWFWcIRIHiXX1ZyafAllBYtz593+bS8nKWlHU8/+JIcutEKb7
-	 Fme6LgnlF/hbwn3xlQKqnauc4feT3B1AxN8EgmEKl9uh1vZc/07TVEtljVBRrGupuI/ZR
-	 ZdF2cDCyUJw/TdZSoaYHeJEchFE0ypOsoLCrrUfEa4rAncwuznjNTwylK+BjWh3E8SgwB
-	 nCNJRYOHrdvM9G0Q/ZEWEOlVKODSBgb8paRZUTn0juQrZymS46mOKQrTrNosdCQNw9jRj
-	 AU/IP4US4Qvhy4X02VY3Ld5zp8cwhfQvFW7XRpdgUo+kkcaBsi7EBs/RV/rENZVZMZg==
+	t=1797000599;
+	b=g2AyO5/celi9/E1MtU/Q4DDGd2/JSCRHCCt7A9thnQJj+QDA00dld/AS3Qn56hTA7xAx
+	 RNx3TKjyOg7laUV5/yut6CckDzLrZ4OXw7tK3Qvhhrjvn70HKm6aOWWFRbMnSrV7cGe0T
+	 f+XR7pVWIz6I8RkPe9xMbsxxp0F3m63No5iK+F0pypFN4jyO2k3Ksq48o7tSG0MHC/ZyK
+	 1YXC46C+geSkQW/la60dU+zMRjInG/tzxQ/WytYRxCnWeLId7+EmuJdKvHpjrwPab7Z8+
+	 y2fUrBvWdmMdFnQ9YPBgNsq6L1X8BbhEpFe1No3CznTdeAJgJFaBhOJM8zce/BNsyEQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797000371;
+	c=relaxed/relaxed; t=1797000599;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
 	 Subject:Date:Message-ID:MIME-Version:Content-Type:
 	 X-Last-TLS-Session-Version;
-	bh=PJFioJUwHyyL49ci8OLKhSl9FiaJVPk5SVMBCtmEkwo=;
-	b=icnQ/1XlOdqmJQbnyV1yIqXN7VfY2CxUcNUI6KyU2QYZTcqIL45Xwoc8onBEzY7eOGO8
-	 u7j1tQi5ZbzbnIfXJB6BP1EIAP8YiZ+AK/nco3UiioLjyXd7jM/M+bIvU4t1fCgVmz6gE
-	 lN4TqCbmQDUQZH8+C1IlD2uv3gzEtLT3MafybgjM8w65tE75OGYJXnIA40tS8RJfSjP/K
-	 hRVHMi6Mpe0sMZDXoQaQyckKnN5ugw8aYOfVAUCUg2ytrPcqp35EIyd89d/QfRc/74dl9
-	 s2mZRumSLOITrNFY93dJ46n3TO//nMiPYd9zd5nwg+QKRj5WKPI62H3O+wog1DJ/6wQ==
+	bh=C6jFydUwVTUKTiqUfWQJIkTDEu/aLv1B3+PZ4IQMuS4=;
+	b=B0PbsIWF3XE47v6zQY8QvT7Tibc8w4tPyAnREJUioAsxgMHiZwqKHQigAnVf7HcKCVSy
+	 rscpM8VZd1qwEoo0hR7SbmY4p48B+S/Uk24vvbPHz9l5XSum8TjOt77hyzh70xxKJMW7m
+	 LKfJP7iX6/MIXar6gh3WqCLehVutTS1antoWKlQWirh3v1tUE+QtYtJl48+RiC1lv+dla
+	 cj0COVIu/R1ufzkrEjnhClqYSuEgJq/NtD78uwvRTGZ2OSScfI0dpJUCaI1zcBD3HE/Jh
+	 Q5UULlGUM0+1UsgJcZ749gCovS3EcKb0NCMW7YhlVbpE15cJO8s7QFfexiq0zvxXTnA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=EMoP6LQQ;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=r7iPsbIq;
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
 	arc=none smtp.remote-ip=185.246.85.4
@@ -58,36 +58,36 @@ Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2E10B1F01566;
-	Fri, 11 Dec 2026 14:46:10 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id E6E341F01563;
+	Fri, 11 Dec 2026 14:49:58 +0000 (UTC)
 Authentication-Results: smtp.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=EMoP6LQQ
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org 2E10B1F01566
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=r7iPsbIq
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org E6E341F01563
 Authentication-Results: smtp.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 85D7A4E4196E;
-	Fri, 11 Dec 2026 14:46:09 +0000 (UTC)
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 79FEE4E4196E;
+	Fri, 11 Dec 2026 14:49:57 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 5A7EC60223;
-	Fri, 11 Dec 2026 14:46:09 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 4B05711ED0B63;
-	Fri, 11 Dec 2026 15:46:06 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 4D9B760223;
+	Fri, 11 Dec 2026 14:49:57 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 929FC11ED014D;
+	Fri, 11 Dec 2026 15:49:51 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797000368; h=from:subject:date:message-id:to:cc:mime-version:content-type;
-	bh=PJFioJUwHyyL49ci8OLKhSl9FiaJVPk5SVMBCtmEkwo=;
-	b=EMoP6LQQ17MBa2CK8TSWxzC0/EMat/Ol6/0ChUdQYealU06HM4PrK5AYH6DlclmoESoqDf
-	VmG2U9ZleUdmWUBNR9o+Sjw209aYLunY0J6QAce/s81SWhJb3gdJqcv4F6AouoR/IZYRzk
-	OWPqcDbzoWoDwAlHoiM4p258MmXmFuhA62V1T5a+ZzIqIozfJVvqgVxR+wOJA0zxR44/oo
-	dWCkKB8RepHEW3FaY21eqEiEAxpqGax7KrSzF7YzZWZK6hqEspq4GDHdKJwBaLZZrHpdOt
-	CiNjRq5VNd7Ci6Fe/8kWdrG2S8xij7wSr6Ure3yPDf+jDGEKYh/15UHkEd0Jiw==
+	t=1797000592; h=from:subject:date:message-id:to:cc:mime-version:content-type;
+	bh=C6jFydUwVTUKTiqUfWQJIkTDEu/aLv1B3+PZ4IQMuS4=;
+	b=r7iPsbIqM37cogveFwrUlUUGWSIEh4NJCtBZ/65rRgQtblJsHwGpuq5/15bY5XESWYN/Ib
+	9FlyyqFxDj5ThD48vkBDZLf8t08vUWMiBSAOxNH9ysev10aAWQqv7hQCU2kPtAfQboJ2GA
+	kpRGgRSrbZl8fVO5sL3CJH3pU2tfSdX4sXdIxCb9T2pVdvQrqbuZGTWY5pPT82YKa8a4ca
+	VjTeH8WCCj9VAR2ZVQ6BahXxtpuM1nA+ABhlKMAvjBxny71e/x+dD6xj18c+DohQUZrjrk
+	GR3Q6MrtdQUX3U0DR8B0GrUBCpyYIsWdfki3S6dwiQ5op/ejSAtLfcQHJgp1KA==
 From: Gregory CLEMENT <gregory.clement@bootlin.com>
 To: Arnd Bergmann <arnd@arndb.de>,  <arm@kernel.org>, soc@kernel.org
 Cc: Andrew Lunn <andrew@lunn.ch>, Sebastian Hesselbarth
  <sebastian.hesselbarth@gmail.com>, <linux-arm-kernel@lists.infradead.org>
-Subject: [GIT PULL] ARM: mvebu: fixes for v7.4 (#1)
-Date: Fri, 11 Dec 2026 15:46:06 +0100
-Message-ID: <87fqw33mfl.fsf@BLaptop.bootlin.com>
+Subject: [GIT PULL] ARM: mvebu: dt for v7.5 (#1)
+Date: Fri, 11 Dec 2026 15:49:51 +0100
+Message-ID: <87cxr73m9c.fsf@BLaptop.bootlin.com>
 X-Mailing-List: soc@lists.linux.dev
 List-Id: <soc.lists.linux.dev>
 List-Post: <mailto:soc@lists.linux.dev>
@@ -102,7 +102,7 @@ X-Last-TLS-Session-Version: TLSv1.3
 
 Hi,
 
-Here is the first pull request for fixes for mvebu for v7.4.
+Here is the first pull request for dt for mvebu for v7.5.
 
 Gregory
 
@@ -112,27 +112,48 @@ The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 
 are available in the Git repository at:
 
-  git://git.kernel.org/pub/scm/linux/kernel/git/gclement/mvebu.git tags/mvebu-fixes-7.4-1
+  git://git.kernel.org/pub/scm/linux/kernel/git/gclement/mvebu.git tags/mvebu-dt-7.5-1
 
-for you to fetch changes up to c4ed2d0162282f49aab6763eaa2f857622b0c0ca:
+for you to fetch changes up to 276cef61eb25ac1a141a751b915049c784ab9764:
 
-  ARM: dts: armada-38x: rename sdhci@d8000 node to mmc@d8000 (2026-12-04 17:31:49 +0100)
-
-----------------------------------------------------------------
-mvebu fixes for 7.4 (part 1)
-
-Fixes mmc node name for Armada 38x dtsi
+  ARM: dts: kirkwood: Rename netxbig LED child nodes to led-* (2026-11-27 16:56:16 +0100)
 
 ----------------------------------------------------------------
-Gregory CLEMENT (1):
-      ARM: dts: armada-38x: rename sdhci@d8000 node to mmc@d8000
+mvebu dt for 7.5 (part 1)
 
- arch/arm/boot/dts/marvell/armada-385-clearfog-gtr.dtsi | 2 +-
- arch/arm/boot/dts/marvell/armada-385-turris-omnia.dts  | 2 +-
- arch/arm/boot/dts/marvell/armada-388-clearfog.dtsi     | 2 +-
- arch/arm/boot/dts/marvell/armada-388-db.dts            | 2 +-
- arch/arm/boot/dts/marvell/armada-388-gp.dts            | 2 +-
- arch/arm/boot/dts/marvell/armada-388-helios4.dts       | 2 +-
- arch/arm/boot/dts/marvell/armada-388-rd.dts            | 2 +-
- arch/arm/boot/dts/marvell/armada-38x.dtsi              | 2 +-
- 8 files changed, 8 insertions(+), 8 deletions(-)
+Various fixes and cleanups for Armada 388 Helios4: board revision GPIO
+polarity, GPIO expander interrupt, unconnected EHCI controller, fan
+tachometers, microSD write-protect and LED description.
+
+Add the SDIO wifi node quirk on the Armada 385 WRT3200ACM (rango).
+
+Remove a duplicate DS212 compatible from the binding and the DTS.
+
+Rename the netxbig LED child nodes to led-* to match the binding.
+
+----------------------------------------------------------------
+Artem Novak (2):
+      dt-bindings: arm: marvell: Remove duplicate DS212 compatible
+      ARM: dts: kirkwood: Remove duplicate DS212 compatible
+
+Georgi Valkov (1):
+      ARM: dts: armada: WRT3200ACM: add marvell,invalid-reg-hint-in-rom
+
+Rosen Penev (6):
+      ARM: dts: helios4: fix board revision GPIO polarity
+      ARM: dts: helios4: use a level interrupt for the GPIO expander
+      ARM: dts: helios4: drop the unconnected EHCI controller
+      ARM: dts: helios4: describe the fan tachometer inputs
+      ARM: dts: helios4: use disable-wp for the microSD slot
+      ARM: dts: helios4: describe LED color and function
+
+Udaya Kiran Challa (1):
+      ARM: dts: kirkwood: Rename netxbig LED child nodes to led-*
+
+ .../bindings/arm/marvell/marvell,kirkwood.yaml     |  1 -
+ .../boot/dts/marvell/armada-385-linksys-rango.dts  |  9 ++++
+ arch/arm/boot/dts/marvell/armada-388-helios4.dts   | 49 ++++++++++++----------
+ arch/arm/boot/dts/marvell/kirkwood-ds212.dts       |  2 +-
+ arch/arm/boot/dts/marvell/kirkwood-net5big.dts     | 14 +++----
+ arch/arm/boot/dts/marvell/kirkwood-netxbig.dtsi    | 14 +++----
+ 6 files changed, 51 insertions(+), 38 deletions(-)
