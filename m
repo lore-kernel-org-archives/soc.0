@@ -1,60 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.29.241.158
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797059538;
-	b=pnI3UyeP6mjF0NVWlpyz48+B6iK11VFaOuLUqNB80SuU8gcJDv+vnRG82BXQogpNjBmu
-	 GKXPY/jjoOwOSiGlh2Xu5GmwLzpUDmLuQHMUc+CmBjf/WmkNwHfa/WENPTFPJPwhlAUQ0
-	 RfMfvZ0FwdGdkTMy48XNWybueL/k4h7Lsmbd6HsGlqd5ug2EpIGij54b+5qagq0uUtxaz
-	 eK6smj1YP9DcZD39rVaFjieXUQxJ6zP47WN83qdVujGMcUn9I8OPRq1YDTL/CoWSPG4qm
-	 xK2w6FyoVhun5vdPsfSE9iSd07pwgYKbk0BLNslrGVMWzLNx5Yt8eoWpUKV8AmkEiww==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797059538;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=z/dqgtosMv0XrjkuIdkBD+g81+62v/g97kQtm8xDDmU=;
-	b=fCZ9LZCbD3lui/pHNscD1zCZc1T3FNPxYOU/d6N7H8bfEN5kiM8vmpekPWDewnFf6dGC
-	 NxaUXwFVoxLdcOelQ8yIzf4v7PBevsXyX9zrPvIet6wdvhWswHwo0oqfXF9dYZ1VMr7ve
-	 fyGmygVxACxSxMYAoGxwfU4sqNXvqEWXMPBSljgcfubpuXS34jIRZAjxUH3MHiVuLV1MQ
-	 iwonFOiOFxF1XCv84WdYkk884N3ioaqrzwBzvZB3zOzHXcbpUzbYfIYEQJTw++ijv65By
-	 ngWp5IaLEg07tY3IOmJxqO3ra1JJj+52Is5V6yE6proy0NFVCkGtuVLEALu6gLFzo2A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=codeconstruct.com.au;
-	spf=pass smtp.mailfrom=codeconstruct.com.au;
-	dkim=pass header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=UZVhb8Wf;
-	arc=none smtp.remote-ip=203.29.241.158
-Received: from codeconstruct.com.au (pi.codeconstruct.com.au [203.29.241.158])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797088943;
+	b=d0ChoPym9Pgmu9Hx0U13aYRe1EpK6C4C6JGCxZg5OADvoYfi7NVHGmMz7wXq60JMCy+b
+	 6G9sGMCTm6YwHg0SJT1LMDoOQ8XsrCHw6KBIDBzSBe4aMTacfi8zhyybKxS/QplCKN3/6
+	 rpTvpOk5UnuZ2StT6O+ruJVKbpzuweM7YIAujJy/SXKIaP5JlZnCgw9ugZCHvdAlP73QE
+	 Mrg4Pq+vOSlh/cegc5bpCPuqTybkVjomPPInlWTqCNCBRzGcmjMM/Zv90j+xOAPUMEWQY
+	 KOjpUa2oSkU6ayK4eLX/gCvDWwhVTOIrHdZUSX6nEY/ixwruSvkJKRdoWJkkl6hR7Fg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797088943;
+	h=Received:Delivered-To:Received:DMARC-Filter:DKIM-Signature:Received:
+	 Reply-To:From:To:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-Get-Message-Sender-Via:
+	 X-Authenticated-Sender;
+	bh=/GSw9P7djNcnndyM/6y7esHwCTsdjY67/VXKVj56FfU=;
+	b=1s4idK044iv7wJSGC8UTOYXqlyGvrPqm7xbSvhXkFBTirvPhVinb1UCfNDLHy+vTRTr+
+	 A6+cxlOUkj/IrWH3B6OURJ75oQtgEC29CBfBlvwhmUoeNpwXDnhJJjLUoSCL+0MmVNFjL
+	 4b4LouKxiqohqs7kk3eqZhUpKRLIMUK1rY8FXtueXrT1vwnFbJ24yehICdONMmwDd9lWE
+	 1MW0mM1d4m2y6WzQ++1gZl/7v+ALYhlhY7DNFlM20SVcRyjoaMMuwZERDnsJenXuIZGEy
+	 N0YvYBVcAyhCLYe4qeb1gITk6i+jn9ewXI/If6+MhJ8H94JJdXVI82rHAyShOaJNULA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=decora.kinex12.com header.i=@decora.kinex12.com header.a=rsa-sha256 header.s=default header.b=GIHFFL6y;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DF06606A31A
-	for <soc@lists.linux.dev>; Sat, 12 Dec 2026 07:12:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DF06606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=codeconstruct.com.au
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=codeconstruct.com.au
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DF6B606A31A
+	for <soc@lists.linux.dev>; Sat, 12 Dec 2026 15:22:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=UZVhb8Wf
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=codeconstruct.com.au; s=2022a; t=1797059535;
-	bh=z/dqgtosMv0XrjkuIdkBD+g81+62v/g97kQtm8xDDmU=;
-	h=Subject:From:To:Cc:Date;
-	b=UZVhb8WfO4VgE3WSo79brZwXgJQJqk/lz/JVjdAceJEY6VxUP/dJclsWKQdmMI70i
-	 bH9ZLcLUFAYu+8ejK/0TGooHBfVqy/cjmL+e4horwduxAerg2+wWVixm8cKp+6Nj5f
-	 GBkX45diLzyKJWeVVLR8trKiCAXQMn/2RsAatmnXUfp8YC7pk4xLCf73ZHtUaAPEFy
-	 /3avkBasM68v3vINYVswuBequsAqwyZuyxexG9tLGzU1dS8//hk2/pk+BPLbjUZPnA
-	 Vz8ubEq2OkEGAgcCEoXv8Gl/yQu+bTeWaU7JQRxpH7/ijyUFCu21K3X8ljmBu3Mkp7
-	 75qr7VKZVbHFw==
-Received: from [192.168.68.117] (unknown [180.150.112.139])
-	by mail.codeconstruct.com.au (Postfix) with ESMTPSA id B2C0160866;
-	Sat, 12 Dec 2026 15:12:13 +0800 (AWST)
-Message-ID: <ee005aecde9266f9887b5d85c176bef268c42e6f.camel@codeconstruct.com.au>
-Subject: [GIT PULL] aspeed: Update MAINTAINERS for v7.5
-From: Andrew Jeffery <andrew@codeconstruct.com.au>
-To: soc@lists.linux.dev
-Cc: linux-arm-kernel@lists.infradead.org, linux-aspeed@lists.ozlabs.org, 
-	linux-kernel@vger.kernel.org, Joel Stanley <joel@jms.id.au>
-Date: Sat, 12 Dec 2026 17:42:12 +1030
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	dkim=pass (2048-bit key, unprotected) header.d=decora.kinex12.com header.i=@decora.kinex12.com header.a=rsa-sha256 header.s=default header.b=GIHFFL6y
+Received: by smtp.kernel.org (Postfix)
+	id 1C1C81F00936; Sat, 12 Dec 2026 15:22:23 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=209.182.203.53
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797088943;
+	b=Tp96UR1Sw+lyJzfRn9Gz3ylqv3hn7oDHIq746eYs3vxfDvQgcN8iv6D/e9KPUyUhHCEm
+	 rloibKPCWpxRUjzV8/Xrs8rc1pXv8cXmN/RNvBmlM+iat1V99G8qoR2PU3ZhQeR8v9fgb
+	 VD/OEltfJcqz00SzIsl1q88usFmv3IbL4YaeMw1zeSHXDaJ2HnwZEHinlbigu/9bHfP6Y
+	 JVuorRR852swFPdrOC2awER8BrhKgIbeSi97y7MnE3+yGoocAvZhkD6KqFGVl/SSncVlt
+	 t/lDpNBhrJvGmU8reFr9IcDdUY15BDk1rWNBFRPcP7vCNo3Xn8THWnmAtglVrY7m67w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797088943;
+	h=DMARC-Filter:DKIM-Signature:Received:Reply-To:From:To:Date:
+	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-Get-Message-Sender-Via:X-Authenticated-Sender;
+	bh=/GSw9P7djNcnndyM/6y7esHwCTsdjY67/VXKVj56FfU=;
+	b=o0dHJAPBd5Bk3SOO2dSLD9EwSBpNT4B4riFGR6w/kckTNM38sICo/3UGv03w2can3gnc
+	 lfWfT8mMkSgaOQugcUUmoTNzejm576esYLCk4V2MHFQc9EpQZme2heHOq+a9+ruxgLuI/
+	 k255cezALVQEHQWPmFNhn7GIl7RhqmCzJW83KtB50LlINjjc0sMK+BrcEPO04rWdDCbwI
+	 r9CdbaxHP1C/HbdpqRSnfSHsyMxdphoedzFwz0Jq3kCxFlNAp8wZSKfq4ecnIpAIWal8F
+	 qSyjxVUxzA9vE3FmIQfV8cjlZ7yWjJeviCw1jVd8KdLJUKaRzaBkHXJjk31WnudyFmQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	dkim=pass header.d=decora.kinex12.com header.i=@decora.kinex12.com header.a=rsa-sha256 header.s=default header.b=GIHFFL6y;
+	dmarc=none header.from=decora.kinex12.com;
+	spf=none smtp.mailfrom=decora.kinex12.com;
+	arc=none smtp.remote-ip=209.182.203.53
+Received: from ded3700.inmotionhosting.com (ded3700.inmotionhosting.com [209.182.203.53])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 3F8441F01562
+	for <soc@kernel.org>; Sat, 12 Dec 2026 15:22:22 +0000 (UTC)
+Authentication-Results: smtp.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=decora.kinex12.com header.i=@decora.kinex12.com header.a=rsa-sha256 header.s=default header.b=GIHFFL6y
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org 3F8441F01562
+Authentication-Results: smtp.kernel.org; dmarc=none (p=none dis=none) header.from=decora.kinex12.com
+Authentication-Results: smtp.kernel.org; spf=none smtp.mailfrom=decora.kinex12.com
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=decora.kinex12.com; s=default; h=Content-Transfer-Encoding:Content-Type:
+	MIME-Version:Message-ID:Date:To:From:Reply-To:Sender:Subject:Cc:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID:In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=/GSw9P7djNcnndyM/6y7esHwCTsdjY67/VXKVj56FfU=; b=GIHFFL6yEDVqLU+O/zD7mr8zD+
+	t/aWG0gTmJhvTCoNiQEjXRR2xDBOcLI088o16GRb8RREgdbWJ8Et3lQdIy3SaS5l6+I1Fz+nV9mKX
+	PlhsyE58VybBcYOPjAUgy5vZy06nxAiQLYCXlowQ2yxXbwa5KYsenIHHXioyfOHTlYvSQ3LoTFZ/w
+	Y33EDk2RF1641hoONtOrfRp4S3e4si+E/Tt8VhmKnjFOksqVUHxIz0Fyc6u0C70Rv1VQN7SEz4SNq
+	CKnjVpLoDnSaIsU8uHCYkhF4yd9UAyjtV1yjFwpP9PyC4AiacoVf0CeYNK/VcTGHytdKW2VxVaEcX
+	n9bDaeQw==;
+Received: from [104.234.53.19] (port=15719 helo=decora.kinex12.com)
+	by ded3700.inmotionhosting.com with esmtpa (Exim 4.100.3)
+	(envelope-from <hosting@decora.kinex12.com>)
+	id 1xcOvU-000000002nz-3CBz
+	for soc@kernel.org;
+	Sat, 12 Dec 2026 07:22:21 -0800
+Reply-To: maria_elisabeth_schaeffler08@aol.com
+From: hosting@decora.kinex12.com
+To: soc@kernel.org
+Date: 12 Dec 2026 15:22:18 +0000
+Message-ID: <20261212152218.2A48387EA592A82E@decora.kinex12.com>
 X-Mailing-List: soc@lists.linux.dev
 List-Id: <soc.lists.linux.dev>
 List-Post: <mailto:soc@lists.linux.dev>
@@ -64,32 +99,38 @@ List-Unsubscribe: <mailto:soc+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:soc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain;
+	charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - ded3700.inmotionhosting.com
+X-AntiAbuse: Original Domain - kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - decora.kinex12.com
+X-Get-Message-Sender-Via: ded3700.inmotionhosting.com: authenticated_id: hosting@decora.kinex12.com
+X-Authenticated-Sender: ded3700.inmotionhosting.com: hosting@decora.kinex12.com
 
-Hello SoC maintainers,
+Guten Tag,
 
-The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4=
-:
+ich bin Maria-Elisabeth Schaeffler, eine deutsche Unternehmerin,=20
+Investorin und Gesch=C3=A4ftsf=C3=BChrerin der Schaeffler-Gruppe. Ich bin=
+=20
+eine der Eigent=C3=BCmerinnen der Schaeffler-Gruppe. Ich habe 35=20
+Prozent meines Privatverm=C3=B6gens f=C3=BCr wohlt=C3=A4tige Zwecke gespend=
+et.=20
+Zudem habe ich zugesagt, weitere 35 Prozent im Jahr 2026 an=20
+Privatpersonen zu spenden. Ich habe mich dazu entschlossen, Ihnen=20
+2.400.000 =E2=82=AC zu spenden. Falls Sie an meiner Spende interessiert=20
+sind, kontaktieren Sie mich bitte f=C3=BCr weitere Informationen.
 
-  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+Mehr =C3=BCber mich k=C3=B6nnen Sie zudem unter dem folgenden Link=20
+erfahren:
 
-are available in the Git repository at:
+https://en.wikipedia.org/wiki/Maria-Elisabeth_Schaeffler
 
-  https://git.kernel.org/pub/scm/linux/kernel/git/bmc/linux.git tags/aspeed=
--7.5-maintainers-0
-
-for you to fetch changes up to 1c1c86e60e6e9fee39cac99f302e5b3f113ef6d3:
-
-  MAINTAINERS: add Tan Siewert as reviewer for ARM/ASPEED (2026-11-11 12:24=
-:47 +1030)
-
-----------------------------------------------------------------
-aspeed: Update MAINTAINERS for v7.5
-
-Add Tan Siewert as a reviewer for ASPEED patches.
-
-----------------------------------------------------------------
-Tan Siewert (1):
-      MAINTAINERS: add Tan Siewert as reviewer for ARM/ASPEED
-
- MAINTAINERS | 1 +
- 1 file changed, 1 insertion(+)
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+Mit freundlichen Gr=C3=BC=C3=9Fen,
+Maria-Elisabeth Schaeffler,
+Gesch=C3=A4ftsf=C3=BChrerin der Schaeffler-Gruppe.
+E-Mail: maria_elisabeth_schaeffler08@aol.com
