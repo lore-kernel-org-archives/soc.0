@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.29.241.158
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797058327;
-	b=w/JCgcHCbb0vKDmFpjn54hHEH0rkMZVmvNQBU+6NyFZPjPLge+iq4yO3iYRP7/8NprJ0
-	 DyD6D7KkVPR/CJq6h/CrItIfxriOU9OVN31CrRxhdXe0A2hSI4mldVD7qOz5DOCC9hnrp
-	 KDlUEOxkinF8lqm7FkP6k18LJ8+0783OAlMSAYy25+5U8XSr8oi0B3Uls60oVGiJlRykC
-	 KU+bAPowPgotWez4FOVC3XKQENG0K3C+Dco1JTNvHzPnekE+bp3RQuVhuqiiwXk+OgVDf
-	 cWhA3evfnIAsuo4f90VJ9KuQfiHoGHnT1k4iW11SSnprPeBScv/w8iq52C+FjNwcx+Q==
+	t=1797058969;
+	b=JtRwl0ZEC2ZSu4LAiqWZNTfPF3uB+DL/M5d8dvbs987xBDT6ntOPmVGnA/PxuO+MeOZt
+	 lxZ0hWzucvlPZDYP6kc+ffrkrhgV8qOya8QN5aF9J+qX0KnR1QunZ7769+kl4B2e1Gq+8
+	 OTm97CwO2OIo8q78nAiiYuwzv3dMfTL+mcTK3QdyLckB6zn/aZP0wbUUpjTHN5D0pR380
+	 64VyqIA/28Y4tcA5F/D8A7LfCtIvHwSMiu2wDqoQIhSgJNmfayIhDiqy0arg6P0yKPHqh
+	 Thp27TUps5OgqiULIb/Go31yVsJQnYVXWkipn1DafNJvs/HYICD4NupjLpaMj9WSGBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797058327;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797058969;
 	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
 	 Date:Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=TsGRCRQvKUVSPH9oYMPeJOZUKz4TzQ0tm0YGa7v2keo=;
-	b=vBAk4/JB0ZughTGwaLbzm1znxTyeYd03hbIM5+HpFN86jZsIeud+JUtv8h2J+IdhiDnf
-	 5gJrVh9YX9CBj2eWWJHRCIIa2RtH4EUFOtuyNCHraq+hi2QBPV8ocb7rZjkkUxiW73MSj
-	 JiAApC+qe540IIaOFUJYwmYMidkw5ya7SGgPrh7vJeJi9c9/W8kkNwBXweEGz5NfnQc6u
-	 QQITbQ4mv/WugIVXBvOx1Tg9LSre+qyIy1teXtZ7hoQYPOg5qInKbFMT5gu63AjqrMsS/
-	 evg7o0JdcUj7dYv+HcxB1OUKT5b2G8grwwpR+FCLlIvQ3WO/H4FXYsu2hrzSX6ar2FA==
+	bh=Mj5gWy9pMxEEG4ikmk+ga3thTAWrUfk84lsjuabERqk=;
+	b=pn8YxeJks1KbLSJo9TIgUdG+blRD0jMR8FNE+FKht/c8kw5A2YZxNj5rHpPaAJr/jyzh
+	 rhG9Jw2g5nTfc0KwaCVq46ecJMwDTauxjOXEdZ/qU3NDoKCeiIgKn8nbfMgcAWIsz557v
+	 wnRBxmKBGZB4SrsWacis5cnT98I1uP5bZtw++DwmJAfRBk9NIyPuSmIw3INMGb1Nb/lr/
+	 jTpr6/X5T7RlHhqrNLQ8h3dJNGbMgmMKUJqYHhlmqdyP12gft/SEKOY7Ju6Z0KRPwiLQe
+	 G1sShkTOC8LBH13ixF1GXPr6LOnSrRlhYExWp/D+rWsSvVV7oVO9VF7OU94h3UOoFrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=codeconstruct.com.au;
 	spf=pass smtp.mailfrom=codeconstruct.com.au;
-	dkim=pass header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=a4KoZCHD;
+	dkim=pass header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=CSIVyWTs;
 	arc=none smtp.remote-ip=203.29.241.158
 Received: from codeconstruct.com.au (pi.codeconstruct.com.au [203.29.241.158])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64DFF606A31A
-	for <soc@lists.linux.dev>; Sat, 12 Dec 2026 06:52:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64DFF606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8A97606A31D
+	for <soc@lists.linux.dev>; Sat, 12 Dec 2026 07:02:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8A97606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=codeconstruct.com.au
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=codeconstruct.com.au
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=a4KoZCHD
+	dkim=pass (2048-bit key) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=CSIVyWTs
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=codeconstruct.com.au; s=2022a; t=1797058324;
-	bh=TsGRCRQvKUVSPH9oYMPeJOZUKz4TzQ0tm0YGa7v2keo=;
+	d=codeconstruct.com.au; s=2022a; t=1797058966;
+	bh=Mj5gWy9pMxEEG4ikmk+ga3thTAWrUfk84lsjuabERqk=;
 	h=Subject:From:To:Cc:Date;
-	b=a4KoZCHDDekjUMqkTIrqlVBRqUJIi1vcNgGAPoghosDMWY4AZ/fd4idIJveG4EooV
-	 Aunp4elIMS0LTgVA/mixAyWvrGQ82zFvEdcN7qZIRzu2WiVHc7bplH9+sTuWAsPOo3
-	 i8y83xaDIuvmTHzE2wu2qGxobrJmaHzhAcfelkEr3I1x9Lc3xHEMET3na2faEUdTlt
-	 3UHDFbo0aOPwXCeA/SaEBXJFBqyCBrPXPspid1hC/6PAS+LypIqLijzHFYKH1/YOWv
-	 KqPp98dz6u3lxO9GTVsb1rq1+X1YFKlAcrRtJgNwAmvksAsGBmEtyveD7rA4MvhIGs
-	 /qGrwpwPR56zw==
+	b=CSIVyWTst8G/rQv4Kenikb7SxxfAo0vuhvgoXtcwjNqZboC77gBhZIvdI6qH9pcSP
+	 MBCLWbuCULSLgFRltJQkLFmXFKNniegC49I5kzLhC4YNXwJeORJHvgxrxZpZAFiK5P
+	 2xGeo/wzvZzgktv4t54tAd7CmgXcEypR3oBeJLwQGPvSea7tn1Dg2gks9t7iCiBQET
+	 dWG2vgXExtDV4FF/7fakr2jXJFr294vofSSdwArfhWrbuYPcSB/jiT7zpGLmCqbTeF
+	 ec948ZJXaPAHmGMfV7b9q1q+iSX+0l9cm+Vdx9EHExYSYhiBMp1FhffVf0mDooToxe
+	 Ik29iWT36ncQg==
 Received: from [192.168.68.117] (unknown [180.150.112.139])
-	by mail.codeconstruct.com.au (Postfix) with ESMTPSA id CD1B860866;
-	Sat, 12 Dec 2026 14:52:03 +0800 (AWST)
-Message-ID: <08cf881529c9edc4797efac85cc5f627b7894ef1.camel@codeconstruct.com.au>
-Subject: [GIT PULL] aspeed: First batch of driver changes for v7.5
+	by mail.codeconstruct.com.au (Postfix) with ESMTPSA id 9D7A060866;
+	Sat, 12 Dec 2026 15:02:46 +0800 (AWST)
+Message-ID: <a19015d03d889bffd20be3c6d02d0a24cd2cbcb2.camel@codeconstruct.com.au>
+Subject: [GIT PULL] nuvoton: First batch of ARM devicetree changes for v7.5
 From: Andrew Jeffery <andrew@codeconstruct.com.au>
 To: soc <soc@lists.linux.dev>
-Cc: linux-arm-kernel@lists.infradead.org, linux-aspeed@lists.ozlabs.org, 
+Cc: linux-arm-kernel@lists.infradead.org, openbmc@lists.ozlabs.org, 
 	linux-kernel@vger.kernel.org, Joel Stanley <joel@jms.id.au>
-Date: Sat, 12 Dec 2026 17:22:03 +1030
+Date: Sat, 12 Dec 2026 17:32:46 +1030
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 User-Agent: Evolution 3.56.2-0+deb13u1 
@@ -67,12 +67,6 @@ MIME-Version: 1.0
 
 Hello SoC maintainers,
 
-A small one this time for the ASPEED SoC drivers.
-
-Please pull.
-
-Andrew
-
 The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4=
 :
 
@@ -80,23 +74,24 @@ The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4=
 
 are available in the Git repository at:
 
-  https://git.kernel.org/pub/scm/linux/kernel/git/bmc/linux.git tags/aspeed=
--7.5-drivers-0
+  https://git.kernel.org/pub/scm/linux/kernel/git/bmc/linux.git tags/nuvoto=
+n-arm-7.5-devicetree-0
 
-for you to fetch changes up to d44af30861244de025488fc7f56f54b6006caffd:
+for you to fetch changes up to ab4a5520322a625b314febfd7d695424097fc2b2:
 
-  soc: aspeed: lpc-snoop: Switch to __nonnull_args() macro (2026-12-08 17:2=
-1:12 +1030)
-
-----------------------------------------------------------------
-aspeed: First batch of driver changes for v7.5
-
-Just the one tidy-up, adopting the __nonnull_args() macro in the
-lpc-snoop driver.
+  ARM: dts: nuvoton: npcm7xx: Add nuvoton,sysgcr to watchdog nodes (2026-12=
+-04 11:52:50 +1030)
 
 ----------------------------------------------------------------
-Dmitry Ilvokhin (1):
-      soc: aspeed: lpc-snoop: Switch to __nonnull_args() macro
+nuvoton: First batch of ARM devicetree changes for v7.5
 
- drivers/soc/aspeed/aspeed-lpc-snoop.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Only a couple of fixes this time around, for the PECI and WDT
+controllers.
+
+----------------------------------------------------------------
+William A. Kennington III (2):
+      ARM: dts: nuvoton: npcm7xx: Fix PECI controller reg offset in APB
+      ARM: dts: nuvoton: npcm7xx: Add nuvoton,sysgcr to watchdog nodes
+
+ arch/arm/boot/dts/nuvoton/nuvoton-common-npcm7xx.dtsi | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
