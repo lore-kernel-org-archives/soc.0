@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797154911;
-	b=WFvL2X0nnzLJZYRnj0PnnUwOs6nOpCsYt63zyQ08v/khUlEik/eIXkPx/1iew19DkhYD
-	 +YTdOl+nxHQ77yFtV0SMgqiWnKTjfpJZfNezZuraDllghf8oOyAHGrjvQ91RJr4ujgA+w
-	 B5w18W1GJWnK0WY2ySCZWNcA09b1XTyJKKhZnrtjaW1uUQLE/haYWt9rCgTMBE7gUAGb3
-	 +pIsz42Qbs+osxCggiEN9v4/Zc0AqsKaGmw29Sf6eZsIHRJmIsJ6HWTVUiKan5aq4j7DT
-	 8r3ViZJ8SHsQeBW1QABhj2k//jxdq0JNB8pT5V2VrzbYLRwIAU29WQs2nyGQvqZjT1A==
+	t=1797173120;
+	b=vKmTbEnEf07wWQmu0yhmxE5feNeVRvW1m0ROxn+BXj17pVI2vYBZw7QXBcB7CCmmw7rJ
+	 aj0lxzzjz/NBirlpfcxud1aF82MMuu4yQD6LfYWmSiTJTR2V/7QJ543GrE1Tn9cToES0N
+	 wq2NqFr+p7wvlurM3UWOTpN8MbG31CF8ln2TyAYPrX7CmHnI2FN1AuOrKEx6gByFRkgKr
+	 6RVL02UheTXHmmu1YXrHByNlKu3Fkri/KjToA2RxHCetPG0zBKSdiOfW0+nTUpcyeq81Z
+	 OAAB/BqZYZyxe+Ag/elxBvUXZoNu5/5jdpbqGtKv+GRq2g6tg0+plZu1nQOej8mcVTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797154911;
-	h=Received:Delivered-To:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
-	bh=JOBMnOb4nD1+GLJzYCqI0HDiIZtHoM+XqOjNx6g3+Pw=;
-	b=zzEWeAyvBeT4HhIMXndn09URIkDpejCtk3ZUusMc7XH4R1wazAnDPkVX1SZrHz0JGfXA
-	 o61qBaNP5mbe5jvrU4rec+yg51YC6e3PKM2vj/rhSw55DKrGrC/lmcGLwegMtw0YnQuyH
-	 qZChae76ElTm4pLjRZ7mGkMZ+54SFKMCeATKozTePye0HErClrrZWbfXsB+Se8maj91wG
-	 jpZRApwMC9ystF9bjEFqVdRwv4OrQBGMG0X6XpAkl3g605boJZq/0BAHxT5uNSZMI7N17
-	 JxYQ+/Dli6UB+aqo3soy/bb9TEux3ubK1wnkZfU2099cwzwbithteqCca9LKB7tgkdA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797173120;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:X-Developer-Signature:X-Developer-Key:
+	 Content-Transfer-Encoding;
+	bh=LxtBJOb8HIQZ3hMtHPOTByXJeoGs3BKEXaKurR5WfM4=;
+	b=mqLNQDfYbWA4dDYQhVCbEMRTYQie0Myt+lCoqNITfxNtGqgRZOs749eJsNqyOLm4krrz
+	 ChEbGuBvv1MbDJtzrdB5K/QxI5iyoWbJckRxJB5gj0B3OCbbjewApFjFBpE02V35cIcGA
+	 wkVOmQcvz7k0rbSijn+S+AUigyHbEDKBv+xc11NMafCoJH0vYtK4GXck57TK16YYaZTm0
+	 rTH9Hl6RqZ+cAfNeD4rjDOhlKlJxZE2CmwKCpSu3gtaTvDo8ipSztcRqPgNT3zwjl12OP
+	 5YRedx1AA6f/1VTMaDAYimUGQOJ1F1oLfLiwbrg7GrEaX404c/cBNI2cCd91v38QWkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oy1sYuhK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g1V6vaGM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4625606A327
-	for <soc@lists.linux.dev>; Sun, 13 Dec 2026 09:41:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6F2F606A31D;
+	Sun, 13 Dec 2026 14:45:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oy1sYuhK
-Received: by smtp.kernel.org (Postfix)
-	id 95E451F01562; Sun, 13 Dec 2026 09:41:51 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B5ED1F00936;
-	Sun, 13 Dec 2026 09:41:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g1V6vaGM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED76D1F01562;
+	Sun, 13 Dec 2026 14:45:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797154911;
-	bh=JOBMnOb4nD1+GLJzYCqI0HDiIZtHoM+XqOjNx6g3+Pw=;
-	h=Date:From:To:Cc:Subject;
-	b=oy1sYuhKxo2R0JJznIh7D3JVQUR9YA8Aiu1wSG7CA5Pcmysp1YIhjVS0EHEgVUstx
-	 y7PDHhrcdAXW5F4ZdZ8fhuy+UccGchhVP/HszegN0OBu0YonMpJsnMG7FzPCUGtyRH
-	 QO4iAYIQWke04dAZmATpaCctcue8KuSN75JLLAtlRS0ix+QBCTIJ6k4pZiqBgU1Dgw
-	 dfbfknhmF3EMCI1o5MxXhID5vGQHDs2z/trwwu4O2cRr75oyuCXktrK9kxgK79hQmw
-	 Kqrt0lgFR7V7yxdpu7pFW1qNIbrygNMagdj/MpB2iurzC05AClwllQ0GM1G+1EmZ22
-	 nyVt++Qwo8DiQ==
-Date: Sun, 13 Dec 2026 17:41:47 +0800
-From: Chen-Yu Tsai <wens@kernel.org>
-To: soc@kernel.org
-Cc: Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej@kernel.org>,
-	Samuel Holland <samuel@sholland.org>, linux-sunxi@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org
-Subject: [GIT PULL] Allwinner device tree changes for 7.5
-Message-ID: <ax5oW1ggS9xOpUb0@home.wens.tw>
+	s=k20260515; t=1797173119;
+	bh=LxtBJOb8HIQZ3hMtHPOTByXJeoGs3BKEXaKurR5WfM4=;
+	h=From:To:Cc:Subject:Date;
+	b=g1V6vaGM4GrDaw7yoOGCRykAYvERtXS3jzrltRDNPtarN+ZaqZ1aYWZo/6Mgtajz6
+	 6g/8ONUVtill93ydGSnekMvC8e9A1E6X32PpSDAmSZewHBlpnkwldiRBS4y0kU0c2g
+	 gi6Tpv4o/ImE9fbP+3rVVkHBmFVb5eShbv40BJ1tWHOQSdZ7iNEsUC8oOCZOWAwiQE
+	 O/tX0lhmmRb4NVvCYhMPgI3EIxiul8LtXLchhrnHNxqucPRA+OT7BqSlr0q1rvGk11
+	 +rHOhxoFLB+Q390+LifroY3HeNVGVTDPEgHOYb0vYjMZqjn5LeohoFYo+754iFEwV8
+	 qoJCybfPLclVA==
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: soc@lists.linux.dev
+Cc: Krzysztof Kozlowski <krzk@kernel.org>,
+	linux-kernel@vger.kernel.org
+Subject: [GIT PULL] memory: drivers for v7.5
+Date: Sun, 13 Dec 2026 15:45:11 +0100
+Message-ID: <20261213144512.45253-2-krzk@kernel.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: soc@lists.linux.dev
 List-Id: <soc.lists.linux.dev>
 List-Post: <mailto:soc@lists.linux.dev>
@@ -58,104 +57,97 @@ List-Unsubscribe: <mailto:soc+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:soc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="9VYyOaRIJqjyKfVs"
-Content-Disposition: inline
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3859; i=krzk@kernel.org; h=from:subject; bh=LVi/OlqM03wrey7jgSOtQQTFuz+KUa0I7z1+/sHu5iU=; b=owEBbQKS/ZANAwAKAcE3ZuaGi4PXAcsmYgBrHq94NqTKpFpCmGw0lL9wxh40YbWQpQKcW96n8 x2+QME3juOJAjMEAAEKAB0WIQTd0mIoPREbIztuuKjBN2bmhouD1wUCax6veAAKCRDBN2bmhouD 11uiEACBduHb0At5LwiR+0YNBBAzEnHJt3ZdqGqsHMG1TAgJ+6xaqlkQFs/xvoMZixRM9syUMCI htI0SIvU2Ox+eLQTqRFWCpjO/hc947aXofkj6e5bFD4Vi4NTPyzv1exLiAdJhv9t/L9DNbiy2yR IaeuIaC3UUZCTHh9jfTeFHan13241y/sWtQN9Ld7taKLv3ulKZ0JuXiTkUYBOfSrAEZSGjn7Ezy 44rrlmqq84oEej7TTzEekwORdQsK/OieuJ4d3zVKw+cpDCvM7LYemmHdGt2EiTRydX+jx6rP/Q5 JAeCHoNKLbq4cKa22acEDRn/aSeBrD4bCPo7quG58F6JqLCN+iTKy2JvDHmwHXdH+zsnW49StTj xn1+Qb/KgQj6UMZPmXj8rFul1+yaVjXUQcFxs/4+fE+VbXdyg/ekxeO4849N/yzScl+Fmc3dmHG BMtsohuYoQ1D3ZVBSGxVKvXoEQncqQ1gLRSbUGiO2cTfAdtGGw8nsq5rwk9WMJ41vIl52BOUxP9 jkiOp/5hVQw/EdlkbzrYLoGxnlo3mzoNCZzblBgDGNYWxnDyH7mRTZTPNV/V498xiulpG5ID4aG pLgeqCGhp+fj9dOC1g8Y0vi8+OkHV6FH+87wt8t5hB5CCCsnVCJZzF/6qDmiw1WjtvlhE0fJ6JP 2pW/i8r+zEJ4XVQ==
+X-Developer-Key: i=krzk@kernel.org; a=openpgp; fpr=9BD07E0E0C51F8D59677B7541B93437D3B41629B
+Content-Transfer-Encoding: 8bit
+
+Hi Arnd and SoC folks,
+
+All my commits were put on a branch based on v7.4-rc1 but Linus' tree got
+conflicting changes related to devm_kzalloc_obj causing conflicts. Therefore I
+back-merged v7.4-rc2 and solved the conflicts myself, so SoC tree merge should
+be conflictless and easy.
+
+The merge-commit with v7.4-rc2 is from today, so fresh, but all other commits
+stayed for some time in linux-next.
+
+Best regards,
+Krzysztof
 
 
---9VYyOaRIJqjyKfVs
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+The following changes since commit 7475ea8b58616b33c04afb976cf0fbaad9dd63fb:
 
-This is a follow-up pull request containing initial support for the
-Allwinner A733 SoC.
-
-The following changes since commit 36f8ec4c77f60c9303e96a8063d55ac467697648:
-
-  arm64: dts: allwinner: h6: orangepi: Move ALDO3 to Orange Pi 3 and 3 LTS (2026-12-11 01:30:46 +0800)
+  Linux 7.4-rc2 (2026-11-08 16:22:20 -0800)
 
 are available in the Git repository at:
 
-  https://git.kernel.org/pub/scm/linux/kernel/git/sunxi/linux.git tags/sunxi-dt-for-7.5-2
+  https://git.kernel.org/pub/scm/linux/kernel/git/krzk/linux-mem-ctrl.git tags/memory-controller-drv-7.5
 
-for you to fetch changes up to 2f8e02bf2c902f1cd995dbd770c6c13ee8e65349:
+for you to fetch changes up to e9f1c2dc354b19bfa2809e8348bdadc935eb89b5:
 
-  arm64: dts: allwinner: sun60i-a733: Add PCK-600 power domain controller (2026-12-11 02:16:08 +0800)
-
-----------------------------------------------------------------
-Allwinner device tree changes - part 2
-
-Initial device tree for the A733 with clocks, resets, power domains,
-pin controllers, UART, I2C, MMC and RTC available.
-
-Three boards based on the A733 gain initial support:
-- Radxa Cubie A7A
-- Radxa Cubie A7S
-- Radxa Cubie A7Z
+  Merge tag 'v7.4-rc2' into mem-ctrl-next (2026-12-13 15:33:41 +0100)
 
 ----------------------------------------------------------------
-Alastair D'Silva (1):
-      arm64: dts: allwinner: sun60i-a733: Add PCK-600 power domain controller
+Memory controller drivers for v7.5
 
-Andre Przywara (1):
-      arm64: dts: allwinner: add Radxa Cubie A7A board
+1. Several fixes for issues reported by LLM tools, many for old commits
+   like the first addition of the driver.
 
-Chen-Yu Tsai (1):
-      Merge branch 'sunxi/shared-dt-ids-for-7.5' into HEAD
+2. Mediatek: Add support for MT6797 memory controller.
+   Solve possible bus glitches on MT8188 memory controller by clamp and
+   reset operation.
 
-Enzo Adriano (3):
-      dt-bindings: arm: sunxi: document Radxa Cubie A7A, A7S and A7Z
-      arm64: dts: allwinner: add A733 SoC description
-      arm64: dts: allwinner: add Radxa Cubie A7S board
+3. A few cleanups.
 
-Junhui Liu (1):
-      dt-bindings: clk: sun60i-a733-ccu: Add Allwinner A733 support
+----------------------------------------------------------------
+Friday Yang (2):
+      dt-bindings: memory: mediatek: Add SMI reset and clamp for MT8188
+      memory: mtk-smi: mt8188: Add SMI reset and clamp
 
-Vinicius Pedrosa (2):
-      dt-bindings: serial: snps-dw-apb-uart: Add Allwinner A733
-      arm64: dts: allwinner: add Radxa Cubie A7Z board
+Jiawen Liu (1):
+      memory: stm32-omm: fail probe if runtime PM setup fails
 
- Documentation/devicetree/bindings/arm/sunxi.yaml   |   8 +
- .../bindings/clock/allwinner,sun60i-a733-ccu.yaml  | 107 ++++
- .../bindings/serial/snps-dw-apb-uart.yaml          |   1 +
- arch/arm64/boot/dts/allwinner/Makefile             |   3 +
- .../boot/dts/allwinner/sun60i-a733-cubie-a7a.dts   | 379 ++++++++++++
- .../boot/dts/allwinner/sun60i-a733-cubie-a7s.dts   | 328 ++++++++++
- .../boot/dts/allwinner/sun60i-a733-cubie-a7z.dts   | 340 +++++++++++
- arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi     | 678 +++++++++++++++++++++
- .../dt-bindings/clock/allwinner,sun60i-a733-ccu.h  | 291 +++++++++
- .../clock/allwinner,sun60i-a733-r-ccu.h            |  38 ++
- .../dt-bindings/reset/allwinner,sun60i-a733-ccu.h  | 129 ++++
- .../reset/allwinner,sun60i-a733-r-ccu.h            |  23 +
- 12 files changed, 2325 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/clock/allwinner,sun60i-a733-ccu.yaml
- create mode 100644 arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
- create mode 100644 arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s.dts
- create mode 100644 arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
- create mode 100644 arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
- create mode 100644 include/dt-bindings/clock/allwinner,sun60i-a733-ccu.h
- create mode 100644 include/dt-bindings/clock/allwinner,sun60i-a733-r-ccu.h
- create mode 100644 include/dt-bindings/reset/allwinner,sun60i-a733-ccu.h
- create mode 100644 include/dt-bindings/reset/allwinner,sun60i-a733-r-ccu.h
+Krzysztof Kozlowski (1):
+      Merge tag 'v7.4-rc2' into mem-ctrl-next
 
---9VYyOaRIJqjyKfVs
-Content-Type: application/pgp-signature; name="signature.asc"
+Lee Jones (8):
+      memory: atmel-ebi: Use non-devm allocations for of_update_property()
+      memory: tegra210-emc: Stop timers on suspend and prevent training re-arm
+      memory: stm32_omm: Depopulate child devices before disabling clocks
+      memory: stm32_omm: Fix double FIELD_PREP() and clamp for REQ2ACK
+      memory: stm32_omm: Avoid division by zero in req2ack calculation
+      memory: stm32_omm: Shift and mask AMCR value in stm32_omm_set_amcr()
+      memory: emif: Avoid __fls(0) and underflow in of_get_ddr_info()
+      memory: emif: Clear invalid custom_configs in get_device_details()
 
------BEGIN PGP SIGNATURE-----
+Patrick Fischer (5):
+      memory: tegra114-emc: Stop clearing EMC_AUTO_CAL_CONFIG
+      memory: tegra114-emc: Use the full DRAM bus width for interconnect requests
+      memory: tegra114-emc: Always restore the auto-calibration interval
+      dt-bindings: memory: tegra: Add Tegra114 EMC channel registers
+      memory: tegra114-emc: Program pad auto-calibration per channel
 
-iQIzBAABCgAdFiEE2nN1m/hhnkhOWjtHOJpUIZwPJDAFAmseaFsACgkQOJpUIZwP
-JDCBbA/+PZHzAqQu6eUqsmxGHvGkX/kLwQC0TlvhRIkyY+HgYcGjSDE90xgsF6Z4
-0NkLDYlJ0x/qBG8f1pT9Z7B02rJy6n4HQNdwnBDScwC2/sP1KzCp4yGd3B6Tmlhg
-3MvWhjzuFktG7MYAgd0e6f07Uq+C7TazHyCYYZVhEA+F4Ad3wgtNmpZMReM1v/bN
-CVWD99+6l1np6ndczdRaVefhbdGL07KAnLao/7Dq4t0filH3UQEHCUDoNjGmMMZo
-VCb/7UAkDDG6ZIQN9f19swPREtLpYPs21feHPUMOK2La+dbKb1HzPc6xMGtI9b0N
-LQRjztWI0VwMVBsZKwbLWXKa1bXTjD1dhFnfo0L8VBmpqtW678i34g5YcGvgLiRa
-eIkAME1L7jUOdAr5b0dRaQCcEjJkpcwlPHloVjrQtkWaI8uJGe5w1YTcB1usSMxS
-zaBHAXxDzertW5bFhXXDfOuJ3uwSCKfCbXYRoMfqOiXYdVhSWemyguVCmSyInPka
-Saj3xgH4g8IwcGkjjwfE0p8CXURjmlaxyi75vMrrmvbMIEa+pjz0Wqo8AH1OR6Yc
-L7BtVyWCqH2De7Jd5Qo8irT9dX9nzHnLLYye6n/09LosDlz8NKOkjkF9+Xf6UVJ+
-bknv+K5fMviid7Y8ZoMBneUyzfk9JJEN4Edps4J2f/07zhKZoSU=
-=eX2y
------END PGP SIGNATURE-----
+Roman Vivchar (3):
+      dt-bindings: memory-controllers: mediatek,smi-larb: add mt6797
+      dt-bindings: memory-controllers: mediatek,smi-common: add mt6797
+      memory: mtk-smi: add mt6797 SMI common support
 
---9VYyOaRIJqjyKfVs--
+Triet Hoang (2):
+      memory: atmel-ebi: Convert to DEFINE_SIMPLE_DEV_PM_OPS()
+      memory: pl353: Convert to DEFINE_SIMPLE_DEV_PM_OPS()
+
+Valentin Haudiquet (1):
+      memory: mtk-smi: fail larb runtime resume until component bind
+
+ .../memory-controllers/mediatek,smi-common.yaml    |   7 +-
+ .../memory-controllers/mediatek,smi-larb.yaml      |  23 +++
+ .../memory-controllers/nvidia,tegra124-emc.yaml    |  11 +-
+ drivers/memory/atmel-ebi.c                         |  46 ++++--
+ drivers/memory/emif.c                              |   6 +-
+ drivers/memory/mtk-smi.c                           | 163 ++++++++++++++++++++-
+ drivers/memory/pl353-smc.c                         |   8 +-
+ drivers/memory/stm32_omm.c                         |  33 +++--
+ drivers/memory/tegra/tegra114-emc.c                |  37 +++--
+ drivers/memory/tegra/tegra210-emc-core.c           |  37 ++++-
+ drivers/memory/tegra/tegra210-emc.h                |   2 +
+ 11 files changed, 321 insertions(+), 52 deletions(-)
