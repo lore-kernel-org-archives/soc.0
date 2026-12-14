@@ -1,62 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797245747;
-	b=kexCXVsUiyLGwhmpblcpr7lLOrxLlDriMJ/KrQIuFeumaJFm0SNea9oebVgkTEwhsr76
-	 bLhAhhuy8AC2iosOwRIw7k5neazUvhaDQCrTS+mlsMNnDEyBVdpSRuD7wbek5UFKK3IAs
-	 IdsB2UyC7ABFkyyx5rR7OblUHQR9ln362wdUpSC8tdtfwzr1rhYfhOfOrmRgAIPirAa+D
-	 c+gQJGAk6RSX4QZbO6ioc9FTHCViX0/PGVWgsCsiULxaxF0ssyLOyYkOXX5mTILdOCDp7
-	 gAJu8I38mu0Y+cvIRlfzWys7BUo1xD5VdmwHBZJK6UYMGi7gleY1fIwkVNmz7VxE3uA==
+	t=1797245970;
+	b=ZxJCfPCApTzpLR4pgHfnY5PzZZdbAbxO744QPAucPt9m9QqZMtQzuh3z28ZMsKu9RerW
+	 aAHgsHIbU2n7mKM3SJKz/BOIkA4s/s2Mk1725BVEKDWi99hfx7jpf+iHGKq16xIjQCij4
+	 e8wIzi42NDt4j1fHmHTWy1jGs5M/dl+u833ofGKzNtuAbse0ny3V+oaXaL7vJq2E+p8y5
+	 bXGxKjR4s0TJmXzjznahupadNKy520bMBzbfqblr0wETCPHwjG7b2BjZXwcUCRYmC23US
+	 BEYlvUOtc8MuroNaEbXy/CuYCsKArdWW22OdRzzZn1BhM9dCibHsOXsINaAW7M+3u9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797245747;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797245970;
 	h=Received:Delivered-To:Received:DKIM-Signature:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=+V6CuO2Ru8euU39gWUW/C8B+nRTC/6Wh/mE4yK/e0iQ=;
-	b=WMOrKNzhVQAkJ6/aePJ8PEK8ZkGSuIMpGI6FYUNHlaBkaUWcbjRjs7yUxTvklTrb1LSC
-	 LXB0BgSfeK27/vQYx15SicI1MPKnMT5KiJPL1HSR0JZmOiWweRmxhmkZ/NHl0nsOGmeJM
-	 D0sZi3VVhRDXBg8Q39362HXylFabDtfSL/uc5mLO5qr1F34kxaiq9iq+8QFG/NYJ5PJmj
-	 nBoTV30O58Hzd1WuBCpm8Ts98EQ4XgR8gzQTKSEiW9aEcdB43MBM52fqXWRAZdbYG5aGw
-	 VfI993+3oE4KoRdTll482F5gsnJD6JtDsDsalsVay5lHdZuXy5fOCLeXWlv6dHbxDyQ==
+	bh=0ZrhsiUNlnLj6Ai/1oecpuSLi3uFsbOvbgOvpfxWQJA=;
+	b=QCycPkbPbgw+MC02G1LTkhN1vofQLqn/mxrIQylQMjqnx6Es1IF4V7WhF/gRCytVF2w3
+	 Do+0JMtLxZa0hporB49GMtAOSJAKNZkSj2WH7ReIFUP6AKlOqtH9jgADVbxfMFXUho/jA
+	 OfQ/+Sc2bQCbUOZMGEG8inyYh4JdIgIgtnz95tvQAOoUmgJjRd5MsThJwAGbFFgSkBmYx
+	 hKbAWFQeKogh1Nfopcf2ggK5Ch1xBxBRI1wL46ibaeU2wHBI+nOc2MFdJftyIG9/yG6Jl
+	 /2mkmWlX9eMSAQB90WQc+TdHtO2OgafGQ+Pqh3GQqY/ERutLreS2Tbt+uvBLXVQkI0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a94YILXO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aG6kOQie;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BEAF606A327
-	for <soc@lists.linux.dev>; Mon, 14 Dec 2026 10:55:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 124BD606A327
+	for <soc@lists.linux.dev>; Mon, 14 Dec 2026 10:59:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a94YILXO
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aG6kOQie
 Received: by smtp.kernel.org (Postfix)
-	id B2C611F01565; Mon, 14 Dec 2026 10:55:46 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8EEFC1F01564;
-	Mon, 14 Dec 2026 10:55:45 +0000 (UTC)
+	id 9E4E11F00936; Mon, 14 Dec 2026 10:59:29 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DDBAA1F01564;
+	Mon, 14 Dec 2026 10:59:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797245746;
-	bh=+V6CuO2Ru8euU39gWUW/C8B+nRTC/6Wh/mE4yK/e0iQ=;
+	s=k20260515; t=1797245969;
+	bh=0ZrhsiUNlnLj6Ai/1oecpuSLi3uFsbOvbgOvpfxWQJA=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=a94YILXOyODZ6BRtvNhcY+jTdjuMHnazjmNZch8KF5EYQRSpyklO2UAla/7KxxbrJ
-	 nYWsYOCahFy7lVqo3t3jUd9ffzmIaGfLyd595+tHD+fyiXxCnfsd/LBOQaAdbVxTHB
-	 uBAC3IMRGlCrjPMFGysbVvvPP5WYha31ZXVfIj0+Y5BWbB+K2uVv9R478A7DVTLhKu
-	 tJrpYYzb8tBGnoQMNBTFzHKn984dGVTLVtbAZjFWxIaGE9fYh4bupdFt/9nmDKLR+I
-	 ILf5JgkEDI79FYJwPM6AktdKlVpN9GEytS6xbRZGeq/QCIp3kaVBbJJfEftldSUXtw
-	 kSqf+oCWWCIyQ==
-Date: Mon, 14 Dec 2026 11:55:43 +0100
+	b=aG6kOQie9h9vS4KaBZacxDS66yKG8me1VRXzPIQ5kuVbCSaCAgr2wouY61crzBYdP
+	 VM4/ABh+K+gpSQ+HvBBqIkkeGQYxumfNx2cQDGLNgAnlXfVGfPO0Gt8H/iHb4ztMmI
+	 knX/aBuZ8ngmw8h7CYo1fKs6DN+t0pz1fdD2mBsCBlaYPHUmbKmGqrfDOOb+/sYsfp
+	 rz6qP0IydvtG5EsW225bssGubxAMg/3YN5jS6lNrf1WfgrIoJGgNjLxulxBCph2lFH
+	 cKoijyaF3P4dw0dRyw5mhZXp9sZ/dCaeWf8iPisV1HAipPGIsps3J0RXh6IZpqqBTM
+	 PRm0akpBIbFPg==
+Date: Mon, 14 Dec 2026 11:59:26 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Frank.Li@oss.nxp.com
-Cc: soc@kernel.org, Frank.Li@nxp.com, kernel@pengutronix.de, 
-	imx@lists.linux.dev, akhil.narayanan@in.bosch.com, antoine.gouby@toradex.com, 
-	cniedermaier@dh-electronics.com, dario.binacchi@amarulasolutions.com, 
-	emanuele.ghidoli@toradex.com, festevam@gmail.com, florian.ager@bshg.com, 
-	francesco.dolcini@toradex.com, guochang.qiu@cn.bosch.com, Haoning.CHENG@cn.bosch.com, 
-	leonardo.costa@toradex.com, leonhard.hesse@bshg.com, leoyang.li@nxp.com, 
-	Markus.Niebel@ew.tq-group.com, michael@amarulasolutions.com, petko.manolov@konsulko.com, 
-	primoz.fiser@norik.com, robh@kernel.org, roman@amarulasolutions.com, 
-	sebastien.szymanski@armadeus.com, sherry.sun@nxp.com, sympthicode@gmail.com, wahrenst@gmx.net
-Subject: Re: [GIT PULL] ARM: dts: imx: updates for v7.5
-Message-ID: <20261214-radiant-fiery-marmoset-a0b30f@quoll>
-References: <20261130165902.1973937-1-Frank.Li@oss.nxp.com>
+To: nobuhiro.iwamatsu.x90@mail.toshiba
+Cc: soc@kernel.org, yuji.ishikawa.x51@mail.toshiba, 
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [GIT PULL] Visconti5 SoC Changes for v7.5
+Message-ID: <20261214-tidy-seahorse-of-acceptance-b5afff@quoll>
+References: <TY7PR01MB14818E556548FB0B29D607E89CD4D2@TY7PR01MB14818.jpnprd01.prod.outlook.com>
 X-Mailing-List: soc@lists.linux.dev
 List-Id: <soc.lists.linux.dev>
 List-Post: <mailto:soc@lists.linux.dev>
@@ -68,27 +61,24 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261130165902.1973937-1-Frank.Li@oss.nxp.com>
+In-Reply-To: <TY7PR01MB14818E556548FB0B29D607E89CD4D2@TY7PR01MB14818.jpnprd01.prod.outlook.com>
 
-On Mon, Nov 30, 2026 at 11:59:00AM -0500, Frank.Li@oss.nxp.com wrote:
-> From: Frank.Li@nxp.com
-> 
+On Tue, Dec 01, 2026 at 05:21:34AM +0000, nobuhiro.iwamatsu.x90@mail.toshiba wrote:
 > The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 > 
 >   Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
 > 
 > are available in the Git repository at:
 > 
->   https://git.kernel.org/pub/scm/linux/kernel/git/frank.li/linux.git tags/imx-dt-7.5
+>   https://git.kernel.org/pub/scm/linux/kernel/git/iwamatsu/linux-visconti.git tags/visconti-soc-7.5
 > 
-> for you to fetch changes up to 46b52e09e7e51f545d31732a554832dbc634ab9c:
+> for you to fetch changes up to e48f3be8dfd425fa431439758bc32b5145e2d9db:
 > 
->   MAINTAINERS: Add entry for Toradex boards (2026-11-30 11:31:25 -0500)
+>   MAINTAINERS: Change ARM Visconti5 architecture maintenance status to Orphan (2026-12-01 13:59:38 +0900)
 > 
-> ----------------------------------------------------------------
-> ARM: dts: imx: updates for v7.5
 
-Thanks, applied
+
+Thanks, applied.
 
 Best regards,
 Krzysztof
