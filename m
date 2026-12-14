@@ -1,80 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797224760;
-	b=UDFSSSU+Z7O/y17t9hKaJWeY/6rIrEq1pUZatfnyyLwmhHWFQc0QgnRMBC9PBH4Mzvjj
-	 cQA1nHhsWZgzBMVPAh2cFe7vMuUO1YQefitxCX0q52XkRLsGLItGDIoj6FzESXGyOnziY
-	 ihZ+d6JroKwmaKu9S6Bgo+3i8G4sjJR6Nt+aS/2GhzmY2yxn9UAInacFlnc8G5p4y+bed
-	 Qkkw2DaV9JZpa6YIl6BEfa70qXmCZ1uvi7PmsqSBlPKoJKyR2GPcBjBSWyXgTZVGeh0ml
-	 bAkA21nsF1DEVA2b95o3MdILsP4l+lf8/WcDnxzIKos1yYk6uz29ufXL9BBHqvY2xTg==
+	b=YJXywPxGLejjZe9ryWcYQzqbb1wH/Px4Cz8RfKKoxEkMdgEOX60DKo41iQDHTLsB8bTU
+	 eQzOH9n3pANUfqDz2W7aO1Ja/7H6vyFZEkilnZDj3SxwYpKmpRQop1iF+WgJxY1g7SrUJ
+	 41iz89LDbbj2Nf02ubjNQSWR/gPxT3RJxpd6cv+1DagUQ5vtuyZFwLjXduspvRdXEJm91
+	 3elZBvGY0G3DkAIsQ+xaMBpSy3W8kCzOyx2RudKogy1KtIs4JbCUGmNfljM/0AECqcz+k
+	 b1Lf2KRrwQkRgOrPCt82yW9Te2Vk4/tCQs4DKYX35qMrk7kniAptgyWJXrr8AAoUp0w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797224760;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=V2FTtpSe7s6+RFOD7c8Cpni5gwPMoo7DieMsKVjVKqs=;
-	b=bF12SIMbVxMzlUKa8m6JgW66b/Xe0rsISIJM19PQWYDqs9e92iIV4WVpg89j2Nouy9g5
-	 kHI+QGRnsd6r9b1NtpQg0IEICPOQ31z9OHnKTdElDgjJ1mwPG5r2XZBOoDak78n0HV3aU
-	 Uv+FiWkAct3kKhU2jrSYhNMMDp2XOunHT17nOryf9xoFb6cz56rflDBTTqcMONN2BzsM0
-	 kNd1NRtM06OKlmx6dAZgzeDE+0KtFARkAkOHm9emHtVoI7FAuTtXCEoOVhKsWTxrZEErm
-	 neav8dDgc0E55PJlx7r5zaiVfOqCbOxL/mPfpOv+fszSLmL1CK2X+29z9CWKknH8dGQ==
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=YqfpwDv3huZwBFSt9yEfTrLSXVrTSUBDyUWIdBGl0Xk=;
+	b=U6FzjOCA/2BaQrwWTQVWkmgQFZKFavZkj8bqYcxhhpRuN+dlLXSco8SIlDQxGoxUStk8
+	 kKOnLpkK+TIT/ARlauOgS/CvaDzeDrxlI0LfsyTFT/m4vRWPrV73b++cKn5wkU/dYx1xA
+	 wB6dtFt72IwDAIXx2wvFcjmGNddLdm8GgnZTlHCyAZpGBh+DcO8h/ZUR5M5k8at80pS+3
+	 IP1b+4/1e5lDK7hYjvqZnHzcx5V669934sqZB62X//zbSC0RwXI61RWc26LK97NENkF+L
+	 u5l7ON46oepzJUYPtQk61yb+WNhq65L4GHobe6+N8jR6byFG7pzFuchND7liAmHrWVA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jlEcsy4j;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kqspWwTl;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13F94606A31D;
-	Mon, 14 Dec 2026 05:05:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E46B606A330;
+	Mon, 14 Dec 2026 05:06:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jlEcsy4j
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kqspWwTl
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797224759;
-	b=Rffc0uR9RxNULw0ZrcrNVHWx7bfTA3RaI7HBUUN6fNmX1BdaEESmRLzW1WnRxyUC42Wm
-	 YWElCzSOb+RUG5/4tgeSsNL0H71DnkzlabzpVNK6UEOkqUoVdertZYrdjuUxnMp379PJa
-	 VyVflIJCtBU3AosbvvjDX1l4CoA66e/I1K3me/9aFKprZDnFJFBtaYzAIDVKOlH6iaC0M
-	 txrEs5xUNq7mRFWciSp2o8Xm8pvGkbCxRbSbvlAPd194vfIpejMBO272dcLXwoXwUSuwC
-	 wc0nO2sxfrDeKZVQJ9JlhmydG9NdV6HypGALFof5FhBv0Fnuchq3h1KW7Iljco8NKYA==
+	t=1797224760;
+	b=BJNe44NtdcgZVntVaKGJmr2VyF1eNQI7JYicWpFi69mIEK/llhSFg8XCHwGf+I1kVXTJ
+	 RTmi2+qxO+QUEVOo0sq3xGZ4SauMu/0xdg54l3t7qAWXmr9PcY3eiLGxv4xBW7hD/0xO9
+	 LJ57JkuEOCOucbplvGSNwLonZXeQ3kaOYlCcuCtVphVL/fNMPqAepJMKabpDZs9pKvf2a
+	 QjvQdIDEIm4CrGJdOyb0j7rfM6B/UFLqosDIWU4hUn5gaiGK7X8xdNDsk41f910s0/oN6
+	 PXdmX+JT9TE1Qp3sYx9cfw8u6JPd2mkotYE5GhGYplWRX5jJeFrM2wG+4NEFxpoJJxw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797224759;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=V2FTtpSe7s6+RFOD7c8Cpni5gwPMoo7DieMsKVjVKqs=;
-	b=E/Rb2koxZUG59pGQS/YFwz9hgUsrg1ZN00TNIraWbYeDYh28JXz9jfm3ub8SxF5zHrDL
-	 hDaujrpsCur33RnEz0biAk6IXdOArngG3SRYpt4Ut8b9EPbLZ/ulrMNe2h/9C0bv2vCy0
-	 gBJn/4GxF0X7YdW4eV/M9ewOqXipMTCBOFclZYL+z5a8YmNvDG/jlx3JbwNi5HfWgiiH5
-	 5mT/9KWAucFq+5WV5oP8wwgtELCy1qoOoGIgjWQtcgDMs/ezM0YMW+rVSTb7IqdpdWbGV
-	 8BGD7HZDQdirB7ulDFCVO/n6yq0j59yqLeEaoCRWQh8b6DfOnoADe/dl+q28s8e5ifw==
+	c=relaxed/relaxed; t=1797224760;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=YqfpwDv3huZwBFSt9yEfTrLSXVrTSUBDyUWIdBGl0Xk=;
+	b=OF8DlBf6jgu/i/kJ3SbJjHSiDodas/JTU3uCMJJPWdsRmj/iqb7ozZC7aepNcLgFPO2f
+	 K2/787ZOPLYpM6+QluEZ6HhgL/ngkqSdIF345FqRlM18eVuDQI1/xo+ivR5uCwJNXt8qA
+	 Hl4FIt2GeCYV3bJUC4Gb0lTr+EzfUpccko50c22FXis+S4+Rqqr/30RhrDj0LPv1Xokq2
+	 H7S57Gskk9MFNual7bPWHrW2AEff6e1qBtXRaDJgt19fMlvfjP/XStjNmVfIKHJYCk/RE
+	 DW0X8Qwa7z+f5dh3vO17nB+wS+rxb6YE6mZYcad1SThiKu93n+zbfGtWoSuhzJFO1FA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8F7D31F01564;
+	by smtp.kernel.org (Postfix) with ESMTPS id CE4701F01565;
 	Mon, 14 Dec 2026 05:05:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797224759;
-	bh=V2FTtpSe7s6+RFOD7c8Cpni5gwPMoo7DieMsKVjVKqs=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=jlEcsy4jNr6gRO33cbqmdfZJaX2qymLs8cod78Axf/SD8Igc5iH7ruHlkusOTIM3Z
-	 oS7Aq0VcXDoolrBliFJm4rWN2tZNvJE9AA+dj9qEm5DEmtns/ZQCnf5gt6wRsEt+X4
-	 LGpw2mEKuJm8GIsO25dyRitQhIk66C6gs+osNYBmT5Ube2PXv5CZvGQHozGHBenZJr
-	 WmMWaF2WVPA+rqYsVzoJ5Y+GjwhtmGlNu2TYFAKV+1TAAgxgh5bZqo2vHA+Fce96HY
-	 ohIDJVr9YeH+Mey4B21PDKP+Mr9Yotmww+gg8ma84oLU6UGgMUtF9MVLNzJ1bZ1fnr
-	 g0Ei7WOJ3r7CA==
+	s=k20260515; t=1797224760;
+	bh=YqfpwDv3huZwBFSt9yEfTrLSXVrTSUBDyUWIdBGl0Xk=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=kqspWwTl+PSkTnI5hPqQeY+DZORUUEiDSDtbFfwgRCw+HboDupX2Cs0SaUD8oQeUA
+	 gCj/ySrvcE5CUPgsTRea6zw3D6kKM4uSUfhXvyjBqOA5Cfj2W3c5XYrL85VM3AyiRM
+	 s/sQvWwv/yTEyDCsc5MsqIooIkg0vTguePJmODoXb+Cyuo2+oEJB1lx1yq0SFezGQW
+	 61etlgJcywwWf9/syeiDoEfXRBvcVkSnFb4QcBl/6ZhTBup6ObVFzV6EuOchLH1Ys3
+	 CqiHaff8aJULfL0dE6CpQtJJ6c8VrnqpNiNxTjvYmsCdXztB2lG19McnzEDDQRisu5
+	 lgNL9QS2iOEtw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D5F1A53949;
-	Mon, 14 Dec 2026 05:05:57 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 54C0E5393E;
+	Mon, 14 Dec 2026 05:05:58 +0000 (UTC)
 From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
-Subject: [PATCH v11 00/10] ARM: Add support for Cortina Systems CS75xx and
- Securifi Almond+
-Date: Mon, 14 Dec 2026 08:05:55 +0300
-Message-Id: <20261214-b4-cs75xx-v11-0-982af5114756@gmail.com>
+Date: Mon, 14 Dec 2026 08:05:56 +0300
+Subject: [PATCH v11 01/10] dt-bindings: vendor-prefixes: Add Securifi
 X-Mailing-List: soc@lists.linux.dev
 List-Id: <soc.lists.linux.dev>
 List-Post: <mailto:soc@lists.linux.dev>
@@ -85,14 +83,9 @@ List-Owner: <mailto:soc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3XPzU7DMAzA8VeZcibIjpM64cR7IA753Iq2dWpLN
- TTt3UmH0ErRjo78+1u5iCH3bR7Ey+Yi+jy1Q9sd64D4tBFx54/bLNtUH4QC1YAjkEHLOLA5nyU
- QeRVBswEr6v6pz6U932Jv7z/z8Bk+chznwLyxa4ex679u1yaa925dBFSL7kQSJGRIyB6cjeV1e
- /Dt/jl2BzF3J/1Q6ipTUQaSA2qsWkuzlLSUpkqdWXlPlhK5tWweyqZK4mwLucYFjmvJd4mol5K
- rtAW5kLUKg15Lu5Dqzz9tlaY4xgApNu7fTfdQuiqxRAwOQgLHa4lwpwrcrzvt/Vi6/iDrwlwwH
- Jkgsde4LFyv12+YACvYUwIAAA==
-X-Change-ID: 20260930-b4-cs75xx-033a2c047508
+Message-Id: <20261214-b4-cs75xx-v11-1-982af5114756@gmail.com>
+References: <20261214-b4-cs75xx-v11-0-982af5114756@gmail.com>
+In-Reply-To: <20261214-b4-cs75xx-v11-0-982af5114756@gmail.com>
 To: Arnd Bergmann <arnd@arndb.de>, Linus Walleij <linusw@kernel.org>, 
  Krzysztof Kozlowski <krzk@kernel.org>
 Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -109,92 +102,46 @@ Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
  Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
  soc@lists.linux.dev
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797224756; l=3764;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797224756; l=950;
  i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
- bh=W+UNVn5ZmEic+3jY8UyKFGGVAYTK+RQyZBYbtuMBzLA=;
- b=uB9d+nS/1/Q6dD62W2Uo5BleGQplIXsW/FmAxdIG4cVGwvQ+fbGUaCS7rNYw0Dc5v30xs02zF
- 9pdXKfwoPzQCGj8214n8ZcZiuXCmKzwGNeIp7duDAgXN/04mznT3D63
+ bh=jw6q4OM2XfJS8C205cHhttrp6TraYJZK3GAqBQ2u+1Y=;
+ b=3Yg6AGWvA7mzm92MRdiNGUwD61lzafi/hVMubz5UuokWU3pSvjnqI0mdtLfBQnwXqdbal85Ae
+ +t8wRLQlNWDBA39HLvA7+BGGfTfaCzjsFgcTjyt822pjpRBkh5BNDoY
 X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
  pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
 X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
  auth_id=1085
 X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
 Reply-To: filipp.dunsky@gmail.com
+Content-Transfer-Encoding: 7bit
 
-This series brings up the Cortina CS7542 on the Securifi Almond+.
-It includes SMP support, a UART driver and early console support.
-Please take the serial changes through the SoC tree together with
-the platform and binding patches.
+From: Fil Dunsky <filipp.dunsky@gmail.com>
 
-Changes since v10
-- Keep the MMIO resources and FIFO depth fixed.
-- Send a pending XON or XOFF when the TX FIFO has space again.
-- Serialize probe and removal, and keep polling RX available on close.
-- Use the baud rate selected by the divider for the timeout and
-  termios. Preserve B0 and the hardware sampling point.
-- Suppress overrun markers when both IGNBRK and IGNPAR are set.
-- Add module authorship and rebase on v7.4-rc7.
+Securifi Ltd. makes the Almond series of touchscreen Wi-Fi routers.
+Add a vendor prefix for it.
 
-On v7.4-rc7 I built the ARM UART driver with and without console
-polling, the module object and the Almond+ DTB. A host test using
-serial core and TTY helpers covered the receive masks and three
-input clock rates.
-
-On an earlier build I tested the fixed resources, queued XON/XOFF,
-polling RX and rebinding on the Almond+ with the console detached.
-
-I tested this driver on the Almond+ in a v7.4-rc6 RAM boot with both
-CPUs online and the console on the LCD. With a 150 MHz input clock,
-I checked the divider, RX sample point, frame time and TCGETS2 speeds
-at seven rates and across a B0 transition. I also checked the receive
-masks for all 16 combinations of IGNBRK, IGNPAR, INPCK and CREAD.
-These checks used the local board DT and a read-only test module.
-I did not inject a physical RX overrun.
-
-OpenAI Codex assisted with the changes and tests.
-
-Previous revision: https://lore.kernel.org/all/20261209-cs75xx-platform-v10-0-157c730d7a41@gmail.com/
-
+Reviewed-by: Linus Walleij <linusw@kernel.org>
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
+Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
 ---
-Fil Dunsky (10):
-      dt-bindings: vendor-prefixes: Add Securifi
-      dt-bindings: arm: Add Cortina Systems CS7542 and Securifi Almond+
-      dt-bindings: arm: cpus: Add Cortina Systems CS7542 enable method
-      ARM: goldengate: Add support for the CS75xx SoC family
-      ARM: debug: Add Cortina Systems CS75xx UART0 support
-      dt-bindings: serial: Add Cortina Systems CS7542 UART
-      tty: serial: Add Cortina UART driver
-      ARM: dts: cortina: Add CS7542 SoC and Securifi Almond+ board
-      ARM: multi_v7_defconfig: Enable Cortina Systems CS75xx support
-      MAINTAINERS: Add entry for Cortina Systems CS75xx
+ Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
+ 1 file changed, 2 insertions(+)
 
- Documentation/devicetree/bindings/arm/cortina.yaml |  31 +
- Documentation/devicetree/bindings/arm/cpus.yaml    |   2 +
- .../bindings/serial/cortina,cs7542-uart.yaml       |  52 ++
- .../devicetree/bindings/vendor-prefixes.yaml       |   2 +
- MAINTAINERS                                        |  11 +
- arch/arm/Kconfig                                   |   2 +
- arch/arm/Kconfig.debug                             |  16 +-
- arch/arm/Makefile                                  |   1 +
- arch/arm/boot/dts/Makefile                         |   1 +
- arch/arm/boot/dts/cortina/Makefile                 |   3 +
- .../dts/cortina/cs7542-securifi-almondplus.dts     |  46 ++
- arch/arm/boot/dts/cortina/cs7542.dtsi              | 127 ++++
- arch/arm/configs/multi_v7_defconfig                |   3 +
- arch/arm/include/debug/cs75xx.S                    |  37 ++
- arch/arm/mach-goldengate/Kconfig                   |  19 +
- arch/arm/mach-goldengate/Makefile                  |   2 +
- arch/arm/mach-goldengate/platsmp.c                 |  72 +++
- drivers/tty/serial/Kconfig                         |  24 +
- drivers/tty/serial/Makefile                        |   1 +
- drivers/tty/serial/cortina-uart.c                  | 644 +++++++++++++++++++++
- 20 files changed, 1094 insertions(+), 2 deletions(-)
----
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
-change-id: 20260930-b4-cs75xx-033a2c047508
+diff --git a/Documentation/devicetree/bindings/vendor-prefixes.yaml b/Documentation/devicetree/bindings/vendor-prefixes.yaml
+index 5471a06f93f1..f1f764ddb741 100644
+--- a/Documentation/devicetree/bindings/vendor-prefixes.yaml
++++ b/Documentation/devicetree/bindings/vendor-prefixes.yaml
+@@ -1499,6 +1499,8 @@ patternProperties:
+     description: SDMC Technology Co., Ltd
+   "^seagate,.*":
+     description: Seagate Technology PLC
++  "^securifi,.*":
++    description: Securifi Ltd.
+   "^seeed,.*":
+     description: Seeed Technology Co., Ltd
+   "^seirobotics,.*":
 
-Best regards,
---  
-Fil Dunsky <filipp.dunsky@gmail.com>
+-- 
+2.53.0
 
 
