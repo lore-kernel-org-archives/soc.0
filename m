@@ -1,53 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797173120;
-	b=vKmTbEnEf07wWQmu0yhmxE5feNeVRvW1m0ROxn+BXj17pVI2vYBZw7QXBcB7CCmmw7rJ
-	 aj0lxzzjz/NBirlpfcxud1aF82MMuu4yQD6LfYWmSiTJTR2V/7QJ543GrE1Tn9cToES0N
-	 wq2NqFr+p7wvlurM3UWOTpN8MbG31CF8ln2TyAYPrX7CmHnI2FN1AuOrKEx6gByFRkgKr
-	 6RVL02UheTXHmmu1YXrHByNlKu3Fkri/KjToA2RxHCetPG0zBKSdiOfW0+nTUpcyeq81Z
-	 OAAB/BqZYZyxe+Ag/elxBvUXZoNu5/5jdpbqGtKv+GRq2g6tg0+plZu1nQOej8mcVTQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797173120;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:X-Developer-Signature:X-Developer-Key:
-	 Content-Transfer-Encoding;
-	bh=LxtBJOb8HIQZ3hMtHPOTByXJeoGs3BKEXaKurR5WfM4=;
-	b=mqLNQDfYbWA4dDYQhVCbEMRTYQie0Myt+lCoqNITfxNtGqgRZOs749eJsNqyOLm4krrz
-	 ChEbGuBvv1MbDJtzrdB5K/QxI5iyoWbJckRxJB5gj0B3OCbbjewApFjFBpE02V35cIcGA
-	 wkVOmQcvz7k0rbSijn+S+AUigyHbEDKBv+xc11NMafCoJH0vYtK4GXck57TK16YYaZTm0
-	 rTH9Hl6RqZ+cAfNeD4rjDOhlKlJxZE2CmwKCpSu3gtaTvDo8ipSztcRqPgNT3zwjl12OP
-	 5YRedx1AA6f/1VTMaDAYimUGQOJ1F1oLfLiwbrg7GrEaX404c/cBNI2cCd91v38QWkQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g1V6vaGM;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797224760;
+	b=UDFSSSU+Z7O/y17t9hKaJWeY/6rIrEq1pUZatfnyyLwmhHWFQc0QgnRMBC9PBH4Mzvjj
+	 cQA1nHhsWZgzBMVPAh2cFe7vMuUO1YQefitxCX0q52XkRLsGLItGDIoj6FzESXGyOnziY
+	 ihZ+d6JroKwmaKu9S6Bgo+3i8G4sjJR6Nt+aS/2GhzmY2yxn9UAInacFlnc8G5p4y+bed
+	 Qkkw2DaV9JZpa6YIl6BEfa70qXmCZ1uvi7PmsqSBlPKoJKyR2GPcBjBSWyXgTZVGeh0ml
+	 bAkA21nsF1DEVA2b95o3MdILsP4l+lf8/WcDnxzIKos1yYk6uz29ufXL9BBHqvY2xTg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797224760;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=V2FTtpSe7s6+RFOD7c8Cpni5gwPMoo7DieMsKVjVKqs=;
+	b=bF12SIMbVxMzlUKa8m6JgW66b/Xe0rsISIJM19PQWYDqs9e92iIV4WVpg89j2Nouy9g5
+	 kHI+QGRnsd6r9b1NtpQg0IEICPOQ31z9OHnKTdElDgjJ1mwPG5r2XZBOoDak78n0HV3aU
+	 Uv+FiWkAct3kKhU2jrSYhNMMDp2XOunHT17nOryf9xoFb6cz56rflDBTTqcMONN2BzsM0
+	 kNd1NRtM06OKlmx6dAZgzeDE+0KtFARkAkOHm9emHtVoI7FAuTtXCEoOVhKsWTxrZEErm
+	 neav8dDgc0E55PJlx7r5zaiVfOqCbOxL/mPfpOv+fszSLmL1CK2X+29z9CWKknH8dGQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jlEcsy4j;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6F2F606A31D;
-	Sun, 13 Dec 2026 14:45:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13F94606A31D;
+	Mon, 14 Dec 2026 05:05:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g1V6vaGM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED76D1F01562;
-	Sun, 13 Dec 2026 14:45:17 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jlEcsy4j
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797224759;
+	b=Rffc0uR9RxNULw0ZrcrNVHWx7bfTA3RaI7HBUUN6fNmX1BdaEESmRLzW1WnRxyUC42Wm
+	 YWElCzSOb+RUG5/4tgeSsNL0H71DnkzlabzpVNK6UEOkqUoVdertZYrdjuUxnMp379PJa
+	 VyVflIJCtBU3AosbvvjDX1l4CoA66e/I1K3me/9aFKprZDnFJFBtaYzAIDVKOlH6iaC0M
+	 txrEs5xUNq7mRFWciSp2o8Xm8pvGkbCxRbSbvlAPd194vfIpejMBO272dcLXwoXwUSuwC
+	 wc0nO2sxfrDeKZVQJ9JlhmydG9NdV6HypGALFof5FhBv0Fnuchq3h1KW7Iljco8NKYA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797224759;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=V2FTtpSe7s6+RFOD7c8Cpni5gwPMoo7DieMsKVjVKqs=;
+	b=E/Rb2koxZUG59pGQS/YFwz9hgUsrg1ZN00TNIraWbYeDYh28JXz9jfm3ub8SxF5zHrDL
+	 hDaujrpsCur33RnEz0biAk6IXdOArngG3SRYpt4Ut8b9EPbLZ/ulrMNe2h/9C0bv2vCy0
+	 gBJn/4GxF0X7YdW4eV/M9ewOqXipMTCBOFclZYL+z5a8YmNvDG/jlx3JbwNi5HfWgiiH5
+	 5mT/9KWAucFq+5WV5oP8wwgtELCy1qoOoGIgjWQtcgDMs/ezM0YMW+rVSTb7IqdpdWbGV
+	 8BGD7HZDQdirB7ulDFCVO/n6yq0j59yqLeEaoCRWQh8b6DfOnoADe/dl+q28s8e5ifw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 8F7D31F01564;
+	Mon, 14 Dec 2026 05:05:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797173119;
-	bh=LxtBJOb8HIQZ3hMtHPOTByXJeoGs3BKEXaKurR5WfM4=;
-	h=From:To:Cc:Subject:Date;
-	b=g1V6vaGM4GrDaw7yoOGCRykAYvERtXS3jzrltRDNPtarN+ZaqZ1aYWZo/6Mgtajz6
-	 6g/8ONUVtill93ydGSnekMvC8e9A1E6X32PpSDAmSZewHBlpnkwldiRBS4y0kU0c2g
-	 gi6Tpv4o/ImE9fbP+3rVVkHBmFVb5eShbv40BJ1tWHOQSdZ7iNEsUC8oOCZOWAwiQE
-	 O/tX0lhmmRb4NVvCYhMPgI3EIxiul8LtXLchhrnHNxqucPRA+OT7BqSlr0q1rvGk11
-	 +rHOhxoFLB+Q390+LifroY3HeNVGVTDPEgHOYb0vYjMZqjn5LeohoFYo+754iFEwV8
-	 qoJCybfPLclVA==
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: soc@lists.linux.dev
-Cc: Krzysztof Kozlowski <krzk@kernel.org>,
-	linux-kernel@vger.kernel.org
-Subject: [GIT PULL] memory: drivers for v7.5
-Date: Sun, 13 Dec 2026 15:45:11 +0100
-Message-ID: <20261213144512.45253-2-krzk@kernel.org>
-X-Mailer: git-send-email 2.53.0
+	s=k20260515; t=1797224759;
+	bh=V2FTtpSe7s6+RFOD7c8Cpni5gwPMoo7DieMsKVjVKqs=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=jlEcsy4jNr6gRO33cbqmdfZJaX2qymLs8cod78Axf/SD8Igc5iH7ruHlkusOTIM3Z
+	 oS7Aq0VcXDoolrBliFJm4rWN2tZNvJE9AA+dj9qEm5DEmtns/ZQCnf5gt6wRsEt+X4
+	 LGpw2mEKuJm8GIsO25dyRitQhIk66C6gs+osNYBmT5Ube2PXv5CZvGQHozGHBenZJr
+	 WmMWaF2WVPA+rqYsVzoJ5Y+GjwhtmGlNu2TYFAKV+1TAAgxgh5bZqo2vHA+Fce96HY
+	 ohIDJVr9YeH+Mey4B21PDKP+Mr9Yotmww+gg8ma84oLU6UGgMUtF9MVLNzJ1bZ1fnr
+	 g0Ei7WOJ3r7CA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id D5F1A53949;
+	Mon, 14 Dec 2026 05:05:57 +0000 (UTC)
+From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
+Subject: [PATCH v11 00/10] ARM: Add support for Cortina Systems CS75xx and
+ Securifi Almond+
+Date: Mon, 14 Dec 2026 08:05:55 +0300
+Message-Id: <20261214-b4-cs75xx-v11-0-982af5114756@gmail.com>
 X-Mailing-List: soc@lists.linux.dev
 List-Id: <soc.lists.linux.dev>
 List-Post: <mailto:soc@lists.linux.dev>
@@ -57,97 +84,117 @@ List-Unsubscribe: <mailto:soc+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:soc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3859; i=krzk@kernel.org; h=from:subject; bh=LVi/OlqM03wrey7jgSOtQQTFuz+KUa0I7z1+/sHu5iU=; b=owEBbQKS/ZANAwAKAcE3ZuaGi4PXAcsmYgBrHq94NqTKpFpCmGw0lL9wxh40YbWQpQKcW96n8 x2+QME3juOJAjMEAAEKAB0WIQTd0mIoPREbIztuuKjBN2bmhouD1wUCax6veAAKCRDBN2bmhouD 11uiEACBduHb0At5LwiR+0YNBBAzEnHJt3ZdqGqsHMG1TAgJ+6xaqlkQFs/xvoMZixRM9syUMCI htI0SIvU2Ox+eLQTqRFWCpjO/hc947aXofkj6e5bFD4Vi4NTPyzv1exLiAdJhv9t/L9DNbiy2yR IaeuIaC3UUZCTHh9jfTeFHan13241y/sWtQN9Ld7taKLv3ulKZ0JuXiTkUYBOfSrAEZSGjn7Ezy 44rrlmqq84oEej7TTzEekwORdQsK/OieuJ4d3zVKw+cpDCvM7LYemmHdGt2EiTRydX+jx6rP/Q5 JAeCHoNKLbq4cKa22acEDRn/aSeBrD4bCPo7quG58F6JqLCN+iTKy2JvDHmwHXdH+zsnW49StTj xn1+Qb/KgQj6UMZPmXj8rFul1+yaVjXUQcFxs/4+fE+VbXdyg/ekxeO4849N/yzScl+Fmc3dmHG BMtsohuYoQ1D3ZVBSGxVKvXoEQncqQ1gLRSbUGiO2cTfAdtGGw8nsq5rwk9WMJ41vIl52BOUxP9 jkiOp/5hVQw/EdlkbzrYLoGxnlo3mzoNCZzblBgDGNYWxnDyH7mRTZTPNV/V498xiulpG5ID4aG pLgeqCGhp+fj9dOC1g8Y0vi8+OkHV6FH+87wt8t5hB5CCCsnVCJZzF/6qDmiw1WjtvlhE0fJ6JP 2pW/i8r+zEJ4XVQ==
-X-Developer-Key: i=krzk@kernel.org; a=openpgp; fpr=9BD07E0E0C51F8D59677B7541B93437D3B41629B
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3XPzU7DMAzA8VeZcibIjpM64cR7IA753Iq2dWpLN
+ TTt3UmH0ErRjo78+1u5iCH3bR7Ey+Yi+jy1Q9sd64D4tBFx54/bLNtUH4QC1YAjkEHLOLA5nyU
+ QeRVBswEr6v6pz6U932Jv7z/z8Bk+chznwLyxa4ex679u1yaa925dBFSL7kQSJGRIyB6cjeV1e
+ /Dt/jl2BzF3J/1Q6ipTUQaSA2qsWkuzlLSUpkqdWXlPlhK5tWweyqZK4mwLucYFjmvJd4mol5K
+ rtAW5kLUKg15Lu5Dqzz9tlaY4xgApNu7fTfdQuiqxRAwOQgLHa4lwpwrcrzvt/Vi6/iDrwlwwH
+ Jkgsde4LFyv12+YACvYUwIAAA==
+X-Change-ID: 20260930-b4-cs75xx-033a2c047508
+To: Arnd Bergmann <arnd@arndb.de>, Linus Walleij <linusw@kernel.org>, 
+ Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Jiri Slaby <jirislaby@kernel.org>, Russell King <linux@armlinux.org.uk>, 
+ Alexandre Belloni <alexandre.belloni@bootlin.com>, 
+ Drew Fustini <fustini@kernel.org>, 
+ Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+ linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
+ Jason Li <jason.li@cortina-access.com>, 
+ Conor Dooley <conor.dooley@microchip.com>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
+ soc@lists.linux.dev
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797224756; l=3764;
+ i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
+ bh=W+UNVn5ZmEic+3jY8UyKFGGVAYTK+RQyZBYbtuMBzLA=;
+ b=uB9d+nS/1/Q6dD62W2Uo5BleGQplIXsW/FmAxdIG4cVGwvQ+fbGUaCS7rNYw0Dc5v30xs02zF
+ 9pdXKfwoPzQCGj8214n8ZcZiuXCmKzwGNeIp7duDAgXN/04mznT3D63
+X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
+ pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
+X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
+ auth_id=1085
+X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
+Reply-To: filipp.dunsky@gmail.com
 
-Hi Arnd and SoC folks,
+This series brings up the Cortina CS7542 on the Securifi Almond+.
+It includes SMP support, a UART driver and early console support.
+Please take the serial changes through the SoC tree together with
+the platform and binding patches.
 
-All my commits were put on a branch based on v7.4-rc1 but Linus' tree got
-conflicting changes related to devm_kzalloc_obj causing conflicts. Therefore I
-back-merged v7.4-rc2 and solved the conflicts myself, so SoC tree merge should
-be conflictless and easy.
+Changes since v10
+- Keep the MMIO resources and FIFO depth fixed.
+- Send a pending XON or XOFF when the TX FIFO has space again.
+- Serialize probe and removal, and keep polling RX available on close.
+- Use the baud rate selected by the divider for the timeout and
+  termios. Preserve B0 and the hardware sampling point.
+- Suppress overrun markers when both IGNBRK and IGNPAR are set.
+- Add module authorship and rebase on v7.4-rc7.
 
-The merge-commit with v7.4-rc2 is from today, so fresh, but all other commits
-stayed for some time in linux-next.
+On v7.4-rc7 I built the ARM UART driver with and without console
+polling, the module object and the Almond+ DTB. A host test using
+serial core and TTY helpers covered the receive masks and three
+input clock rates.
+
+On an earlier build I tested the fixed resources, queued XON/XOFF,
+polling RX and rebinding on the Almond+ with the console detached.
+
+I tested this driver on the Almond+ in a v7.4-rc6 RAM boot with both
+CPUs online and the console on the LCD. With a 150 MHz input clock,
+I checked the divider, RX sample point, frame time and TCGETS2 speeds
+at seven rates and across a B0 transition. I also checked the receive
+masks for all 16 combinations of IGNBRK, IGNPAR, INPCK and CREAD.
+These checks used the local board DT and a read-only test module.
+I did not inject a physical RX overrun.
+
+OpenAI Codex assisted with the changes and tests.
+
+Previous revision: https://lore.kernel.org/all/20261209-cs75xx-platform-v10-0-157c730d7a41@gmail.com/
+
+---
+Fil Dunsky (10):
+      dt-bindings: vendor-prefixes: Add Securifi
+      dt-bindings: arm: Add Cortina Systems CS7542 and Securifi Almond+
+      dt-bindings: arm: cpus: Add Cortina Systems CS7542 enable method
+      ARM: goldengate: Add support for the CS75xx SoC family
+      ARM: debug: Add Cortina Systems CS75xx UART0 support
+      dt-bindings: serial: Add Cortina Systems CS7542 UART
+      tty: serial: Add Cortina UART driver
+      ARM: dts: cortina: Add CS7542 SoC and Securifi Almond+ board
+      ARM: multi_v7_defconfig: Enable Cortina Systems CS75xx support
+      MAINTAINERS: Add entry for Cortina Systems CS75xx
+
+ Documentation/devicetree/bindings/arm/cortina.yaml |  31 +
+ Documentation/devicetree/bindings/arm/cpus.yaml    |   2 +
+ .../bindings/serial/cortina,cs7542-uart.yaml       |  52 ++
+ .../devicetree/bindings/vendor-prefixes.yaml       |   2 +
+ MAINTAINERS                                        |  11 +
+ arch/arm/Kconfig                                   |   2 +
+ arch/arm/Kconfig.debug                             |  16 +-
+ arch/arm/Makefile                                  |   1 +
+ arch/arm/boot/dts/Makefile                         |   1 +
+ arch/arm/boot/dts/cortina/Makefile                 |   3 +
+ .../dts/cortina/cs7542-securifi-almondplus.dts     |  46 ++
+ arch/arm/boot/dts/cortina/cs7542.dtsi              | 127 ++++
+ arch/arm/configs/multi_v7_defconfig                |   3 +
+ arch/arm/include/debug/cs75xx.S                    |  37 ++
+ arch/arm/mach-goldengate/Kconfig                   |  19 +
+ arch/arm/mach-goldengate/Makefile                  |   2 +
+ arch/arm/mach-goldengate/platsmp.c                 |  72 +++
+ drivers/tty/serial/Kconfig                         |  24 +
+ drivers/tty/serial/Makefile                        |   1 +
+ drivers/tty/serial/cortina-uart.c                  | 644 +++++++++++++++++++++
+ 20 files changed, 1094 insertions(+), 2 deletions(-)
+---
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+change-id: 20260930-b4-cs75xx-033a2c047508
 
 Best regards,
-Krzysztof
+--  
+Fil Dunsky <filipp.dunsky@gmail.com>
 
 
-The following changes since commit 7475ea8b58616b33c04afb976cf0fbaad9dd63fb:
-
-  Linux 7.4-rc2 (2026-11-08 16:22:20 -0800)
-
-are available in the Git repository at:
-
-  https://git.kernel.org/pub/scm/linux/kernel/git/krzk/linux-mem-ctrl.git tags/memory-controller-drv-7.5
-
-for you to fetch changes up to e9f1c2dc354b19bfa2809e8348bdadc935eb89b5:
-
-  Merge tag 'v7.4-rc2' into mem-ctrl-next (2026-12-13 15:33:41 +0100)
-
-----------------------------------------------------------------
-Memory controller drivers for v7.5
-
-1. Several fixes for issues reported by LLM tools, many for old commits
-   like the first addition of the driver.
-
-2. Mediatek: Add support for MT6797 memory controller.
-   Solve possible bus glitches on MT8188 memory controller by clamp and
-   reset operation.
-
-3. A few cleanups.
-
-----------------------------------------------------------------
-Friday Yang (2):
-      dt-bindings: memory: mediatek: Add SMI reset and clamp for MT8188
-      memory: mtk-smi: mt8188: Add SMI reset and clamp
-
-Jiawen Liu (1):
-      memory: stm32-omm: fail probe if runtime PM setup fails
-
-Krzysztof Kozlowski (1):
-      Merge tag 'v7.4-rc2' into mem-ctrl-next
-
-Lee Jones (8):
-      memory: atmel-ebi: Use non-devm allocations for of_update_property()
-      memory: tegra210-emc: Stop timers on suspend and prevent training re-arm
-      memory: stm32_omm: Depopulate child devices before disabling clocks
-      memory: stm32_omm: Fix double FIELD_PREP() and clamp for REQ2ACK
-      memory: stm32_omm: Avoid division by zero in req2ack calculation
-      memory: stm32_omm: Shift and mask AMCR value in stm32_omm_set_amcr()
-      memory: emif: Avoid __fls(0) and underflow in of_get_ddr_info()
-      memory: emif: Clear invalid custom_configs in get_device_details()
-
-Patrick Fischer (5):
-      memory: tegra114-emc: Stop clearing EMC_AUTO_CAL_CONFIG
-      memory: tegra114-emc: Use the full DRAM bus width for interconnect requests
-      memory: tegra114-emc: Always restore the auto-calibration interval
-      dt-bindings: memory: tegra: Add Tegra114 EMC channel registers
-      memory: tegra114-emc: Program pad auto-calibration per channel
-
-Roman Vivchar (3):
-      dt-bindings: memory-controllers: mediatek,smi-larb: add mt6797
-      dt-bindings: memory-controllers: mediatek,smi-common: add mt6797
-      memory: mtk-smi: add mt6797 SMI common support
-
-Triet Hoang (2):
-      memory: atmel-ebi: Convert to DEFINE_SIMPLE_DEV_PM_OPS()
-      memory: pl353: Convert to DEFINE_SIMPLE_DEV_PM_OPS()
-
-Valentin Haudiquet (1):
-      memory: mtk-smi: fail larb runtime resume until component bind
-
- .../memory-controllers/mediatek,smi-common.yaml    |   7 +-
- .../memory-controllers/mediatek,smi-larb.yaml      |  23 +++
- .../memory-controllers/nvidia,tegra124-emc.yaml    |  11 +-
- drivers/memory/atmel-ebi.c                         |  46 ++++--
- drivers/memory/emif.c                              |   6 +-
- drivers/memory/mtk-smi.c                           | 163 ++++++++++++++++++++-
- drivers/memory/pl353-smc.c                         |   8 +-
- drivers/memory/stm32_omm.c                         |  33 +++--
- drivers/memory/tegra/tegra114-emc.c                |  37 +++--
- drivers/memory/tegra/tegra210-emc-core.c           |  37 ++++-
- drivers/memory/tegra/tegra210-emc.h                |   2 +
- 11 files changed, 321 insertions(+), 52 deletions(-)
