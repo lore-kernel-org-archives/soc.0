@@ -1,61 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797287154;
-	b=O0EFDO36JV+n6C7QbnWzT7a+wGx6Zc5zx77qyhBCu+6Q36cB1TPhkXXJ2IGuxiUhj9gM
-	 adJTZPLZv9yGSNkd1p6wnsF8IiBSOUlnq1h4QPAXfxihizKcDaARuwgknbBKYf3zkfjZy
-	 IY6g6NC5hyaKaWx9B7D+he4y389D9GD5Ldu/nDiuX20rRQ9h4+dPtfX6fmkaNtkqCmOeP
-	 luJDpiB9QhH/hZG08xnG57h4LxNzeClwARBLuMcCTXLguC8gLSiR03hxGzTaplXqUOJ39
-	 1xGCmWS4aheo6Eunsr3NGNw4PQzFS3dbjwfQM2/53adSavR2Xn+xRMmYysK6ChArf0w==
+	t=1797343405;
+	b=bM7yU2i2v6K2/OHc17Rl5UGHMIyBSwSvS1iVAz3U9N5YTEAA/XHcpuNyy8HMb8sH5v42
+	 1UJC5cVoMcVqREvpDUcKf0St1f4TuBiUhT76VjbQFPxCiaSs2Yq+KeakZEAjK44tpaoeG
+	 TcXixPBO0tlGXr0ijCJsKjSGay50Vc3A+7m230dokqrGwo+dDyoiNfn5IDeMkMpNbFCVF
+	 uldAs92zdhKPvF4wGSylt2p55KQDBPz1IQ4EZUP+N2oRcmvup7hAd+omyWWXe6I1cltKm
+	 LBbl1BAtpYl2QiBQsORDMnaOBQPIelPp0M9HwwMJ1lNy7hSvUB/+v4F2R42ygxhiH3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797287154;
-	h=Received:Delivered-To:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=XdmDua7tLw1OWGcRvZplwRUsMlDGzNM6qlWnfbJRAaA=;
-	b=x3f1lR6kMHdu3Jxanw3HXMSMye8q9O/f6v8kp91fcFy8eaD6folHJD5Fi90Yi/BUuNdS
-	 2cxKUlxGHrDWdD9epZczMMlDIZnvKZ3G7WQF4CMQMbyois4JbtS143TfTns6hySdUQYTx
-	 ZA/BTyyWYPzKvSYkuRPt08ec11w3LzDgXhkjBj4JOiRjuZ82xwY3LHsLw6PKOeYOcuGtn
-	 hP8+g/tsPMIslLGI+e6/k7gAZlSK7teWTnnFnXB0Uh/lrZxLQzPPyHDQFK5yLQ0MjfbS6
-	 jF1euaGAzK2IhwCu6e9YzQRW98w8zzL16xMBmq6NwtglUp69oSDuaSO7Ro4XXK+MZMw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797343405;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=EgatiR0EumKVquYmJ2ZZVhKtTN9+Xv8s7voSEcTUQwU=;
+	b=De7QB+BP2gNbwMIvO3lZTNdVbNu7FQTHoj1sUHRW4/9O17g79R2fnGlGrFe74uP9FeJl
+	 k1jlOZdPAxE39TS7VKruwK4+CppiY7ZW05iNYicvniFjeBHqe2my7bW3sJT21IIvojF7e
+	 hr3e8OMuR9KXEajzoEPOiVOeqDT/0FQy43+U/4FT8rs4M9WAWCcJC88kHL5chpgJShADM
+	 OSIyPfOOD/G8ae0xvK/IJhGUtbUx3/J6IW/1tM3VEuxmFnaX9zWbZTBDIN5Rf3tecpSGj
+	 dMeDTm0GyGPl1zuzvoWDCXsApyK8Q+2qb/j71CxrgQfHTlmFtXweC2iPCiiAbBjIZxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qfur8Epi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="BZqpTY/v";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E091A606A31F
-	for <soc@lists.linux.dev>; Mon, 14 Dec 2026 22:25:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E422606A31D;
+	Tue, 15 Dec 2026 14:03:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qfur8Epi
-Received: by smtp.kernel.org (Postfix)
-	id 816F31F01565; Mon, 14 Dec 2026 22:25:53 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B22401F00936;
-	Mon, 14 Dec 2026 22:25:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BZqpTY/v
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA0CB1F00936;
+	Tue, 15 Dec 2026 14:03:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797287153;
-	bh=XdmDua7tLw1OWGcRvZplwRUsMlDGzNM6qlWnfbJRAaA=;
-	h=From:To:Cc:Subject:Date;
-	b=Qfur8Epi2R+06QFEiJxjwtDf54bswJB/Z+nqc35ItKd5HYOEkJmlIoBLAl9Cxr6CC
-	 4jDmEVxklH7YBoL7tddTaeYjmiKASO4Yq4KR+/eGeZ+wfSqE6ueb7VOAE2lNM6gM/y
-	 WcU8LL6hznf4/9Px2eu1r55uLPCHbsIV96rXfbohywAxyssp8/3uQKXFQvw3pz2IGg
-	 YNQNHtnnrzXOLhuG0Ea67YMiu2krAYpLxLd4PyCXQAQArb3ze8Uuc2gCNLBX/bvdSC
-	 1Sn6RFmaViE/8YyekJ35jZQSyyf6e24x3ZyeGuAHvsEmol+8C8HOiwPPRYhLAOpw9a
-	 yfrpbZLmV02TQ==
-From: Bjorn Andersson <andersson@kernel.org>
-To: arm@kernel.org,
-	soc@kernel.org
-Cc: linux-arm-msm@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	Lorenzo Golluscio <gollusciolorenzo@gmail.com>,
-	Shawn Guo <shengchao.guo@oss.qualcomm.com>,
-	Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>,
-	Ramon Jesus Miranda <ramonjesusmiranda@gmail.com>,
-	Sreeshankar K <sreeshankar0910@gmail.com>,
-	Xilin Wu <sophon@radxa.com>
-Subject: [GIT PULL] More Qualcomm driver updates for v7.5
-Date: Mon, 14 Dec 2026 16:25:49 -0600
-Message-ID: <20261214222550.1458062-1-andersson@kernel.org>
-X-Mailer: git-send-email 2.56.1
+	s=k20260515; t=1797343404;
+	bh=EgatiR0EumKVquYmJ2ZZVhKtTN9+Xv8s7voSEcTUQwU=;
+	h=Date:From:To:Cc:Subject;
+	b=BZqpTY/vJzzbhuupJvjMj+A0Ul3j9aH2xNzNHgCw4RNAe6EmUfxULU7OGzSs5PxsC
+	 caghh4BW+SmgADAW/Cc4LrF2vFfuHoVHeP3ASvud02N8NI0QnySISIRtqrLVUtwiQC
+	 j6dOBUljy879tNJFlnhjH4D7ESGF5hyR63mua/10FdvyYLT6LMbMw+ZKQ+LCmUEFhF
+	 ZZ2rycp7u20RvDWypdJnojdkF//3YKtwnkFk32FDF8xptefKGpxMwHAbaAUBwRFizT
+	 Ge5WmTHJnmie50N24nglrwGgzYCPuj8VMgJ6o3ndh7HmpwWXwGlx0VEd0IpOoxmJGM
+	 rUdmQGE/Nt9sA==
+Date: Tue, 15 Dec 2026 14:03:20 +0000
+From: Mark Brown <broonie@kernel.org>
+To: David Miller <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Networking <netdev@vger.kernel.org>
+Cc: Arnd Bergmann <arnd@arndb.de>,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>,
+	Qingfang Deng <qingfang.deng@linux.dev>, soc@lists.linux.dev
+Subject: linux-next: manual merge of the net-next tree with the arm-soc tree
+Message-ID: <ayFIqFBEUi3CuW-j@sirena.org.uk>
 X-Mailing-List: soc@lists.linux.dev
 List-Id: <soc.lists.linux.dev>
 List-Post: <mailto:soc@lists.linux.dev>
@@ -65,67 +59,58 @@ List-Unsubscribe: <mailto:soc+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:soc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="zf3DZJ83UWOVoQ1k"
+Content-Disposition: inline
 
 
-The following changes since commit 584226828529dcf48627161c0f89d170fbb33c37:
+--zf3DZJ83UWOVoQ1k
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-  soc: qcom: pd-mapper: Add support for Qualcomm Maili pd-mapper (2026-12-09 12:48:52 -0600)
+Hi all,
 
-are available in the Git repository at:
+Today's linux-next merge of the net-next tree got conflicts in:
 
-  https://git.kernel.org/pub/scm/linux/kernel/git/qcom/linux.git tags/qcom-drivers-for-7.5-3
+  arch/arm/configs/footbridge_defconfig
+  arch/arm/configs/h3600_defconfig
+  arch/arm/configs/spitz_defconfig
 
-for you to fetch changes up to 6a303ed5f5d03d367491956d2c0cc996df75ef0a:
+between commits:
 
-  dt-bindings: firmware: qcom,scm: Document SM7250 SCM (2026-12-13 21:48:46 -0600)
+  71a0ba7b39ad4 ("ARM: remove legacy pxa board files")
+  e6f3817ff3caf ("ARM: remove footbridge")
+  aed54038a668c ("ARM: remove sa1100 platform")
 
-----------------------------------------------------------------
-More Qualcomm driver updates for v7.5
+=66rom the arm-soc tree and commit:
 
-Recognize the Nord-based IQ10800MD used on the Dragonwing IQ10 RRD
-board, and distinguish the Nord SA8797P from the QAM8797P and QAM8397P
-Snapdragon Ride modules in socinfo.
+  8bfefbc8a6569 ("ppp: retire BSD-Compress")
 
-Enable EFI variable access through QSEECOM on the Radxa Dragon Q6A.
-Preserve VMIDs 32 and above in the SCM memory ownership bitmap so
-memory assigned to those VMs can be assigned back. Let PAS callers
-initialize a context in caller-provided storage without allocating it.
+=66rom the net-next tree.
 
-Install the GPR receive callback before client probe so synchronous
-commands issued during probe can receive their replies. Drain APR/GPR
-receive work on device removal to prevent callbacks from accessing
-freed device state.
+I fixed it up (see below) and can carry the fix as necessary. This
+is now fixed as far as linux-next is concerned, but any non trivial
+conflicts should be mentioned to your upstream maintainer when your tree
+is submitted for merging.  You may also want to consider cooperating
+with the maintainer of the conflicting tree to minimise any particularly
+complex conflicts.
 
-Document the SM7250 SCM compatible in the DeviceTree binding.
+[Removed the files.]
 
-----------------------------------------------------------------
-Lorenzo Golluscio (2):
-      soc: qcom: apr: Install GPR callback before client probe
-      soc: qcom: apr: Flush RX workqueue on device removal
+--zf3DZJ83UWOVoQ1k
+Content-Type: application/pgp-signature; name="signature.asc"
 
-Mukesh Ojha (1):
-      firmware: qcom: pas: add qcom_pas_context_init() for pre-allocated context
+-----BEGIN PGP SIGNATURE-----
 
-Ramon Jesus Miranda (1):
-      firmware: qcom: scm: Keep VMIDs >= 32 in qcom_scm_assign_mem()
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmshSKcACgkQJNaLcl1U
+h9D/Egf/aVfe92eGUoIXIuIpp+0nqMUH6HiAhED+XPfMUnWJrSjbPjWdg2AzIuxX
+3XVrRj5bDKKuT4RlWKIiWKaCevMAoOQuRILrCfwztq2Lgg31c/+iEzX3hGA1vEXF
+ry6gyngCgm8bRvoRcPm8id6HtlesM2zPFMlvYbVNFlYsmTu7A07DXnQ0tFLpG3Dc
+EXJHE6C6DkQLgQEEedCDPvepg0l1Mx4QtDm3YqiQamRusdAi80exC74MXL2ud3WA
+M8uATRhstahmeVajj1ncrcrDwbecCqN5DOo4vgbnpVc2Jo7zM1xjrHSO10dEBJPz
+cmntLFFWw0RnfoOj0aUyEm6WCwiG0A==
+=R/2n
+-----END PGP SIGNATURE-----
 
-Shawn Guo (2):
-      soc: qcom: socinfo: Correct SoC ID for Nord SA8797P
-      soc: qcom: socinfo: Add SoC ID for IQ10800MD
-
-Sreeshankar K (1):
-      dt-bindings: firmware: qcom,scm: Document SM7250 SCM
-
-Xilin Wu (1):
-      firmware: qcom: scm: Allow QSEECOM for Radxa Dragon Q6A
-
- .../devicetree/bindings/firmware/qcom,scm.yaml     |  1 +
- drivers/firmware/qcom/qcom_pas.c                   | 26 +++++++++++++++++----
- drivers/firmware/qcom/qcom_scm.c                   |  7 +++---
- drivers/soc/qcom/apr.c                             | 27 +++++++++++++++++-----
- drivers/soc/qcom/mdt_loader.c                      |  4 ++--
- drivers/soc/qcom/socinfo.c                         |  4 +++-
- include/linux/firmware/qcom/qcom_pas.h             |  2 ++
- include/linux/soc/qcom/socinfo.h                   |  4 +++-
- 8 files changed, 58 insertions(+), 17 deletions(-)
+--zf3DZJ83UWOVoQ1k--
