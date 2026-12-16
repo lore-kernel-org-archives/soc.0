@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435028;
-	b=rWbiQ7VLx2IYkUtTbawJCuMEo135KQoJYDI75xcQ6Kz3S7NYxgzOHMZtzuHEsx0BWwQ9
-	 yiphP6sV/QjK3zV+VR3+IbhHQXPmKKi68cd7/Q7qGqg0hmMGMljq/wBujQ/SJ3z8/X8qU
-	 9n7BwFVe1+gmQE2nFSlh6t7O7ZE2LIURmm/RyOVwcaL7iciBuWRMthxq94/yEePMDSHcu
-	 G6OMFwcstOlUDyLq2rKfJ2qf15AjdXUmjCRWCmLkwfsvXWUfOgm4/7H0StGQ+02TCbU9X
-	 ZIfuK6WS3QJhj3XJZ9NlBBpGaGgdTQOkpYDelNDsccoABM/LlDC7qdsasIeRfmKmePQ==
+	t=1797435030;
+	b=jyp9fqH1Mg2C4P/N2Wi7GPs5vjTBIQYdOIlFIZBNA6Y9GqsA2QpoXIN2jcHL5Bmivqwx
+	 gc80fXXS8NI1LlnQyI8Do58u88VBCkB6cJJDYadyNDhBE9apyFJ5z86K4myC6aZ1gos9Z
+	 8TH8g0YHSvm2f2v3VEx9o3pJ5YamADkC834D8KlHGQTb1erGvm1Q/GhTEPlf0qmnLpE4K
+	 JP4BpgE8Ld9O9Ode4r5yqrJGTC1P1TnJ+XUj2OYkzoDLlLtACGwAglB5wKfZ4ZAqWr4n9
+	 7maVApV393DoZUwD5ydrf18lMIYKP1d/cKDYQ9KYaEnwKLZIXMyMwa66TPM1V3Krn9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435028;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435030;
 	h=Received:Delivered-To:Received:DKIM-Signature:Received:Content-Type:
 	 MIME-Version:Content-Transfer-Encoding:Subject:From:Message-Id:Date:
 	 References:In-Reply-To:To:Cc;
-	bh=UweopFPL98EudHxqTOyDRVqTeMilHYOKwZPoSCzp0vw=;
-	b=cTBnCCs2CmwjWeZNRZEk37WMebaD6/WSnEoXTYsaZICI3SVTNU+2tnXxskeir22WZ3ac
-	 Dqv0Gpno54CVr0/LTf4dh2Sqh8LrCw4ddoOat2auByf9huxH6aGaHOk0TjMv9NROTbskQ
-	 g7KhAmWHJnlZpxJ4kBAxPJpI6lacyd2jdSl2kEPJ/aooF+1MbbLVHicyMEojJzbsKhFdH
-	 oSF3ecigwtYVRQvSTLKQ0mZt2AN3LH5b1v80soL2lmUdui1+UytStYNmUljHOIkNfPLRJ
-	 qZ20ByCJY7lSr++gXTOMjwrgLtneAd/lZjbat0ij7ThD9ys0kyraBeui/7/iSWYvD3w==
+	bh=0dfojaaTq8lbkQuLYl2kY5rIwnatcdV+Tf9ErddsbL0=;
+	b=3iEXZee1YWUYO5vsNqEDoBbY+OeMBGsczC9hBY/XtvDEzqVIoBJ4GIXfXrcrcG2MQaI0
+	 RfQIVyVMwIZsAiBXjnNZamR0VYfxhghSIj8ixFUMOosaSaQrARpBoJAOiLOKdUqLUV35y
+	 BCqbDZbtR9J+r9iXd/xUwoH92BSohffTOAlVSNZdLUpb9BG9rx0Lfm1nvFRaTc2xav7Lk
+	 WfCzaX5oZS3N70rvEFckEN7omxkLD6S1dYGrXqLeD5WK2pVnp3bKJYq6zlpdaqL3e3RU9
+	 hRzf5ojqTckO/amPtxS33U18X1CirfeR2bRKpD+fJwb038sLf6ukA2y401P8xWLG6lQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SgMlPQAx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T3c8zZ+m;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D7C1606A329
-	for <soc@lists.linux.dev>; Wed, 16 Dec 2026 15:30:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6F31606A334
+	for <soc@lists.linux.dev>; Wed, 16 Dec 2026 15:30:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SgMlPQAx
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T3c8zZ+m
 Received: by smtp.kernel.org (Postfix)
-	id 3EEAF1F01574; Wed, 16 Dec 2026 15:30:28 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 27EBA1F01572;
-	Wed, 16 Dec 2026 15:30:28 +0000 (UTC)
+	id BF45D1F01805; Wed, 16 Dec 2026 15:30:29 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A68B11F01562;
+	Wed, 16 Dec 2026 15:30:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797435028;
-	bh=UweopFPL98EudHxqTOyDRVqTeMilHYOKwZPoSCzp0vw=;
+	s=k20260515; t=1797435029;
+	bh=0dfojaaTq8lbkQuLYl2kY5rIwnatcdV+Tf9ErddsbL0=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=SgMlPQAxDDFuiF+O8qBGpXuS2FgTIhufgFlkz9j6no8kRX8NJ6K+rLFRVSxKTm1Al
-	 5NHw+rUgJQSqpCIfSFlyP2YeTfyoZY/k7KtHB/a6AwoG5WwlrYcxU6B2gSo+bqZwiE
-	 4eG9UbcpgLv+3v5WO114SOj4zEbo3QI1bIQaIlePvWY/8+7x+hrMhwehzLXI+wHDiF
-	 Xoh4uO8lUVqv1h2EzKh8qQiVfVtvVx+D6KME2zi+8yIu6zq0UoBzx66bYbY5bcKAWt
-	 RAOb0COjqx0JwPfPEaEfo0jGfVerhy3mYX9/zPns9VoOvVJXwYarL7kamhOhygSWIS
-	 Xl8m3Xk/HmfoQ==
+	b=T3c8zZ+mPit5oLbivKVpbJRsnwe+j021Uym65+RxgMQRZgE39enMqaLQIHB5otL+r
+	 NknPhEFn1wCu955BGDxaRyAKAYFTgJe+GJNlULUjPsm/TpTYllqZCfdrCSPLhOAyiF
+	 rpiKIADu5327URXJGUCYKHGSCUoH+VLj+erez4kBGtHdJQBp8tfe03U/lHX1PGyn1/
+	 B2srDf1n0ed7PA82T4c/ZqA9Ji++3cZ3mlWj6pQemenrHr3PIHybH8MKPi2vffy0Cz
+	 bj10TyoLBpgKC4nbJaHFiVCm0v3InSo3NqwEX6LRCNGLxpuloChFa1P1c3juL/BrPv
+	 1OLeU2dd59AXA==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1C9613808236;
-	Wed, 16 Dec 2026 15:30:28 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96A703808236;
+	Wed, 16 Dec 2026 15:30:29 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: soc@lists.linux.dev
 List-Id: <soc.lists.linux.dev>
@@ -56,14 +56,14 @@ List-Owner: <mailto:soc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [GIT PULL 2/5?] standalone cache drivers for v7.5
+Subject: Re: [GIT PULL] SOC FSL for 7.5
 From: patchwork-bot+linux-soc@kernel.org
 Message-Id: 
- <179743502664.1240647.6551798303953536793.git-patchwork-notify@kernel.org>
-Date: Wed, 16 Dec 2026 15:30:26 +0000
-References: <20261210-copy-dizzy-4b95b571e308@spud>
-In-Reply-To: <20261210-copy-dizzy-4b95b571e308@spud>
-To: Conor Dooley <conor@kernel.org>
+ <179743502814.1240647.2794989467488094221.git-patchwork-notify@kernel.org>
+Date: Wed, 16 Dec 2026 15:30:28 +0000
+References: <28049cc6-19d1-46f6-9c4b-2de77c4bbd5a@kernel.org>
+In-Reply-To: <28049cc6-19d1-46f6-9c4b-2de77c4bbd5a@kernel.org>
+To: Christophe Leroy (CS GROUP) <chleroy@kernel.org>
 Cc: soc@kernel.org
 
 Hello:
@@ -71,19 +71,21 @@ Hello:
 This pull request was applied to soc/soc.git (for-next)
 by Arnd Bergmann <arnd@arndb.de>:
 
-On Thu, 10 Dec 2026 23:14:46 +0000 you wrote:
-> Hey folks,
+On Wed, 16 Dec 2026 09:01:32 +0100 you wrote:
+> Hi Arnd,
 > 
-> I feel like I am constantly repeating myself every release, because I
-> seem to expect stuff to land that does not land and my PRs are tiny.
-> This time around, it's a "big" patchset for the ax45mp cache that I
-> thought would be ready but isn't, leaving us with just one patch..
+> Please pull the following Freescale Soc Drivers changes for 7.5
+> 
+> Only fixes this time, they spent approx one week in linux-next.
+> 
+> Thanks
+> Christophe
 > 
 > [...]
 
 Here is the summary with links:
-  - [GIT,PULL,2/5?] standalone cache drivers for v7.5
-    https://git.kernel.org/soc/soc/c/70b78f956081
+  - [GIT,PULL] SOC FSL for 7.5
+    https://git.kernel.org/soc/soc/c/76ce49db2496
 
 You are awesome, thank you!
 -- 
