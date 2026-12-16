@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797430808;
-	b=PtkVrlnR0JJ0/yLtmmR9F3Vg4hpssAmPwBiLn9rZ0i5GnFQjz1etk7E1YpmA6E5E3KKe
-	 8rba9FHmag1nbrXF71rfe9CP/2XDAbXhSeZJPLxTvp8i2M7hlePl8+q2qch16/lqNXG2f
-	 kYDGA9LknCd/JxC8Q5gI3J24vvpZjuuwjJPeCV2Uk8keKEwE5u95C3CdqagNyWkjLDKyI
-	 4VdRzmaxgVdcxxEl+YVaa5wKwcJ4TZ6fDzCwBXBia55yq/xvoyuoWtq1mXUgCYHFcsD7V
-	 qjWnxK/4fOt0SR7Vpaagqcl6ZGTLvSYkZyYRzBms7a6eL4sdyaerEi6+8RwLX/OJf1g==
+	t=1797430810;
+	b=5hRLIMpKgFFgR89eGmKy9Db5R8TG8SuWBcN7E+HzyaZDqcMjly4WGn5MFqquNAHTS1iY
+	 Ow2cCLW26zBNpxtynfjL2y+nwf5LDuIescXkdn8HWlfha1jUnufLaTOM5vCTklNV8EpiM
+	 XEpFfANe7q57x8IeC4mDFjZgObucfi8bhi8qZhWeNEJe8ixUVgJOKpiOomj2FcrIohRB6
+	 g5FXKLPNTXELSNVV/T4IMwwrzpwZGi+e+mL9wzDd0ZmUv69P2YXDu/MeEcUTpNeIWRweQ
+	 xifNlSjJMmQP7ER6YtB/YJoAbDHKLFwHvnXOKDUAI04WSRoLfNfVtE6YCP5cj0YZa7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797430808;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797430810;
 	h=Received:Delivered-To:Received:DKIM-Signature:Received:Content-Type:
 	 MIME-Version:Content-Transfer-Encoding:Subject:From:Message-Id:Date:
-	 To:Cc;
-	bh=tiZalpazIYKrv7IovN5URKTpKfKdb0XRAUjLxPiGlc4=;
-	b=bssPiyitJzNfM+Tza/aXO2/fOtzN823z8mRIsENUPjEzbPsv8A1NI6Y3JTgNSLvonczy
-	 BjmYYDHqqDwJOXxLwpkHYMRyuVSD8FtPw8ySZJ7ORk5rYL7xIeO1uRZWpRLvHAZbg8nXl
-	 RFn4qTR4grE4PjWs7jHS6P55Jd3zoe9ThAimUKCrkBGrTdmkown96szTQ1bbkFnpnwo1p
-	 fpGWur/OvpCvfT+LfumRrPyTfxIeMYbIl+Xu1FxXRQLG9aU26yjwdH3enWP1J4y1J7wDv
-	 6WKXwSWIsvlIEHhsyf/HU3tMh9MZNym2+VqCDQCjWWqrPq/4DFnLZiK9zNYvy4SkI1A==
+	 References:In-Reply-To:To:Cc;
+	bh=syuzg/1bbLCYcSP0wcO4SxyJDmI3+1z40Y1BToPmgTI=;
+	b=oQFOU3ww6Unrd6TojIlxYhdZUamEqRpWda8vRj1ykn7h45+YsbXk43jut37l874SInaA
+	 FDTg/hf5cbAs4dil/cw3Udm0zzoJuyDvKYd4Abo22EnNlPPBPBmy5YIRDC/4B+N8baeWw
+	 H/V9y7iU7fVej7UGMDuuJZ3DsgB5KJ0XMdQvONwFpyoSEPle2xBOXNRm2lk39USMIbmVu
+	 +Vs1xxOdUUNPWiPMTpPEj0/FhH/zvIFZUjdIS++pGSZvuXLx5cfWYZYWRNSiwYdoZmSK6
+	 ctxjMOcosylxDLQ3TgGvck6qjTYZP1D/xlr4ZS87qH5A0M0MIsMDnqDCgPH17zNh8aw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IkTb7Nni;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UbbQzbOK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3A47606A31D
-	for <soc@lists.linux.dev>; Wed, 16 Dec 2026 14:20:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 457B5606A31D
+	for <soc@lists.linux.dev>; Wed, 16 Dec 2026 14:20:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IkTb7Nni
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UbbQzbOK
 Received: by smtp.kernel.org (Postfix)
-	id A505E1F0156A; Wed, 16 Dec 2026 14:20:08 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8EF371F01569
-	for <soc@kernel.org>; Wed, 16 Dec 2026 14:20:08 +0000 (UTC)
+	id F2AE81F0156B; Wed, 16 Dec 2026 14:20:09 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB9091F01569;
+	Wed, 16 Dec 2026 14:20:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797430808;
-	bh=tiZalpazIYKrv7IovN5URKTpKfKdb0XRAUjLxPiGlc4=;
-	h=Subject:From:Date:To:Cc;
-	b=IkTb7Nni+GM2dktOeI6xN9iYx5jCdkC5XpGdUMiHiJ71Y6qmLADbaqV1iIPudoj92
-	 suOf60KnPsnq7x3DP3B3LkBnVkcI3ZebGMV9B5zW+742WvGevruPQUeJQvbn+A+8ds
-	 5x5kNiG2AdwONgXahMm9v9IAQ0dQFxsroVwEX/OPjNsNqDLWhfXTSZ0jJpo51PMCQJ
-	 +A3SRia3D+KtthW3ecFonJgEuV2B7z2G7uz+aBT+hmEkX8C9dqMyugrm2+9NGbEvT2
-	 UDSB3NXlpbtbAk5LtgPBsBYgo4rH9kiy7a7ZB3ga3zD1nqPpV185AQVxgJSYTyADDp
-	 ihdcZ9wo08ulA==
+	s=k20260515; t=1797430809;
+	bh=syuzg/1bbLCYcSP0wcO4SxyJDmI3+1z40Y1BToPmgTI=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=UbbQzbOKvt1Z5UInKxb6NahVm6lqlhLTAiARZnLtOm4QUDLe3H1+Id8Qbt7VXFbr3
+	 W5tX8Hz8ioHSrWa5tb67S9zhHeSxB7jZYdiSZ9nuuNm80j4SHOBZpjyyiYr7bwqLkN
+	 E3Qcc3BrtvPqzMNt2xWIzU6vtce/B73/m/Hg9GAK1i4g3hDo/+6rzljugaV6k7FPRd
+	 xt6eqEQsCs/I/OaV+2cj/Xui65yehZoZ9zLC+fiJ1SogkwBRjSeXwumpzh6P976395
+	 9cQh2cBwEIVi0maMgxNUq1ML2GFFLd6/kIqI5fJl3ioVVD+TEz12MyshQEsTAA0EjU
+	 5jRHKkL+1sbPw==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 8390E392EE0D;
-	Wed, 16 Dec 2026 14:20:08 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D39D4392EE0D;
+	Wed, 16 Dec 2026 14:20:09 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: soc@lists.linux.dev
 List-Id: <soc.lists.linux.dev>
@@ -56,34 +56,37 @@ List-Owner: <mailto:soc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Patchwork summary for: linux-soc
+Subject: Re: [GIT PULL] ARM: mvebu: fixes for v7.4 (#1)
 From: patchwork-bot+linux-soc@kernel.org
 Message-Id: 
- <179743080728.1194160.1016233566027439102.git-patchwork-summary@kernel.org>
-Date: Wed, 16 Dec 2026 14:20:07 +0000
-To: soc@kernel.org
+ <179743080856.1194160.7113858188579624726.git-patchwork-notify@kernel.org>
+Date: Wed, 16 Dec 2026 14:20:08 +0000
+References: <87fqw33mfl.fsf@BLaptop.bootlin.com>
+In-Reply-To: <87fqw33mfl.fsf@BLaptop.bootlin.com>
+To: Gregory CLEMENT <gregory.clement@bootlin.com>
 Cc: soc@kernel.org
 
 Hello:
 
-The following patches were marked "accepted", because they were applied to
-soc/soc.git (for-next):
+This pull request was applied to soc/soc.git (for-next)
+by Arnd Bergmann <arnd@arndb.de>:
 
-Patch: [GIT,PULL] ARM: mvebu: fixes for v7.4 (#1)
-  Submitter: Gregory CLEMENT <gregory.clement@bootlin.com>
-  Committer: Arnd Bergmann <arnd@arndb.de>
-  Patchwork: https://patchwork.kernel.org/series/1240066/
-  Lore link: https://lore.kernel.org/r/87fqw33mfl.fsf@BLaptop.bootlin.com
+On Fri, 11 Dec 2026 15:46:06 +0100 you wrote:
+> Hi,
+> 
+> Here is the first pull request for fixes for mvebu for v7.4.
+> 
+> Gregory
+> 
+> The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
+> 
+> [...]
 
-Patch: [GIT,PULL] One more Arm64 DeviceTree fix for 7.4
-  Submitter: Bjorn Andersson <andersson@kernel.org>
-  Committer: Arnd Bergmann <arnd@arndb.de>
-  Patchwork: https://patchwork.kernel.org/series/1239320/
-  Lore link: https://lore.kernel.org/r/20261211033918.825137-1-andersson@kernel.org
+Here is the summary with links:
+  - [GIT,PULL] ARM: mvebu: fixes for v7.4 (#1)
+    https://git.kernel.org/soc/soc/c/f942d71bdf5f
 
-
-Total patches: 2
-
+You are awesome, thank you!
 -- 
 Deet-doot-dot, I am a bot.
 https://korg.docs.kernel.org/patchwork/pwbot.html
