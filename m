@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435025;
-	b=PivwsSh9aqLL+6MQh33Hj1VApAsptlqQQRH75vA50RYr8wTcquZfhiPoMs53Bj+1fLMn
-	 k+hyp3it+wmtsC+jhrPhyv34tcqrPDCboLjXFZ0T+v+UjkRXu4/rTZqjWDRJ4elUPa36n
-	 QgdD9JgiHxM45MeIlHagqENS2uVSjEQNmftsCc9W1qF1ddgG2OHykUIxrUiOJBQ9Tn51b
-	 idQ9tFyhJS4frVoeDYiHPTuxF+D3QU4EMdlFYFp5IDvWtbeQs8TntVlKUPOlyItG2ky4j
-	 5Fh4Cv7K+xt+7OPF1c8EaLa+eFdOPqidasTXvG/IrGxZf+e6qbRU+sbmejKgQKRWAxg==
+	t=1797435026;
+	b=DSyRw8TYAEYARlB/wWbEWcxFCxjVmYmTQZa32OoIQrcZKbXpT5AhBg2Qc5sSDD6qhDq5
+	 BzeD+AbjgM1jXergeG7nym7WP/Dms3yciCcsPv1Dtn7KnksFRU15GZgrU0FXs4WYiEQkP
+	 csTK9S/fwnZcrXT9/fZs3Hhsa29hw/zSrj7VF33nk8bEn/HSn8VUH1t7IfSfsR2BTLB7g
+	 D8v0hwZ2CwelhwVcB41MVhyVoecz3rX9uQS6ZB9CX/qwxkG2aA58KloDcEmDIBe+ukPKH
+	 0imECCUSuEkPlMrxLeuLbAUZBzcY/yxHVQXcnBwiUhC2JUDcXxT0/9Zd/UKWUmm6qGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435025;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435026;
 	h=Received:Delivered-To:Received:DKIM-Signature:Received:Content-Type:
 	 MIME-Version:Content-Transfer-Encoding:Subject:From:Message-Id:Date:
 	 References:In-Reply-To:To:Cc;
-	bh=MlQoX8wBkPAvqUNvgT9sO76r67B6J5lgi+JkEoTtIVQ=;
-	b=Ox/Q1nXvztM8y2+Arw8LGiAF/xHNLyRXgMY+sRqYgi8z5fDWLNEIaUDiLs+C0oBDZtE4
-	 tyJVuP4+JsVaXCjgNCBLCA5JTKlz/xHeQqR+O0lpZEKSi75HaKrBzUDGd8do410It7Fv4
-	 cy7KViBpX9C/SDTqvECif0YDAuG3VuwPBHQjzqb/7uH7gtpuOajzepM5gseFwSjJKpAcv
-	 FnaAnM8ZrL2l+0SMWZDHjhs8yp37CvMOMbNFVtnivap02ctlBzQ5Vf/HwUomC0Ha6GRD/
-	 ma06Fs4Tsxexqqdzf9o+9xwxXlBrgUiypq2FEVNkvVRLaQy3q0jNYb1DTZb5JWqm/mg==
+	bh=I6kswnRRIEPNoBwStkaH4bISWlMOghUItj4C37L1clk=;
+	b=Vcqq681q3AkPkMjUXEmAlBm9JoFweJaM8+vfaNUbjkQPaeBgDwkHUhGSgTscdhI4R2+7
+	 yBM3LUdNG+WWOSEbUqWBRwQB16cGI/1UO/RvuX4Nyo1aZNQF4/H5lAkwPQRnrRlx+xfF+
+	 nMVbyefJEEDzVOWrKYMpM7vA9EVuDuiARIlJRXziFsKkJhwlmIywggZNr59OUud7PKz0M
+	 Q1LTK3DR09QTT10/Fb9WlMN7q1sPRVdm9QxYMFZ89o3TS+l5tJ/5UaXPAId/MT0KyL+Ta
+	 eUro3r00O74Y9mR1k266L6UZiIlkDD4Lt1iHg1fC1kUFAQKyqxTiJM75TaDpB2NsLpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fCEL0mha;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TzR05CxD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56479606A32D
-	for <soc@lists.linux.dev>; Wed, 16 Dec 2026 15:30:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8C9E606A324
+	for <soc@lists.linux.dev>; Wed, 16 Dec 2026 15:30:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fCEL0mha
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TzR05CxD
 Received: by smtp.kernel.org (Postfix)
-	id 483871F01572; Wed, 16 Dec 2026 15:30:25 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 317041F0157A;
-	Wed, 16 Dec 2026 15:30:25 +0000 (UTC)
+	id B83CE1F01572; Wed, 16 Dec 2026 15:30:26 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A07861F01562;
+	Wed, 16 Dec 2026 15:30:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797435025;
-	bh=MlQoX8wBkPAvqUNvgT9sO76r67B6J5lgi+JkEoTtIVQ=;
+	s=k20260515; t=1797435026;
+	bh=I6kswnRRIEPNoBwStkaH4bISWlMOghUItj4C37L1clk=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=fCEL0mha4ZDiFYHAAtP3SNxdEwO/4OD16oXIP6gZ+Asxq3C6axPlJOSrZDWqlWAnK
-	 c+ALatAya1nwkilzy414Qlcf5aXpCnfINyT++jm/xPaCKS4+ZixzaS3AYC+crlYTEP
-	 16h3aIcmwpSqPVO2LAIeCz28rSDlvPneQrWlTrkJSNcytxLnmxnrb+oKAlBa42onGe
-	 FRTf+uxUiz2LFeWHMnQaPYJ6/aVhgHYHWwErCVijN0onfIjJAAhE+Jn4HsZfhwEOrH
-	 tTZOhjZXGWa3s/q9gu2QZzEBQQY4oRP//NawNIp7lNPmaF6tkgs5t7Lu1ab5IuNDOc
-	 fMvCagDTBNcCg==
+	b=TzR05CxDxPiYnPxXGdAqr79bojutylq9k+AuNOP/J4aAUdRa/75FMERXJ35jaO3G9
+	 /raJUqbmim8XiY4Oyt9bfwSq9YADTqdVFBr15xtAgmXoazyRLBUD+DWwezcEISfg9t
+	 TRs9fqSp25Wcq6+v/nl3acY9MSKGDoz0agV5FVn2bmt/J6f8kI4au0YM2Co2eQsgNB
+	 nvlo8sEQWuw1P4ydKimwkZWAJPXun1mfXE7SQg8h8DvjcSKRIqyU3NQV/BjzYmSQvF
+	 oUHmn0es/Rlx5ac73sC+OwRu5AvkEBeSiDQT4Jzgpf17zKkHggjYi6/CE5r4LjJSER
+	 YKftI3KT+PUsg==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1C9C63808236;
-	Wed, 16 Dec 2026 15:30:25 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96AC33808236;
+	Wed, 16 Dec 2026 15:30:26 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: soc@lists.linux.dev
 List-Id: <soc.lists.linux.dev>
@@ -56,35 +56,38 @@ List-Owner: <mailto:soc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [GIT PULL 0/2] Renesas SoC updates for v7.5 (take two)
+Subject: Re: [GIT PULL 1/3] samsung: drivers for v7.5
 From: patchwork-bot+linux-soc@kernel.org
 Message-Id: 
- <179743502364.1240647.3260581148904095972.git-patchwork-notify@kernel.org>
-Date: Wed, 16 Dec 2026 15:30:23 +0000
-References: <cover.1796654055.git.geert+renesas@glider.be>
-In-Reply-To: <cover.1796654055.git.geert+renesas@glider.be>
-To: Geert Uytterhoeven <geert@kernel.org>
+ <179743502514.1240647.17684754747196225707.git-patchwork-notify@kernel.org>
+Date: Wed, 16 Dec 2026 15:30:25 +0000
+References: <20261203152537.145637-4-krzk@kernel.org>
+In-Reply-To: <20261203152537.145637-4-krzk@kernel.org>
+To: Krzysztof Kozlowski <krzk@kernel.org>
 Cc: soc@kernel.org
 
 Hello:
 
-This series was applied to soc/soc.git (for-next)
+This pull request was applied to soc/soc.git (for-next)
 by Arnd Bergmann <arnd@arndb.de>:
 
-On Mon,  7 Dec 2026 15:58:30 +0100 you wrote:
-> From: Geert Uytterhoeven <geert+renesas@glider.be>
+On Thu,  3 Dec 2026 16:25:35 +0100 you wrote:
+> The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 > 
-> 	Hi SoC folks,
+>   Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
 > 
-> This is my second pull request for the inclusion of Renesas SoC updates
-> for v7.5.
+> are available in the Git repository at:
+> 
+>   https://git.kernel.org/pub/scm/linux/kernel/git/krzk/linux.git tags/samsung-drivers-7.5
 > 
 > [...]
 
 Here is the summary with links:
-  - [GIT,PULL,1/2] Renesas driver updates for v7.5
-    https://git.kernel.org/soc/soc/c/8967a4cfb759
-  - [GIT,PULL,2/2] Renesas DTS updates for v7.5 (take two)
+  - [GIT,PULL,1/3] samsung: drivers for v7.5
+    https://git.kernel.org/soc/soc/c/f40cd9d86b8a
+  - [GIT,PULL,2/3] arm64: dts: samsung: for v7.5
+    (no matching commit)
+  - [GIT,PULL,3/3] ARM: dts: samsung: for v7.5
     (no matching commit)
 
 You are awesome, thank you!
