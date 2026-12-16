@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435045;
-	b=QnEHaCfhfO4JSQcnxG0Zs2J5R2+2DX2gB/nasWr8J0sShLUaAREVr4tCFAttDpueLCOH
-	 AJ/tfJc5a02aXzgrpBim4HCa9t3B0jHKFIngepHtf6gl/5+1gx6Dvd1j3e6AdGoVDlWoe
-	 UENIdQxQpPzsIyuPqhXzUuOT7IsEQR1YR5uEip4B6JId/cD0MAnmsBYr3n3z8T0/oRuxY
-	 MQRblbsvSSnSvelwhIKJbVfBhBsToeQHJapGYnU3BGFg3tWZBBdR21TBZG9ivCzYtS3YE
-	 7PddBGUxTeZtDYRA/oeRagZx4pSQyje7yihgBeqU70WaNWGI+FKmTjgOnjk6rFj+kkw==
+	t=1797435047;
+	b=lsmeYOmnvKo5pNbsTpc7BAeQVsLS6u7j2zDY83yrZCiFq9di2M7JV4MYqI2H2j3heC+d
+	 qhfynbunup7DQk7qtqsb+3UViSJzqm1CnShkKDII+OwN1RwNM4ckAK2MTEj3M5fwNhfyt
+	 tD/LrAkFrgjzksOtbkKao+R397ifr/7siCEBBvTx+et5JU7s6RSL2DRcO1RWlJWryuAiS
+	 O7Vg4FE5Y1woVeDEvJwYCINO9qgLiRaiO8wUdHgWdZGsK140ZNebfnb6oT7qArnA2yzBL
+	 4ApFjeWGGYYyV2xcewLIM+KA4q/nU7hCtn2wo7J/iIS+nxSAQTDqSJXbyOUko/L6AfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435045;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435047;
 	h=Received:Delivered-To:Received:DKIM-Signature:Received:Content-Type:
 	 MIME-Version:Content-Transfer-Encoding:Subject:From:Message-Id:Date:
 	 References:In-Reply-To:To:Cc;
-	bh=6vwrJg3DGnIYzWk/vdcQV2Jl6zKltygYegb5fl4JrJE=;
-	b=MHfrJgWe9Btc45OxzY1qunUGbDJjSvSAT6qLuvrq87bTBsAB3Upc2qoJEzBarRucTza/
-	 pKwprIwm8O4YfYagph9XougF0jrAUP8b9FUpL4z7gKg1y/R42HWXaE4mF3vUO2I302EGI
-	 P1grCBpZV3SwrwZJ2W3k157/ffprbwVTdgvlY8MBDQT/7j8IGvYKTAsdcpw2KSmFWQn03
-	 FzA1nxKnhjgxvZS3FqJjYzzFAZvjw2LPpxnIRJatuucp3/YgphmovmK8lVO6SmxQIPQ4n
-	 q3kjD+uCAO8r7Xik3kR8Iho56aij+dgyfoc1cITYDrCA/r0mHvkoehs09GH7QxJi42w==
+	bh=a020gou0OUqCHMGdy4tUhMu7bi3ggiWh9nqFi+F39YA=;
+	b=bgG+jBTfI16YWJrz3iUziPM5eRvTMIPbNAg4LHk5flaZxRuqVlD+PT2Gdqyvt5Ey6CdS
+	 65brhpl1XsdNxC+w+oYWJIJzbQjedsn2xVMXXi5oqvcFK4Y634RVsvLjDwugFJg+SWkxJ
+	 8kwOjr3eF8MjE3aRzlicG7PcD2351EZ0pBeO8CnYtvL8jIyklw36gsS+0z3cxeukDeouM
+	 A6u6xYoXASwcmoo7wSdOkBZQe0c3s41lxyGK8O50F7znzhmGwhH2QSsd8Z2IP5lcL4V94
+	 37k7SHAYX+6W6gmmmpGQNrLJAzKoZVv5S7mOPtD19CpRsGC/oWn6s8Q/KNxiuP+hEFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZNoOmENa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z060KDFG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8B77606A329
-	for <soc@lists.linux.dev>; Wed, 16 Dec 2026 15:30:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B10B606A31D
+	for <soc@lists.linux.dev>; Wed, 16 Dec 2026 15:30:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZNoOmENa
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z060KDFG
 Received: by smtp.kernel.org (Postfix)
-	id CAA5E1F0156A; Wed, 16 Dec 2026 15:30:45 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B44FC1F01562;
-	Wed, 16 Dec 2026 15:30:45 +0000 (UTC)
+	id 3CE6B1F01569; Wed, 16 Dec 2026 15:30:47 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25D231F01562;
+	Wed, 16 Dec 2026 15:30:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797435045;
-	bh=6vwrJg3DGnIYzWk/vdcQV2Jl6zKltygYegb5fl4JrJE=;
+	s=k20260515; t=1797435047;
+	bh=a020gou0OUqCHMGdy4tUhMu7bi3ggiWh9nqFi+F39YA=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=ZNoOmENa0ECtws4PUCY+3Qxt0onx4KrPjrHCwlefrDfNK1ZPZTyocbcD8ULyB/l6q
-	 SnxuBny9QI0GIpeacdNW6+XlVhOehe852W2QGpVSg3KyIBQXGx2VCADvopJlOjUwyv
-	 byLzNMckbrvWseE8sw779QX0yc2s5Kgh9ZsSdvwawhnoEMIgDPYnY/6AV1WPYJN2Us
-	 fbfIcZh8Kfr1ZvOf4jhhIm1kQQ2UTBeUtnjxQLq14zvpcyH3nlu7RXIAaI7222Seq7
-	 Ge+n0Uav0neUZsV8sjcvaZubti7NJHMKIiW4nSTUTziZTmhKtqSfapgiP+0us2EE5A
-	 mFdxKaMVxfTQA==
+	b=Z060KDFGZMk/gw+AoEPT6z7SJkKRI2Jo032zdZgSGPYPdgw2f/VpJJKfkZ5zsv7qo
+	 +zTUgmnOifOlrt8DLizIrDLmliQ7fj3Gs/Sf21k35gIA7L61hUy/VtPhsOrCQ/ajZT
+	 86ANH+yggo2YmL4uyHdKsehcQzdNyYwA2z4XN15fIqE7XUuGYuYNvwOEo8DYejOzgX
+	 7LO3vK1HZhWQmWwQlJ8gPME7lc462ngnz9bZef3poDMzvpni8dBDRDjqqq3xPGGRmF
+	 e6uEZiXeGpF8CklBc3zbTX66q+9PBILm3x2JwEPnoHeXksT4tExBNH78VRvUnyWvag
+	 QgEVeSp6JpEUw==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id A709D3808236;
-	Wed, 16 Dec 2026 15:30:45 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CA4D3808236;
+	Wed, 16 Dec 2026 15:30:47 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: soc@lists.linux.dev
 List-Id: <soc.lists.linux.dev>
@@ -56,14 +56,14 @@ List-Owner: <mailto:soc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [GIT PULL 1/5] Broadcom defconfig changes for 7.5
+Subject: Re: [GIT PULL] Apple SoC driver changes for v7.5
 From: patchwork-bot+linux-soc@kernel.org
 Message-Id: 
- <179743504439.1240647.11933475875783199697.git-patchwork-notify@kernel.org>
-Date: Wed, 16 Dec 2026 15:30:44 +0000
-References: <20261210235020.1277655-1-florian.fainelli@broadcom.com>
-In-Reply-To: <20261210235020.1277655-1-florian.fainelli@broadcom.com>
-To: Florian Fainelli <florian.fainelli@broadcom.com>
+ <179743504571.1240647.17724188105799096601.git-patchwork-notify@kernel.org>
+Date: Wed, 16 Dec 2026 15:30:45 +0000
+References: <20261207211537.42352-1-sven@kernel.org>
+In-Reply-To: <20261207211537.42352-1-sven@kernel.org>
+To: Sven Peter <sven@kernel.org>
 Cc: soc@kernel.org
 
 Hello:
@@ -71,28 +71,20 @@ Hello:
 This pull request was applied to soc/soc.git (for-next)
 by Arnd Bergmann <arnd@arndb.de>:
 
-On Thu, 10 Dec 2026 15:50:16 -0800 you wrote:
+On Mon,  7 Dec 2026 22:15:36 +0100 you wrote:
 > The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 > 
 >   Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
 > 
 > are available in the Git repository at:
 > 
->   https://github.com/Broadcom/stblinux.git tags/arm-soc/for-7.5/defconfig
+>   https://git.kernel.org/pub/scm/linux/kernel/git/sven/linux.git tags/apple-soc-drivers-7.5
 > 
 > [...]
 
 Here is the summary with links:
-  - [GIT,PULL,1/5] Broadcom defconfig changes for 7.5
-    https://git.kernel.org/soc/soc/c/e1e4606fe5fe
-  - [GIT,PULL,2/5] Broadcom devicetree changes for 7.5
-    (no matching commit)
-  - [GIT,PULL,3/5] Broadcom devicetree-arm64 changes for 7.5
-    (no matching commit)
-  - [GIT,PULL,4/5] Broadcom drivers changes for 7.5
-    (no matching commit)
-  - [GIT,PULL,5/5] Broadcom soc changes for 7.5
-    (no matching commit)
+  - [GIT,PULL] Apple SoC driver changes for v7.5
+    https://git.kernel.org/soc/soc/c/b9498dd52c8f
 
 You are awesome, thank you!
 -- 
