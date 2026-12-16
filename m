@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438724;
-	b=rJ65d2DufhVF764ng9v9LGVbsphbGmXVoRQLARTqRGljkiSW9mctTcQxzZqElH1NaP7D
-	 ju7Rta4ZvUB+Vi0FjQIdDp4d19a7sdQCllWebQwNw484+q8okWhzjBgUpDUkXDxni58Dc
-	 3Wc7A+7iFQ6ur2Pn2ugT6Z7npXssMg9sJt+lxB2RFRpEtYMXliL5hHExR8RSmXSSw1LI3
-	 zG5EgrBFyYykQmAphiNzye7j/wL8hFuzxYop1R6K5bYO0FXIEIbgulS2HhNhOL0G4Xwke
-	 TjNy2H2x9xejRaB1x3w90N7pLvwqXQEuQA99Y78lmHFDcwvU7FNNN6IH1bjFaUzxkvg==
+	t=1797438726;
+	b=tx7kk5cFnTnPkylifssCuKI2s9LSs1J+ZUJ2vZzd1JUKjcSvMl40NANJcygUBxEkVE17
+	 KlbPWqLWFdcxScqrWAv59d4Mc0fpyQWSc2oijw9kshQtbrzCO85+cN1P1JIAsgob233fS
+	 Ay2ISMV5gPGp+9UavjQdPqXmSjJWbKCfKualvjUtsvXXH+IhOFS/fQZsdS73IftcZXKWa
+	 5JVadg8K1Tw8AWtGZl4iwDw5iAIQ4kjy+VCwyO8TmNEAezvIYrMc1AALVi3nHt6/MN8Ez
+	 sNYR5hBGEcL7REk1F3QBwe8kk+qVzCt6BGYqoL3VAEpqEArum6nnLLrUxtkDa+D4bWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438724;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438726;
 	h=Received:Delivered-To:Received:DKIM-Signature:Received:Content-Type:
 	 MIME-Version:Content-Transfer-Encoding:Subject:From:Message-Id:Date:
 	 References:In-Reply-To:To:Cc;
-	bh=aJZP/Sv/FoT27OjWg5iqF69r+MNgkB+4AaND8ex+UOU=;
-	b=4ilwxpy6G9Q/1qxN0f8v+mt2c38AXNbWeCqVFgrdeLzdxqY0NrAIj3A2WWjUxKhwElfI
-	 V1Qay71C+bWov0v000vP9O4ICCDUiMX3GKlfolXSNqCJHT7NxlloGRKZ4ZvRoqvaKkXc3
-	 JOLMfsqz0yZgQoLyMTeTIn5Cdaw3zJ3dw2i/O6hKIpELqzXl6ypDYxDgin185kFPeqi+5
-	 I6mNDcaH2TlTph11o/Mh9RFZ7eYtzylpC4bEhBG7hS6NoitKbq7KWBKh3YYQ31yhN1Ir3
-	 IYk1fN7I/0NgGM+3uUZ+kCwznxlis/0A/ZvyIQed3En9gxqgtMMdPtfDD0e55ACte5w==
+	bh=djDeE6d3yVR9ImnUn/ZdcmupJm3rGTH+hmUUYHI3N0I=;
+	b=cwzoa6o8UarqGbIwT6rMKGqFV1OMqKfq659v2itYlAKA3IdZM8sF/snl931X0te93YYj
+	 3c9J02CngD3mVqMHpR7Z//S12+3qlP8qNbcDBtNKBPrDuQqNWlHpfEfGvFY+w6ptLVSAk
+	 yzYzztYlak9hTZa0uDjhEv9GuWS/xKz7LvIDXHNIzMi2vTVN9y2sNs4+yTCI2YvoWEgRn
+	 OlSkYvx1AbX8LeHY4Tfg5f5H623N0caXWZS0Ss1AAJxvlwVxCjvuEsO/rp4DdgAlhCOeI
+	 ouE42TwsiFPk8TCA71hVH7AFNBsG53MlXbbWua2mVZ8SkQMG2M0P9kzqs0GrsHy3n0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WvtzMf+e;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PfVMJpGa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBF10606A320
-	for <soc@lists.linux.dev>; Wed, 16 Dec 2026 16:32:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 494D0606A320
+	for <soc@lists.linux.dev>; Wed, 16 Dec 2026 16:32:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WvtzMf+e
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PfVMJpGa
 Received: by smtp.kernel.org (Postfix)
-	id BD6671F0156C; Wed, 16 Dec 2026 16:32:04 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A58931F01562;
-	Wed, 16 Dec 2026 16:32:04 +0000 (UTC)
+	id 3BB561F01565; Wed, 16 Dec 2026 16:32:06 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2520C1F01562;
+	Wed, 16 Dec 2026 16:32:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797438724;
-	bh=aJZP/Sv/FoT27OjWg5iqF69r+MNgkB+4AaND8ex+UOU=;
+	s=k20260515; t=1797438726;
+	bh=djDeE6d3yVR9ImnUn/ZdcmupJm3rGTH+hmUUYHI3N0I=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=WvtzMf+eKlNHfCIaZyc8wbkKTNqWEibOTQpFSh+aEnjMvQMwOPW1pyXnOxjXEv5F0
-	 rrS6C/a8S6fLn5D8hOhmbrATo5CuuPFYRfO5uYNQT1pwa8LdzxF8Tj0XOz3UMCl+eN
-	 JZEsyQhh0glLy+U+CvDl8BuyaARwB6EwUpWpj5JtIJsjXFPafX733PjlPgPL9AiWwD
-	 6crswp7sRFcQdy4Agv0W/rlZHzwqUErUN3dHdEiL3kDcSiGDvYHbAKzIlRzy5mzgAm
-	 vW9/cvJfgTTacbkXOnohqp7eA4lbpg5U8LHdrFdMdmstJLnETWBwSowxWbN/qx4Q0H
-	 FWyiF1cUvf8tQ==
+	b=PfVMJpGaR+07CTqqkmECov/djS2hzuxP0JPSczlv5QZ9WTQ1r+oNllu5Hy5WkPNEV
+	 fLHvnpKVC/B04/gWjYVZWH0fEPMQV3PwN5/sG2xHo/GkDcv1yJl9lnl3SHnbV/EuOo
+	 EplHQ1ELADsZ8sN17hB7dt0RXvqitVZR8B0JvJGutamDDWmMHuH6JUE78yz+OxUiF+
+	 Iw1iXwsTYztLglC2jGS8pRTXI8YcMOgYGvCWXLGGjkQ3XFEUjWZEJqy4ne8xklSMPo
+	 qHfLuvB9cVsJ6hb19usvMRDTwGlfauYaaM22TX67Jq/YjIbSM0VyH0Z8LA+Y/AVUXp
+	 5gNXI8AtoanvA==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96D2A3808236;
-	Wed, 16 Dec 2026 16:32:04 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1C9A53808236;
+	Wed, 16 Dec 2026 16:32:06 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: soc@lists.linux.dev
 List-Id: <soc.lists.linux.dev>
@@ -56,14 +56,14 @@ List-Owner: <mailto:soc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [GIT PULL] More Qualcomm Arm32 DeviceTree fixes for v7.5
+Subject: Re: [GIT PULL] RISC-V Tenstorrent devicetree changes for v7.5
 From: patchwork-bot+linux-soc@kernel.org
 Message-Id: 
- <179743872314.1764740.11081047213069106736.git-patchwork-notify@kernel.org>
-Date: Wed, 16 Dec 2026 16:32:03 +0000
-References: <20261211040409.829149-1-andersson@kernel.org>
-In-Reply-To: <20261211040409.829149-1-andersson@kernel.org>
-To: Bjorn Andersson <andersson@kernel.org>
+ <179743872464.1764740.13747393156938318295.git-patchwork-notify@kernel.org>
+Date: Wed, 16 Dec 2026 16:32:04 +0000
+References: <axFHwSsA1y9iZ_Dy@thelio>
+In-Reply-To: <axFHwSsA1y9iZ_Dy@thelio>
+To: Drew Fustini <fustini@kernel.org>
 Cc: soc@kernel.org
 
 Hello:
@@ -71,20 +71,20 @@ Hello:
 This pull request was applied to soc/soc.git (for-next)
 by Arnd Bergmann <arnd@arndb.de>:
 
-On Thu, 10 Dec 2026 22:04:08 -0600 you wrote:
-> The following changes since commit ae2005cea2e4f84692268e54199bb03f5c6f4558:
+On Thu, 3 Dec 2026 02:43:13 -0800 you wrote:
+> The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 > 
->   arm: dts: qcom: sdx65: Align multiple property data (2026-11-07 16:00:03 -0600)
+>   Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
 > 
 > are available in the Git repository at:
 > 
->   https://git.kernel.org/pub/scm/linux/kernel/git/qcom/linux.git tags/qcom-arm32-for-7.5-2
+>   https://git.kernel.org/pub/scm/linux/kernel/git/tenstorrent/linux.git tags/tenstorrent-dt-for-v7.5
 > 
 > [...]
 
 Here is the summary with links:
-  - [GIT,PULL] More Qualcomm Arm32 DeviceTree fixes for v7.5
-    https://git.kernel.org/soc/soc/c/cd3647acbe98
+  - [GIT,PULL] RISC-V Tenstorrent devicetree changes for v7.5
+    https://git.kernel.org/soc/soc/c/f6039ad549bb
 
 You are awesome, thank you!
 -- 
