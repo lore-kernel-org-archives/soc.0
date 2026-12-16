@@ -1,55 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797343405;
-	b=bM7yU2i2v6K2/OHc17Rl5UGHMIyBSwSvS1iVAz3U9N5YTEAA/XHcpuNyy8HMb8sH5v42
-	 1UJC5cVoMcVqREvpDUcKf0St1f4TuBiUhT76VjbQFPxCiaSs2Yq+KeakZEAjK44tpaoeG
-	 TcXixPBO0tlGXr0ijCJsKjSGay50Vc3A+7m230dokqrGwo+dDyoiNfn5IDeMkMpNbFCVF
-	 uldAs92zdhKPvF4wGSylt2p55KQDBPz1IQ4EZUP+N2oRcmvup7hAd+omyWWXe6I1cltKm
-	 LBbl1BAtpYl2QiBQsORDMnaOBQPIelPp0M9HwwMJ1lNy7hSvUB/+v4F2R42ygxhiH3g==
+	t=1797408095;
+	b=A3t/pZe5nMpAKGmG49orZzJ3qP5QiPSFL2gtlS0Mfc50JOutB4tKUdAScOvFP7xnGaHo
+	 BUTkxA+aAqvJkZcG1FNmkRctf2W2EgiLGJLOHM2SmEhYMZV4CGVwrSXyRxE/JlXt2UBqA
+	 wa9Jdop7NsJZkBy6WF4vycpodvCuUhl+arwUIAoGQ5uPaqOk89cKzZ6O0pAfrcC8y/MLG
+	 2n+ZpH8hKdn6vY3jDnR6x4mh37N9tnNRZtkGdVVGmPdTx95mMg99j8yrLNmEy2tr1jPt0
+	 qI2CbYMra8k6EKXZs9uZ2ZTRGIFx4jA2RYDfr5cmo/ZSj08ghMDE84RJy9rsFcwwmLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797343405;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=EgatiR0EumKVquYmJ2ZZVhKtTN9+Xv8s7voSEcTUQwU=;
-	b=De7QB+BP2gNbwMIvO3lZTNdVbNu7FQTHoj1sUHRW4/9O17g79R2fnGlGrFe74uP9FeJl
-	 k1jlOZdPAxE39TS7VKruwK4+CppiY7ZW05iNYicvniFjeBHqe2my7bW3sJT21IIvojF7e
-	 hr3e8OMuR9KXEajzoEPOiVOeqDT/0FQy43+U/4FT8rs4M9WAWCcJC88kHL5chpgJShADM
-	 OSIyPfOOD/G8ae0xvK/IJhGUtbUx3/J6IW/1tM3VEuxmFnaX9zWbZTBDIN5Rf3tecpSGj
-	 dMeDTm0GyGPl1zuzvoWDCXsApyK8Q+2qb/j71CxrgQfHTlmFtXweC2iPCiiAbBjIZxA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797408095;
+	h=Received:Delivered-To:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:From:Subject:To:Cc:Content-Language:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=IA9VQwoHe1HbDQlVkxq+pxdaV2GsneJvm1DIfGu5RN4=;
+	b=HxWA5CI5vZK2nyQwIRQFdYudoFwyJievEH3bAyql16PGVUURu2FZCweas+K60Ym7oUou
+	 QBS1FNPbB9mYKwx+ZsJEU/A7jzfhFZ4fN5SQetF9ABBKltee9gdOLcZ03D2z1qCXct/aH
+	 14+YMGgGVh4TanCROBFptRH07hwKnAWtB/DeMlWlgBlF0WxWHz09cWN5xFVFeLNG4+gdE
+	 8/kwokgt+W6z5AathSaLLdxfMdg9ky0opdqdVkCGxXgeueJFkSmZLVXvVU+6PnRNRC4s7
+	 muUwUkKVep1eI/1mAg1P03vwsOWtIplgltPw4fvTPREXBCSySGZLth8W3e+EHFP/WBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="BZqpTY/v";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PQMW+teM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E422606A31D;
-	Tue, 15 Dec 2026 14:03:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 732F0606A31F
+	for <soc@lists.linux.dev>; Wed, 16 Dec 2026 08:01:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BZqpTY/v
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA0CB1F00936;
-	Tue, 15 Dec 2026 14:03:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PQMW+teM
+Received: by smtp.kernel.org (Postfix)
+	id 55C611F01565; Wed, 16 Dec 2026 08:01:35 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B8C51F01562;
+	Wed, 16 Dec 2026 08:01:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797343404;
-	bh=EgatiR0EumKVquYmJ2ZZVhKtTN9+Xv8s7voSEcTUQwU=;
-	h=Date:From:To:Cc:Subject;
-	b=BZqpTY/vJzzbhuupJvjMj+A0Ul3j9aH2xNzNHgCw4RNAe6EmUfxULU7OGzSs5PxsC
-	 caghh4BW+SmgADAW/Cc4LrF2vFfuHoVHeP3ASvud02N8NI0QnySISIRtqrLVUtwiQC
-	 j6dOBUljy879tNJFlnhjH4D7ESGF5hyR63mua/10FdvyYLT6LMbMw+ZKQ+LCmUEFhF
-	 ZZ2rycp7u20RvDWypdJnojdkF//3YKtwnkFk32FDF8xptefKGpxMwHAbaAUBwRFizT
-	 Ge5WmTHJnmie50N24nglrwGgzYCPuj8VMgJ6o3ndh7HmpwWXwGlx0VEd0IpOoxmJGM
-	 rUdmQGE/Nt9sA==
-Date: Tue, 15 Dec 2026 14:03:20 +0000
-From: Mark Brown <broonie@kernel.org>
-To: David Miller <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Networking <netdev@vger.kernel.org>
-Cc: Arnd Bergmann <arnd@arndb.de>,
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	Linux Next Mailing List <linux-next@vger.kernel.org>,
-	Qingfang Deng <qingfang.deng@linux.dev>, soc@lists.linux.dev
-Subject: linux-next: manual merge of the net-next tree with the arm-soc tree
-Message-ID: <ayFIqFBEUi3CuW-j@sirena.org.uk>
+	s=k20260515; t=1797408095;
+	bh=IA9VQwoHe1HbDQlVkxq+pxdaV2GsneJvm1DIfGu5RN4=;
+	h=Date:From:Subject:To:Cc;
+	b=PQMW+teMdaw0yXTxgGcueHnnax5/RRiA03NOm8r3clCMcS9kqgrILQSqx3xZKyCJl
+	 Alu759MtaJsAXnAPVuubzRnFypigGSK8c44hFzLEXT1qACQqJrUSu+x8iroUpq77Oz
+	 EvqX3Zp/AK69iC4aGpGm265yZASbuQw3Pj3b3KlrcBMOFgM6nmEO4v4C+8SidIkDXY
+	 qN79ZtGpUtlfXnxFH0/2giubYlMn3kBIj48FtSltBBvkBrcZ+6VMYE1OPCCCOX6E2W
+	 jV20rJo0dyKpqwGaNq2P6p56SnjMaoTtUriCETg4rPA+JgRQttBhiucKIk9crr8+EX
+	 AMzFE3nMju5NA==
+Message-ID: <28049cc6-19d1-46f6-9c4b-2de77c4bbd5a@kernel.org>
+Date: Wed, 16 Dec 2026 09:01:32 +0100
 X-Mailing-List: soc@lists.linux.dev
 List-Id: <soc.lists.linux.dev>
 List-Post: <mailto:soc@lists.linux.dev>
@@ -59,58 +53,71 @@ List-Unsubscribe: <mailto:soc+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:soc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="zf3DZJ83UWOVoQ1k"
-Content-Disposition: inline
+User-Agent: Mozilla Thunderbird
+From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+Subject: [GIT PULL] SOC FSL for 7.5
+To: soc@kernel.org, Arnd Bergmann <arnd@arndb.de>
+Cc: "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+ Ioana Ciornei <ioana.ciornei@nxp.com>
+Content-Language: fr-FR
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
+Hi Arnd,
 
---zf3DZJ83UWOVoQ1k
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Please pull the following Freescale Soc Drivers changes for 7.5
 
-Hi all,
+Only fixes this time, they spent approx one week in linux-next.
 
-Today's linux-next merge of the net-next tree got conflicts in:
+Thanks
+Christophe
 
-  arch/arm/configs/footbridge_defconfig
-  arch/arm/configs/h3600_defconfig
-  arch/arm/configs/spitz_defconfig
+The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 
-between commits:
+   Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
 
-  71a0ba7b39ad4 ("ARM: remove legacy pxa board files")
-  e6f3817ff3caf ("ARM: remove footbridge")
-  aed54038a668c ("ARM: remove sa1100 platform")
+are available in the Git repository at:
 
-=66rom the arm-soc tree and commit:
+   https://git.kernel.org/pub/scm/linux/kernel/git/chleroy/linux 
+tags/soc_fsl-7.5-1
 
-  8bfefbc8a6569 ("ppp: retire BSD-Compress")
+for you to fetch changes up to dad67106b0653d804241bf0f90a1a23c7cdf18ed:
 
-=66rom the net-next tree.
+   soc: fsl: qbman: flush qm_set_memory() on Arm64 as well (2026-12-09 
+07:50:06 +0100)
 
-I fixed it up (see below) and can carry the fix as necessary. This
-is now fixed as far as linux-next is concerned, but any non trivial
-conflicts should be mentioned to your upstream maintainer when your tree
-is submitted for merging.  You may also want to consider cooperating
-with the maintainer of the conflicting tree to minimise any particularly
-complex conflicts.
+----------------------------------------------------------------
+FSL SOC Changes for 7.5
 
-[Removed the files.]
+Freescale QUICC Engine:
+- Disable manual unbind of the interrupt controller
 
---zf3DZJ83UWOVoQ1k
-Content-Type: application/pgp-signature; name="signature.asc"
+Freescale Queue and Buffer Managers:
+- Disable manual unbind of QMan/BMan portals
+- Other misc fixes
 
------BEGIN PGP SIGNATURE-----
+----------------------------------------------------------------
+Guangshuo Li (3):
+       soc: fsl: qe: Disable manual unbind of the interrupt controller
+       soc: fsl: qbman: Disable manual unbind of BMan portals
+       soc: fsl: qbman: Disable manual unbind of QMan portals
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmshSKcACgkQJNaLcl1U
-h9D/Egf/aVfe92eGUoIXIuIpp+0nqMUH6HiAhED+XPfMUnWJrSjbPjWdg2AzIuxX
-3XVrRj5bDKKuT4RlWKIiWKaCevMAoOQuRILrCfwztq2Lgg31c/+iEzX3hGA1vEXF
-ry6gyngCgm8bRvoRcPm8id6HtlesM2zPFMlvYbVNFlYsmTu7A07DXnQ0tFLpG3Dc
-EXJHE6C6DkQLgQEEedCDPvepg0l1Mx4QtDm3YqiQamRusdAi80exC74MXL2ud3WA
-M8uATRhstahmeVajj1ncrcrDwbecCqN5DOo4vgbnpVc2Jo7zM1xjrHSO10dEBJPz
-cmntLFFWw0RnfoOj0aUyEm6WCwiG0A==
-=R/2n
------END PGP SIGNATURE-----
+Haoxiang Li (1):
+       soc: fsl: qbman: Free the FQ table when workqueue allocation fails
 
---zf3DZJ83UWOVoQ1k--
+Vladimir Oltean (2):
+       soc: fsl: qbman: fix race between finding and filling an RCR entry
+       soc: fsl: qbman: flush qm_set_memory() on Arm64 as well
+
+Zhu Jun (1):
+       soc: fsl: qbman: Release the private memory node reference
+
+  drivers/soc/fsl/qbman/bman.c        |  6 ++----
+  drivers/soc/fsl/qbman/bman_portal.c |  1 +
+  drivers/soc/fsl/qbman/dpaa_sys.c    |  2 +-
+  drivers/soc/fsl/qbman/qman.c        |  7 +++++++
+  drivers/soc/fsl/qbman/qman_ccsr.c   | 22 +++++++++++++++-------
+  drivers/soc/fsl/qbman/qman_portal.c |  1 +
+  drivers/soc/fsl/qbman/qman_priv.h   |  1 +
+  drivers/soc/fsl/qe/qe_ic.c          |  1 +
+  8 files changed, 29 insertions(+), 12 deletions(-)
