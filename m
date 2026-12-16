@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438706;
-	b=XAxFdOgCJ7nT8Ztt2O+LVTDvyUhr7wwBwy3LH75nlBog6R5NLR/PTtcB0L4QUPLoOt0e
-	 00J0HH06kpHhnGExvT0fuWlTieWZJOcbz6U7KPV18/XdBor/zo3W45/1tPdVeZT8ZvdVU
-	 Zz1oFkfdWvvXLa55QO2vyvXXpedOwTV80FlDO9B5wRWlLVUZ46rlo5xlzYj8LFj1oZrC0
-	 HkwS3+XHSN+ywpWa5Vf11lpccQYzfE8XkVzGoV8Bfpr2FLUC22j7nO7axIDX37oECoMIr
-	 03n5/bpQ3gsfoc7jSjeNpcQW22CBtRbU4gi6+fE27YiYJbF+Nk8/mVYshWmmkWsivoQ==
+	t=1797438708;
+	b=QbE/5FWtE/fff4vcXB3PTaizuUsRw0HyWrxE6bs8EaLQLHltF5uvEtxWj2l8eaQSlRFq
+	 oL7mg5/DmTiXMtgbS0U6HCk964RkDk6fMVfFX89sBBvIfpkiUKyyi+nxL82stM1yWw/EB
+	 5nb+4nnBQ/Wx1CnnQqJXfa88PMmA8bVAxuZLx3lwvsMteXw5JeCLoLslx0mVsUwJ775jK
+	 vpMdBQdt9Ef0AaOYCXa3RG2qFbJsgwGKyk2XRmBgMfr0e1AGAvdi5Pn6CiKW42575NdG+
+	 OREMCsPoFTdB23netZMFS/vy4WMseDfQ7dtuXymVngj0AHqWjElPuH2Dha3/lS9Bq+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438706;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438708;
 	h=Received:Delivered-To:Received:DKIM-Signature:Received:Content-Type:
 	 MIME-Version:Content-Transfer-Encoding:Subject:From:Message-Id:Date:
 	 References:In-Reply-To:To:Cc;
-	bh=e7rOpWQg6GmA3tyhJUmEmhTdvD6T+17uEocr05ZlWSw=;
-	b=HxZcgguWK1N7qB/LVJqASPb6eTmOVt21p9rFRz7gj9PUO9H5kiTwLMXmArh4sgc428G4
-	 9Po+186flLU2bl8oxQlazwHp6KrU506xa9boV1WTZHy0C7Syxg4DuKr5Vxhj/9t+8wO2A
-	 lVndNHLUV3ajoxKzuNopaQCasDl1i9wYuAMsyjPJXp8lTye722RoraJ3iwVjIxiLjFSsb
-	 dkDBPF8xViVMPQClAhfI0aJ8G9g0zQrRxHo3j1ND8OawaV0g5qcds1EeAGRgTnla5RS0s
-	 AiCsTjuVPOeJ8pJFACzXO4njItaYijB/PtErg+dupM2FGziUjgRjGB2jAgwemCTj0GA==
+	bh=J++zr59WMfeMnM4t27Lg/Lck+FGVFv8jzrHG/z2jEq4=;
+	b=u10xu+TYMNRy3vngrkPik9fyPbqXMlEDu1ah3uVhmzKYAqmX6ceXAjc1cztES9FIAhcI
+	 ulLnaunk7zCCGQzxElxr17yU+burUHlSN9YFABHBL3tjrQzcQMCIeHc7rw05n0VBhtB5Y
+	 8HUtdeCYdRTTpFS+Gf52XC1w6ZQHkcAA28/RlZpqzzTIOJInuFns7ZVDI9LX67D8e9uwO
+	 5g5zzxMwrPXwkUEox2Twkad8RbU+iQBfsTt50xWBRyh8kVsEEQ0rIyowUM13qowgiWw6b
+	 ZmXEwia5ojBcXXIfI9W6MuKKgaO+URtoS9wbXryhne2wWfZnGvoi5D3H38/tS6KZPhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ahFoW+0n;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="e0Lo/OaB";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9BD0606A321
-	for <soc@lists.linux.dev>; Wed, 16 Dec 2026 16:31:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DA10606A320
+	for <soc@lists.linux.dev>; Wed, 16 Dec 2026 16:31:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ahFoW+0n
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e0Lo/OaB
 Received: by smtp.kernel.org (Postfix)
-	id B9C981F00936; Wed, 16 Dec 2026 16:31:46 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A29A51F01566;
-	Wed, 16 Dec 2026 16:31:46 +0000 (UTC)
+	id 3E9FD1F0156B; Wed, 16 Dec 2026 16:31:48 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 278591F01565;
+	Wed, 16 Dec 2026 16:31:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797438706;
-	bh=e7rOpWQg6GmA3tyhJUmEmhTdvD6T+17uEocr05ZlWSw=;
+	s=k20260515; t=1797438708;
+	bh=J++zr59WMfeMnM4t27Lg/Lck+FGVFv8jzrHG/z2jEq4=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=ahFoW+0n5B0AHmIlL3LOzE/3oSfXJRJXGtY4/IrAld8MLOzGim6Y/jpvVW2wKveSL
-	 UxEziu9cEwZrv/+OzK+L3I13XOLf+NJoRk6Hxc5gt/UowZEwa4J+T1ujpiYz6k4dng
-	 RvmEpMvdv8Vsim0TV+FRsh3WC7BSe/TCzgSk3gXdqu5JMhCRlKg5t/u2zPb4CQGKql
-	 4UUcofNo+Q5b3f2iFfhnqccVvef0EoZeuPMBWHN+4oxADBIZBV7iVvdcYBOcSkv8yG
-	 0XHmWddWjEI0+WV37EFBXVigMX9D86hYK/01RkPBVuRL0YQweS3+4RTBSStPA11PuR
-	 WHWTLF3xB1yvg==
+	b=e0Lo/OaBFhGY93FBfeUd3Cx/VQlgWxICyqi54jWegYTifqeuF0xqLjPoctMG+Hdsj
+	 1vSgE+L/rMJ6tfbUUWqqhx3Xxz3FIQzji+H1T6WKh0sw5sT1uZQEnJp1+a9dx4oz7p
+	 VPCzV+ryhOm7QrjNR800ykaNCdrvn37hfnlAl1/4pF/JXMM7Q8bhmId267Bh5AWaYf
+	 uFiH75VtdLYvZ2Ac/nv6v/YVdsJG0AI1cfIxyYHGpPnDb6z35tNfKG7EtdJ7AEtWXt
+	 xYhCeXf2/+4AtlcTgQCla9IWLtQHqrOuP6dKYs8UknAu+uIRwfGZGbbokuvwc4GDdW
+	 u5VCtlBvLsYQQ==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96BF23808236;
-	Wed, 16 Dec 2026 16:31:46 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CAAB3808236;
+	Wed, 16 Dec 2026 16:31:48 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: soc@lists.linux.dev
 List-Id: <soc.lists.linux.dev>
@@ -56,14 +56,16 @@ List-Owner: <mailto:soc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [GIT PULL] Rockchip dts64 changes for 7.5 #3
+Subject: Re: [GIT PULL] Ux500 DTS cleanups for v7.5
 From: patchwork-bot+linux-soc@kernel.org
 Message-Id: 
- <179743870514.1764740.15215477105795812527.git-patchwork-notify@kernel.org>
-Date: Wed, 16 Dec 2026 16:31:45 +0000
-References: <fL9-NARITYGgQ_Oui_-z2g@sntech.de>
-In-Reply-To: <fL9-NARITYGgQ_Oui_-z2g@sntech.de>
-To: =?utf-8?q?Heiko_St=C3=BCbner_=3Cheiko=40sntech=2Ede=3E?=@aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org
+ <179743870664.1764740.6813863940217324037.git-patchwork-notify@kernel.org>
+Date: Wed, 16 Dec 2026 16:31:46 +0000
+References: 
+ <CAD++jLngBhDPkAFb12-VXAQWesX9Yg94Q8wNDwC_RxcgGYL9Mg@mail.gmail.com>
+In-Reply-To: 
+ <CAD++jLngBhDPkAFb12-VXAQWesX9Yg94Q8wNDwC_RxcgGYL9Mg@mail.gmail.com>
+To: Linus Walleij <linusw@kernel.org>
 Cc: soc@kernel.org
 
 Hello:
@@ -71,20 +73,19 @@ Hello:
 This pull request was applied to soc/soc.git (for-next)
 by Arnd Bergmann <arnd@arndb.de>:
 
-On Thu, 10 Dec 2026 16:50:07 +0100 you wrote:
-> Hi soc maintainers,
+On Thu, 10 Dec 2026 01:31:19 +0100 you wrote:
+> Hi SoC maintainers,
 > 
-> please find below a 3nd part of Rockchip dt changes for arm64
-> for the next merge window.
+> I am trying to get these old device trees (some of the oldest) free from
+> warnings iteratively.
 > 
-> And as we're on -rc7 (or close to), I think this should be all for
-> 7.5 too now.
+> This is a big set which makes the kernel a better place.
 > 
 > [...]
 
 Here is the summary with links:
-  - [GIT,PULL] Rockchip dts64 changes for 7.5 #3
-    https://git.kernel.org/soc/soc/c/7af3a1c3aaa6
+  - [GIT,PULL] Ux500 DTS cleanups for v7.5
+    https://git.kernel.org/soc/soc/c/0f38b8ca95b1
 
 You are awesome, thank you!
 -- 
