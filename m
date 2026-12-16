@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438705;
-	b=3Uw3yQqQq0kKplTI7ahJQI9LzHbwCFAPCwZQ/8oviDuvvOMPGLiPhYUATH9UvQGheHVA
-	 0Y48VWp558G17xy1yc/EC4HW2ER4T0W5Mo1myJzRcdhP2bLCyNRoXa9ePBTJFRLWsBnwJ
-	 YXh/Xcb035+92Li+VXbGLqaObslc+71oxRNVtv/hGioxpnkgPV7aSKg9P2o4WyAx4Lfh7
-	 51zlhTK3gJhrmg9NqqweeqqEZY8juZPFbZFDZ8NSa7jjPpMkePtL01uD/ce7fU31jQKAh
-	 r/+PuVB8bzb8RFrXsA3GMzUg++x7SjcTsQ08qqWSHi3DAwwnw0Djk24t0HhjdK7l7Aw==
+	t=1797438706;
+	b=XAxFdOgCJ7nT8Ztt2O+LVTDvyUhr7wwBwy3LH75nlBog6R5NLR/PTtcB0L4QUPLoOt0e
+	 00J0HH06kpHhnGExvT0fuWlTieWZJOcbz6U7KPV18/XdBor/zo3W45/1tPdVeZT8ZvdVU
+	 Zz1oFkfdWvvXLa55QO2vyvXXpedOwTV80FlDO9B5wRWlLVUZ46rlo5xlzYj8LFj1oZrC0
+	 HkwS3+XHSN+ywpWa5Vf11lpccQYzfE8XkVzGoV8Bfpr2FLUC22j7nO7axIDX37oECoMIr
+	 03n5/bpQ3gsfoc7jSjeNpcQW22CBtRbU4gi6+fE27YiYJbF+Nk8/mVYshWmmkWsivoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438705;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438706;
 	h=Received:Delivered-To:Received:DKIM-Signature:Received:Content-Type:
 	 MIME-Version:Content-Transfer-Encoding:Subject:From:Message-Id:Date:
 	 References:In-Reply-To:To:Cc;
-	bh=oca0PwAXyA35zUWAqZgURAw+MRf2k89n1o+XlV7LnF4=;
-	b=JFuo4K48sVTS7Uo0pW5RqXR9GZjhW1Kc0cg18HZS4ySSKBH4ysoJKhadZaWOYX0kpl6x
-	 poH9MnsLwWZMjiV49Xm8cHOjTeOSDupWro5Va4OImXpuTxGKJC0dtzYWqPDgVD1NYMRxW
-	 +VEIZj12KmxIEDtnmMnMm/moBEqVo+c3GATLQ6OyOxvkD+NPpsdCd5ABlrVOyw0emkuP6
-	 A77GQ/uhN3fuK9v/sp3iitspwgk9HH8sN8poqzpvg8fuOjasqty0Av777TafViATz251j
-	 DmPZuen64PEi7xbCaHimIbp6dl0/4HFmurLF30m4jrFc61kkBiY+pA4dPmWx3kArr0w==
+	bh=e7rOpWQg6GmA3tyhJUmEmhTdvD6T+17uEocr05ZlWSw=;
+	b=HxZcgguWK1N7qB/LVJqASPb6eTmOVt21p9rFRz7gj9PUO9H5kiTwLMXmArh4sgc428G4
+	 9Po+186flLU2bl8oxQlazwHp6KrU506xa9boV1WTZHy0C7Syxg4DuKr5Vxhj/9t+8wO2A
+	 lVndNHLUV3ajoxKzuNopaQCasDl1i9wYuAMsyjPJXp8lTye722RoraJ3iwVjIxiLjFSsb
+	 dkDBPF8xViVMPQClAhfI0aJ8G9g0zQrRxHo3j1ND8OawaV0g5qcds1EeAGRgTnla5RS0s
+	 AiCsTjuVPOeJ8pJFACzXO4njItaYijB/PtErg+dupM2FGziUjgRjGB2jAgwemCTj0GA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XlDABeng;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ahFoW+0n;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DEEA606A321
-	for <soc@lists.linux.dev>; Wed, 16 Dec 2026 16:31:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9BD0606A321
+	for <soc@lists.linux.dev>; Wed, 16 Dec 2026 16:31:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XlDABeng
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ahFoW+0n
 Received: by smtp.kernel.org (Postfix)
-	id 3FD0E1F01562; Wed, 16 Dec 2026 16:31:45 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2857B1F00936;
-	Wed, 16 Dec 2026 16:31:45 +0000 (UTC)
+	id B9C981F00936; Wed, 16 Dec 2026 16:31:46 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A29A51F01566;
+	Wed, 16 Dec 2026 16:31:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797438705;
-	bh=oca0PwAXyA35zUWAqZgURAw+MRf2k89n1o+XlV7LnF4=;
+	s=k20260515; t=1797438706;
+	bh=e7rOpWQg6GmA3tyhJUmEmhTdvD6T+17uEocr05ZlWSw=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=XlDABengutBMGfG9L+53KDCSHknhEMqsOHt2KV84pUvGhNszpEXURH9K0vT1f71Pn
-	 MKHS95EKJOb4zXw0cZUrH8bd+X0jFDuG53bs/2fp1TnVJGrz9lUmxFgn5fSW+Yol4q
-	 iqAOn8ef9mJAzeIHX/+W4WCpIPfbpUqnZz/LoVoa8KE0f+sosuO4N0NN8gwRXMnewG
-	 BevzVH9k+ajAezDcTK+KtBZisgr+0viqnw+oiohucTEYEaG0tr1rWbY95pLPK34zHf
-	 UJmoViKz0ayAFB80j1DM1TMgfBtaPIgaqzTFWDdg57xKeIzcl13YWjeTnZu80WcDuG
-	 h7mztictJRrwA==
+	b=ahFoW+0n5B0AHmIlL3LOzE/3oSfXJRJXGtY4/IrAld8MLOzGim6Y/jpvVW2wKveSL
+	 UxEziu9cEwZrv/+OzK+L3I13XOLf+NJoRk6Hxc5gt/UowZEwa4J+T1ujpiYz6k4dng
+	 RvmEpMvdv8Vsim0TV+FRsh3WC7BSe/TCzgSk3gXdqu5JMhCRlKg5t/u2zPb4CQGKql
+	 4UUcofNo+Q5b3f2iFfhnqccVvef0EoZeuPMBWHN+4oxADBIZBV7iVvdcYBOcSkv8yG
+	 0XHmWddWjEI0+WV37EFBXVigMX9D86hYK/01RkPBVuRL0YQweS3+4RTBSStPA11PuR
+	 WHWTLF3xB1yvg==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CA3D3808236;
-	Wed, 16 Dec 2026 16:31:45 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96BF23808236;
+	Wed, 16 Dec 2026 16:31:46 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: soc@lists.linux.dev
 List-Id: <soc.lists.linux.dev>
@@ -56,14 +56,14 @@ List-Owner: <mailto:soc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [GIT PULL] ARM: dts: ti/omap updates for v7.5
+Subject: Re: [GIT PULL] Rockchip dts64 changes for 7.5 #3
 From: patchwork-bot+linux-soc@kernel.org
 Message-Id: 
- <179743870364.1764740.6561698952264187994.git-patchwork-notify@kernel.org>
-Date: Wed, 16 Dec 2026 16:31:43 +0000
-References: <7h33s8onn3.fsf@baylibre.com>
-In-Reply-To: <7h33s8onn3.fsf@baylibre.com>
-To: Kevin Hilman <khilman@baylibre.com>
+ <179743870514.1764740.15215477105795812527.git-patchwork-notify@kernel.org>
+Date: Wed, 16 Dec 2026 16:31:45 +0000
+References: <fL9-NARITYGgQ_Oui_-z2g@sntech.de>
+In-Reply-To: <fL9-NARITYGgQ_Oui_-z2g@sntech.de>
+To: =?utf-8?q?Heiko_St=C3=BCbner_=3Cheiko=40sntech=2Ede=3E?=@aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org
 Cc: soc@kernel.org
 
 Hello:
@@ -71,20 +71,20 @@ Hello:
 This pull request was applied to soc/soc.git (for-next)
 by Arnd Bergmann <arnd@arndb.de>:
 
-On Mon, 07 Dec 2026 12:13:04 -0800 you wrote:
-> The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
+On Thu, 10 Dec 2026 16:50:07 +0100 you wrote:
+> Hi soc maintainers,
 > 
->   Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+> please find below a 3nd part of Rockchip dt changes for arm64
+> for the next merge window.
 > 
-> are available in the Git repository at:
-> 
->   git://git.kernel.org/pub/scm/linux/kernel/git/khilman/linux-omap.git tags/omap-for-v7.5/dt-signed
+> And as we're on -rc7 (or close to), I think this should be all for
+> 7.5 too now.
 > 
 > [...]
 
 Here is the summary with links:
-  - [GIT,PULL] ARM: dts: ti/omap updates for v7.5
-    https://git.kernel.org/soc/soc/c/41d8d5b682bb
+  - [GIT,PULL] Rockchip dts64 changes for 7.5 #3
+    https://git.kernel.org/soc/soc/c/7af3a1c3aaa6
 
 You are awesome, thank you!
 -- 
