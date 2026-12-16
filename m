@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435043;
-	b=yAA0OFJl45tgSh6pNfBK2XDBcUoOrDlbkZ3MggFHl24IK2vKX+DbdDu6AV1fV7kJYkz9
-	 ofL8dB9xXr3UoqkQ9Uf3gEZ209G7yHW/RzLa5Q3s0xiRp6/n1lk/5TE2O8SH6J4ru7aHy
-	 p3/WQz8AuTgkYS+B456CzKHCdfO8tsNRMvRS1F8h1NQs5sCT9JmNm8AUuutF9IgwtKyCb
-	 2/9J9XWjVruLm5b/jnCDLzPZkLxl7+SDzZ0JsyarH5F8SwKDkntUWXxibXSpS9+AfcQlX
-	 ZQDgyR/h43VWijiQG/eVEZHqVmeYOn8vTFCDRa2SaA4NJbDIMkIKDFQsRVMteqx9Cnw==
+	t=1797435044;
+	b=QWuNT3tdnGnr9mcQX/pw1bsHOBZerjVGfzfEyhi7FTIQ9fhP3IEK8LxdQU7rOp25fWxO
+	 7H9ZvuCquOdopv7XCijDN1gSBp+WqawcJ7cQIxlXubyWzYxU2LE6lH3poG+4xvYFmSEdW
+	 jowBaSaI35r8/+nAMF8qziKc1tl101fs0qLmQ8TxdfsJU2vYofR3fQhpXipHqvoZi8sRo
+	 Bg/W426PFC7UzMemQ4g0B8MKRccHmHQxgt/gY9C4UDprnIx9pIOeG8Mgnjw+nThhn50oe
+	 Clqds0zJEO3wOj80Ip/OSLASO2eHEe8XzezfqMITvTz8cb8yHx9+wvATXVW5W+B/LWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435043;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435044;
 	h=Received:Delivered-To:Received:DKIM-Signature:Received:Content-Type:
 	 MIME-Version:Content-Transfer-Encoding:Subject:From:Message-Id:Date:
 	 References:In-Reply-To:To:Cc;
-	bh=eBzKSrwZs8V9y/dqV8QQ+T4HQ4IMPgqNqRgApeHnLjA=;
-	b=uNV868jA81+g8PGzQqaMIAX9OiC51XeMLj+oIKupRWmSlu1AfbkLI3pMXY2+olU4XBL8
-	 DXLqpI/0wiGwC40ld+N+8LnW43CiFM4q4Dwou+iuV6PBycNTlCFpedC+ORKW0gqLAq/YH
-	 KPC5AxsPJJJG0tjA7EvFA3758BrpvhCsS6+hQsiDM2fSNzfX7ZVMyaQRNiSB1gFenEnxl
-	 nRlpomKpTMu79AXcSPJqzYxvqIk4txZAIJ/jH3pxMggcqlLMnRbJnlyznrcZazFBx09d4
-	 XpkUyab+YTcqAQPsMoky0Q8nI+QY+BGmdcvlmtUqjVYFe8lOVwd3LyiLP76qOOuq5UQ==
+	bh=VgvPGFE4WZR6y058m6QsnVwMn2d3Q2UnjUvelpWZacg=;
+	b=ypByhY37Zxotf+eL6ttH/pw59WZEeVnnpInW8qs7v/YqUbzYQ/a9W27WkfVkmierzri7
+	 xB+B0iis/OhNYIBdg+Ip4Zv0AeFjWTSXhPzx4lOFfd1QlVshKxphWV9vN7H8ml6aluY7c
+	 0kA1sSf0ekLz2UCHFsCfVJvcCO5RxdEgjuo4i6EtHv7rloYCRA5IuuJGjbgbcvYnG5pbO
+	 n5LONIVb/7Wujy9/98/TXnemQrq62NC6etUePWWsH3lF0edYVa73G7PiQrbDW1thLRzAp
+	 m/egR2sBqOR3kKHTcff5OvfaoL7JnTiR48rs2f3GIALgbyyjVWZphGme9pToVYmtcFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZeyMXvoG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WZrD2m1W;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D4E3606A31D
-	for <soc@lists.linux.dev>; Wed, 16 Dec 2026 15:30:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8842C606A31D
+	for <soc@lists.linux.dev>; Wed, 16 Dec 2026 15:30:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZeyMXvoG
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WZrD2m1W
 Received: by smtp.kernel.org (Postfix)
-	id 3F10A1F01566; Wed, 16 Dec 2026 15:30:43 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 287F11F0156A;
-	Wed, 16 Dec 2026 15:30:43 +0000 (UTC)
+	id 7B8AD1F01574; Wed, 16 Dec 2026 15:30:44 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 650D91F01570;
+	Wed, 16 Dec 2026 15:30:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797435043;
-	bh=eBzKSrwZs8V9y/dqV8QQ+T4HQ4IMPgqNqRgApeHnLjA=;
+	s=k20260515; t=1797435044;
+	bh=VgvPGFE4WZR6y058m6QsnVwMn2d3Q2UnjUvelpWZacg=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=ZeyMXvoG3zIH2nYiSHDfPUIUmgjzLhjo9POTSWZHk+M/ew0ckZlkXY933ypBJOi7z
-	 up51DKT0bTX1CbEYuw6ca6jPBl9A93O3e7Ags/Cx3zDQPjMOMuD+FxFr6oerv+vlfH
-	 Zj0gIQii5E/eJJj4Hic3dSzeVbau7Q6xSwOU06hOq3XlqV+rPPZnw/73Rqg6l448zf
-	 896J0TAEzNPrEb7yhcjO554zWrCr4+rCpW/+KTe9XY5TftqpYJx60J6bO7P+GrVEdM
-	 /4wCvcD1ZdJ5NM4A5jgH7u3eA44dko/rFTi9+DXmfS0W8K/GTkFdxuij1JAvXRjxiz
-	 RriCUw5UknDSA==
+	b=WZrD2m1WlkX3w62Zn1kPHgaFlYrexkGscWAWf62BF4gMb/3CT+yVbdiWHG/4DO17O
+	 6jBjtATZKFEFn1vPw/0KLy3jgNFFabtbJCPZoBwyBAHu3VzOvqZldkRr//mwsaBckl
+	 gk2shmDLKiIFULnwahUKgF/J/TZhKnY9YnMrfQsp/K8zWRrDQvmwTN0fNhTJPp8fXT
+	 gxiH2X7EBYABBdkqamvuONYVS573TZ+LuF3ExtSv7P3cw7c3FDvwBos0fSMzME7KPy
+	 dbBp2Nhnxu79ySYzLiRDk6ESGgTvJrtRPsg/FwcQpufUMJyxGJ8pZPWh00WZUZxqrT
+	 Odgjj5usYMwNQ==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1C9303808236;
-	Wed, 16 Dec 2026 15:30:43 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 599D03808236;
+	Wed, 16 Dec 2026 15:30:44 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: soc@lists.linux.dev
 List-Id: <soc.lists.linux.dev>
@@ -56,14 +56,16 @@ List-Owner: <mailto:soc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [GIT PULL 3/4] RISC-V config for v7.5
+Subject: Re: [GIT PULL] arm64: AMD/Xilinx SOC changes for v7.5
 From: patchwork-bot+linux-soc@kernel.org
 Message-Id: 
- <179743504164.1240647.117349403644099346.git-patchwork-notify@kernel.org>
-Date: Wed, 16 Dec 2026 15:30:41 +0000
-References: <20261210-tusk-lifter-a0e659c563bf@spud>
-In-Reply-To: <20261210-tusk-lifter-a0e659c563bf@spud>
-To: Conor Dooley <conor@kernel.org>
+ <179743504314.1240647.605770161104914864.git-patchwork-notify@kernel.org>
+Date: Wed, 16 Dec 2026 15:30:43 +0000
+References: 
+ <CAHTX3dJ=XT=G50wTq2J8HW4nXUS2SyRmSVApPxw0QfSuLy+SRQ@mail.gmail.com>
+In-Reply-To: 
+ <CAHTX3dJ=XT=G50wTq2J8HW4nXUS2SyRmSVApPxw0QfSuLy+SRQ@mail.gmail.com>
+To: Michal Simek <monstr@monstr.eu>
 Cc: soc@kernel.org
 
 Hello:
@@ -71,19 +73,21 @@ Hello:
 This pull request was applied to soc/soc.git (for-next)
 by Arnd Bergmann <arnd@arndb.de>:
 
-On Thu, 10 Dec 2026 23:17:02 +0000 you wrote:
-> Hey folks,
+On Mon, 7 Dec 2026 16:42:32 +0100 you wrote:
+> Hi,
 > 
-> Another trivial one...
+> please pull these patches to your tree. The main part is to divide the
+> firmware interface
+> into small pieces for easier maintenance.
 > 
-> Cheers,
-> Conor.
+> Thanks,
+> Michal
 > 
 > [...]
 
 Here is the summary with links:
-  - [GIT,PULL,3/4] RISC-V config for v7.5
-    https://git.kernel.org/soc/soc/c/438a63b2d8ec
+  - [GIT,PULL] arm64: AMD/Xilinx SOC changes for v7.5
+    https://git.kernel.org/soc/soc/c/9a05be5408d3
 
 You are awesome, thank you!
 -- 
