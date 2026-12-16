@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438702;
-	b=H4f7Cioo1kgQKNDGAURzwOv9ZA5CLD3Xva85iL5J36E0LDfu1BbTauu8lm61G81xr4KR
-	 3SfnX7mMaRkrl7arg7j7iYiXfqgG7TzFnnTkOJMxQkFnkZAB5cMko1L8UjUw6/EYg5uyl
-	 RveCvenIRsqAkjouZYPepvrxUc95DhC80G/KluG0Z0AWgU8wuKWecVDqI+DXTQoQscNp1
-	 VOn+hF4H2YBiNOReg/uLNLpQLGgxhoPSTcuNW0Bh/YJA0aBwS3XRDbRyv8flz8kdFQi7L
-	 wIemOiO3MXXE62o2q4yZcUzueix2uBvoE9T5BudfY/Oo131547GRBK+WZaub+MtSwTg==
+	t=1797438703;
+	b=cYcPDY9j+LyIw576D9dkehy/5m7x/XPqHJjzg/YiTHqtJYULZEDf3/UGug0JofoEkK/t
+	 Bw5CxD2Hc3EmihEnsGjEXfjKSc2IiEAq9RCNqTzGm9+5MJbFpnYeJ0fRTB4cSFMu94z6W
+	 ascpJVV8YmmPV/ytRIlBTv0RqoZrbntepc2fHB800ZnNtdjfe3aebH0zd6qF0i8impR4H
+	 78GDvJ+hdP/C4HKKcJF4kruYBhDTbDI6PEATvBBmw3w/lKRg2ntLkQ9+be+RocNy6D1cf
+	 qoFRphPabP5lQVSSDkFPjp3xLQzHPScab+IKgN68+yxWVusrPzKhFNG75WX8a+BjY2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438702;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438703;
 	h=Received:Delivered-To:Received:DKIM-Signature:Received:Content-Type:
 	 MIME-Version:Content-Transfer-Encoding:Subject:From:Message-Id:Date:
 	 References:In-Reply-To:To:Cc;
-	bh=87JpRfRDXTFU5QdroghLOZjaR+GWnCKz/T1HZRL6++E=;
-	b=w8NCkLP2Ywo1tWLCx8GPhfZZFRkrHOEZw61XN1ycTaq037hbbTyrYSeOLWJdnRqFCXIb
-	 0VKiYOO5ahsRqPoEa/drwuFoVGlrMjbVw6RJD3NE9Ak8yxubCd6pH+/FIrWGPMRPaBo74
-	 DRCH9quXJfPJCsrOgja7VjY9iy9OfDEFNB9pieZFjbr8xQ+Q8nxVL8m6zEoKDXFlVzcrs
-	 6pdvyZ1YqJAhWzvPWdP+rXv3wXsL2CtKjvA+OwZxtgVyFlr0HypcIm2txR7wZUGmTFHjs
-	 TxBwxvfrKJV+Tr8RYVVD0QBn6N8tTebmYBb1h5wXojQbmTmHIeDxB7TyTO9AIrFfHDA==
+	bh=pEJ5yInhLBzWiROLzYOV8JjNSASopMTNFMiefFe+Nik=;
+	b=fMbBEjS1YyzVm1lsav4nHNJEiI6WnYh8CCOuFuaO0Gwar5u6hHc5UIGuBt6zbo3jMmP8
+	 I2MLTKq7gp5N1j8mpzB71Q/GCAGdoo4z03uQP6sXTF8fZ6i41U97IhHm0nvW1cCxlH13v
+	 HDJMcJy7dCopYmKQHeyLD40QxUxp9o8PFPHDMCYhkA+xTVA1kpy76YuGKDb7g725GWH+Y
+	 9c6XmCdLc/CVIxb3rb9PcrU4xIq1rLxaHI3u/+bNbv45Ku+2F8EkiFmICOjrIkRf2ve4R
+	 yY5VPeK5ZoViAweMP+mrUrCnwgIRGAwG9xvwa4kpAH71NlJ6zYDWl/peFu4GQk+YiKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KpK0wSMr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a6oISLUm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EC32606A324
-	for <soc@lists.linux.dev>; Wed, 16 Dec 2026 16:31:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D71C9606A320
+	for <soc@lists.linux.dev>; Wed, 16 Dec 2026 16:31:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KpK0wSMr
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a6oISLUm
 Received: by smtp.kernel.org (Postfix)
-	id 4054D1F01568; Wed, 16 Dec 2026 16:31:42 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2994F1F01565;
-	Wed, 16 Dec 2026 16:31:42 +0000 (UTC)
+	id BA7331F0156F; Wed, 16 Dec 2026 16:31:43 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A2F101F01562;
+	Wed, 16 Dec 2026 16:31:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797438702;
-	bh=87JpRfRDXTFU5QdroghLOZjaR+GWnCKz/T1HZRL6++E=;
+	s=k20260515; t=1797438703;
+	bh=pEJ5yInhLBzWiROLzYOV8JjNSASopMTNFMiefFe+Nik=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=KpK0wSMrFPTgvh1ZMYjlDkNBa7hHiYEEaE2tYFFHv5nVVRsCwXU9L3muhk7Zb5plC
-	 /PiIV6YUApUSEoWItz/sndKuHHdr/DgFVETP2uYP3KWQwDPrnAWZaL3csdVdL4Bk6o
-	 MKwhDtWrR7rKlPr7dzfW9U736zzklcAjLO+lNlAhwp+LRdfGlqTbUFV2l36FHDCbpL
-	 b4DzMhp/bpP70+NrMTDo8W+ztFkEn9U4rcTXa0FT0Sj9zHbi0UcuHLW69WYOo/e/1V
-	 kOngjHpvrpeSjiVdxqCoVbcXrtNqGdzQK9Wc4HDKm9lTj7ADbFBpKDdhul1IP+938d
-	 KKHzx3tzxZVug==
+	b=a6oISLUmyeYZfacxA3QaLG2cUzR4r8warmU6CVryOy6l8CAHsbIccV/NsmvLDdOno
+	 YJVMKp4th7YZo7rmGKa1r4rEmtRFbo+aTLi1M3CUwt5rw0/jmX0qjoS/ybG5KM9mQD
+	 fyp3u80a3mPWN+Hl9lp/sQy9AuWO/pY4pr1BcZm7LoKifHk6Fr2cO96TLxmY1j1Ut6
+	 LzpYJwPH/M0izmlSfS0xRF75ZKZ1cF6UmNzrtOdudlvntD/g6pw/M4cGiZ8E6gWf1b
+	 z/JTlgX4884LXDjFgWXWiUa5NYPgMlQ6Snwrgic2dtQXa8ln3RQj6hHoWSZwsY/eCm
+	 bI5WOxmiLGN6A==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CB243808236;
-	Wed, 16 Dec 2026 16:31:42 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96B863808236;
+	Wed, 16 Dec 2026 16:31:43 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: soc@lists.linux.dev
 List-Id: <soc.lists.linux.dev>
@@ -56,14 +56,14 @@ List-Owner: <mailto:soc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [GIT PULL 1/2] arm64: dts: ti: k3: DT updates for v7.5
+Subject: Re: [GIT PULL] ARM: vexpress: Updates for v7.5
 From: patchwork-bot+linux-soc@kernel.org
 Message-Id: 
- <179743870064.1764740.180239840197328789.git-patchwork-notify@kernel.org>
-Date: Wed, 16 Dec 2026 16:31:40 +0000
-References: <69a38c12-9505-4e6b-a9da-86b993f2b05d@ti.com>
-In-Reply-To: <69a38c12-9505-4e6b-a9da-86b993f2b05d@ti.com>
-To: Vignesh Raghavendra <vigneshr@ti.com>
+ <179743870214.1764740.2871996857121646086.git-patchwork-notify@kernel.org>
+Date: Wed, 16 Dec 2026 16:31:42 +0000
+References: <20261130155815.2036474-1-sudeep.holla@kernel.org>
+In-Reply-To: <20261130155815.2036474-1-sudeep.holla@kernel.org>
+To: Sudeep Holla <sudeep.holla@kernel.org>
 Cc: soc@kernel.org
 
 Hello:
@@ -71,22 +71,19 @@ Hello:
 This pull request was applied to soc/soc.git (for-next)
 by Arnd Bergmann <arnd@arndb.de>:
 
-On Thu, 10 Dec 2026 07:04:26 +0000 you wrote:
-> Hi ARM SoC Maintainers,
+On Mon, 30 Nov 2026 15:58:13 +0000 you wrote:
+> Hi ARM SoC Team,
 > 
-> The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
+> Please pull !
 > 
->   Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
-> 
-> are available in the Git repository at:
+> Regards,
+> Sudeep
 > 
 > [...]
 
 Here is the summary with links:
-  - [GIT,PULL,1/2] arm64: dts: ti: k3: DT updates for v7.5
-    https://git.kernel.org/soc/soc/c/3d05dfbc5af0
-  - [GIT,PULL,2/2] arm64: defconfig: TI K3 defconfig updates for v7.4
-    (no matching commit)
+  - [GIT,PULL] ARM: vexpress: Updates for v7.5
+    https://git.kernel.org/soc/soc/c/2f8f538728bf
 
 You are awesome, thank you!
 -- 
