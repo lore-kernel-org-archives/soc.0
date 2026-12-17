@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797529840;
-	b=ohbyn69PAY+nnmOGAs+olbZW08pfc0CjTK1uFs9YRoGgdCT1EtqzVQX/3jmZ3DMNv9PZ
-	 8ehm0dpkVIE8KvVdKxED2b2i/mOim5sNyRjoxJ+CPfy/qx2edqcgvbYYP5VtiSKLYNe5I
-	 Q1ykzBpC7xkny9ekDcPQGzMtHFrifkDuBL6zWpDx4QiuivMX2LmWH+L//gVArbILUoolc
-	 WTYk6QJojT4RxFHjw/yuH8/0hRodz3DfjW73cIzRazMkg2af8gTR2JzPBQ3E+SzVZDmhK
-	 H7wcXAqhMyDQNncV6qJL9j/RnyyMMV9HAZQBKIkM2wPRv6W/b+peRS/vmZulvd09Rxg==
+	t=1797529841;
+	b=mxpG1y7Vd8QYxe+3ifF2C8Q2nBQfDgPVnZWucZP9uGkPqnFkX2+vvPueYJMZ9x7+9h81
+	 eUt9JwLueI33Wj1Hq+CokDoPBWdRXee/G/aMHmNOpBiWXqnHlsP5i5b1L+g+RNc8g29Yt
+	 6LArUadysRWtuxgabMIFgQy26j8LYlnpDPSd8X/feDHFTqfZCGw93RDVNNbvOIX7G76qP
+	 sWTyVzELQaXCZ7ue8Szf5xzgBNJ7ofSKqew4vUxdyTSmImCbWeLAD3DuK0S5s217Z5V/e
+	 V3SH0H1mfMZ9v1eFaQyzNPpTonYDDSaEcvVqNGbWL2yRLHyCUe7oUC5O7x+Bw6orjrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797529840;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797529841;
 	h=Received:Delivered-To:Received:DKIM-Signature:Received:Content-Type:
 	 MIME-Version:Content-Transfer-Encoding:Subject:From:Message-Id:Date:
 	 References:In-Reply-To:To:Cc;
-	bh=AlcyZSYBTNGcKrfTqj+n4IvxP5d0Za3vQD69M2DUwc8=;
-	b=kHJgY5T3C5ca0Hy6+diIe8Fi5b3x+QzIhvxpUzu6B6Wwp5QAaffVhEgdCb91/Caicubg
-	 42cXa6QC0qsh2OxRfDrLzOBoGcXGhSX66430cIrfgor0fwg3Vw0QiWESpDrPq4RbFYXjO
-	 EELZdVhdESv5s0vZK9qIQuWPNma29UKM746PDL9aLn7yANGDZ+C6AI7HoRt1mD8gZzMSj
-	 WIwKWlcvVeAtFMdupX7BILznuijs28ZtjXI7OcvMYY+9nqgqTUUBAYSScf3OdNlqa6nZW
-	 W0wMlNoAmfjIHaUp0hFfV2p+vBw6KAceuR89HTBpfCmpNeWs+l2jNGxH+zGV8axezvw==
+	bh=UTv/YvsYeZqYXgBIksNjeqIyBhBa1OVQCDGjXwNFWfQ=;
+	b=chf7Aa81d1EKYI0z7zLAnI3vNg91FU7pfE0jpSqyoj7lkUy2BXAWVB1NQ1Zo+glrEVvs
+	 H4nvK6dcrZeu59MqQXcGt/yQ9iaQ24WFB1TcdtwGMCFifx3bdAWyfcuzjJh2AQloi5OAI
+	 IO3bys+5pqUY5TMLOk1TwWx5jge6GcSTBuN+WEngkjaV68B2eARqCNGA8tBeio6Ke+6RA
+	 6VG9afDp3otprYbDm75cpdIDyb/VG5lFdLiCglWogMiX8fIR9Ceq6WUCjr1NESw/PYkOp
+	 n+3WZL/G81x58Wbb00XU6UbyhlAoL5Q2AIS+2do40a4t/csh/t57Zpnraimvbro0YXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JEr4wka8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AJBjft9h;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 635B5606A31D
-	for <soc@lists.linux.dev>; Thu, 17 Dec 2026 17:50:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE672606A31D
+	for <soc@lists.linux.dev>; Thu, 17 Dec 2026 17:50:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JEr4wka8
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AJBjft9h
 Received: by smtp.kernel.org (Postfix)
-	id 15C201F000DE; Thu, 17 Dec 2026 17:50:40 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F386C1F000DA;
-	Thu, 17 Dec 2026 17:50:39 +0000 (UTC)
+	id 9386D1F000E8; Thu, 17 Dec 2026 17:50:41 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C4501F000DA;
+	Thu, 17 Dec 2026 17:50:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797529840;
-	bh=AlcyZSYBTNGcKrfTqj+n4IvxP5d0Za3vQD69M2DUwc8=;
+	s=k20260515; t=1797529841;
+	bh=UTv/YvsYeZqYXgBIksNjeqIyBhBa1OVQCDGjXwNFWfQ=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=JEr4wka88PnfuFCLOnx1YmHzMV5JShH9qi/e6lh2msqAxdSNZII6ohsRBD2MCRAir
-	 5tVuJrR7qmTPbnqe57PFL/fLQ66JJNd1/+5CD+TBJdiBmnj0elY5f0BcJF+pXKElKD
-	 HnjT7CZD7NNJ6n6g7BmlknIuqspfvpSdp3KyfJnMAj2XXSqYtmUXEDsJAHlyoHcdH0
-	 ZCvNI7r5NOR+l2xld0bgHiM2yGeGYMsMf8r5gh1L09NTafWiMUefVALUExYZum0apv
-	 pAf3Lzy1suR7ULErRbZmVm3YC1YX4tjMLZ1tIbYM3nalky70LkktTcYBhnTsHOqlbn
-	 tWEwkpSpJqQCg==
+	b=AJBjft9hnIrJEe8fyIcKzHnCh5c407SkvOahcLDABxX+O1rXs5WK2oiyO30bNVlw+
+	 tUVhm2cnWwVYqbhw7DYD3ufKwcQTNJyltLbFrgm08ATjlBZMI+f5htFUm2qQHD2gyF
+	 39ULaa0OF35TbS+q/p8r10WVG2nnAxvXp6ZsoHO2XpeSP8idTmtwNHTjVLd0qy3ka/
+	 XyfpGUwDqoEhHVW4eYZ3DiM8yRyDg7WdZR5D+f6QVDFWANOwmhOA8AfqJkTOs16Q/V
+	 58If0CTkB7t3wctj/l7onabDyod9p3MPrxyyEAnGzN9hopmjxyrqHUpeFgibGUxlH1
+	 v5ApEek6lYHcA==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id E9E7F380823D;
-	Thu, 17 Dec 2026 17:50:39 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 6FEC0380823D;
+	Thu, 17 Dec 2026 17:50:41 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: soc@lists.linux.dev
 List-Id: <soc.lists.linux.dev>
@@ -56,15 +56,17 @@ List-Owner: <mailto:soc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [GIT PULL] More Qualcomm Arm64 DeviceTree updates for v7.5
- (RESEND)
+Subject: Re: [GIT PULL] nuvoton: First batch of arm64 devicetree changes for
+ v7.5
 From: patchwork-bot+linux-soc@kernel.org
 Message-Id: 
- <179752983848.594610.9348877811726677440.git-patchwork-notify@kernel.org>
-Date: Thu, 17 Dec 2026 17:50:38 +0000
-References: <20261216222623.1732154-1-andersson@kernel.org>
-In-Reply-To: <20261216222623.1732154-1-andersson@kernel.org>
-To: Bjorn Andersson <andersson@kernel.org>
+ <179752983998.594610.6484958757812784313.git-patchwork-notify@kernel.org>
+Date: Thu, 17 Dec 2026 17:50:39 +0000
+References: 
+ <740a32b8d72393b93eaf0c5aa6942589358d7684.camel@codeconstruct.com.au>
+In-Reply-To: 
+ <740a32b8d72393b93eaf0c5aa6942589358d7684.camel@codeconstruct.com.au>
+To: Andrew Jeffery <andrew@codeconstruct.com.au>
 Cc: soc@kernel.org
 
 Hello:
@@ -72,20 +74,19 @@ Hello:
 This pull request was applied to soc/soc.git (for-next)
 by Arnd Bergmann <arnd@arndb.de>:
 
-On Wed, 16 Dec 2026 16:26:21 -0600 you wrote:
-> Resending
-> https://patchwork.kernel.org/project/linux-soc/patch/20261211035529.827339-1-andersson@kernel.org/
-> with new subject, after Patchwork marked the previous PR Superseded.
+On Sat, 12 Dec 2026 16:56:11 +1030 you wrote:
+> Hello SoC maintainers,
 > 
-> The following changes since commit dde0308a2f8867806a444df1fdd7e685b1c56d5b:
+> We have added the NuMaker MA35D DTS from Miquel this time around, with
+> some other smaller additions to the broader MA35D support.
 > 
->   arm64: dts: qcom: glymur: Add ASUS Ascent QN10 (2026-11-16 19:14:16 -0600)
+> Please pull!
 > 
 > [...]
 
 Here is the summary with links:
-  - [GIT,PULL] More Qualcomm Arm64 DeviceTree updates for v7.5 (RESEND)
-    https://git.kernel.org/soc/soc/c/f9f44e3520f9
+  - [GIT,PULL] nuvoton: First batch of arm64 devicetree changes for v7.5
+    https://git.kernel.org/soc/soc/c/a97bf0738539
 
 You are awesome, thank you!
 -- 
