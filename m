@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797521079;
-	b=QDY+GsFBa6rHUiFyd2MY+ExrPg6ZJojjWXLapt4OBdnNBqu5Hg1USgHT3wLhFLNzvthv
-	 pj0IChkUB9XyvAMKnnL8KoLPYmtuEMJ/T19QLvrAb7xAfpwILyP9HN0FxTJsl9NRcruuj
-	 GlWIIUs/EEQT5ckcKxQqa2tyzM2EDv8+Zz0KFo7fMnjv2iN/3y8y5hsQgrR+cyRvkFyDo
-	 /w5WTRm8bayWx8Ivqc+SpJX/W34W/JmKZbXJ3rnR9K1kaKTTjWGXgWj/MBcHDlPk/TAdv
-	 b8IAAWNXLrEpz5h6xNHtU8Y1+JnSnalwvJUKFvlF9tPfr5hNktJaP+FfNDwf5eaoK5Q==
+	t=1797522519;
+	b=dEVrOBwS9mH4P8dz/qtDy+cvHHDAwNA+lImpqbZQRzXnx0u2DWXwAl/5i7oP5kKC4GuE
+	 twuqzc/2lTIwycOlYEWjRFN8Etl5jv0K7R7R3E/qlhDbCaFNb28nVVFe5XH949XtEKVuo
+	 2yDeH4huEnEG332AySAA8hidyDduqSXRcoVIe0Z+VV85gi2g0A6RMhw2/Ml3io9CSEGRL
+	 ta9h/zVf+oXCDN3gvAwN6bezaVwmxm7GgH3wBpTYK7Q5Od2caiqwQwohJ8ZT9ATz3oWuI
+	 jk8w8g7Ok+pMuoxS0NJAbtAANZ1HKAcPl+nRsAXIqpZZzdnu10J+SVYoDGZi96VGwWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797521079;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797522519;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 MIME-Version:Content-Type:Content-Disposition;
-	bh=wSiuOGe1A6uKW2Z52fZPPTZAdOiNpoKgJvBRtMaN5CY=;
-	b=c92c2z5gZ4n+7WSxpOkUhjZA6qpst/5t5Y3Ra9nQ8HPsWfqzSvYUgYaeTOjHFM3FBI8O
-	 4AMMQgD2nMb4GR8bobRgN2+9w7mOxiSRSfNxlFW4GAtJYHFsoQFPkg6J3gJ6V+ZpQARNL
-	 TLl/QpPPqEH4MpYJxbEi8xhN6JOt2CT7DvaB7fu6cjjmG9ljUS+OSDpL+EkuX8MZ2iJd6
-	 jmmd1Whkt5oCNInkmGkM4DSSlLHos/WVR6JCGQz1zLw5elcgujv8JEVaexPROUvhOL2l5
-	 HW9JUWtqbglE4kO/uOszuoTn1DB1X2j9+9ZFglIEDAasi4ZErVyKX/TCD+yukBcDr4Q==
+	bh=GxWpJvxHVdwHaHNmmJ2j6ejqrwEIlR6HrNdgGdEvYc8=;
+	b=Z8HYPsq3yYFeSjMB/byPhOno894kdC4OrGE2thhhbpp3JW21+sGkUM6C7k3wxqJES8z5
+	 Ica8dizLHJgcdpUb8RvTNj1LwUS+6fP7VgUSTm9jvKqiPYt7qjM8RicAOk/IwQu7B2O2q
+	 6fGa8PWhTFtPfqzpcJGY36iNV8CGCPQQxkzDpO5YjXgKvRyLO5R07J2r5/KDab4QSZoGi
+	 fMW3yg3ZWmgRxRhwJPklOcmHGIiJaaP09LamDS58chmn83HGgbuqEKyBXJ6Y6sC3vWNHZ
+	 jduKgtgrAtAnBRyzBEfhPWR1to0v+rowZdmqt+NWhXRG85fZ94I+TafFj8ewW3e1y3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ED+gdMn8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QuRRd+HJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCAC9606A31D;
-	Thu, 17 Dec 2026 15:24:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF584606A31D;
+	Thu, 17 Dec 2026 15:48:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ED+gdMn8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A54841F000DC;
-	Thu, 17 Dec 2026 15:24:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QuRRd+HJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2F161F000D9;
+	Thu, 17 Dec 2026 15:48:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797521079;
-	bh=wSiuOGe1A6uKW2Z52fZPPTZAdOiNpoKgJvBRtMaN5CY=;
+	s=k20260515; t=1797522519;
+	bh=GxWpJvxHVdwHaHNmmJ2j6ejqrwEIlR6HrNdgGdEvYc8=;
 	h=Date:From:To:Cc:Subject;
-	b=ED+gdMn8uxfAR5ued1texSqhhTD8SA6A2JCTCB1I7Z0qkyBFjQO+C0ODVUOe+9dZ+
-	 7S4559SSrIHCb+xqpmOmIzezc8nyeQwzg/y4hA1jmug/BvxyQIiTIcRSASuPXb8FHT
-	 hL5oO1RR8u6SxU1Dwke+GW5SC/MN1ho5wbcBpX7TG2PP3qf48j99LSsr1kddZWFRKx
-	 pHmg0RlhJQibCB0m+50qrk5+dYJSp6MNw6WbUUjKVtKsBdr0n9uuLXgB3YSUHhlCpb
-	 6WzHsg7vH7CTBThnWqlK1ELlrOiFTirWTgwks4uKGcqFFIF6qKDvzO+GaHcisD6S1Z
-	 5Hmstn4qGP0Ag==
-Date: Thu, 17 Dec 2026 15:24:34 +0000
+	b=QuRRd+HJxvf7r1FLWrkEescD5gZJIWVH5IDtjfQhfFi6Od4gOBsU3JQHm77hTOtE0
+	 eMyAXvHNcqJKumaKqlTZ/FTvKDE+FSVJoP9AR5J4QoC0PRwb8aiwzn4nhhdZXx7iee
+	 JyLKmGnB7I+AP73QEKTkqSzaup5uzHE7sJYLDkJcGVyImoiwT5oRshe3NHu4E1EPJ8
+	 MoZduE4sKmZggYAsqOroegaua7LGZwyOc/XZJ1hKiMTwhmoJ2i3vxoCT5iwYOt5YOg
+	 9OievZsu51byWkHFOVhOhHycz8fWuhP7C9EPh3JaTFxE3mcA3iOt9IK8mrj9ImdPn8
+	 uZPfIeuGOACbw==
+Date: Thu, 17 Dec 2026 15:48:35 +0000
 From: Mark Brown <broonie@kernel.org>
-To: Jason Gunthorpe <jgg@nvidia.com>,
-	sathyanarayanan.kuppuswamy@linux.intel.com, yilun.xu@intel.com,
-	sameo@rivosinc.com, aik@amd.com, suzuki.poulose@arm.com,
-	steven.price@arm.com, lukas@wunner.de
-Cc: Arnd Bergmann <arnd@arndb.de>, Jason Gunthorpe <jgg@ziepe.ca>,
+To: Herbert Xu <herbert@gondor.apana.org.au>,
+	Linux Crypto List <linux-crypto@vger.kernel.org>
+Cc: Arnd Bergmann <arnd@arndb.de>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
 	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
 	Linux Next Mailing List <linux-next@vger.kernel.org>,
-	soc@lists.linux.dev, Sudeep Holla <sudeep.holla@kernel.org>
-Subject: linux-next: manual merge of the tsm tree with the arm-soc tree
-Message-ID: <ayP-shFDNcbuanvZ@sirena.org.uk>
+	soc@lists.linux.dev
+Subject: linux-next: manual merge of the crypto tree with the arm-soc tree
+Message-ID: <ayQEU9l-fJGGH34b@sirena.org.uk>
 X-Mailing-List: soc@lists.linux.dev
 List-Id: <soc.lists.linux.dev>
 List-Post: <mailto:soc@lists.linux.dev>
@@ -61,30 +62,32 @@ List-Owner: <mailto:soc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="LJmvG7fbjCurgFTv"
+	protocol="application/pgp-signature"; boundary="KsnpUCFvuYZNodKI"
 Content-Disposition: inline
 
 
---LJmvG7fbjCurgFTv
+--KsnpUCFvuYZNodKI
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
 Hi all,
 
-Today's linux-next merge of the tsm tree got a conflict in:
+Today's linux-next merge of the crypto tree got a conflict in:
 
-  MAINTAINERS
+  arch/arm/configs/multi_v7_defconfig
 
 between commit:
 
-  49c49ca0c4d02 ("firmware: arm: Group interface drivers under arm/")
+  fc5dca8a25414 ("ARM: defconfig: qcom: Drop Qualcomm SoC drivers with defa=
+ults")
 
 =66rom the arm-soc tree and commit:
 
-  140cd93e8f205 ("attestation: Move the ARM Realm Token tsm_report driver")
+  1cfae84514ceb ("crypto: qce - split the crypto driver into core and crypt=
+o parts")
 
-=66rom the tsm tree.
+=66rom the crypto tree.
 
 I fixed it up (see below) and can carry the fix as necessary. This
 is now fixed as far as linux-next is concerned, but any non trivial
@@ -93,34 +96,59 @@ is submitted for merging.  You may also want to consider cooperating
 with the maintainer of the conflicting tree to minimise any particularly
 complex conflicts.
 
-diff --cc MAINTAINERS
-index 4e6eedbc63c2b,e1bffcecea65c..0000000000000
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@@ -4132,8 -4040,7 +4132,7 @@@ T:	git git://git.kernel.org/pub/scm/lin
-  F:	Documentation/ABI/testing/sysfs-firmware-cca
-  F:	Documentation/arch/arm64/
-  F:	arch/arm64/
- -F:	drivers/firmware/arm_rmm/
- +F:	drivers/firmware/arm/rmm/
-- F:	drivers/virt/coco/arm-cca-guest/
-  F:	drivers/virt/coco/pkvm-guest/
-  F:	include/linux/arm-rmi-cmds.h
-  F:	include/linux/arm-rsi-cmds.h
+diff --combined arch/arm/configs/multi_v7_defconfig
+index c64916fdbb985,673d6f602d050..0000000000000
+--- a/arch/arm/configs/multi_v7_defconfig
++++ b/arch/arm/configs/multi_v7_defconfig
+@@@ -121,7 -121,6 +121,7 @@@ CONFIG_ARM_RASPBERRYPI_CPUFREQ=3D
+  CONFIG_ARM_SCMI_CPUFREQ=3Dy
+  CONFIG_QORIQ_CPUFREQ=3Dy
+  CONFIG_CPU_IDLE=3Dy
+ +CONFIG_CPU_IDLE_GOV_TEO=3Dy
+  CONFIG_ARM_CPUIDLE=3Dy
+  CONFIG_ARM_PSCI_CPUIDLE=3Dy
+  CONFIG_ARM_ZYNQ_CPUIDLE=3Dy
+@@@ -582,7 -581,6 +582,7 @@@ CONFIG_TEGRA_WATCHDOG=3D
+  CONFIG_QCOM_WDT=3Dm
+  CONFIG_MESON_WATCHDOG=3Dy
+  CONFIG_DIGICOLOR_WATCHDOG=3Dy
+ +CONFIG_ARM_SMC_WATCHDOG=3Dm
+  CONFIG_RENESAS_WDT=3Dm
+  CONFIG_RENESAS_RZAWDT=3Dm
+  CONFIG_RENESAS_RZN1WDT=3Dm
+@@@ -1135,6 -1133,18 +1135,6 @@@ CONFIG_ASPEED_LPC_CTRL=3D
+  CONFIG_ASPEED_LPC_SNOOP=3Dm
+  CONFIG_ASPEED_P2A_CTRL=3Dm
+  CONFIG_QCOM_COMMAND_DB=3Dm
+ -CONFIG_QCOM_CRYPTO_CORE=3Dm
+ -CONFIG_QCOM_GSBI=3Dy
+ -CONFIG_QCOM_OCMEM=3Dm
+ -CONFIG_QCOM_RMTFS_MEM=3Dm
+ -CONFIG_QCOM_RPMH=3Dm
+ -CONFIG_QCOM_SMEM=3Dy
+ -CONFIG_QCOM_SMD_RPM=3Dy
+ -CONFIG_QCOM_SMP2P=3Dy
+ -CONFIG_QCOM_SMSM=3Dy
+ -CONFIG_QCOM_SOCINFO=3Dm
+ -CONFIG_QCOM_STATS=3Dm
+ -CONFIG_QCOM_WCNSS_CTRL=3Dm
+  CONFIG_ROCKCHIP_IODOMAIN=3Dy
+  CONFIG_SOC_TI=3Dy
+  CONFIG_KEYSTONE_NAVIGATOR_QMSS=3Dy
 
---LJmvG7fbjCurgFTv
+--KsnpUCFvuYZNodKI
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsj/rEACgkQJNaLcl1U
-h9DIkggAg4YD9mENxDliQIUD5GBRh0qVJanDSkLWAunzp4Gh6W1QChcl46W/1VqV
-9S4NOpDfzgdX7YHUYlBMkecQH3hoBPmLO1GMCD1Wspj/WS8TXh9NGHFAWb+Snph6
-FiAFgZb42M9VkUoczT21pIM71BHcC8IyrjI4MxJ+BAYZS3r6iweJ7w4VrW/8Gp/H
-Lu/f6TBMlcDXNGuppPunw9pALQSloPjhlg0Zoe/J++CCAXHnvaaZUKRCWXXpsXNW
-bWjCuF0HQm3o0/VzvHa1MOe/16NqVwM4sMN1QHUZb0wvkQf1Qu40z2fWWgr2KB4M
-3qYtkFzIvHJWqVB7tNbaBZBFKzv1dA==
-=nCuT
+iQEyBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmskBFIACgkQJNaLcl1U
+h9DOFAf1GK5K7Dktz3rhD+AjGNja1l+C1YFYAvN8212QVgYVHMJrXUlm7hGyv7Cu
+EUjYnhzAQwACILdNBdFPAEl9GpYup0qyJlXPAlOTCsBV/dzx4GzKEut7ez+EUY9w
+LglkR8zJEM8pixiajz0hhKGZoOtyK3RlzakkghVVTYyccUsdZpN+lXx7wBVwpfJ7
+qaoqMqdXCZ9ySgCA7J8T/gPwxGIF7NSmTehGMEKwv/nMYNBJTbn7cNRdX43uJJIs
+LXBZJeKnTbVLpkFjSz7OOTl0r6zuXFwHw01RZhyOFLhisCnbV1KBT6VtCYvFSeBC
+J5MLWhAYdGJU1gPjThSMOR06OtPu
+=9w2l
 -----END PGP SIGNATURE-----
 
---LJmvG7fbjCurgFTv--
+--KsnpUCFvuYZNodKI--
