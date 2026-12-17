@@ -1,58 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797517494;
-	b=pO8Z0JmyzyS2ZsfLRcb1xQs1C0/uV7qfWqoXLZU7RLevk+gqDXPB1+w5FfhGphVcbV1h
-	 L4Vn/fRyac7OqKgvaRC375AjldxGzgWPP9+RORsE0yXdcEwwCSs+Q9x/fcu+cGUj6zugZ
-	 ZV0uKF4Ae4/FR6S1BHPOGIPXolHaDndJ06CEKzzbwOMJu6W3LcQayxGbj0S8IAFaoWTxN
-	 64F9F4iPPqY7JTIov/6B0NEaH1MmVWwSe9x+kQilkzyyjrHjibiIlifNeqa76JBrQ32/l
-	 VUdYsVCJ1tfo2M4xbhKDtEkNhVlW3ThHDMIBr6ZkrB++k5IR+HgwNYr2gV/9Y3dJt8Q==
+	t=1797521079;
+	b=QDY+GsFBa6rHUiFyd2MY+ExrPg6ZJojjWXLapt4OBdnNBqu5Hg1USgHT3wLhFLNzvthv
+	 pj0IChkUB9XyvAMKnnL8KoLPYmtuEMJ/T19QLvrAb7xAfpwILyP9HN0FxTJsl9NRcruuj
+	 GlWIIUs/EEQT5ckcKxQqa2tyzM2EDv8+Zz0KFo7fMnjv2iN/3y8y5hsQgrR+cyRvkFyDo
+	 /w5WTRm8bayWx8Ivqc+SpJX/W34W/JmKZbXJ3rnR9K1kaKTTjWGXgWj/MBcHDlPk/TAdv
+	 b8IAAWNXLrEpz5h6xNHtU8Y1+JnSnalwvJUKFvlF9tPfr5hNktJaP+FfNDwf5eaoK5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797517494;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797521079;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Cookie;
-	bh=CQUOpVPueZnju2e53/1BRYf3GprnFXhrz9Topcds71c=;
-	b=P7dHvEwknD/FBJ3gDfXU7pU5eOW+Vav/uaLtl0akDdXUJJXB7n8Ra4fTgOcGRnASdGjK
-	 kHWH1UQDDW7Rp4EipDs7LuQqrlVEHH+Ux1nisTb7jbrN56hmeFAQmozU10R7WgXo8E5t4
-	 KWif6mnqw1aaQEA3oA5wEpRnD2IZ80fL9Alb26enx1uxaGAlHU8NHHRrAthP+p4ICXW4z
-	 I59rzs5vxfjYffIY5gk6Xo2TV+I/wUfmRfd4vhqMrHzyusa2cybjk78UZHnLyaDIEx8b0
-	 u+gdf/N0WKS4AKw/+Mlm78EhVhrFp7p1WJ9NjNvehneIliS1bbrf+666z+HB+8DPw1A==
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=wSiuOGe1A6uKW2Z52fZPPTZAdOiNpoKgJvBRtMaN5CY=;
+	b=c92c2z5gZ4n+7WSxpOkUhjZA6qpst/5t5Y3Ra9nQ8HPsWfqzSvYUgYaeTOjHFM3FBI8O
+	 4AMMQgD2nMb4GR8bobRgN2+9w7mOxiSRSfNxlFW4GAtJYHFsoQFPkg6J3gJ6V+ZpQARNL
+	 TLl/QpPPqEH4MpYJxbEi8xhN6JOt2CT7DvaB7fu6cjjmG9ljUS+OSDpL+EkuX8MZ2iJd6
+	 jmmd1Whkt5oCNInkmGkM4DSSlLHos/WVR6JCGQz1zLw5elcgujv8JEVaexPROUvhOL2l5
+	 HW9JUWtqbglE4kO/uOszuoTn1DB1X2j9+9ZFglIEDAasi4ZErVyKX/TCD+yukBcDr4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jcU+kFFS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ED+gdMn8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 021D7606A31D;
-	Thu, 17 Dec 2026 14:24:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCAC9606A31D;
+	Thu, 17 Dec 2026 15:24:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jcU+kFFS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11B8B1F00936;
-	Thu, 17 Dec 2026 14:24:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ED+gdMn8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A54841F000DC;
+	Thu, 17 Dec 2026 15:24:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797517493;
-	bh=CQUOpVPueZnju2e53/1BRYf3GprnFXhrz9Topcds71c=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=jcU+kFFSOljLrjloN86GXxRp+3gH5brhxsiGWHCHcVZc4jQMzdsA83RrmjLNeTTLL
-	 zwVF9x2yUZmPqxlcPuocFxAorVepcfxq5YTWkQeMvjqWvy1LzuSavG5ocwT55f1IWP
-	 hxodLrHZI02ePJvroQctBc5vH+c7MAfMY41EYiyuX0WhjH5AsdPRqf8PRSM5KQS+FN
-	 xyQ2INk9YnMn8tHd78OWehcjhfvUC/c56y/aSeQ4Zvs/1TPbSMTRD9Mt6LJwo1DEO3
-	 DLKc9wFSKplMtzgrCX+7N2FNjcGdPhGowxKLCko0WU09flZi2w2jsjrEIC/fdIIncI
-	 er9iPV6fd6YIw==
-Date: Thu, 17 Dec 2026 14:24:49 +0000
+	s=k20260515; t=1797521079;
+	bh=wSiuOGe1A6uKW2Z52fZPPTZAdOiNpoKgJvBRtMaN5CY=;
+	h=Date:From:To:Cc:Subject;
+	b=ED+gdMn8uxfAR5ued1texSqhhTD8SA6A2JCTCB1I7Z0qkyBFjQO+C0ODVUOe+9dZ+
+	 7S4559SSrIHCb+xqpmOmIzezc8nyeQwzg/y4hA1jmug/BvxyQIiTIcRSASuPXb8FHT
+	 hL5oO1RR8u6SxU1Dwke+GW5SC/MN1ho5wbcBpX7TG2PP3qf48j99LSsr1kddZWFRKx
+	 pHmg0RlhJQibCB0m+50qrk5+dYJSp6MNw6WbUUjKVtKsBdr0n9uuLXgB3YSUHhlCpb
+	 6WzHsg7vH7CTBThnWqlK1ELlrOiFTirWTgwks4uKGcqFFIF6qKDvzO+GaHcisD6S1Z
+	 5Hmstn4qGP0Ag==
+Date: Thu, 17 Dec 2026 15:24:34 +0000
 From: Mark Brown <broonie@kernel.org>
-To: David Miller <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Networking <netdev@vger.kernel.org>
-Cc: Arnd Bergmann <arnd@arndb.de>,
+To: Jason Gunthorpe <jgg@nvidia.com>,
+	sathyanarayanan.kuppuswamy@linux.intel.com, yilun.xu@intel.com,
+	sameo@rivosinc.com, aik@amd.com, suzuki.poulose@arm.com,
+	steven.price@arm.com, lukas@wunner.de
+Cc: Arnd Bergmann <arnd@arndb.de>, Jason Gunthorpe <jgg@ziepe.ca>,
 	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
 	Linux Next Mailing List <linux-next@vger.kernel.org>,
-	Qingfang Deng <qingfang.deng@linux.dev>, soc@lists.linux.dev
-Subject: Re: linux-next: manual merge of the net-next tree with the arm-soc
- tree
-Message-ID: <aa0d8569-193e-4b85-a058-b7bb017cf3b9@sirena.org.uk>
-References: <ayFIqFBEUi3CuW-j@sirena.org.uk>
+	soc@lists.linux.dev, Sudeep Holla <sudeep.holla@kernel.org>
+Subject: linux-next: manual merge of the tsm tree with the arm-soc tree
+Message-ID: <ayP-shFDNcbuanvZ@sirena.org.uk>
 X-Mailing-List: soc@lists.linux.dev
 List-Id: <soc.lists.linux.dev>
 List-Post: <mailto:soc@lists.linux.dev>
@@ -63,53 +61,66 @@ List-Owner: <mailto:soc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="u+OTgFNc4l+b3Edq"
+	protocol="application/pgp-signature"; boundary="LJmvG7fbjCurgFTv"
 Content-Disposition: inline
-In-Reply-To: <ayFIqFBEUi3CuW-j@sirena.org.uk>
-X-Cookie: Oh, Aunty Em, it's so good to be home!
 
 
---u+OTgFNc4l+b3Edq
+--LJmvG7fbjCurgFTv
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 15, 2026 at 02:03:20PM +0000, Mark Brown wrote:
-> Hi all,
->=20
-> Today's linux-next merge of the net-next tree got conflicts in:
->=20
->   arch/arm/configs/footbridge_defconfig
->   arch/arm/configs/h3600_defconfig
->   arch/arm/configs/spitz_defconfig
->=20
-> between commits:
->=20
->   71a0ba7b39ad4 ("ARM: remove legacy pxa board files")
->   e6f3817ff3caf ("ARM: remove footbridge")
->   aed54038a668c ("ARM: remove sa1100 platform")
->=20
-> from the arm-soc tree and commit:
->=20
->   8bfefbc8a6569 ("ppp: retire BSD-Compress")
->=20
-> from the net-next tree.
+Hi all,
 
-This conflict is now between arm-soc and mainline.
+Today's linux-next merge of the tsm tree got a conflict in:
 
---u+OTgFNc4l+b3Edq
+  MAINTAINERS
+
+between commit:
+
+  49c49ca0c4d02 ("firmware: arm: Group interface drivers under arm/")
+
+=66rom the arm-soc tree and commit:
+
+  140cd93e8f205 ("attestation: Move the ARM Realm Token tsm_report driver")
+
+=66rom the tsm tree.
+
+I fixed it up (see below) and can carry the fix as necessary. This
+is now fixed as far as linux-next is concerned, but any non trivial
+conflicts should be mentioned to your upstream maintainer when your tree
+is submitted for merging.  You may also want to consider cooperating
+with the maintainer of the conflicting tree to minimise any particularly
+complex conflicts.
+
+diff --cc MAINTAINERS
+index 4e6eedbc63c2b,e1bffcecea65c..0000000000000
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@@ -4132,8 -4040,7 +4132,7 @@@ T:	git git://git.kernel.org/pub/scm/lin
+  F:	Documentation/ABI/testing/sysfs-firmware-cca
+  F:	Documentation/arch/arm64/
+  F:	arch/arm64/
+ -F:	drivers/firmware/arm_rmm/
+ +F:	drivers/firmware/arm/rmm/
+- F:	drivers/virt/coco/arm-cca-guest/
+  F:	drivers/virt/coco/pkvm-guest/
+  F:	include/linux/arm-rmi-cmds.h
+  F:	include/linux/arm-rsi-cmds.h
+
+--LJmvG7fbjCurgFTv
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQEyBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsj8LAACgkQJNaLcl1U
-h9Dhuwf4ipczuA3MHKrfWG9qZFRUc0mm2fQBYBlYV39FfNYG/LxcLqkMLRscXsdw
-/PpUJnP30xw89Sa2x7ztLt82S/fb8nvtF6Wgmeeok4+Rzm3bhc8p/a8Gkl9CMsjm
-LXWkID+ki0SIheowtZl+Z4kCWzWfPMadRt9bHuTvc1H6VpiYQrRBMOP0qypa2Dkf
-4n95k51HAJyBhGumEtZNFNTyaetxYYlVKG9nYQQlm7Hc0T9zwRZp2NCxoG18caEl
-Z3ZQ8+ycInF9vRIidRlqp8aX7+EBZLYTLXyPjcy+isRkIlv3QzyCywcuKM/Dm/8Q
-k26REfdVgzY15AJM7CU+u31Fr8H+
-=+S6b
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsj/rEACgkQJNaLcl1U
+h9DIkggAg4YD9mENxDliQIUD5GBRh0qVJanDSkLWAunzp4Gh6W1QChcl46W/1VqV
+9S4NOpDfzgdX7YHUYlBMkecQH3hoBPmLO1GMCD1Wspj/WS8TXh9NGHFAWb+Snph6
+FiAFgZb42M9VkUoczT21pIM71BHcC8IyrjI4MxJ+BAYZS3r6iweJ7w4VrW/8Gp/H
+Lu/f6TBMlcDXNGuppPunw9pALQSloPjhlg0Zoe/J++CCAXHnvaaZUKRCWXXpsXNW
+bWjCuF0HQm3o0/VzvHa1MOe/16NqVwM4sMN1QHUZb0wvkQf1Qu40z2fWWgr2KB4M
+3qYtkFzIvHJWqVB7tNbaBZBFKzv1dA==
+=nCuT
 -----END PGP SIGNATURE-----
 
---u+OTgFNc4l+b3Edq--
+--LJmvG7fbjCurgFTv--
