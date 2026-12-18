@@ -1,66 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797556287;
-	b=n+HcMy2pd4y0UXSr8HW9Oxe8SXnq3oO71wo+SUx+0E36edybMQ8kDfuBpvuXCejGOIjT
-	 xxhIFHRTpL0Jqa0+pHUV4rJEEFbewnRm+iCZGtKD5fvWeTD/vwZVylDmnyp0P+dy3H/YG
-	 ntuQknXdd0ZJJxqjJP/QkZU+ve4SbJr3DIDPm2PJqH3ZFNflA3SAex6rTDkkB8rzFPZ6Q
-	 Qb77EZjEZuClN/O3szWF5jqwhdI0OVgIGZ5pcBcsFFyXxqsCTVCgfSjXRTFMZrBucxEAU
-	 HxgtWmlKK1kFyFwswBf0Tmf2GsVn+V/LlumKEzHcJ7KVs8bs+O35Xj30NgxM9eSKPlg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797556287;
-	h=Received:Delivered-To:Received:DMARC-Filter:Received:Content-Type:
-	 MIME-Version:Content-Transfer-Encoding:Content-Description:Subject:To:
-	 From:Date:Reply-To:Received-SPF:Message-ID;
-	bh=9KILvqK6XJF5xucuhD92db1AqCdzrVwjNDtRw4khbjE=;
-	b=wkCJRL7wg/sx+3Ynvep0ky+6t5D2fL1CIQ8u9RU/psIq/5OIJ6cMb+2Vq/MMOV4TQG4O
-	 +mcqD5ocQrDZvzCcZzkeGttcXFYxWDkarCtNYUHGcjtDQT0NHELYm4WOxsmJq91jGGstm
-	 bnCsqVY+O1v/hXdssUxzjxgUgYU19lWogbhWyjOXQ6En5Vmqpwt54tNrsTisd34xYfKYK
-	 HTkx2fcZcM0q9H2YZQjCPoIqLeUpPcJ5u/rgQSXswikenPIw3ZYPa1QnBiG2NhUSbaJ3v
-	 RHAQ55WfEeJejmkSU+sMu0EbbPU/rzwIDyLPNDfyKMLnodgAj/vMcDpIuy5z9e6IPDw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797561653;
+	b=N2liLwRsIcd1H0mIustPV1xT5DO1uZKnT517Hv+slXY1NVOaBSpTrf7jloSmXL9VLtAq
+	 bHITF6qaJ+El32hUZByRC8nSxjcHotsJwt08bdf2HeDSxfLxEslp8UUJ5AiLY/P33oOIn
+	 +ezuzcNiSmpeZ2kr9KTE5jbIIyaSvcyXl5AtPzoa9cGsXZUU9xs3eBPaEHwMAL1LSXKBC
+	 rEtLsomowQzzUV07jY+cr5/dA1A6E5UOzgFHJ5UF8jH3tXbfitnhYdtGnw4gm2kNEUkcY
+	 hPsxML6q8KeUger9wGa9gcYXhoDW+hGWYpn7N5apTg/D6JHqmNYcmZFnrlizmD92vLw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797561653;
+	h=Received:Delivered-To:Received:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=qbITOtYUxJJCDBG4JjtcvIEFVW3y7G1Olqwqk5n0is0=;
+	b=I/DPgjP8/fw0yxMhlU0E0C79OPfC6jpaooxwkgFHO050dzsuNdhcMP8Yyr2UtCva2+6G
+	 e/Z2g7nD2Fv+/a7RRCNFINRuCiZZPfan9KHMIB6WDDvPbmtiIEJYn010gMizOfH9GoNKH
+	 9Ytlz6wz5vzhU4VkPuUgLAjgXwG9JdThiZJ5nqCjIGviq5ilpEs/T96wPY5+ZFHmvdZCD
+	 RsdRV9YJFmDTbiQjtn6DvH+7lv7YwPuh3uSA4Wz+uCjJL883ggQjOp7qki4RLoc4C2EBT
+	 hbaDbuPcoC6H/EySs++wHeR9OyLO0sLbPLfCknWjQUvkX68pB93P65eYfCycVw2RUIg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dnw3h2V6;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 380AB606A6A4
-	for <soc@lists.linux.dev>; Fri, 18 Dec 2026 01:11:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5BA3606A32C
+	for <soc@lists.linux.dev>; Fri, 18 Dec 2026 02:40:53 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dnw3h2V6
 Received: by smtp.kernel.org (Postfix)
-	id 266CB1F000DB; Fri, 18 Dec 2026 01:11:27 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=1.234.70.186
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797556287;
-	b=OY5wBmKyebgqDHRlAqcYG660sG9vmuYFt1KEBtUzMgU8Tls78EEFg7yzRwRtD+lAjjKd
-	 ZFxic2hX73paToRpeXgmL9HfDV/4oZvMYdhopAC1U6x+AHC8kMSLWIYarcSeJE61feLxq
-	 5Nr8GCJOqbwXIcx0K4RJDkfSDeeIHa9E8aVGSyaJHWA235KLLHiCik98dkoBH4qSBoNOw
-	 P3fuvgT/HjNjYXQO+7y3Ei84Z4L59Mp2YYmqS1pN8Y+5BLCZGFobu9g3TZpHhDv5VXVE6
-	 S131r77cbjbbZW6eDOivaIGqUCJyQLMBznOfwNlgtZukc9IeOLSnbz+XAHGGigd3ppw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797556287;
-	h=DMARC-Filter:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Content-Description:Subject:To:From:Date:
-	 Reply-To:Received-SPF:Message-ID;
-	bh=9KILvqK6XJF5xucuhD92db1AqCdzrVwjNDtRw4khbjE=;
-	b=uAoNWpLa7SaFnqnbO9UV+q4nV6dWwCIt0CCD5CUybBLbn5Q6oqeRLQCNcGl/sM7Jipr7
-	 iJYMcWy9i9eXspZJQWQafewTTYMKx6mU5j7NwBtHO+UrmMFZoBus+4qGhP0rq33mBmIJj
-	 r0/NgY8kE97u9XhgSnZIYgGF/pOyrHz1NTgufqBUEg8+/UnwHIFBnJoVPpCEZ3SAwgCjz
-	 /uL0afhul822gu3evuW4fxR2aysi9AjdGesasp07JLJz0u2SWItLLX7jYxlP5rbenFgGL
-	 q5RRcsIHyxvdhzmNXzgVJwiM0LbuKgJri8AYBlOE5hrokepBkLB8KRH8jcqc7IFM9yw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	dmarc=pass header.from=seoulsports.or.kr;
-	spf=pass smtp.mailfrom=seoulsports.or.kr;
-	arc=none smtp.remote-ip=1.234.70.186
-Received: from bsgw-00000282.cafe24.com (bsgw-00000282.cafe24.com [1.234.70.186])
-	by smtp.kernel.org (Postfix) with ESMTP id 7AAA81F000DC
-	for <soc@kernel.org>; Fri, 18 Dec 2026 01:11:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org 7AAA81F000DC
-Authentication-Results: smtp.kernel.org; dmarc=pass (p=none dis=none) header.from=seoulsports.or.kr
-Authentication-Results: smtp.kernel.org; spf=pass smtp.mailfrom=seoulsports.or.kr
-Received: from [13.141.18.253] ([::ffff:13.141.18.253])
-  (AUTH: LOGIN tennis@seoulsports.or.kr)
-  by bsgw-00000282.cafe24.com with esmtp; Fri, 18 Dec 2026 07:04:27 +0900
-  id 000000000C86EFB9.000000006B245C6C.00002EA9
-Content-Type: text/plain; charset="iso-8859-1"
+	id 5A8251F000DA; Fri, 18 Dec 2026 02:40:53 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7AD601F000D9;
+	Fri, 18 Dec 2026 02:40:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797561653;
+	bh=qbITOtYUxJJCDBG4JjtcvIEFVW3y7G1Olqwqk5n0is0=;
+	h=From:To:Cc:Subject:Date;
+	b=Dnw3h2V6F/SnlptotxyEvW6rdqz0Sm8JSEWYt585U0dnBqCMhHhf5LpOYchZMGsfh
+	 xPpjVd4QgX+POd+3qxhGyuOvHZVw4CM1we3CS2XhE7XWx3llR0yfjEIGOeVMJ3y8o+
+	 O3Sn1eLZqsaIfcRjH7kSrda5rTVgNvm/F/7pKOlxhDyi+mQlGYIoEnMSFeEpZfI/N5
+	 sMwYRXlD6Dc4K317kfLIclITX7+FRqT4z4VChAq5BlyGif9L+qlhIa3AMP35fRQDMj
+	 ngQsUmmMITnGUo+z4tXXtTxaYA0KZZANCWeHbHBC+3wnQfnYo7qa6Q131agG6E7oX1
+	 FoWfjGBiPv2mA==
+From: Jisheng Zhang <jszhang@kernel.org>
+To: Arnd Bergmann <arnd@arndb.de>,
+	soc@kernel.org
+Cc: linux-arm-kernel@lists.infradead.org
+Subject: [PATCH] arm64: kconfig: let ARCH_BERLIN cover Synaptics arm64 SoCs
+Date: Fri, 18 Dec 2026 10:20:26 +0800
+Message-ID: <20261218022026.22943-1-jszhang@kernel.org>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: soc@lists.linux.dev
 List-Id: <soc.lists.linux.dev>
 List-Post: <mailto:soc@lists.linux.dev>
@@ -70,30 +58,44 @@ List-Unsubscribe: <mailto:soc+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:soc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Description: Mail message body
-Subject: Re: Investment partnership 
-To: soc@kernel.org
-From: "doha consultant" <tennis@seoulsports.or.kr>
-Date: Thu, 17 Dec 2026 14:04:27 -0800
-Reply-To: info@doha-consultant.com
-Received-SPF: softfail (Address does not pass the Sender Policy Framework)
-  SPF=FROM;
-  sender=tennis@seoulsports.or.kr;
-  remoteip=::ffff:13.141.18.253;
-  remotehost=;
-  helo=[13.141.18.253];
-  receiver=bsgw-00000282.cafe24.com;
-Message-ID: <courier.000000006B245C6B.00002EA9@bsgw-00000282.cafe24.com>
+Content-Transfer-Encoding: 8bit
 
-Greetings
+Extend ARCH_BERLIN to cover Synaptics arm64 SoCs.
 
-How are you doing? Do you need an investment partner for any of your projec=
-ts? I have many investors who are willing and able to invest in your projec=
-t.
+Signed-off-by: Jisheng Zhang <jszhang@kernel.org>
+---
+Hi Arnd,
 
-Send me your WhatsApp number or Mobile number for faster communications
+This patch is the only one patch for berlin SoC series this window, so
+I sent it to you directly rather than via. the Pull Requst, could you
+please merge it.
 
-Warm regards,
-Ahmed Ahn Abudadi
-investment consultant=20
+Thanks in advance,
+Jisheng
+
+ arch/arm64/Kconfig.platforms | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/arch/arm64/Kconfig.platforms b/arch/arm64/Kconfig.platforms
+index 49dcd7be82ce..b830161fe68b 100644
+--- a/arch/arm64/Kconfig.platforms
++++ b/arch/arm64/Kconfig.platforms
+@@ -108,13 +108,13 @@ config ARCH_BRCMSTB
+ endif
+ 
+ config ARCH_BERLIN
+-	bool "Marvell Berlin SoC Family"
++	bool "Synaptics/Marvell Berlin SoC Family"
+ 	select DW_APB_ICTL
+ 	select DW_APB_TIMER_OF
+ 	select GPIOLIB
+ 	select PINCTRL
+ 	help
+-	  This enables support for Marvell Berlin SoC Family
++	  This enables support for Synaptics SoCs or Marvell Berlin SoC Family
+ 
+ config ARCH_BITMAIN
+ 	bool "Bitmain SoC Platforms"
+-- 
+2.55.0
+
