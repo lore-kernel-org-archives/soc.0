@@ -1,105 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.43
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797695954;
-	b=hbyf+wVMXAe7+t458OgPFMEzCgXCJ/3Pt0HQad/JGJrVR//bP9dOtypFcNMogmJncBFM
-	 jKUz8S7BkZWKTQjNKRXUSwmX8SdzmPqE65/DlvI86HIral4oqrEj9jyCotsbaj3bTRZmi
-	 EGTrJJ4+5bWO5RPwjCzbAoZL10G45APv1HfdL4+aBdCsCFAAKIDyhH+QwN5qVrU9Fp9GN
-	 JG1A/QITs8zWx3WM9R4AlSJH+ckU5LZVVnNCwKHIoE8VbaX3tTRIT69faRh+KL2OZhyFS
-	 n/L1h9H6MTqphC/wqjQBVU+VJzR3zNfNJUB09Q/NWvgEzkFtSoKo285Eubdr7jPCJBw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797695954;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=CN/Gxpp7kdpxAoRkmOD5zdX+sapIQ3Hx8BAiLV3Qd9I=;
-	b=Pb+7sWhayXYkkE94VSzp8e5p+wjqFbIgaaoonYsdCZdNwvqPwJJr/9VBgDXlP4Usx1ki
-	 X/usgfX8FfviEKPBPOO/JAMY0QX2lArv2lzgqe8m77+SRu55Jx2WVQyjofAAEshxqHjjD
-	 fgz+WgBKss41rFHHVc0IdZT/AjEPj8qPOC6C5nCkfsD9xDwoA5DU0p5aTeidALVrlW0Bw
-	 sG+v9dVmn9e6nqn4E78eUPXTGiEpEKeoY69nfN9ifG+IdfCgfi506Y+wPjAc9VrhzuE/S
-	 kZdwrpuZ/0L4bn4cGrbK9/wbcyRSDmTQzlTjusNLTytP/kb3n+mB9U1kxR3hdBwH2nw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b2xxel+U;
-	arc=none smtp.remote-ip=209.85.216.43
-Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797715363;
+	b=gaWNzl8OKDaW1dQimnTDtWWb2FmJAmBqgPuPm2gN/CyiTgpyGas8E+jN5rL158Xa1zJe
+	 IYK3SVR0EL5M19y/Ttrj518HtzDLfyxM7dfnk+Z51xKbt1C15Y0P0E3pAvSjh2WdrK3mF
+	 /WbTBEqy1MMykjoNQp19OOKdHI1KY3uRlDjPpKqiJM0BnbgojAZzDK6skovEFnwfsl/W0
+	 xzkJbcQn2h0CCdBhmKFchDQPjGOMp05aMsHa2zmvd2e5D5JlFfTpR90P3qqSYRe+MWkUx
+	 80nY/KXrvK9hS8AMYEvo+TxUnLJlxzx56Swse5TqcG/62tyGJShZeuPt+JQlWXHjLLQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797715363;
+	h=Received:Delivered-To:Received:DMARC-Filter:Received:Received:
+	 Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 MIME-Version:Content-Type:X-Last-TLS-Session-Version;
+	bh=YEJ0aVn86ozP4E+g6VBME/vwi6A51YRly3dy2+iLFDE=;
+	b=Qhhm8aY2aWDf0jt2LimaiNqpuyS+C0a+yqxNrxuk9A0dJHtBHlFi1M5s/LbxOmWlfDjB
+	 FzyCemQTFCmQA5wwi55MwltC6F4NrnhZxs67toc5KaTjc75fMaSxXVQFj/pK7mK/VszPe
+	 6tQsCDbm02EgXZzjw5Fiow8X41mfOUu1k/wgSmkEsd8bt2jZZukMJtQ23XTeH0kms8lQ/
+	 DPzU5wb1viu/vUhRBClEuIaSjjakTzhiwArDz70Lzqn1o3jsPnh4CSpOrLaSbdYTjZQOA
+	 u76vb3t5WoZSECYc8cLhh3p7FXPVq1rbOQhPVLXkRrbBLDepF+VN7D18BgppkpN/DUA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=D5LyXOzL;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32B5E606A32F
+	for <soc@lists.linux.dev>; Sat, 19 Dec 2026 21:22:42 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=D5LyXOzL
+Received: by smtp.kernel.org (Postfix)
+	id D9D171F000DB; Sat, 19 Dec 2026 21:22:42 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797715362;
+	b=ACo/qwXZFyGSkZLZP4gdnV2PN6HuRiUyjtCKX+pAJ3bkz8/ka3GPlDFrL649IyUgbK8K
+	 YHtnBtnpVwr+wYqvu0canSBWiQOlGWnMDPBGZ/tQYhnqU3N1gpGjIHtj7a/Fcds9YmnYe
+	 VCn9xdIxD+VV6/Z4F64AYmJtDLogrwepXCthdDBd3fAWxQJ1UWKndrGKGPLDeLym3KRJZ
+	 YgUUkhQ4AWZLwHZNYBvhxNLoK7TAnaAnVUAjD+1Vsuer+XeEDvIOg/zHztVKIqFFyE2ln
+	 pVnrcjHn2rOVH2HLlFtpLaq+Fl3sdFnzHk39RxRObTHo27HKOqJVKIUByJ1Gkov88sg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797715362;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:Date:Message-ID:MIME-Version:Content-Type:
+	 X-Last-TLS-Session-Version;
+	bh=YEJ0aVn86ozP4E+g6VBME/vwi6A51YRly3dy2+iLFDE=;
+	b=Nf9yvwJYzedzMj9QWO5C8/JXynZdvkJmdTCpBjBlvBO923dy7MRvfa0clL2pHH2cnzj2
+	 fcqV06PupXtQ68hTSKQDZ1EjMJ/ophX158EtmjmL2uheTo9wic9d61IdF9dEdlPcg44gn
+	 Uz4jr00NrLWbtGYjmbtXQu05POyJxEnZ/Bojp7u1YH3lEOKOE9d9wlihUL3/L2Rw6db+B
+	 oXGMCcuS6ZT8ZObQSG0IgM/tUmSE+IH5LZlpLdj7b9J4/rN2QQBTlKrF7Lt0z7oKk/QQB
+	 ofhQ3ydo8I4bYMP6GPDfBAbN5eFy2dqkhrnIaFHIrKukaq6hLPkvgZdFf11xqg5y+QA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=D5LyXOzL;
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39CEF606A332
-	for <soc@lists.linux.dev>; Sat, 19 Dec 2026 15:59:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39CEF606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b2xxel+U
-Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3b567ae3d54so1576445a91.0
-        for <soc@lists.linux.dev>; Sat, 19 Dec 2026 07:59:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797695953; x=1798300753; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=CN/Gxpp7kdpxAoRkmOD5zdX+sapIQ3Hx8BAiLV3Qd9I=;
-        b=b2xxel+UPeFqb4hfeHr2QEuBudPqljSj5bTa5S+x+rikwU7e/8+A3zvIOSbnmJAcFO
-         OJkEWGHFP42N3brqSnxz55f2pTobyGDEQmaNBbxRc2YiMWYpEjTJMO9E1A433YeLgXJS
-         QS9wT3bavYq3QFaF/sFJEKAhNdVIPXzAEUVKBLSnjR+aHliReal+9WfWzz1FSlyhpsRS
-         pGMYGVVecjiagk2ZknFimXBqsSFToZUtgX9z3PrRkKr6RiN04xEuxd6CLd89EHzSkMI9
-         7Bfwf9AgkAnuvyed12iAAr+alvGm5PyGUS5RwfmF/X2DH4l/j6MG5/MBGAUbZhoO1+gA
-         lZeQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797695953; x=1798300753;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=CN/Gxpp7kdpxAoRkmOD5zdX+sapIQ3Hx8BAiLV3Qd9I=;
-        b=eef3QUGmJ48oTFXyyufhAHClt1QopjQwa3hq4ceF9AfIaOCGtebUoBJQuxJ4kmxzpT
-         jLRlnf4IhFzmIiBTMFmXaPVZ6QS5toEta8rwtR8K4Wf1F8eVZOz7F83DXZ5yIQaz1ZSd
-         FUzyMhbwY1RhXpOwv6ycawTSltYH/ne+ZOe2D8h8WTHIK2shp/GR2bnfd/Dpkp71ok3a
-         p9IqmKRJYKAsIL+mwGxt1AAZGPva67WLy32ru/11HHLUKvujZ5OnmSJFwm91bwk54NuC
-         Kbum4ecVx3Lhwmq5P9N4bCORqr4+PgEam97BkcecEHtUtLz87xaESZxa0kOzp0QN5+wf
-         a0iA==
-X-Forwarded-Encrypted: i=1; AL+hErGUsrkk+n/KDR7p5pmoOizOAPAj5DoiZyUvAQLH7Qf2GYaB8CnrFONjQ1M/PqOoyxpg5t4=@lists.linux.dev
-X-Gm-Message-State: AB4q+uGanMGLv/1TPyaE3COvI5B+5vH3SKSLB6HQLK04RsoCZT0+G70o
-	Siu0QkgmoVftdsXPLcM7hrxzPc4rupfrs4WZ/d897j2/MrE9G1Jp2dIi
-X-Gm-Gg: AZFdTZezPleqRyzI1M+0QzdfylpNi3py0/3qwUFuHkb4peJi/AZmpLdjfVw0ljLNYj1
-	ued2YiDeOvItpfxGo2hgvv7ft7tIQLcAy2rw/BXRAygnG9HauBg56tuQeMuQi4llI0twjFIhIz9
-	G0KhbbJTNYvtuDfldA1BA7Dbw8EIVZjlwj2XxfU9qwFjodFDIHNoUQqjkUbXTCB99d4VTwFWGiP
-	yAOKxSb/t4un8hjn9yfYXjUH6azsK/jbMzJOvNLgvFhlMjmNW6VzWlwiAkFWtgqi/g8j6I/Bxvy
-	oHS+2jjgoR8btcg+QCoGlTWPXBUuZ78EruQ9h00NvcBXRVLTnp3xnD9CYdSPWPIDRiyVbHZSCAa
-	t1nzngmu9tki5NZoV4dRRQa+uJvzgwtibhJBVG8pUrErGc+hFnBnffz73RgyeqDy0GsuiBQ6PDJ
-	YWfyrnLaLaWeUJa4gqWYE0S1+Drs4s77+0PX6++mY3ALEiULHQ3aEBNhbe6LSXTDOahAbjOnpa2
-	wWY4fiFl2ZqWhVoe4Etxw8f+pVrjuprJDeI5uOrj3gesxKLJcN0GSr356C01jzbINs7sktPzeyN
-	H3hy6mU2+11svN6s1YNtGQV3754u0L+QOnYyweRkNiKl
-X-Received: by 2002:a17:90b:5650:b0:3b9:75e6:b9ef with SMTP id 98e67ed59e1d1-3b9b68fe816mr1747461a91.19.1797695953516;
-        Sat, 19 Dec 2026 07:59:13 -0800 (PST)
-Received: from m3pro ([192.227.246.212])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9b08dd528sm3816566a91.14.2026.12.19.07.59.07
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 19 Dec 2026 07:59:13 -0800 (PST)
-From: Harry Bit <idleassetsd@gmail.com>
-To: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>
-Cc: Mark Rutland <mark.rutland@arm.com>,
-	Drew Fustini <fustini@kernel.org>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	soc@lists.linux.dev,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v5 7/7] MAINTAINERS: add ARM/PHYTIUM ARCHITECTURE entry
-Date: Sat, 19 Dec 2026 23:59:04 +0800
-Message-ID: <20261219155904.38646-1-idleassetsd@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261219155405.37268-1-idleassetsd@gmail.com>
-References: <20261219155405.37268-1-idleassetsd@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 934781F000D9
+	for <soc@kernel.org>; Sat, 19 Dec 2026 21:22:40 +0000 (UTC)
+Authentication-Results: smtp.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=D5LyXOzL
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org 934781F000D9
+Authentication-Results: smtp.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id E08E64E41A4D;
+	Sat, 19 Dec 2026 21:22:32 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id AD8F16088C;
+	Sat, 19 Dec 2026 21:22:32 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 8F8C1103C100E;
+	Sat, 19 Dec 2026 22:22:29 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797715351; h=from:subject:date:message-id:to:cc:mime-version:content-type;
+	bh=YEJ0aVn86ozP4E+g6VBME/vwi6A51YRly3dy2+iLFDE=;
+	b=D5LyXOzLu+pLA1PXkZ/OyuAT4zt3XRO1h2cj+4E2Ojwe55sm/o9gVZIz3dRJGMK1j2tkgJ
+	xX0gnopH2L+tntzsvAeE+QExnyeUaLE62wZEqAtIx/me1oTwSZqihB0cPMn4L9bUd0awCe
+	pKWvoPR0AdAlxUAsvUeU4+ivzmpdM0xh+D+pzAe+hK7aQzwvfL8pXZEPIqsrd+bLPAiNPx
+	Rw0WCiYNMi0po3U1swqxPN6Y4Ipe8sELZncOyRS2HbsYLZfga51uA3VOSuGFcew4wUuhS1
+	nxQuTs/75UstjOtApheJp9f25timQ3+sFoGUyjcG4C5e8fOokuCkNIDo6T6ADA==
+From: Gregory CLEMENT <gregory.clement@bootlin.com>
+To: Arnd Bergmann <arnd@arndb.de>,  <arm@kernel.org>, soc@kernel.org
+Cc: Andrew Lunn <andrew@lunn.ch>, Sebastian Hesselbarth
+ <sebastian.hesselbarth@gmail.com>, <linux-arm-kernel@lists.infradead.org>
+Subject: [GIT PULL] ARM: mvebu: dt for v7.5 (#2)
+Date: Sat, 19 Dec 2026 22:22:28 +0100
+Message-ID: <87bj6h0xuz.fsf@BLaptop.bootlin.com>
 X-Mailing-List: soc@lists.linux.dev
 List-Id: <soc.lists.linux.dev>
 List-Post: <mailto:soc@lists.linux.dev>
@@ -109,36 +97,51 @@ List-Unsubscribe: <mailto:soc+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:soc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-Last-TLS-Session-Version: TLSv1.3
 
-Add MAINTAINERS entry for Phytium ARM64 platforms covering the platform
-Device Tree binding and Device Tree sources.
+Hi,
 
-Signed-off-by: Harry Bit <idleassetsd@gmail.com>
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
----
- MAINTAINERS | 8 ++++++++
- 1 file changed, 8 insertions(+)
+Here is the second/late pull request for dt for mvebu for v7.5.
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 38fdab4554c6..04a94916036e 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -3463,6 +3463,14 @@ S:	Maintained
- W:	http://www.digriz.org.uk/ts78xx/kernel
- F:	arch/arm/mach-orion5x/ts78xx-*
- 
-+ARM/PHYTIUM ARCHITECTURE
-+M:	Harry Bit <idleassetsd@gmail.com>
-+L:	linux-arm-kernel@lists.infradead.org (moderated for non-subscribers)
-+S:	Maintained
-+F:	Documentation/devicetree/bindings/arm/phytium.yaml
-+F:	arch/arm64/boot/dts/phytium/
-+N:	phytium
-+
- ARM/QUALCOMM CHROMEBOOK SUPPORT
- R:	cros-qcom-dts-watchers@chromium.org
- F:	arch/arm64/boot/dts/qcom/sc7180*
--- 
-2.54.0 (Apple Git-157)
+Gregory
 
+The following changes since commit 276cef61eb25ac1a141a751b915049c784ab9764:
+
+  ARM: dts: kirkwood: Rename netxbig LED child nodes to led-* (2026-11-27 16:56:16 +0100)
+
+are available in the Git repository at:
+
+  git://git.kernel.org/pub/scm/linux/kernel/git/gclement/mvebu.git tags/mvebu-dt-7.5-2
+
+for you to fetch changes up to d0fd217d21c00c6c6214b785a7fed441839130ce:
+
+  ARM: dts: marvell: orion5x: describe the SPI controller clock (2026-12-18 13:51:57 +0100)
+
+----------------------------------------------------------------
+mvebu dt for 7.5 (part 2)
+
+Fix the netxbig regulators and SATA LEDs, and the WRT3200ACM (rango)
+wifi resets.
+
+Sort the Helios4 pin groups and add the Orion5x SPI controller clock.
+
+----------------------------------------------------------------
+Gregory CLEMENT (1):
+      ARM: dts: kirkwood: fix netxbig regulators bus and net5big LEDs
+
+Michele Salerno (1):
+      ARM: dts: marvell: armada-385-linksys-rango: fix wifi card resets described as LEDs
+
+Rosen Penev (2):
+      ARM: dts: helios5: sort pins alphabetically
+      ARM: dts: marvell: orion5x: describe the SPI controller clock
+
+ .../boot/dts/marvell/armada-385-linksys-rango.dts  |  31 +++--
+ arch/arm/boot/dts/marvell/armada-388-helios4.dts   |  38 +++---
+ arch/arm/boot/dts/marvell/kirkwood-nas2big.dts     |  40 +++----
+ arch/arm/boot/dts/marvell/kirkwood-net2big.dts     |   5 +-
+ arch/arm/boot/dts/marvell/kirkwood-net5big.dts     | 131 ++++++++++-----------
+ arch/arm/boot/dts/marvell/kirkwood-netxbig.dtsi    |  29 ++---
+ arch/arm/boot/dts/marvell/orion5x.dtsi             |   1 +
+ 7 files changed, 131 insertions(+), 144 deletions(-)
