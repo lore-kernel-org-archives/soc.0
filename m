@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797690720;
-	b=lBswE5eYqeS4+I5W8L0QaPZ9rhWHYNkmJ9G8B83Mfpr6n1HVii/YZlHaSHYdWj9f/+EB
-	 B9hRq4qkke0dwfLLSGDw7heB0yvxfqoR6f+H17hxDpfZQArG7CENK9ElNy2DisGp3UtJI
-	 HODFWFOTNZyqUzng7HwlkwG2zu3FwC1KU/ejc16lArAq1SRGCKISPaK29gaCVwjCvd6s0
-	 dcVVrSdPvfxKRvsUCKgdwcYD+o41633LbFDlAvL5DWEdwsZh+zArgIQimOX6DJYDqrfmd
-	 STKjQtW8K4afOX5xRDPKc3MEoC/VameolJ2Lcpejnx1Zh+NWdQ5pXPRpLepUisTi+0w==
+	t=1797690850;
+	b=KNRYJ6dDbZcrTeLugR0PdCcXrIRu+yVA6gh60Eqf1hWjrlRgvDEw6+K9IORdMf3bFHjQ
+	 ebo3WdNs0sFrFUh2KwFI6AjNm48Orqg1uailbuewW+hmovf7s8Yh8h0s61Yhp/kdYMU2T
+	 x5vDNPDepiUOFs/IWm9qSb+gl7t6LxNLBgJhK70VgwhSbd3KenBsDf3Vpe6Aag5XyNVvT
+	 POTV895fPReLO5UwX5vlBgo71ZEQQoIHWpSFBkqLf4tAuQ86XcjtF/A0uCNWSW5TTuWAp
+	 eRTpBwBkQT/N8/5h7cX4I88xhSLAbYVMlBntfMAKo/djhTWC9VARZZ/N7Bjlf7FYPpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797690720;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797690850;
 	h=Received:Delivered-To:Received:DKIM-Signature:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=qHI4PVjD+1laP8+0diCPCofmtqm8831Rba2H9FmLA+0=;
-	b=sNP8F55HHDm4Ojmk0X9NW4HVmcZYziC1pu8BsyYDRau/XdhmW86yzcC5miQ3Oo5Aprjz
-	 3f9VzOQyBTzCIh9w92A6aDJo41vu3RtcWkxbKrtLCypkAhkz+PcckGsyOyZNtmN1+GgGh
-	 m+q5BH4s4x02CQP17yOzkxMD/vFYuoIjp63hbxhtyiV7sFKyDZv+xI2UDff+lGhl/MqFw
-	 3Tuh7N+2b5JDIlzsrEgyeFu75V2ii0Ad9jr8ViUS9m28S4UTTkbn1dWWsad2ByKkNdE9L
-	 jQr6Vss37GK2uWfmDU8UrMc+jYvIQ+HHSsNE88HnkdSSyYr8ntQqNnvTh087+wGn5IA==
+	bh=3/sF0tsD0E4rhZ/P7uzFkZK2xxmfaGcTcETeZo3kS3g=;
+	b=ZJacMd1ipJNisVn9rvzfx0UUC2znRYOgRjTQnsdTB9RPiJn53w3C9+1b3YDazrXrNark
+	 JGyGPNfMkTfirrtflexisJ72/WHJkl9BVcEkTMyvshEtusKhHitofMXiNnUhGHZVezEuR
+	 NGK4pVW9F34jhNkbKOt8BNtsz2vyckxrOG2+vz1HXqQH7D2u/QRGj1NXcZ/8GrW5F8R4B
+	 TJnuIo01XRyAwdZAx7iMvL4G0LqtPhM9WR7UtfhOtVk8cCoEA7rMPEcO8vZ/e5CM0ML+m
+	 aFcWt81AWgBHpKACEpL+3x7QCpJ9psxYF4ggPJFllJPKrpYh3lFU2DKJyXHBAuCay+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OfaVxGue;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lgtPAuKl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53325606A32F
-	for <soc@lists.linux.dev>; Sat, 19 Dec 2026 14:32:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AE82606A32F
+	for <soc@lists.linux.dev>; Sat, 19 Dec 2026 14:34:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OfaVxGue
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lgtPAuKl
 Received: by smtp.kernel.org (Postfix)
-	id 07EF91F000DA; Sat, 19 Dec 2026 14:32:00 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5928E1F000D9;
-	Sat, 19 Dec 2026 14:31:58 +0000 (UTC)
+	id B8A601F000DB; Sat, 19 Dec 2026 14:34:09 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 02EAA1F000D9;
+	Sat, 19 Dec 2026 14:34:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797690719;
-	bh=qHI4PVjD+1laP8+0diCPCofmtqm8831Rba2H9FmLA+0=;
+	s=k20260515; t=1797690849;
+	bh=3/sF0tsD0E4rhZ/P7uzFkZK2xxmfaGcTcETeZo3kS3g=;
 	h=From:To:Cc:Subject:Date;
-	b=OfaVxGuetO299MOPvPR9tOdRmf0E38WwnmL2IJboblXv+W6gu+RyATnIMJgByxp5a
-	 DhGe9XV3TgJDFTG4lxmmfCeNVDsRVK8xLf5JI0AVDqEURH1+2NeOl/ngvZ05XClCWK
-	 lfZtrX+06G16L9qne2Cf9Ba9ra7DepkO6c5/dD/9dg9wSOSPZepQ1LPxYEPhH7+Myu
-	 +4rdR68NWG94KDEAWshJGtgJvQuYzUnzsSNqFxIIgbEF3K05O9zRj8kIp24acCm8Yh
-	 PXWG1OxVTHkCgLPZJ8ipZubM72qXGRjBipcS0nmNZVsLfFqhPfoD+3re+3X1MOSybH
-	 OlNVVpa+7AqPw==
+	b=lgtPAuKlJRMFisAHINHCDTYCKxCK+o7Zv7/OkV+ssuuTz9pUUDJGXuQAAVrqvvmsq
+	 mprjR9uRBEtLpgdc6lySxdCw9S+zFcCPquUDvQTaHwL7hv3D1KWHJxHDgX8/HI1D22
+	 M8b9s+Ymu62JdZm9Ldz6tQfppQFVP+YraJjIui2kqfUCmerpFFT+LZpfjp7jlyrdgc
+	 9sy55WbSKf3bEADbDUU4l8rJlXW7FL/ZFYHw3LGlvDuCu24hJFtH7QvHwyF6ocGzJ6
+	 deDdXCZApfBP2uZIUGzuJF7VKb5zQC9gDZA1mp4zsjVIHCmYEq7nwmoBEaLmxQJKoC
+	 Ab+jE8xnL4OlQ==
 From: Claudiu Beznea <claudiu.beznea@kernel.org>
 To: soc@kernel.org,
 	arm@kernel.org
 Cc: nicolas.ferre@microchip.com,
-	alexandre.belloni@bootlin.com,
+	conor@kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	claudiu.beznea@tuxon.dev
-Subject: [GIT PULL] Microchip AT91 device tree updates for v7.5
-Date: Sat, 19 Dec 2026 16:31:56 +0200
-Message-ID: <20261219143156.222901-1-claudiu.beznea@kernel.org>
+Subject: [GIT PULL] Microchip ARM64 device tree updates for v7.5
+Date: Sat, 19 Dec 2026 16:34:05 +0200
+Message-ID: <20261219143405.223666-1-claudiu.beznea@kernel.org>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: soc@lists.linux.dev
 List-Id: <soc.lists.linux.dev>
@@ -69,22 +69,33 @@ The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 
 are available in the Git repository at:
 
-  https://git.kernel.org/pub/scm/linux/kernel/git/at91/linux.git tags/at91-dt-7.5
+  https://git.kernel.org/pub/scm/linux/kernel/git/at91/linux.git tags/microchip-dt64-7.5
 
-for you to fetch changes up to 215ba6848b4d564da38460779db7d754090a2356:
+for you to fetch changes up to f1ac0d69c4a25dbe4eac162d6114faa5b620fe7f:
 
-  ARM: dts: microchip: at91-kizbox3-hs: consolidate gpio-keys pinctrl (2026-11-15 22:10:16 +0200)
+  arm64: dts: microchip: lan969x: add fan controller (2026-12-13 15:52:45 +0200)
 
 ----------------------------------------------------------------
-Microchip AT91 device tree updates for v7.5
+Microchip ARM64 device tree updates for v7.5
 
 This update includes:
-- a cleanup for the Microchip AT91 Kizbox3 board that merges all pinctrl
-  phandles into a single pinctrl-0 property
+- cleanups for the Microchip SparX-5 device trees
+- fan controller support for the Microchip LAN9691 SoC
 
 ----------------------------------------------------------------
-Kendall Willis (1):
-      ARM: dts: microchip: at91-kizbox3-hs: consolidate gpio-keys pinctrl
+Rob Herring (Arm) (4):
+      arm64: dts: microchip: sparx5: Fix spi-mux mux control
+      arm64: dts: microchip: sparx5: Drop SPI "reg-shift"
+      arm64: dts: microchip: sparx5: Disable switch nodes by default
+      arm64: dts: microchip: sparx5: Correct switch "reg-names" entry "devices"
 
- arch/arm/boot/dts/microchip/at91-kizbox3-hs.dts | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+Robert Marko (1):
+      arm64: dts: microchip: lan969x: add fan controller
+
+ arch/arm64/boot/dts/microchip/lan9691.dtsi             | 7 +++++++
+ arch/arm64/boot/dts/microchip/lan9696-ev23x71a.dts     | 8 +++++++-
+ arch/arm64/boot/dts/microchip/sparx5.dtsi              | 5 +++--
+ arch/arm64/boot/dts/microchip/sparx5_pcb125.dts        | 2 +-
+ arch/arm64/boot/dts/microchip/sparx5_pcb134_board.dtsi | 2 ++
+ arch/arm64/boot/dts/microchip/sparx5_pcb135_board.dtsi | 2 ++
+ 6 files changed, 22 insertions(+), 4 deletions(-)
