@@ -1,55 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=140.207.15.114
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797646016;
-	b=euIOT8oS7Mcq1BIY5sKDpEAMQkN/Dg5hLf0g2rWHkId3pDaEhbMAmVhCEDsRphiQE3y4
-	 e67rNZ7q2ANesm3TQWgVX1x50R/Gi1e3R7M/I3lfSUb3NYkPfpeVeo0LB6YakKS8sR6pS
-	 DPMdAH+00IKgWM60diduKUcGleJpuwdEvUyCsMWlgYz8Nu5VuxkTFPzw8Sd6Bewjtn6Ca
-	 OEMxVcZIbIenJVFAYKwwtW+SU2mfRkIgvgtgujM8tNBO1ns8HXjGUHwqOH/zaby4inVeo
-	 hS2MHpt2/7y1G3xCtCaKBQqn+ygvzdA6uH36j99dGUUxyQqk1T2SEfRGD1kuXyXco6Q==
+	t=1797690720;
+	b=lBswE5eYqeS4+I5W8L0QaPZ9rhWHYNkmJ9G8B83Mfpr6n1HVii/YZlHaSHYdWj9f/+EB
+	 B9hRq4qkke0dwfLLSGDw7heB0yvxfqoR6f+H17hxDpfZQArG7CENK9ElNy2DisGp3UtJI
+	 HODFWFOTNZyqUzng7HwlkwG2zu3FwC1KU/ejc16lArAq1SRGCKISPaK29gaCVwjCvd6s0
+	 dcVVrSdPvfxKRvsUCKgdwcYD+o41633LbFDlAvL5DWEdwsZh+zArgIQimOX6DJYDqrfmd
+	 STKjQtW8K4afOX5xRDPKc3MEoC/VameolJ2Lcpejnx1Zh+NWdQ5pXPRpLepUisTi+0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797646016;
-	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=x4LF82IrghA9soEB/kFLDAm4i+4mAhbrMMydLHBLTO0=;
-	b=LLUK9gcXB433f123BJEtJXtvOa1bAtKCpId9teC3P/f9zxBknWqNuyAWqDh9lVwvHqfH
-	 dyPZOlLrIclm6RpScdAHy1J6wVH4Z/CuhVBm3+sKePnNTTFDvOX560XBlJdt67rVK9H2P
-	 cho9hZZuFibb7fH9UY8ihUA3pEM1TsvXNc5WSufgVvvo/2L3JQSKh3Bu0+JXYkSfuGuvz
-	 rykzb91W9nb+ttzXQvlrUWYuLoMv+pSIyLgO76TTA4RiJn5+hlcQ+vbpAllXhWh722v3A
-	 Gps2nOdtpZmXrdw13cTgjyOkf11NLaL1VPSypDo10xqbTYOswcRtn6lKUGvTiuJl9/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797690720;
+	h=Received:Delivered-To:Received:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=qHI4PVjD+1laP8+0diCPCofmtqm8831Rba2H9FmLA+0=;
+	b=sNP8F55HHDm4Ojmk0X9NW4HVmcZYziC1pu8BsyYDRau/XdhmW86yzcC5miQ3Oo5Aprjz
+	 3f9VzOQyBTzCIh9w92A6aDJo41vu3RtcWkxbKrtLCypkAhkz+PcckGsyOyZNtmN1+GgGh
+	 m+q5BH4s4x02CQP17yOzkxMD/vFYuoIjp63hbxhtyiV7sFKyDZv+xI2UDff+lGhl/MqFw
+	 3Tuh7N+2b5JDIlzsrEgyeFu75V2ii0Ad9jr8ViUS9m28S4UTTkbn1dWWsad2ByKkNdE9L
+	 jQr6Vss37GK2uWfmDU8UrMc+jYvIQ+HHSsNE88HnkdSSyYr8ntQqNnvTh087+wGn5IA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cixtech.com;
-	spf=pass smtp.mailfrom=cixtech.com;
-	dkim=pass header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=d+mn2Yws;
-	arc=none smtp.remote-ip=140.207.15.114
-Received: from smtp.cixtech.com (smtp.cixtech.com [140.207.15.114])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OfaVxGue;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1B6F606A32D
-	for <soc@lists.linux.dev>; Sat, 19 Dec 2026 02:06:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1B6F606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cixtech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cixtech.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53325606A32F
+	for <soc@lists.linux.dev>; Sat, 19 Dec 2026 14:32:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=d+mn2Yws
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cixtech.com;
-	s=smtp-int; t=1797646126;
-	bh=x4LF82IrghA9soEB/kFLDAm4i+4mAhbrMMydLHBLTO0=;
-	h=Date:From:To:Cc:Subject:From;
-	b=d+mn2Yws9nngJ3WX5KcCkKj5aQnrHD4l9iTdAxiDWb0Sj+RJrgcgla8wj8cp9aPxc
-	 8/dp9rpYnbIwsAI30e5b52TZv6LVyk0scYWR1TaO8LK8LHnAqiiZLae8ijDwLs4zXt
-	 XM94/1d6Jg8at8YjZ9/4Gu1Lz44QzgkYtHcDv1+inyloB1B8cfmg7pZJ75MVJKICmZ
-	 ilfuheLlD0S3q/ull+c+M2O6/Q/qit3EpRsukp6R7m5Nz0fpalM/i+pQC6dsGOeDnv
-	 xdDHDFHstsnRQ0lH8/cmZK0KvWl+bIl0yLGxraB1jy8JA18+v3j5qBmAGWG2E9xYel
-	 B1US54xFb6Alg==
-Date: Sat, 19 Dec 2026 10:06:43 +0800
-From: Gary Yang <gary.yang@cixtech.com>
-To: soc@kernel.org, arm@kernel.org, soc@lists.linux.dev
-Cc: Fugang Duan <fugang.duan@cixtech.com>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OfaVxGue
+Received: by smtp.kernel.org (Postfix)
+	id 07EF91F000DA; Sat, 19 Dec 2026 14:32:00 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5928E1F000D9;
+	Sat, 19 Dec 2026 14:31:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797690719;
+	bh=qHI4PVjD+1laP8+0diCPCofmtqm8831Rba2H9FmLA+0=;
+	h=From:To:Cc:Subject:Date;
+	b=OfaVxGuetO299MOPvPR9tOdRmf0E38WwnmL2IJboblXv+W6gu+RyATnIMJgByxp5a
+	 DhGe9XV3TgJDFTG4lxmmfCeNVDsRVK8xLf5JI0AVDqEURH1+2NeOl/ngvZ05XClCWK
+	 lfZtrX+06G16L9qne2Cf9Ba9ra7DepkO6c5/dD/9dg9wSOSPZepQ1LPxYEPhH7+Myu
+	 +4rdR68NWG94KDEAWshJGtgJvQuYzUnzsSNqFxIIgbEF3K05O9zRj8kIp24acCm8Yh
+	 PXWG1OxVTHkCgLPZJ8ipZubM72qXGRjBipcS0nmNZVsLfFqhPfoD+3re+3X1MOSybH
+	 OlNVVpa+7AqPw==
+From: Claudiu Beznea <claudiu.beznea@kernel.org>
+To: soc@kernel.org,
+	arm@kernel.org
+Cc: nicolas.ferre@microchip.com,
+	alexandre.belloni@bootlin.com,
 	linux-arm-kernel@lists.infradead.org,
-	cix-kernel-upstream@cixtech.com
-Subject: [GIT PULL] CIX dts changes for v7.5-rc1
-Message-ID: <20261219020643.GA1366139@gary-System-Product-Name>
+	claudiu.beznea@tuxon.dev
+Subject: [GIT PULL] Microchip AT91 device tree updates for v7.5
+Date: Sat, 19 Dec 2026 16:31:56 +0200
+Message-ID: <20261219143156.222901-1-claudiu.beznea@kernel.org>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: soc@lists.linux.dev
 List-Id: <soc.lists.linux.dev>
 List-Post: <mailto:soc@lists.linux.dev>
@@ -59,8 +61,7 @@ List-Unsubscribe: <mailto:soc+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:soc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 
 The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 
@@ -68,22 +69,22 @@ The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 
 are available in the Git repository at:
 
-  https://github.com/cixtech/linux-mainline.git tags/cix-dt-v7.5-rc1
+  https://git.kernel.org/pub/scm/linux/kernel/git/at91/linux.git tags/at91-dt-7.5
 
-for you to fetch changes up to 82301667a8a2937a15795542a16847546f0fe584:
+for you to fetch changes up to 215ba6848b4d564da38460779db7d754090a2356:
 
-  arm64: dts: cix: Add Sky1 DP PHY node (2026-12-19 09:38:25 +0800)
-
-----------------------------------------------------------------
-dt: add DP PHY node and fix PCIe RCSU addresses
+  ARM: dts: microchip: at91-kizbox3-hs: consolidate gpio-keys pinctrl (2026-11-15 22:10:16 +0200)
 
 ----------------------------------------------------------------
-Jianfeng Liu (1):
-      arm64: dts: cix: sky1: fix RCSU strap/status reg of pcie_x2_rc node
+Microchip AT91 device tree updates for v7.5
 
-Luo Liu (1):
-      arm64: dts: cix: Add Sky1 DP PHY node
+This update includes:
+- a cleanup for the Microchip AT91 Kizbox3 board that merges all pinctrl
+  phandles into a single pinctrl-0 property
 
- arch/arm64/boot/dts/cix/sky1-orion-o6.dts |  4 ++++
- arch/arm64/boot/dts/cix/sky1.dtsi         | 14 ++++++++++++--
- 2 files changed, 16 insertions(+), 2 deletions(-)
+----------------------------------------------------------------
+Kendall Willis (1):
+      ARM: dts: microchip: at91-kizbox3-hs: consolidate gpio-keys pinctrl
+
+ arch/arm/boot/dts/microchip/at91-kizbox3-hs.dts | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
