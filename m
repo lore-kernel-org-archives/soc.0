@@ -1,109 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797932322;
-	b=PMATwQ0e6x6JQQ5mZxWlpStXqX8azEvYvF45Gv+hEaNkqcZC6X65iYcmltZM5pEKYzPD
-	 CMtdH0BWHrK5IpmO4HwV7amSo2XI3i/m6zM+PyVj50FOkpFkjMV+QchhkvCfXklzjdXCh
-	 2PoSGOZGoOutoBigRjYn0/0gsbTWRdkcLneVyHa3QeD+uTuuENKwBG7DXJukmlG3bV/gU
-	 YEWAVbe5kKX9blkSt+yJP1N0UiXzM5zGtLvNSrf9m1mhuAvVjTdjHfYJqPMm5kqCi2GOI
-	 JWfmPDSQXWhMXfkcE52lpuxUU60CqqBNNkfvmOh3xUx+6IFpn65AWuj1dAiEW195z2g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797932322;
-	h=Received:Delivered-To:Received:DMARC-Filter:Received:
-	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
-	 X-Gm-Gg:X-Received:Received:Received:X-Forwarded-Encrypted:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=mYT+h+MsSnshLdEmQs1RiF0XrStYzUfB7RxBg5vrXg0=;
-	b=vFoWPEAWE49WlJyffNqeI4+3Sb6QJcOC2J5lh8FAhr1nO6iUCzND7kuZUKhDt1jEAtvq
-	 yDCZznYjpsk4d+Dyn8jLu2U1Rj4FboQzp608Z7DNnb3OBy5SxL+ZApM3Pta5FwGK6tcs8
-	 SIeVh34jyJ1OMiq2WSvZ1gMfoQppVdWdsrwtgL87UtkxSFws3va8IYPAndonhCrQObegi
-	 MG1pMADfeu8BQm3pui5JID9pL0QlzuAU/it1VWE/TuDbiDmZJ4Sw8jQipcgHvntGWIcRk
-	 Qb/wuPg8OQWLHZlailq61PfC2vWEw10Ejc/OLIPGvNry/kARDADbPMaJCzWN7anNjBQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.150
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797958309;
+	b=E4L8jWZT/hBXNF9hL6Hjn8Gf5uTci4+HcigF01+NygQe4Bel3NrcsGGCXUYcqSATBeQY
+	 vDANAgyGom7dRsc3fS/qF/8XcoPSvLCNAUuxUr0nXeAM19QR1crB9Bf6odwJBMjRWvFcI
+	 K9Hu2G3rBzx6YU4HxnOBSEiOr6gcETs4k/rg0LcfLSrZPAzZUZ3pUvmxmkGEGs93upvOe
+	 2+lGgdvh53rtQGuMYYKLcJUF0/ymeCLTC+um0fIXF1+Vc86Wym+tiiy1+QdhHz+Sh+y1J
+	 TAkOhkwAKcz9wDl46LFHr70b1SHM5TXmtoutCEc25E03mPX8MPgS0CLIuzXF1J1v83g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797958309;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:Subject:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=H0rbbjP/HmzYfFBkmcgHy61hqfMJ5swLYJBhfhtB7p0=;
+	b=V1p9gA8kv8wi0j+WcdwhzPo8sDR0FgQMokirlt5URZlpoO3fS59Zi8qaEh4zO6eE2EcI
+	 fBUdyxxYweMftvhuh9/6cpdCifs/s/yfhryUWs3mqkiQhCI0kMz5izFpz20xVch+HVINH
+	 iN1v4dhhXBEp1l5oT/I6DElLtHiNtD3PIxx3IanRm/nC7ZRlxMpLlGALj4DB2IfhBB5Qw
+	 5bvEUW65faEXkgJ+cX33PBvZ6zGnbOM98adnmTXBMAbpr5bg76L+Xorx7nKyYM2ZprGRX
+	 U2jsqjiaC+gRzsB8cHUnFbBrQxWucGbO/achbhSOyVIAmsohQgzGFGj1/YRmCfUZSVQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arndb.de;
+	spf=pass smtp.mailfrom=arndb.de;
+	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=jyQ5ivrZ;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=q9MyQmDP;
+	arc=none smtp.remote-ip=202.12.124.150
+Received: from fout-b7-smtp.messagingengine.com (fout-b7-smtp.messagingengine.com [202.12.124.150])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D55CB606A33E
-	for <soc@lists.linux.dev>; Tue, 22 Dec 2026 09:38:42 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix)
-	id 82E541F000DE; Tue, 22 Dec 2026 09:38:42 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=209.85.221.170
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797932322;
-	b=v09v4aU1N8aKIsnPCB6sisr90FJrPjnU/u2idqhJUlEagxziuObYjOP1f5AgFjzREp92
-	 roLUcTtxl7OtvdrI+kL79DU4ljp0f/lNAQpiPBBnJXHClXcpIZEyzU/LZ8Y2X0CFfUjbX
-	 yhFlb1f5o3RB/xsljuP0tCD5Qwta0m/27dmDpDT8iHwS2xNih3CLdI29krV0FaRnKLLZc
-	 iLdMXd+RVfD2UhDFUNk5fpQAeCFHMt1Ymhjj1cMHPY97cMEBSSm2mR/6gqYceRfXcAyWL
-	 lsGbz1Yi5mJC1Dz9u3pLEEPSiUyKcCdCMOs4pncC7BMZ3Uz0LARWU86zAJKwlvp+R1w==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797932322;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
-	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=mYT+h+MsSnshLdEmQs1RiF0XrStYzUfB7RxBg5vrXg0=;
-	b=nCcOvheme4lrvYWHt2OUHa3Ifl7iEQXzuNQAAbwuaUL+cnSWiSwLowLheefXEL9CRhbm
-	 lexDCJ29+XTO4ADuOH2aRb+L/e4uJkztycjMTZOGISSaEjNQka4aWIuV7ZWtB2zOB9IwI
-	 wxnZeZ+rYC5ioFlfxKIQMvt8HVWtVRIZZ/A4nJ7HeFMMDzfcJ0LRVZiMZ9UHRzWFYjIy5
-	 4Mi7tY93/SzV2cj3NqlscA+lSgQtZd/Pb2zbICxW9K0trtz2btCljlgh6Srmf2TEUCInU
-	 xa2RwB0R1R+lUKpn3nJWVOO5ND4opGx30oI+b19cx7UuGvq652UW3YYHDZ6C1QDjIYw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	dmarc=fail header.from=linux-m68k.org;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.221.170
-Received: from mail-vk1-f170.google.com (mail-vk1-f170.google.com [209.85.221.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 78EAE1F000DB
-	for <soc@kernel.org>; Tue, 22 Dec 2026 09:38:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org 78EAE1F000DB
-Authentication-Results: smtp.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
-Authentication-Results: smtp.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-vk1-f170.google.com with SMTP id 71dfb90a1353d-5f0339ec561so190844e0c.3
-        for <soc@kernel.org>; Tue, 22 Dec 2026 01:38:41 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797932320; x=1798537120;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=mYT+h+MsSnshLdEmQs1RiF0XrStYzUfB7RxBg5vrXg0=;
-        b=QgakVxkvwCvfkt1dCYSWvozaKUMBE9tiFAfIZQYWQvHXc/x5LonUsLPajGVsLaWUC2
-         KlYk26zZAre6dhAyHB1E1tr4fzHbLtBvd0qHAPL4qgKhIZNu23kQWKWdyfE+yWoR7Mol
-         8paSKUc7nC6nWTfGJ/EXlG65KL8xtM7EE13Swh3FfRDd2QacyFFi3lHixF/RoRDD9yby
-         VH7D4p8Bb1QLZJCjQpexCh1bQUfHgSbqLll5+URtqmfxVyXfKdQdJZZwMmixbc2vS1g2
-         k+L6+qefbeIsaUhqFi4T4k5UhUaEbSUAtVpdKBmyQKGS2auPDxZ4p8tsFb6BktuWhQTp
-         ajWQ==
-X-Forwarded-Encrypted: i=1; AL+hErFPW1B6R7ffrENEj9uIqHDzuMTJDuq6p1BLFQuxRhYfU8JZEwQPZAEXj3dQ2pXX7HyM8TY=@kernel.org
-X-Gm-Message-State: AB4q+uFdh4iQW1n+x7xv0xPqKZJSg4qazkm5exlsl+Xcte0AaXdNaQih
-	HdBCvSAsK9ehvcVRDLbem4TpOZca9RHKYG9BMEc7pVl/grKHMfey80PuKpFi6Nhz
-X-Gm-Gg: AZFdTZe/Omp3qGycgq51xpgUZVv0T3Q0DOZPSFivGyw2Ma2UPrK0BS0AEHl+KMvMAg8
-	HI7jnlxpjIBsp3RKrinBg54SmqcPH4fOTtqTTP5UaY3p3a+arDZbNrEMWDX8hXkp3GM1WzwywDp
-	Tetgseeu9p5DdTG1MTMfZn/Hs82fKSrwms4UofqsT8nSAPFzSosLv0KUffYNTaCjb1Q9CIyZfgB
-	4wHGNYTOUOV8OJIZe8fZg8iF+IpuFNifkMNBWoJe3D4Jh2hwAkAdC08sqwmJEI4kTleGieDhXRc
-	NGXFW0tnAp5/B5pAeESXwtwvDpfdSNurYN0Xe/UY253DC+YYfOx1Bs/5o0SlHn75ShEbiHMGRKo
-	hGQIU1LEW2ICYtwf+hmk+NU9KEvcnpiCOK70GTIKLXwnPwT7/U7ulhvmzvkXxUYxnEfnhCBCQRw
-	2QahrN+ZwKrCMyTWETSvWv5qOJxUpSblZmG9TGbQq6J8aBe97Vb0ODpmcs3A/zDm0Cb6h4L9qcU
-	Dmh0+Jw2mEiKc+SOEFrEnKZBZxMkOm3thv8WIq9NAmWVljZ2np302BETl3UXZzCARSx7+GETiMj
-	gj0DO/gfpChO4GwrkV55NyjXlcRo9wKUcxTHRRrgRB1aTmdYvPFVo1ZjO5Rt66ANH4TlblfR/sJ
-	GGXLskUuaCgk1
-X-Received: by 2002:a05:6122:6855:10b0:5f0:4f22:b3db with SMTP id 71dfb90a1353d-5f1f4b07832mr208615e0c.3.1797932320347;
-        Tue, 22 Dec 2026 01:38:40 -0800 (PST)
-Received: from mail-ua1-f54.google.com (mail-ua1-f54.google.com. [209.85.222.54])
-        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f1d903bcb6sm2766340e0c.13.2026.12.22.01.38.38
-        for <soc@kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 22 Dec 2026 01:38:38 -0800 (PST)
-Received: by mail-ua1-f54.google.com with SMTP id a1e0cc1a2514c-9a390d301abso129991241.2
-        for <soc@kernel.org>; Tue, 22 Dec 2026 01:38:38 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErG1o4KG09g8rBqLZ7dLUuFqLlGw8dx/uutizBj7Fs6QFTicPsjMQfKT1+Krm8XQuX4+8pI=@kernel.org
-X-Received: by 2002:a05:6102:3f0c:b0:7cc:a3a4:2a04 with SMTP id
- ada2fe7eead31-7ddbfe5c9f8mr355529137.3.1797932318230; Tue, 22 Dec 2026
- 01:38:38 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E864606A33E
+	for <soc@lists.linux.dev>; Tue, 22 Dec 2026 16:51:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E864606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=jyQ5ivrZ;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=q9MyQmDP
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfout.stl.internal (Postfix) with ESMTP id 350B41D000E8
+	for <soc@lists.linux.dev>; Tue, 22 Dec 2026 11:51:47 -0500 (EST)
+Received: from ams-imap-03 ([10.64.2.23])
+  by ams-compute-02.internal (MEProxy); Tue, 22 Dec 2026 11:51:47 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:message-id:mime-version:reply-to
+	:subject:subject:to:to; s=fm3; t=1797958305; x=1798044705; bh=H0
+	rbbjP/HmzYfFBkmcgHy61hqfMJ5swLYJBhfhtB7p0=; b=jyQ5ivrZMAKzb0iJOC
+	p9SlGlAulb1f9RSMYHMCrG1r2TuMlzp5lnWNqHVPAXj5oTsT9wA8zJFMUk4btlNp
+	DhhM9NigjD8c1jrCI3uzmF+YTzzkGEe1AI65gUlXMuCEvKz1CuytEWaugxURKRvM
+	NrKIF8kOVEQJLXZy2Y22HaYOMX3vlIBkwD146UdZ8TZJyNPzzVtwkfkCBHdcPhsE
+	XzOwwNAkMNJierLFeXOd0X6XUIp6jI+tDgIgbiPaR9FSAuo9u7i8KHC0AY66vFFd
+	njNFLhOITkfX2AUA7E39tTn7J6KYipWhZ0r9Sjr1BBb6lhIacsReRTo8nPs6UOWg
+	JTlw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+	fm1; t=1797958305; x=1798044705; bh=H0rbbjP/HmzYfFBkmcgHy61hqfMJ
+	5swLYJBhfhtB7p0=; b=q9MyQmDP6Og/TEb/O1X1eSQNXTarzL6y1iJBpIj74iIe
+	wW6WZLlLvrNggb25sE2UwIVz/396M4ZUzaTXT8rJLWF6hW0VbPbtM0FLD0RfSGfd
+	T7FTJpKqmRqWbc0T/K8F9ceL2EApdob4l/l7/X2Vt10autElE7frZ7+ErFQtxEoY
+	NfxjFfUTK2R7HgigBptX58pAn7pw3uTstLwa2cPN8UDviEWcRc3l5Au/VE4CxNgb
+	HjxDa4bLkOdGvyccqyczsxoxM+R6IZ1cgA7Hb+VEunXT4jjtAgqvS+93GcAGdNn6
+	iKCdkNTXjVvQPx3S+ZLQRoFvrSoftMg+Zm3M+z3v7A==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=arndb.de a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797958305; d=arndb.de;
+	mf=PGFybmRAYXJuZGIuZGU+; rt=PHNvY0BsaXN0cy5saW51eC5kZXY+;
+	s=fm3:rsa-sha256:JiCwgvOC1xltOnp38CBsP9pSdfW9WLkTpP1jFwFHzT+cmcp
+	BPCp2mExOmY2hY/r8OA8ZkYcgcnJc9dRWie1D5o8vQNyS18mwE12nbo9NMOrRZJD
+	iwsZQ79+jH+kHWijQ9vahRe191+WbJt2FwkUrvLPB0IJQ9jY3b+XUDSWiSD3sRON
+	3KZum0CAvnylqJWEnmVvIU+AiyHJYmcwC88L1DljBow37qe/O+V50wZuVo5Yk0W2
+	UMCT31jUoLHIkcWBi6In71USwT5ilxM507iZR6oEQp0yhB7J8TbraXQlNKvEy/7J
+	+4Tt+oa87XaHbCo2Bc0cHIdIh8a1E5g2wEPPelA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=10;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:VGpP+GFdEEEISzrtbyvrYUXhDfMN/S/d83fDw7Eal4Y=:ZJt8Q4T62gH+wdL939HLVoNVJtjMJfTs4Pyl+ZR7fx8=;
+X-ME-Sender: <xms:nqoqa5n5yxd5hG2XvDWDEB2Lbh3URlrCyElW1ba-cJilEd3TFJpJVw>
+    <xme:nqoqa_qPswZNe_swFZspkqauoBykQT3tlcVy6Kza8ZPiiXjNRj0qGC2Ej7c-2U7pZ
+    kTqoS3_fFCzgiUv7Lg7cnWXOTrHQK65ydkuLXbE_4JbIU2HI1RkhDI>
+X-ME-Proxy-Cause: dmFkZTF2MgDLEnD69sRAzfSENPc7/DqQT/1zwF6cUOMkiztMUKHaq55G1wYmU8J9uDxBQQ
+    iwGdcaHdDTcoJ4gRVoNy38jTow1nj0S88KTfty0H5Zo8PJ1M2cuOuMfQb3m0az+y2Sh3vN
+    mOvXXiWETHOuKwBSTwXj9vINurhsNL3wxQXQ0vAVQxEFtfDV2CMer3JX1pumBpd0c4jfWF
+    tPGYE1k0Naa33k5fXY358ASSav07smiMRRRUUSaH+9taxYaGQlWaQBrS08XFcmix/KGZ3q
+    KJeVBWGSjIzapO9+F96LFJwqkmDp9R70L8iBjdEMG7nExZznActl3Kmmo3bzchTdT1QJHy
+    QMQVYaJWUVv2i6C034oErduUeC496fDe8PWDGYRtEE2Bc+n09PkZ+8EGlJXiP15GsyeQDN
+    pIQL6Hp5XOFT5GHYhLMMPB//rQSnZ0r4Tgoj6vbBAxFc3rXdCOKZKuE9AeqDWL3nNfi6x/
+    Zpq29D9ck+mXjOiyOEs5MtxmUt6Cal4JZ/+XNaXqCjVz3f5Wo/mY6tiD+LY/UGd3fJOwcA
+    pms1irDyjI6sc26ZeOLUD0JOIQMwdpMVq2pxiA8/h86AfqiSBpi4yIaSyrRvTgasLcsgKa
+    u1P6gRHxPzYFva9fJp2KLterzHz/RGefm7tYCG4adBQ7dpAt1ECGktAIuUgw
+X-ME-Proxy: <xmx:n6oqa7TUNbmeflCcIF78cqvpPujaMRVJsSU7_jpUS1_bIToEVYkT8g>
+    <xmx:n6oqazovIoLE5PJI_dsZVA1qP1ZDEN32WzDFmmpDD4JV0zGKqxwf8Q>
+    <xmx:n6oqa5LKhpdMgJz-VBOm1gHclV41IYe5S2T1OFjyzTsoEbJoudnSCA>
+    <xmx:n6oqa2qWnH7p5fXJxZxBKk4tKHd7muZrWdt7tlNFOcZpaL03Wd4ApA>
+    <xmx:oaoqa94F-_ylkw6FkjvMCTDLaO-E9q3po2kpP3EQLkAvmNM-LJ9CLXtt>
+Feedback-ID: i56a14606:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 4FB5832A00A1; Tue, 22 Dec 2026 11:51:42 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: soc@lists.linux.dev
 List-Id: <soc.lists.linux.dev>
 List-Post: <mailto:soc@lists.linux.dev>
@@ -113,87 +113,134 @@ List-Unsubscribe: <mailto:soc+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:soc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <axbi8Z2liwL0t9Y9@sirena.org.uk>
-In-Reply-To: <axbi8Z2liwL0t9Y9@sirena.org.uk>
-From: Geert Uytterhoeven <geert@linux-m68k.org>
-Date: Tue, 22 Dec 2026 10:38:26 +0100
-X-Gmail-Original-Message-ID: <CAMuHMdW=PdC1MvoOLUFueMqYg8Ut23ksaLwO79b7P8C0YhfYRw@mail.gmail.com>
-X-Gm-Features: Aa3M54qMMmS8kLuF-ukBXQROSjAtq2Zd3-p0Mq4kEHJTtiVyl_Arzd1S-mQrIW4
-Message-ID: <CAMuHMdW=PdC1MvoOLUFueMqYg8Ut23ksaLwO79b7P8C0YhfYRw@mail.gmail.com>
-Subject: Re: linux-next: manual merge of the usb tree with the qcom tree
-To: Mark Brown <broonie@kernel.org>, arm-soc <soc@kernel.org>
-Cc: Greg KH <greg@kroah.com>, Andy Gross <agross@kernel.org>, 
-	Bjorn Andersson <andersson@kernel.org>, Elson Serrao <elson.serrao@oss.qualcomm.com>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Igor Opaniuk <igor.opaniuk@oss.qualcomm.com>, 
-	Konrad Dybcio <konradybcio@kernel.org>, 
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>, 
-	Linux Next Mailing List <linux-next@vger.kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+X-ThreadId: A61n2xjKcil-
+Date: Tue, 22 Dec 2026 17:48:43 +0100
+From: "Arnd Bergmann" <arnd@arndb.de>
+To: "Linus Torvalds" <torvalds@linux-foundation.org>
+Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ soc@lists.linux.dev
+Message-Id: <9221c135-d5b2-47ed-bbc0-a226edc5ac10@app.fastmail.com>
+Subject: [GIT PULL 0/5] soc updates for 7.5
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Hi Mark, soc,
+Hi Linus,
 
-Thanks for your resolution!
+This is a large update from the SoC tree, about 50% larger than the
+7.4 cycle that was already the largest of the year to that point.
+In total, we have 1811 non-merge changesets, and 111971 lines added
+but also 72595 lines removed.
 
-On Mon, 7 Dec 2026 at 17:48, Mark Brown <broonie@kernel.org> wrote:
-> Today's linux-next merge of the usb tree got a conflict in:
->
->   Documentation/devicetree/bindings/soc/qcom/qcom,eud.yaml
->
-> between commits:
->
->   931e632655ccd ("dt-bindings: soc: qcom: eud: Add per-path child nodes for UTMI routing")
->   b990e0cc9a29d ("dt-bindings: soc: qcom: eud: add the QCM2290 EUD")
+As usual, the majority of the changes is for arm64 devicetree updates,
+but the RISC-V and 32-bit Arm changes are also larger than usual. We
+have added two new 32-bit Arm SoCs, ten 64-bit Arm SoCs and four 64-bit
+RISC-V SoCs. All of the added RISC-V SoCs are in completely new product
+families using new CPU cores, which is an unusual coincidence but does
+highlight how different those two ecosystems are.
 
-Actually the above two commits conflicted semantically, too, as both
-commits added an "allOf:"-section.
+The largest single change is the removal of most of the remaining
+arm32 board files as well as the platform support for the NOMMU and
+ARM1136r0 based SoCs, which have all been deprecated in the summer
+for being unused.
 
-> from the qcom tree and commit:
->
->   7db55c8bd5424 ("dt-bindings: soc: qcom: eud: Add per-path child nodes for UTMI routing")
->
-> from the usb tree.
->
-> I fixed it up (see below) and can carry the fix as necessary. This
-> is now fixed as far as linux-next is concerned, but any non trivial
-> conflicts should be mentioned to your upstream maintainer when your tree
-> is submitted for merging.  You may also want to consider cooperating
-> with the maintainer of the conflicting tree to minimise any particularly
-> complex conflicts.
+We previously did this in linux-6.3, which took the number of machine
+definitions from from 191 to 28 and dropped 93000 line of architecture
+code. linux-7.5 now reduces it further to just 7 board files and drops
+another 54000 lines, with further driver and architecture code cleanup
+already scheduled as followups.
 
-> --- a/Documentation/devicetree/bindings/soc/qcom/qcom,eud.yaml
-> +++ b/Documentation/devicetree/bindings/soc/qcom/qcom,eud.yaml
-> @@@ -145,19 -133,6 +145,18 @@@ allOf
->         properties:
->           ports: false
->
-> - allOf:
-    ^^^^^^
-This indeed has to be removed.
-The duplicate is still present in the qcom tree and in soc/for-next.
+There are unfortunately a few more conflicts between the soc tree
+branches than I would have liked, as some contributions have been
+less careful about splitting their contents along the lines of the
+usual branches. There are also a few conflicts between the code
+removal and patches going into other branches. As far as I can tell,
+all of the conflicts have trivial resolutions.
 
->  +  - if:
->  +      properties:
->  +        compatible:
->  +          contains:
->  +            const: qcom,qcm2290-eud
->  +    then:
->  +      required:
->  +        - qcom,tcsr-reg
->  +    else:
->  +      properties:
->  +        qcom,tcsr-reg: false
->  +
->   additionalProperties: false
->
->   examples:
+The most active developers by number of patches this time are:
+     50 Rosen Penev
+     47 Francesco Dolcini
+     45 Linus Walleij
+     39 Krzysztof Kozlowski
+     32 Waqar Hameed
+     31 Yureka Lilian
+     28 Konrad Dybcio
+     24 Frank Li
+     23 David Heidelberg
+     21 Stefano Radaelli
+     21 Rob Herring (Arm)
+     21 Igor Velkov
+     21 Chen-Yu Tsai
+     20 Leonardo Costa
+     19 Shawn Guo
+     17 Henrik Grimler
+     16 Sebastian Reichel
+     16 Peng Fan
+     16 Kathiravan Thirumoorthy
+     16 Ernest Van Hoecke
+     16 Biju Das
+     14 Shengjiu Wang
+     14 Neil Armstrong
+     14 Lad Prabhakar
+     14 Arnd Bergmann
+     13 Vaishnav Achath
+     13 Joachim Eastwood
+     13 Bartosz Golaszewski
+     12 Cristian Marussi
+     12 Abel Vesa
 
-Gr{oetje,eeting}s,
+The overall dirstat is
+   0.4% Documentation/arch/arm/
+   1.0% Documentation/devicetree/bindings/
+   0.5% arch/arm/boot/dts/arm/
+   3.1% arch/arm/boot/dts/aspeed/
+   0.3% arch/arm/boot/dts/broadcom/
+   4.9% arch/arm/boot/dts/nxp/imx/
+   1.1% arch/arm/boot/dts/nxp/lpc/
+   0.3% arch/arm/boot/dts/qcom/
+   0.8% arch/arm/boot/dts/rockchip/
+   4.5% arch/arm/boot/dts/st/
+   1.7% arch/arm/boot/dts/ti/omap/
+   0.6% arch/arm/boot/dts/
+   1.4% arch/arm/common/
+   0.9% arch/arm/configs/
+   0.5% arch/arm/include/asm/hardware/
+   1.0% arch/arm/mach-dove/
+   1.3% arch/arm/mach-footbridge/
+   1.0% arch/arm/mach-mv78xx0/
+   4.7% arch/arm/mach-omap2/
+   2.7% arch/arm/mach-orion5x/
+   2.7% arch/arm/mach-pxa/
+   2.6% arch/arm/mach-sa1100/include/mach/
+   2.1% arch/arm/mach-sa1100/
+   1.3% arch/arm/plat-orion/
+   0.9% arch/arm/
+   1.3% arch/arm64/boot/dts/allwinner/
+   0.4% arch/arm64/boot/dts/altera/
+   0.3% arch/arm64/boot/dts/amlogic/
+   3.9% arch/arm64/boot/dts/apple/
+   5.7% arch/arm64/boot/dts/freescale/
+  27.4% arch/arm64/boot/dts/qcom/
+   0.8% arch/arm64/boot/dts/renesas/
+   3.8% arch/arm64/boot/dts/rockchip/
+   0.3% arch/arm64/boot/dts/st/
+   1.6% arch/arm64/boot/dts/ti/
+   0.3% arch/arm64/boot/dts/xilinx/
+   0.7% arch/arm64/boot/dts/
+   0.3% arch/riscv/boot/dts/spacemit/
+   0.3% arch/riscv/boot/dts/tenstorrent/
+   0.7% arch/riscv/boot/dts/ultrarisc/
+   0.3% arch/riscv/boot/dts/
+   0.3% drivers/firmware/arm/
+   1.1% drivers/firmware/xilinx/
+   0.4% drivers/firmware/
+   1.0% drivers/platform/raspberrypi/vc-sm-cma/
+   0.4% drivers/reset/realtek/
+   0.7% drivers/reset/
+   0.5% drivers/soc/qcom/
+   1.3% drivers/
+   0.7% include/dt-bindings/clock/
+   0.3% include/dt-bindings/
+   0.4% include/linux/
+ 1840 files changed, 111971 insertions(+), 72595 deletions(-)
 
-                        Geert
-
--- 
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
-
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                -- Linus Torvalds
+      Arnd
