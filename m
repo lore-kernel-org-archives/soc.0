@@ -1,68 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797966744;
-	b=HMM/btCixzi6hBJB/zaeGbxC+M8eU21SSvjfug2ClDo+wHNI5JIuFj4zxqJ/WP7W7mI1
-	 dseOCESVnkCXuEqcKfvGwSj1OyLNvCAx8S3lx8HbHWTgNovCVmsmmCKAFl0FYYUFJSCCa
-	 AIL0gizsR9eXpmQHqdL97isEu0kBFFE8cPv8xXLwzlcsU8SjGCiiqDyEk24mRwquk+1hB
-	 grBqOqkMb0etcajJyRi3THvhns2G/VFyqfwyrV6E8w01OWdtFo6AEvMhQZ/WSjejW9TRp
-	 6+Tsp/GCmB+GFPMTaqwGkfBYa9H1nTwbvWn+oeGWxsAMAQgGGCZSMXs/fc6Hd+wbuxg==
+	t=1797993285;
+	b=wd8TWvCRWDNUudawiaA7RYa2SFfLRXqQAHX98oHvfTQYL+EGcPVMC+0EIB3m5teNqyeT
+	 LAOOKAz284Ces0eln+xi5d16uWIjeajGHM0pc2G36SNXdA8QtCgETJhpplvqbgxmuJnWp
+	 NMBz4aQjtoWtdQvYtGstttTy+/YkkW+9HAx6SbJMUCuOL36lKiYUlfU3Hrwbc2SLVAUM8
+	 PuGyslSI7PQFTuYVXHv4Z7ahvBuGBl04T+dLDTc9TYRwxKwi2fkOfW/FMRc124lIbizPB
+	 00luC4mDiGuxmxC0Nt+Rgr/kIDV/TepvF9w8EpHXKRzC6qIv018x8dp81FaBgK3XeXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797966744;
-	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
-	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
-	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
-	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
-	bh=KCBI3mwgUG23Hw/fW8J8+ykoIDXZANaeWFrgFue4s6s=;
-	b=Q5SeWUI7t4SXXcQ1LNwjkMO4cLiobkIhhi5NjIOd3VAdnTBIU7UseVPjzTb1hwd16KjZ
-	 82UsWCRFuL+Ybiwn7nl2JcDgiEgMG1cNplZOPkKD6SUu/p4ZFsM+nWF/Rr9V872nW7D/h
-	 nxls8iJ8DtoTty8Ap9tT3mzHFIQhZ68zj3sQpV/isWmPJduyzMe5eBJAIwu1FD2NfQtAZ
-	 BSuyhB7+isZrxMA+hfKFNWeUuXCoZuQ7v+7mcMbbl5BD2suRL65JERBfiSfe2+DbDW/dp
-	 lXTCPbDhZz8nrKCEpV3+036xgfmGnspCAciGcOq4kFNdrQQ69/mymhJpaFk//6wKhtA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797993285;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=zBHGfcGZXtr+h4WW1tUXKS+TYEeac53Dmwau7qzNOq4=;
+	b=sweKSvFXdJrhpHGt6/JoUdQhGMIWUhr9MUTcj7PLaZJUobKX++NI3tzAoI9FBSAJ38rv
+	 g1PQCR+vWStVHpTQZC3T/HjJ8wiiT7ntMPSuIfC8d4yx4bd1Nk2g2nkJdVKkUusmfA7jH
+	 yuPH99P7R6LNZBCQCUv60H0bSAyHTOEwlpCv4iDBD2LWYy86kY24ZYQbbEReUTd3XeNvA
+	 MFxRP2WZDAGy2z7i/K496EH1AIfI8Ebq/zUi77PHzgqfsurXV6LRl/6AqoR/I35YsYN8g
+	 8bxJAgGX4esLVgz6Z6zDyy/qwacizP0nJS014vpnvU2hILpXOYmo3b8VA3DjFP429tQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oDDfnVua;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZIPcpTDH;
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C32C606A685;
-	Tue, 22 Dec 2026 19:12:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC129606A338
+	for <soc@lists.linux.dev>; Wed, 23 Dec 2026 02:34:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC129606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oDDfnVua
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 793941F00AF9;
-	Tue, 22 Dec 2026 19:12:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797966744;
-	bh=KCBI3mwgUG23Hw/fW8J8+ykoIDXZANaeWFrgFue4s6s=;
-	h=Subject:From:In-Reply-To:References:Date:To:Cc;
-	b=oDDfnVuaUhQSMMaJRzNFRyg0hssQu0JK8l7BJkw/xdOaPcGZnh7IEvEUWdU8LxI33
-	 2SVOwu0Px2qgil+1M52m9AKRxqXXr86zuRvQvCLcq9sxRwHK3Dn6wNMsBXN7LLPP46
-	 YoEHCBPzISpYiE/gNSFgEKfTHn41LyZfgrPLggYRGROcAuyMzUfjI/7cA5yyIarfg1
-	 zcx7OTR5FXGf+q8YRWieHLcl/mlRDNqw4iaZ6rLnSxjEziTYgRZcCb8AhaU5xuI1ra
-	 dV6AvUUYQnFz6LR8eGkuDGQ4YezyB5rr8zfWDVyJS4n6/j+dGxi3oaV+oDcDxdDoMa
-	 S6Jol+cAQFHKQ==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 6FA0D3808236;
-	Tue, 22 Dec 2026 19:12:24 +0000 (UTC)
-Subject: Re: [GIT PULL 5/5] soc: defconfig updates for 7.5
-From: pr-tracker-bot@kernel.org
-In-Reply-To: <d03eccff-966d-48d4-b19b-4d3b4d0f66f0@app.fastmail.com>
-References: <9221c135-d5b2-47ed-bbc0-a226edc5ac10@app.fastmail.com>
- <be5bdc31-251d-429b-b211-690d58f781a5@app.fastmail.com>
- <635c4f16-b6b6-45f5-a656-e7d41d8028d6@app.fastmail.com>
- <f77ac266-08c1-463a-be3e-654bcde93e5a@app.fastmail.com>
- <9d9b755a-1db6-4f65-a62d-0dc9b505b067@app.fastmail.com> <d03eccff-966d-48d4-b19b-4d3b4d0f66f0@app.fastmail.com>
-X-PR-Tracked-List-Id: <soc.lists.linux.dev>
-X-PR-Tracked-Message-Id: <d03eccff-966d-48d4-b19b-4d3b4d0f66f0@app.fastmail.com>
-X-PR-Tracked-Remote: https://git.kernel.org/pub/scm/linux/kernel/git/soc/soc.git tags/soc-defconfig-7.5
-X-PR-Tracked-Commit-Id: e6553fd396a28330a017a6a961c596321b7d46b4
-X-PR-Merge-Tree: torvalds/linux.git
-X-PR-Merge-Refname: refs/heads/master
-X-PR-Merge-Commit-Id: e51ed5144bffe60cda785c4f4cf1538450211eda
-Message-Id: <179796674318.1112317.11265125211292761114.pr-tracker-bot@kernel.org>
-Date: Tue, 22 Dec 2026 19:12:23 +0000
-To: Arnd Bergmann <arnd@arndb.de>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>, linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, soc@lists.linux.dev
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZIPcpTDH
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38aa42d64daso2373709eec.0
+        for <soc@lists.linux.dev>; Tue, 22 Dec 2026 18:34:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797993284; x=1798598084; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=zBHGfcGZXtr+h4WW1tUXKS+TYEeac53Dmwau7qzNOq4=;
+        b=ZIPcpTDHM1S4RHnE30oWO7bLDV41Tl7TMInevlixallfRnOVlvatAXbwx4oYOJfR8d
+         QaiAR3GbuizjkBIVBJGI7sRB1g29X8ZFE8z/WJkDxPafOVyR81gyK7r9GvH619jaSdyQ
+         lwrivTJx9I6VMM+YhcleBNFqt+yuiCGgb5EF2TQDH8hQIHbrU7RnqiWSEG/P+HFKwAKc
+         92WuuL3zdXwMQ97ECrTUOZVWzl6zbwJmvNzbBUGg+8PReIwa9NG7dt10/1z6rU8DcQmH
+         SfzIafFnYk1F6S82BE+OPx497W+/2K58buQOsJ7ZfllsdMILupJE6a1O48+1Ebq/L56X
+         mKWA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797993284; x=1798598084;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zBHGfcGZXtr+h4WW1tUXKS+TYEeac53Dmwau7qzNOq4=;
+        b=0eMHKl6FO103ozx6G464AxTfcHUdAc8Am/nO15KCZ+upPWpDIudioASdxRqVM0CUJn
+         gmXzCekV4lRtZgKq4Udf9v/eV+eReRtTutGvX9oEvNOzW9Jj4OKNabX+c85K/3RlpGcU
+         lA31FhmL0axZRhB3JSLmY9FCYiynNmON+kCJ7HyHAGntfMu7NN/qoOEeI6KYzm2aFEHU
+         rdZpeOGzAUjf+QXkKaFZyl8vmtnf7od8+DH2qqDn1njfSuPP4tL6sIMOj7OL6BCHXr2j
+         lOt335KiV2pB09V7ehnA3AcX2l2Y+hOF7becUIGc6NEZWzyTm8alEYfdgfH2vKvEM9yO
+         Inpg==
+X-Forwarded-Encrypted: i=1; AL+hErHL3xTv8x2yuiyE7iRVX9CPH7XEhkK3zWSCBNz9mb0jN076GXH86Ko57EPIBeYK0hiO3JA=@lists.linux.dev
+X-Gm-Message-State: AB4q+uEUIsdURecyf9nrR4SxW/fYirUalAweUY18FgtN4+KgfGZv1bsE
+	JaL3W+lsPcBVuqwK0GtM1q7LxfesPKxBkgohXvA9PxEmh66lJsM2jRFK
+X-Gm-Gg: AZFdTZeGgjYvLqnSsEppIGOFhwdwawhwq5sAkYkJQ+KC0LxUZkqlv/1IGwhyeRkh7t0
+	B9PEo8B+d8x6Wr8K9S9IYxnQ0SV0j+7UiPMKyKQNCTg05m1rB26Gwijht+ODBaG4q0MeCjdIj7o
+	QlI81rG2oPR6DjD6TB4VpswWo0wfElKZJO2vVgdbw1VqSPTFvDMjVzsfUyPWWJW7OxXX6+NyaRZ
+	33vgvdVpfSgQ3AtBXV/Y8FGWe408vSK4S1scMkYSa5LRKuClbFJ9Ms0kHjMGkBZWxwQK81hr3Wa
+	TkAyslqZiw3doIjqWsOPp+ctk/z6mPkSJU83eJ1Kpkf3saOs7Chow1gJysLWG+ZXv/sSwkNQx3Q
+	dQKqb7x4qmCGr8XzCMGl9G/xhvuwwduNrKZKQHZblQp1jVILgDXncmSmi+Imgeko4f6REqoSSnP
+	BxCz/ysdsJR8q5MQjp4nax0Jt7yTC7qiEib1GWfwq4c4Yp5KZX0+sF4I9bd/BUpIQo3FpBO/CFM
+	KZIk4857AO3bDHMaasShOLRkkXkbo75iqX+CFqpjzrRHSSW+DIXsNFT1J7tEvEfipTGNhb/H02Y
+	9EuypX4Zf4LTspsvskcbll0lUMY3hO0uOSmZQwXe8OUzKzybY8drT2CxyOP14glvZzzlNA5dIed
+	tsq1xecJU7TF0xeAdaxR/hXFZDjJgAf5TVlbYgw==
+X-Received: by 2002:a05:701a:cbe2:10b0:1b6:195b:e76d with SMTP id a92af1059eb24-1c9b8b31cfdmr3756668c88.22.1797993283821;
+        Tue, 22 Dec 2026 18:34:43 -0800 (PST)
+Received: from google.com ([2a00:79e0:2ebe:8:805a:cc78:fd7f:8838])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb451f9sm37463208c88.7.2026.12.22.18.34.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 18:34:43 -0800 (PST)
+Date: Tue, 22 Dec 2026 18:34:40 -0800
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+To: yogo.0917.sabu@gmail.com
+Cc: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
+	Daniel Lezcano <daniel.lezcano@kernel.org>, Ulf Hansson <ulfh@kernel.org>, 
+	Adrian Hunter <adrian.hunter@intel.com>, Jonathan Corbet <corbet@lwn.net>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Russell King <linux@armlinux.org.uk>, Arnd Bergmann <arnd@arndb.de>, 
+	Alexandre Belloni <alexandre.belloni@bootlin.com>, Linus Walleij <linusw@kernel.org>, 
+	Drew Fustini <fustini@kernel.org>, Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
+	linux-kernel@vger.kernel.org, linux-input@vger.kernel.org, linux-mmc@vger.kernel.org, 
+	linux-doc@vger.kernel.org, soc@lists.linux.dev
+Subject: Re: [PATCH RFC v4 08/13] Input: add polled SiRF AT550 resistive
+ touchscreen driver
+Message-ID: <aysx1MHm8LKg3Md3@google.com>
+References: <20261220-at550-rfc-v1-v4-0-15a6f2a10d4e@gmail.com>
+ <20261220-at550-rfc-v1-v4-8-15a6f2a10d4e@gmail.com>
 X-Mailing-List: soc@lists.linux.dev
 List-Id: <soc.lists.linux.dev>
 List-Post: <mailto:soc@lists.linux.dev>
@@ -71,16 +107,179 @@ List-Subscribe: <mailto:soc+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:soc+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:soc+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261220-at550-rfc-v1-v4-8-15a6f2a10d4e@gmail.com>
 
-The pull request you sent on Tue, 22 Dec 2026 18:05:02 +0100:
+Hi Yuugo,
 
-> https://git.kernel.org/pub/scm/linux/kernel/git/soc/soc.git tags/soc-defconfig-7.5
+On Sun, Dec 20, 2026 at 04:02:38PM +0900, Yuugo Yoneda via B4 Relay wrote:
+> From: Yuugo Yoneda <yogo.0917.sabu@gmail.com>
+> 
+> Add a polled input driver for the SiRF AT550 resistive touchscreen
+> controller reporting raw ABS_X, ABS_Y, and BTN_TOUCH events.
+> 
+> Preserve firmware settling configuration, explicitly stop acquisition on
+> close before clearing pending interrupts, reject streaming or AUX mode
+> at probe, and rely on standard touchscreen properties with affine
+> calibration handled in userspace.
 
-has been merged into torvalds/linux.git:
-https://git.kernel.org/torvalds/c/e51ed5144bffe60cda785c4f4cf1538450211eda
+This looks mostly good. Just a few nits + what Sashiko reported.
 
-Thank you!
+> @@ -119,3 +119,5 @@ obj-$(CONFIG_TOUCHSCREEN_IQS5XX)	+= iqs5xx.o
+>  obj-$(CONFIG_TOUCHSCREEN_IQS7211)	+= iqs7211.o
+>  obj-$(CONFIG_TOUCHSCREEN_ZINITIX)	+= zinitix.o
+>  obj-$(CONFIG_TOUCHSCREEN_HIMAX_HX83112B)	+= himax_hx83112b.o
+> +
+> +obj-$(CONFIG_TOUCHSCREEN_AT550) += at550-ts.o
+
+Why empty line?
+
+Also this file is supposed to be sorted alphabetically. I know we did
+not do that for the last few additions but it would be nice to move this
+driver up closer to the beginning of the list.
+
+> diff --git a/drivers/input/touchscreen/at550-ts.c b/drivers/input/touchscreen/at550-ts.c
+> new file mode 100644
+> index 000000000..80cd28047
+> --- /dev/null
+> +++ b/drivers/input/touchscreen/at550-ts.c
+> @@ -0,0 +1,123 @@
+> +// SPDX-License-Identifier: GPL-2.0-only
+> +/* SiRF AT550 coordinate acquisition. Layout cross-checked with AT551 draft. */
+> +#include <linux/bits.h>
+> +#include <linux/input.h>
+> +#include <linux/input/touchscreen.h>
+> +#include <linux/io.h>
+> +#include <linux/module.h>
+> +#include <linux/platform_device.h>
+> +
+> +#define AT550_CTRL1 0x00
+> +#define AT550_CTRL2 0x04
+> +#define AT550_INTR 0x08
+> +#define AT550_COORD 0x0c
+> +#define AT550_STREAM 0x44
+> +#define AT550_DOWN BIT(31)
+> +#define AT550_VALID (BIT(29) | BIT(30))
+
+Please aling values with tabs.
+
+> +
+> +struct at550_ts {
+> +	void __iomem *base;
+> +	struct touchscreen_properties prop;
+> +	u32 ctrl1;
+> +	u32 ctrl2;
+> +};
+> +
+> +static void at550_ts_poll(struct input_dev *input)
+> +{
+> +	struct at550_ts *ts = input_get_drvdata(input);
+> +	u32 data = readl(ts->base + AT550_COORD);
+> +
+> +	if (!(data & AT550_DOWN)) {
+> +		input_report_key(input, BTN_TOUCH, 0);
+> +		input_sync(input);
+> +		return;
+> +	}
+> +	if ((data & AT550_VALID) != AT550_VALID)
+> +		return;
+> +	touchscreen_report_pos(input, &ts->prop, data & GENMASK(11, 0),
+> +			       (data >> 12) & GENMASK(11, 0), false);
+
+I think FIELD_GET() will work nicely here.
+
+> +	input_report_key(input, BTN_TOUCH, 1);
+> +	input_sync(input);
+> +}
+> +
+> +static int at550_ts_open(struct input_dev *input)
+> +{
+> +	struct at550_ts *ts = input_get_drvdata(input);
+> +
+> +	/* Polling keeps the interrupt sources disabled. Preserve CE settling. */
+> +	writel(ts->ctrl2 | GENMASK(15, 14), ts->base + AT550_CTRL2);
+> +	writel((ts->ctrl1 & GENMASK(7, 4)) | BIT(11) | BIT(10),
+> +	       ts->base + AT550_CTRL1);
+> +	writel(3, ts->base + AT550_INTR);
+> +
+> +	return 0;
+> +}
+> +
+> +static void at550_ts_close(struct input_dev *input)
+> +{
+> +	struct at550_ts *ts = input_get_drvdata(input);
+> +
+> +	writel(ts->ctrl1 & GENMASK(7, 4), ts->base + AT550_CTRL1);
+> +	writel(ts->ctrl2 & ~GENMASK(15, 14), ts->base + AT550_CTRL2);
+> +	writel(3, ts->base + AT550_INTR);
+> +}
+> +
+> +static int at550_ts_probe(struct platform_device *pdev)
+> +{
+> +	struct device *dev = &pdev->dev;
+> +	struct at550_ts *ts;
+> +	struct input_dev *input;
+> +	int error;
+> +
+> +	ts = devm_kzalloc(dev, sizeof(*ts), GFP_KERNEL);
+> +	if (!ts)
+> +		return -ENOMEM;
+
+Please spare a few empty lines to separate logical blocks.
+
+> +	ts->base = devm_platform_ioremap_resource(pdev, 0);
+> +	if (IS_ERR(ts->base))
+> +		return PTR_ERR(ts->base);
+> +	ts->ctrl1 = readl(ts->base + AT550_CTRL1);
+> +	ts->ctrl2 = readl(ts->base + AT550_CTRL2);
+> +	if ((ts->ctrl1 & ~0xffffU) || (ts->ctrl2 & ~0xc2ffU) ||
+> +	    readl(ts->base + AT550_STREAM))
+> +		return dev_err_probe(dev, -ENODEV, "unexpected TSC state\n");
+> +	input = devm_input_allocate_device(dev);
+> +	if (!input)
+> +		return -ENOMEM;
+> +	input->name = "SiRF AT550 touchscreen";
+> +	input->id.bustype = BUS_HOST;
+> +	input->open = at550_ts_open;
+> +	input->close = at550_ts_close;
+> +	input_set_drvdata(input, ts);
+> +	input_set_capability(input, EV_KEY, BTN_TOUCH);
+> +	input_set_abs_params(input, ABS_X, 0, 4095, 2, 0);
+> +	input_set_abs_params(input, ABS_Y, 0, 4095, 2, 0);
+> +	touchscreen_parse_properties(input, false, &ts->prop);
+> +	error = input_setup_polling(input, at550_ts_poll);
+> +	if (error)
+> +		return error;
+> +	input_set_poll_interval(input, 10);
+> +
+> +	error = input_register_device(input);
+> +	if (error)
+> +		return error;
+> +
+> +	return 0;
+> +}
+> +
+> +static const struct of_device_id at550_ts_of_match[] = {
+> +	{ .compatible = "sirf,at550-ts" },
+> +	{ }
+> +};
+> +MODULE_DEVICE_TABLE(of, at550_ts_of_match);
+> +
+> +static struct platform_driver at550_ts_driver = {
+> +	.probe = at550_ts_probe,
+> +	.driver = {
+> +		.name = "at550-ts",
+> +		.of_match_table = at550_ts_of_match,
+> +	},
+> +};
+> +module_platform_driver(at550_ts_driver);
+> +
+> +MODULE_DESCRIPTION("SiRF AT550 resistive touchscreen");
+> +MODULE_LICENSE("GPL");
+
+Thanks.
 
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/prtracker.html
+Dmitry
