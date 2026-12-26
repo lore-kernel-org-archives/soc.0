@@ -1,55 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798291730;
-	b=QEGnTIdw0xxVTWJ4Uh1r1/dkCcqZRlK+z3iIxEgwL3bjhX0EgKw0F2QG4jTvZoVnT6r7
-	 D/OhdOmeVcDA1/b1ykjMpdIaeq8njASVEnKPaMCFifiAMT/xZ+iH/JQCnJK3KODsKfzHd
-	 4hRGlfIAvgMkw3kBjF6InKUWLih4CWVajocEReK2EEfwKbEWQOxkGoAM9b7NJH5ZXbXQM
-	 ZpTfo1rmnJNG0D3VOuOWC/Sk4tr9f58HaT63Kl27c4+Ouh+z6bxLY+nfR77uyFImqqQzn
-	 FCF3jsP1cbdWSWpBf53Mwz76pvKbTTlzdaHCbSJczLN2eb2QrfqwSt4Ie87qcM18dNw==
+	t=1798296626;
+	b=dF6/4toyo6TTYluoMy0hCluequ3zOV/XIbhEtMX1pGIg8zGpZHVXERs33ii1CDw1kx1I
+	 mLzIe4W9vzLCydX8+WSWnrApnljcHjfxZXGrXk4517GLz6YsWCL8AzFRpbMZkKxb2wyWa
+	 6p1FqSkjbjwCcP50XBT1CYyBAx0Bq1y7nmUcwgBTXxySAl9fa22ksbB1xWwMZMHVW3u0i
+	 FSk+MaVM2ZlbUhgFS7mqlo4h4OUDQZx09J0S51q8fMfhM75ZuGsisr40TYFfuRKzLbNQv
+	 S2LyeQI9YWej9ctH+5PbWvMyxvX/gBGET7xTRrF9qjXp1i7LehuC5cK3E0KXUXnSibg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798291730;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=9l5Vq/+42GZX0yFDQFFS655EkgZZaErmJmwhgNnb9No=;
-	b=SxUwVTjORQX4AXIbBwZxekI0AeX1EyyNUfpABV9uVLP4IBlGIxOpyR1a8yBF9KU8gVlx
-	 vx/WAgf37kC3dB/RurUK7fCYezIL3DkMOQGRn24aVvgSdDhSBtmNUUh47F9EJqnW0j6t6
-	 3JtQB8lTZ60C1Ca02G/6BkuJvNYwhm+Wu/Zk1kcfHcZUteg74FLcvipbv6oSNe5dxl88J
-	 KZ+d/UEnkqWyQuj6Ut8BZ3zLBZzS5NvidInSyJ9JWa/P9wwYsG+/22cw2PWs11/SYvjWT
-	 SDS8nSJKDA/C51E5a5l22nRE7WgqBGOwowWCxg5ZSHD71Cz2hwx1COg9uS/QqhKAEMw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798296626;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Debian-User;
+	bh=T02dW5rl2BIo0FAS3Ck/orrpfjUqQDcs1YCj2b8JgB8=;
+	b=yf+Y/aD3Nh1mxnqJzioc+WvujH2+sMTdnlCKSirSB68/oYrYMi02z9zzSHqwrJpMWaev
+	 vLnDfiQwv3Wz2a/ksJUTaep8yoLd7uju3Jcp5mgpYXG0ut6gqM+l4CmqF7jqgoYwziVEE
+	 0Pbm4+Aq0lldvG57bW+Gco/9gi1doWc8t+GtP219jj/2XEBuBXfdvl/McC0OaEu6OZFtE
+	 GD0SG9AHv8zkaZ9lSonZEq54cIRgzQbiJlt+xFl+JHRj+ETDLzIvtR1kCCxT8SGjaPu7N
+	 dq4pbatIeRh58LDBoB6ACmQc1gvSaj6b+zQw1lSzdgMuryA2yK+JjpM83ImYnDRxzmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oj2Rkf2W;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=debian.org;
+	spf=pass smtp.mailfrom=debian.org;
+	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=LChrePIe;
+	arc=none smtp.remote-ip=82.195.75.108
+Received: from stravinsky.debian.org (stravinsky.debian.org [82.195.75.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65593606A31F
-	for <soc@lists.linux.dev>; Sat, 26 Dec 2026 13:28:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3A0F606A31A;
+	Sat, 26 Dec 2026 14:50:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3A0F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=debian.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oj2Rkf2W
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42B091F000DD
-	for <soc@lists.linux.dev>; Sat, 26 Dec 2026 13:28:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798291730;
-	bh=9l5Vq/+42GZX0yFDQFFS655EkgZZaErmJmwhgNnb9No=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=Oj2Rkf2WGflhnT1G0w3AVhKMVid/Danak07p83kMfL9MZvWz/pwKmZrxjcHt7GUo8
-	 KjQ/6HnCxMeATMmRNpJKr8JXcWh0o6MXs2yYpA1pQnBPW6HTsIrmVJwjbCEerLMLcq
-	 Iq3dfm0mWK5Mxr09U+gwGLuEyvmbsOatv+YbMzUmGLcvo9qz0mO/BaUljAbX7yJpZl
-	 qU/fEm7sv//PrbHSWqVE8nnM4DVnEs/dGE8pzs7nzVsM5/EMG2A/vwgScOnlDauzqS
-	 KrA/gME15zBSQDTOeT6H2rwAB5Ze1uKv90Q89+gKJ65V3pjy66aCNQ0MqxEFLuD907
-	 0Fg3clM9ZTY8Q==
-Received: by mail-lf1-f46.google.com with SMTP id 2adb3069b0e04-5c5c37147b6so2343210e87.2
-        for <soc@lists.linux.dev>; Sat, 26 Dec 2026 05:28:50 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErF+CRPzbOsoixT8imGWQ776cnQ6huRpkUlY4yoPCuG0qgQTsWjON+uIIXua32g0YmAkt3Y=@lists.linux.dev
-X-Gm-Message-State: AB4q+uHVNnN7UCQddiY7hn873MnCgy3pau4ksuBbxpuk28JWwklEDu1x
-	vuye0fmCzxBTociN3a8pfj0ZC0tmuoa+EYcQjk210tZjrvD04ev2iaiUOtSmsCagI5aP/+5b07T
-	p+uhwQuve3e8dccYqR5S1REJV/twzng8=
-X-Received: by 2002:a05:6512:3c9d:b0:5c4:fead:5f44 with SMTP id
- 2adb3069b0e04-5c5a4013623mr3362815e87.57.1798291728995; Sat, 26 Dec 2026
- 05:28:48 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=LChrePIe
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
+	s=smtpauto.stravinsky; h=X-Debian-User:Content-Transfer-Encoding:MIME-Version
+	:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:Content-ID:
+	Content-Description:In-Reply-To:References;
+	bh=T02dW5rl2BIo0FAS3Ck/orrpfjUqQDcs1YCj2b8JgB8=; b=LChrePIe+VDYMBrgGnEINlYXyl
+	bfWph3r5jGr7MNdAOCKUMy0Hf1G/2a5Bcg846J7YAxriqzMlmLizq7otWg5X1+rZMLdzG5m/AodWD
+	Y+EQ4cvqvCMKrXDh1vKgz4NaPsZNHKQozmtlez7zmPF6yjWKEqXmQHVUQtu7xZ/AOqgwMDtAISm0C
+	7Q0IbQUy0F4WMc8n8TRSrKNePKizDSB3NYD026eUzvvAt48alHUJyfskwsPDCzSY23clfIs3J0kE9
+	1I4Umh6+qTz6KWZtMXQ2PVvXIcyAR9jv46Et0c7DDWfZYlmrL8nnVTzMG0EkEvfAIBm/A7enrQeWq
+	1VQuoaRQ==;
+Received: from authenticated-user
+	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.96)
+	(envelope-from <emfox@debian.org>)
+	id 1xhT69-004jBM-2G;
+	Sat, 26 Dec 2026 14:50:18 +0000
+From: Emfox Zhou <emfox@debian.org>
+To: Arnd Bergmann <arnd@arndb.de>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Linus Walleij <linusw@kernel.org>
+Cc: Drew Fustini <fustini@kernel.org>,
+	soc@lists.linux.dev,
+	Daniel Palmer <daniel@thingy.jp>,
+	Romain Perier <romain.perier@gmail.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	linux-arm-kernel@lists.infradead.org,
+	devicetree@vger.kernel.org,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>,
+	linux-watchdog@vger.kernel.org
+Subject: [PATCH v4 0/5] arm64: dts: mstar: add the M7642 SoC and the FFALCON 65S535D Pro
+Date: Sat, 26 Dec 2026 22:49:59 +0800
+Message-ID: <20261226145004.5-1-emfox@debian.org>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: soc@lists.linux.dev
 List-Id: <soc.lists.linux.dev>
 List-Post: <mailto:soc@lists.linux.dev>
@@ -59,49 +82,54 @@ List-Unsubscribe: <mailto:soc+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:soc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261224-arm-lazy-preempt-v1-1-979aa0a0a7e3@kernel.org>
-In-Reply-To: <20261224-arm-lazy-preempt-v1-1-979aa0a0a7e3@kernel.org>
-From: Linus Walleij <linusw@kernel.org>
-Date: Sat, 26 Dec 2026 14:28:36 +0100
-X-Gmail-Original-Message-ID: <CAD++jLm0nWCBT898LJe45mZj212ereC8Aq42CxcoKAgsnbthhw@mail.gmail.com>
-X-Gm-Features: Aa3M54qerit4A-9cMcrBzOlQrdeV4jSGdi_IXA7XTN4Io7j7Go4qJw8hgXQBKg4
-Message-ID: <CAD++jLm0nWCBT898LJe45mZj212ereC8Aq42CxcoKAgsnbthhw@mail.gmail.com>
-Subject: Re: [PATCH] clocksource/drivers/sh_cmt: Start CMT1 early on R-Mobile A1
-To: Daniel Lezcano <daniel.lezcano@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
-	Geert Uytterhoeven <geert+renesas@glider.be>, Magnus Damm <magnus.damm@gmail.com>, 
-	Linus Walleij <linusw@kernel.org>, Russell King <rmk+kernel@armlinux.org.uk>, soc@lists.linux.dev
-Cc: Geert Uytterhoeven <geert@linux-m68k.org>, linux-renesas-soc@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-Debian-User: emfox
 
-On Thu, Dec 24, 2026 at 6:20=E2=80=AFAM Linus Walleij <linusw@kernel.org> w=
-rote:
+This adds arm64 support for the MStar M7642, which MediaTek sells as the
+MT9652, and for the FFALCON 65S535D Pro television built on it.  The SoC
+describes four Cortex-A73 cores, the GIC-400, the architected timer, the
+8-byte-stride 8250 UART, the 12 MHz crystal and the watchdog; the board
+describes its three memory windows and the serial console.
 
-> On R-Mobile A1 both the CMT and TMU drivers register at subsys_initcall()
-> time. With PROVE_LOCKING enabled, boot hangs in the RCU Tasks self-test
-> at core_initcall() time. The first grace period can sleep for HZ / 10
-> ticks to recheck runnable tasks, but no timer interrupt can wake it up.
->
-> Enabling lazy preemption on ARM exposes this with the default preemption
-> model. Full preemption already triggered the same hang.
->
-> Set up CMT1 in the always-on C5 domain from timer_probe(). Register
-> the clock event at early_initcall() time so that the delays between
-> register writes use the calibrated delay loop. Reuse the running timer
-> when the platform driver probes and attaches to the power domain.
->
-> Fixes: f5b2b08e7157 ("ARM: 9529/1: enable PREEMPT_LAZY")
-> Reported-by: Geert Uytterhoeven <geert@linux-m68k.org>
-> Closes: https://lore.kernel.org/CAMuHMdV0dGTFA08beu16LNS28RHYY6yDjjmuC42r=
-P4izMTwddA@mail.gmail.com/
+The watchdog is the existing MStar MSC313e block, so the existing
+"mstar,msc313e-wdt" compatible is used directly and no new watchdog binding
+is added.  The watchdog Kconfig dependency is included so the driver can be
+built for ARCH_MSTAR.
 
-Forget about this one, I sent a v2 in a series with other Renesas
-fixes.
+The UART uses reg-shift = <3>; dtbs_check warns because the generic dtschema
+reg.yaml currently allows only 0..2.  The value is hardware confirmed and the
+8250 driver supports it.
 
-The idea to initialize timers at subsystem init time seems to be
-confined to three Renesas timers and frankly I consider this
-a bug.
+Changes in v4:
+ - add the watchdog Kconfig patch for ARCH_MSTAR
+ - drop the misplaced UART0 register-stride comment from the SoC DTS
+ - narrow MAINTAINERS to the M7642 and FFALCON 65S DTS files
 
-Yours,
-Linus Walleij
+
+Signed-off-by: Emfox Zhou <emfox@debian.org>
+
+Link: https://lore.kernel.org/all/20261221175942.4-1-emfox@debian.org/
+---
+Emfox Zhou (5):
+  dt-bindings: vendor-prefixes: add FFalcon Technology
+  dt-bindings: arm: mstar: add the M7642 and the FFALCON
+  watchdog: msc313e: allow building on ARCH_MSTAR
+  arm64: dts: mstar: add the M7642 SoC
+  arm64: dts: mstar: add the FFALCON 65S535D Pro
+
+ .../devicetree/bindings/arm/mstar/mstar.yaml  |  6 ++
+ .../devicetree/bindings/vendor-prefixes.yaml  |  2 +
+ MAINTAINERS                                   |  7 ++
+ arch/arm64/Kconfig.platforms                  | 12 +++
+ arch/arm64/boot/dts/Makefile                  |  1 +
+ arch/arm64/boot/dts/mstar/Makefile            |  2 +
+ .../dts/mstar/m7642-ffalcon-65s535d-pro.dts   | 46 ++++++++++
+ arch/arm64/boot/dts/mstar/m7642.dtsi          | 88 +++++++++++++++++++
+ drivers/watchdog/Kconfig                      |  2 +-
+ 9 files changed, 165 insertions(+), 1 deletion(-)
+ create mode 100644 arch/arm64/boot/dts/mstar/Makefile
+ create mode 100644 arch/arm64/boot/dts/mstar/m7642-ffalcon-65s535d-pro.dts
+ create mode 100644 arch/arm64/boot/dts/mstar/m7642.dtsi
+
+
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
