@@ -1,11 +1,11 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
 	t=1798432722;
-	b=1qscSEN/WScoRPtAAu2GwkbQcLEBCGzHSY2IBXUXyAtlLdbtcX6JLOBmyUr8OdezIIXI
-	 MyJTEhq9J/JelwuIfj/nrlpzHMGV8oWtc3lvaenhB+xKX74fn/vY2zpnZByk3zvOCwj+M
-	 MmQqV3AThJVVxoXTM6MrJHEhcaYV/5CPZ1cyK9NbZLYxNQGEKohJMm8QywQdSATW2GIwt
-	 rICHlyN7zLs/itDO1tRqQ02CAOHFqNroSpdNYIsXoF6N0Cj3KIzkkC5akg9Mj+AdMNb7Q
-	 HfXiG+PAHa0m5JykxJr6lTjFBKFFRGcSijpXuqp2w+5jyju/6o3rEY/rOcfw6sVDXVA==
+	b=RpWInrmCVPdE0GAu4Oz+gycqI6O1Pw3XaWlrIFzmHsoPcQKuUGmMXunePUq/H4AXK72+
+	 ThVTcwl3mjI+nkmyaf38fEfXzpNM5bKFy912mObocZWq1xFEBGajwL3kHFrY9Jp5tX/v1
+	 qQcodMpiVS4UICiREkgv4Zgk7N9zqTDHwzcBmVrY884KVXp3rMI8aFCdeTB2c0slihbFp
+	 Shw5URbJtyuDnv84sSSXmrbF17BN0Vj6c/59Oo28reOWHfagTuJ5ZmWNKGJbMXt3fgIJo
+	 H+2+dmmf49e6GvoB3NwAlsUq/E7GRCh2Gd34RAo6/SIhJUTZatE8P1uwbf9XsroX8mQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798432722;
 	h=Received:Delivered-To:Received:DKIM-Signature:Received:From:Date:
@@ -13,70 +13,70 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-Endpoint-Received:X-Original-From:Reply-To:
 	 Content-Transfer-Encoding;
-	bh=wNByFt+r7/lXLbhcUA0kvLqJDJ3UzQQJPiuJ8EtoUjo=;
-	b=DCaoAaJttQBKgBH6cztlTP8EBDKN1s3XnS3r75MJguL3u/3IjeW8/v+ZEBRUX3aC8bQ4
-	 F2s+Hggpk3O9yTB2gjAgqLJDmR5g7F2b58qvPQefCGGRgXQx4JVvuVotVJRxKbGsidplv
-	 ur8D7eI67jNqXCCFahLpTLSt0/0+lxCnlEvM4FxqvaN0g2a2aoAJX4AD8HqnbS5zhy04b
-	 mSUm7iLeYp45GguIWAKU/fCfRXVgZ/glerFFUlbfnuYs02Ua+9Iv5njY0tfSqDsxBIPTt
-	 uB/TzEius2nB8kkLl9yLYs6QHVnZsL2j/X0Vw1eBglII4/GJf1rEkfgZnnZ3tGUpKRg==
+	bh=vPgIn4xm8Dx5hRTbZaybXz49/PjX0Qoi+sM4vT0AwF0=;
+	b=OQnIAxzi/VAedOmEyaFOqYJIPXv1vW3G8S0hqZjjotYnn0QfU4EysdSZGwU9fruQT9zv
+	 1ULy49Qe6NLvNbwjBBS971Xykm7Auy4Cgi9HTzVoEzJ5wjhMRE/uFSgj0mM2y79oDWDbb
+	 WGxhqRcjMowwxRmk/oGgrqZeR9A6JXi/eIWY2YGi40GA148EA6HHKr1cNKbvqHZXRWKxP
+	 up2kYb30e7St0+uqkSOX5lZ28QGQ3K0qDroDyGMhPQjHb4Jq6BKLvs23+vtVFUt/fW1/V
+	 fGZ7JXD2eiAF+eGkuQFsN7LHY0POuB8zgcUzOnpiLBuJdeTVnQhr1YRPw4WLPoOyDfA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="b/Pen51w";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oHsWoUq3;
+	arc=fail smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE9D5606A6A9
-	for <soc@lists.linux.dev>; Mon, 28 Dec 2026 04:38:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DB11606A6B9
+	for <soc@lists.linux.dev>; Mon, 28 Dec 2026 04:38:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b/Pen51w
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oHsWoUq3
 Received: by smtp.kernel.org (Postfix)
-	id EBEA81F00AEB; Mon, 28 Dec 2026 04:38:41 +0000 (UTC)
+	id 298A51F000D9; Mon, 28 Dec 2026 04:38:42 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798432721;
-	b=j4JyFj/7cWZM/qL4lacBjZ6+2h9A/vZ6DEO8C9SQmhgMbcq814s3iA21T6bT160uuODC
-	 AA53jxjcH80AuC8pu5yt7shFChUa7nafWOiC2MlO/mIyumuOHDovrmTBjAmpAQVwtoh+R
-	 zo6NTIO4b/A1AWq/NfRL3AlPnVeCgmOapaVKw2BydjldAbEMA8GPGhB8w9sG8F8nuvlwR
-	 srVlxyWCgg6qooBNOkcJR+WXAfBctx7MBGOYpPtwnrQZe7nv1SKR4R7d2P3LAkrrtMPJj
-	 zAuqdJ9mCmNDHQqOWcpvDbJnTALSrqBTqLqhP/F2nci9WO9BYferC1WNOb1qUGtP+Bg==
+	t=1798432722;
+	b=FznjVMfutCSc8BOC6E6yHn8iS8hC/w2semQhsLSvL3Wqy3V5JtaP/LRBRZl5/vV45Nrz
+	 zraBsAEpAee1F5O7OaevyujwA1lIVuA7PztZhy6B/ZcmYdZuS95JBJAkITldxhPx2Oc9c
+	 WBbcK8PG2zecifDAVc3XVOHfRwGeHjdf+UGuTvDuZJnjUbiwHmVO4eaV+vTrnPiCAWr6t
+	 j6ec0+qaLTTOMYo11Nv2jrGMNzj4dG6hyBOUOq/CBNLQ262msHeTRpsxHKo3T2XTOZBML
+	 Ra0XaVJ3NTdcSlda0oKhgnfh2Uyc67927QkdvqZtflxdSlmRtU5J7dNI0Xhb5YoM8hA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798432721;
+	c=relaxed/relaxed; t=1798432722;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=wNByFt+r7/lXLbhcUA0kvLqJDJ3UzQQJPiuJ8EtoUjo=;
-	b=XsnfqG3/UYWSiqdl6tgIXIuEheGfAaLVuVIg3saJy3iFz0zFbkXx1p2QlX63zUXrvUXN
-	 YrGaHU8fvF4RnonLcxJdAmoUKDcbFQz3/Sl9LMis4gA+VxlQQYKzQtp11Bp2NDZxeFAwS
-	 TB+VGHycrnBl9zUIy3qDksUccHFk9B8DLmK0ZKnOjHzG1KB2IqnKQjG104n1SxcctsoWR
-	 tWzh1zuxKLFE4mUfKA1Q2l8vV4GjR0W7Y4O2hLwsxzD/lRbSTcHbNfmHoBxwL2jx/Ddi4
-	 FWZ6TdHW/Tn7m1Bzx8+EgQhr0VtqjrR0OqMhN193cdmpqcTlr+lKcuvabzAPKWFJBqQ==
+	bh=vPgIn4xm8Dx5hRTbZaybXz49/PjX0Qoi+sM4vT0AwF0=;
+	b=cdqMBVPoyv5QR04nZQPGy7iSU0CyF/bRaMj412cZgssy0Mf74XMVh8fL4qypgUZLJ2id
+	 h3UVhvJ9qZ8SG7cgpNhDiJyvOveFYXrt+ri4Ms8XqchDWQ2JZXjnJwcsD1JUFv4D2+e9o
+	 vkgC/oj2+2Nu5CWDTwyXiVFqxTk4Jq0poqFLXvR/S+TwY8jg7YXKMk8qJOfdnVt+/x26j
+	 TNVK6RtAADzOWtKas493zfHY4v1jytxY64qp20kRlS1wo23q5GTEPZRSvgvp3Dsl3UlPZ
+	 55nQ+8B50bxsq5sB19fNhY23XX1yv5Nos2UF7e8twIl+uUHSfalvaID+qHEXcpHKTgw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3616D1F008B3;
+	by smtp.kernel.org (Postfix) with ESMTPS id 67B851F008B5;
 	Mon, 28 Dec 2026 04:38:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798432721;
-	bh=wNByFt+r7/lXLbhcUA0kvLqJDJ3UzQQJPiuJ8EtoUjo=;
+	s=k20260515; t=1798432722;
+	bh=vPgIn4xm8Dx5hRTbZaybXz49/PjX0Qoi+sM4vT0AwF0=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=b/Pen51wkhX3Ow61xj8yk9tLdQc0qGmO/SGGTUj8R/SNQUZZrviSnU9ZimTuUbowI
-	 61mtuVtiPJ4CYd9id6/Wi5sffrYr9Y3JYRivebiftCpURox+b9pCqwnysiQqjcQa6Z
-	 AYzrqC2qZTtoF5TvyORbge9ZBvJnvHgqIs4W+tpVNxbLI0O2j19pijctNoNC2pF9g1
-	 1niZDebnhkyGUwzrLfZdYMDSm3fzxD1u+BW8a9uJHUcJyGMCO6kP/TVkvAGVWGQv6M
-	 74U7EcB4kBqa9TvSJmvwV2EvVUMk8aWWgwS0ZCSWFDI8AOXxVwXUqnow5NZH/Da++5
-	 pFyW9SR5dUOLg==
+	b=oHsWoUq3lhXGw2/H1MezE46IWQ7PiWXMLBKXtbzT1zwty9X1iajgE0qb4BAcnmOr+
+	 7PiU71nXLIupuTXkyq0LMYeVSsugGGoMerHtq2LaDHT9/WWOwSs1T2FBXubNljcytu
+	 zFgbnstwXBFHsn/8gXctvh78L7vmJfT3Ay9MCPglevns6hPIamy7F7vqa50Jcj09pa
+	 4yrGhTvL3wVtFkqK93yNHwHbtljCV6QXODLD6sY+noomBWoRoh/E/0KZl3SCmEN3Hh
+	 UxoTmOyoWkazq7GCVJ7Jg1NTqMBUoLq1oRUBXc0wecAOvWnUyD4bOY8qkTm6rnmpva
+	 tjizxihK4uHaA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A5D815829D;
+	by lkml.kernel.org (Postfix) with ESMTP id E7606582A1;
 	Mon, 28 Dec 2026 04:38:40 +0000 (UTC)
 From: Xingjian Du via B4 Relay <devnull+xingjian.du97.gmail.com@kernel.org>
-Date: Sun, 27 Dec 2026 23:38:43 -0500
-Subject: [PATCH 5/6] pcmcia: pxa2xx: update socket timing after every CPU
- frequency change
+Date: Sun, 27 Dec 2026 23:38:44 -0500
+Subject: [PATCH 6/6] ARM: pxa27x: enable PCFR_PI2CEN when power I2C is
+ enabled in DT
 X-Mailing-List: soc@lists.linux.dev
 List-Id: <soc.lists.linux.dev>
 List-Post: <mailto:soc@lists.linux.dev>
@@ -87,7 +87,7 @@ List-Owner: <mailto:soc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261227-b4-series-1-pxa27x-fixes-v1-5-a63c1416be8d@gmail.com>
+Message-Id: <20261227-b4-series-1-pxa27x-fixes-v1-6-a63c1416be8d@gmail.com>
 References: <20261227-b4-series-1-pxa27x-fixes-v1-0-a63c1416be8d@gmail.com>
 In-Reply-To: <20261227-b4-series-1-pxa27x-fixes-v1-0-a63c1416be8d@gmail.com>
 To: Daniel Mack <daniel@zonque.org>, 
@@ -103,11 +103,11 @@ Cc: Arnd Bergmann <arnd@kernel.org>, soc@kernel.org,
  linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Xingjian Du <xingjian.du97@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798432719; l=2293;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798432719; l=1729;
  i=xingjian.du97@gmail.com; s=20261228; h=from:subject:message-id;
- bh=JAGU4GYlXLsp5edOE+YkpxXZskwGCgdEMi9vBVizmYw=;
- b=RmNdj4eztQ5tH0sv3wvu/DLCPEDtUa1PDi2Nvg4Zgvui1vlCsoOP/w9WRpIWepxxcr/EkJcvu
- hmEXM31pa40AfKDSyLd7o/eGwot1lqFaAlyc2RNwQRLTYtaAB+uKiQJ
+ bh=gMFEAoDzg67WmgHSDjGApHA8LVj61OwPAQbG2al8yUg=;
+ b=AGrmhCHnJy1D4uHR4H+qi5AcYtY5Pj8DtlbhOxA13i1vksYeOzR39WzxSd2qRUNrtiYSv4Tj0
+ xhGs4Yz661hAQAiPJhU699xkhxk2lXyO75ZsDriwR5D7wt3cRA83Wz4
 X-Developer-Key: i=xingjian.du97@gmail.com; a=ed25519;
  pk=GpFy4vAWEcPF9KpjB4bG0NmCI97UaWCgbQow8i5E0gc=
 X-Endpoint-Received: by B4 Relay for xingjian.du97@gmail.com/20261228 with
@@ -118,66 +118,62 @@ Content-Transfer-Encoding: 7bit
 
 From: Xingjian Du <xingjian.du97@gmail.com>
 
-pxa2xx_pcmcia_frequency_change() currently updates socket timings on
-CPUFREQ_PRECHANGE when speeding up and on CPUFREQ_POSTCHANGE when
-slowing down.
+On PXA27x SoCs, the Power Manager I2C (PI2C) controller at 0x40f00180
+(used to talk to the core voltage PMIC) only drives its pins when
+PCFR[PI2CEN] is set. Previously, legacy board files called
+pxa27x_set_i2c_power_info(), which set PCFR_PI2CEN before registering
+the controller.
 
-However, pxa2xx_pcmcia_set_timing() obtains the bus clock by calling
-clk_get_rate(skt->clk). During CPUFREQ_PRECHANGE, the clock transition
-has not happened yet, so clk_get_rate() still returns the old, slower
-frequency. That leaves the socket programmed with wait states calculated
-for the old clock, making the strobes too short once the faster clock
-takes effect.
+With legacy board files removed and boards booting from Device Tree,
+nothing sets PCFR_PI2CEN if the bootloader left it clear, so transfers
+on the power I2C bus fail.
 
-Update the socket timings on CPUFREQ_POSTCHANGE for all frequency
-transitions so clk_get_rate() always reports the actual post-change
-memory clock rate.
+In pxa27x_init() (which runs at postcore_initcall, before i2c-pxa
+probes), check whether /pxabus/i2c@40f00180 is enabled in the Device
+Tree and set PCFR_PI2CEN if so.
 
 Signed-off-by: Xingjian Du <xingjian.du97@gmail.com>
 ---
- drivers/pcmcia/pxa2xx_base.c | 29 +++++++++--------------------
- 1 file changed, 9 insertions(+), 20 deletions(-)
+ arch/arm/mach-pxa/pxa27x.c | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/drivers/pcmcia/pxa2xx_base.c b/drivers/pcmcia/pxa2xx_base.c
-index 370a8e16d..eb879461e 100644
---- a/drivers/pcmcia/pxa2xx_base.c
-+++ b/drivers/pcmcia/pxa2xx_base.c
-@@ -179,26 +179,15 @@ pxa2xx_pcmcia_frequency_change(struct soc_pcmcia_socket *skt,
- 			       unsigned long val,
- 			       struct cpufreq_freqs *freqs)
- {
--	switch (val) {
--	case CPUFREQ_PRECHANGE:
--		if (freqs->new > freqs->old) {
--			debug(skt, 2, "new frequency %u.%uMHz > %u.%uMHz, "
--			       "pre-updating\n",
--			       freqs->new / 1000, (freqs->new / 100) % 10,
--			       freqs->old / 1000, (freqs->old / 100) % 10);
--			pxa2xx_pcmcia_set_timing(skt);
--		}
--		break;
--
--	case CPUFREQ_POSTCHANGE:
--		if (freqs->new < freqs->old) {
--			debug(skt, 2, "new frequency %u.%uMHz < %u.%uMHz, "
--			       "post-updating\n",
--			       freqs->new / 1000, (freqs->new / 100) % 10,
--			       freqs->old / 1000, (freqs->old / 100) % 10);
--			pxa2xx_pcmcia_set_timing(skt);
--		}
--		break;
-+	/*
-+	 * clk_get_rate() reports the updated memory clock only after the
-+	 * transition completes; refresh PCMCIA wait states on POSTCHANGE.
-+	 */
-+	if (val == CPUFREQ_POSTCHANGE) {
-+		debug(skt, 2, "frequency %u.%uMHz -> %u.%uMHz, updating\n",
-+		      freqs->old / 1000, (freqs->old / 100) % 10,
-+		      freqs->new / 1000, (freqs->new / 100) % 10);
-+		pxa2xx_pcmcia_set_timing(skt);
+diff --git a/arch/arm/mach-pxa/pxa27x.c b/arch/arm/mach-pxa/pxa27x.c
+index 617af2256..06bc4ef39 100644
+--- a/arch/arm/mach-pxa/pxa27x.c
++++ b/arch/arm/mach-pxa/pxa27x.c
+@@ -16,6 +16,7 @@
+ #include <linux/kernel.h>
+ #include <linux/init.h>
+ #include <linux/irqchip.h>
++#include <linux/of.h>
+ #include <linux/suspend.h>
+ #include <linux/platform_device.h>
+ #include <linux/syscore_ops.h>
+@@ -273,12 +274,24 @@ static int __init pxa27x_init(void)
+ 	int ret = 0;
+ 
+ 	if (cpu_is_pxa27x()) {
++		struct device_node *np;
++
+ 		pxa_register_wdt(RCSR);
+ 
+ 		pxa27x_init_pm();
+ 
+ 		register_syscore(&pxa_irq_syscore);
+ 		register_syscore(&pxa2xx_mfp_syscore);
++
++		np = of_find_node_by_path("/pxabus/i2c@40f00180");
++		if (np && of_device_is_available(np)) {
++			unsigned long flags;
++
++			local_irq_save(flags);
++			PCFR |= PCFR_PI2CEN;
++			local_irq_restore(flags);
++		}
++		of_node_put(np);
  	}
- 	return 0;
- }
+ 
+ 	return ret;
 
 -- 
 2.98.0
