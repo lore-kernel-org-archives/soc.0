@@ -1,80 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.108
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798296683;
-	b=fPeho+cDnvHtVMZ2cqmbQeZygGp3oY15nmz5oPKPxrKpFxH02ltscYy35QDIWZ4F1CqX
-	 jHQiHVyHxstQBlyvpVK2gizuLQpbyoAbYAtaAZBs/sZru+/vahfgHpi+Ecbvay85gES4Q
-	 pidFyLAQiiQsr8ZaksnH2NJ5/9XlIM45ydtJU7uAdyg3RqWl38UdrzsTdIK7g1UdHRub1
-	 pHHFGEPr0nuO0k1KiI5jgf0OXABKJjQADlUxd1w9WYyc8Z/e5O2EELUNA/6V/09UqRtcg
-	 papEviq4KfYx1o6BXWP9qgi+Jol2Wr3DdzBjCm0IiQsDT1WQtQWzmp2i6AvjkdXpAmA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798296683;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Debian-User;
-	bh=avjVvrPSVGjFL+itLKc8TJmWBXa9Vux/jDoI3837Tw8=;
-	b=xZ4tI0S8djFKuWt6I6LfchCB1PkSKeIv0EnDv7v85GqoiBgEunoKbAaFkQDGSWpeqG/t
-	 bjp3zQYbIBWPs7Pc3XoPhA6mhE8lN66BIJOfVoGRwLuP+QPBUsYUcBBNPIX/7O+zBydM2
-	 STafzXveFluJBywG58tnbuHucoJEskjPYtIOFv+oh5TygGJeRmAeweKb5nQMrCDDDNprI
-	 g124WzH528ERet6pYEnD6RrhTXfQ0I+n0RDD1XvNC0FGD/OsqmBRqflpxRL6SBPq9K8Ab
-	 0wsK2ImfJBJXUvTnrRqJRhfsta2iZqJZbIuGOWL63CljLd4XsmbNTpDi82a+kT18OKw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=debian.org;
-	spf=pass smtp.mailfrom=debian.org;
-	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b="RX/soTZW";
-	arc=none smtp.remote-ip=82.195.75.108
-Received: from stravinsky.debian.org (stravinsky.debian.org [82.195.75.108])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798432721;
+	b=kgfSqXZG2J+Nhfb6N9gJeH2IIsSeFcqbVVQ33B0rW7OGOLl/GJZdewKlnYtUoyGQVdIq
+	 hbUGcvS0ess1/FySSUTb5+5ewMtjh93DqDJer1VVaan9pcnNU2VEj3ejDhTjGt8ZTo4or
+	 FNpYKe7D0YD3TSog3uJl63wUA4XVFDL2V5pMcK70xMpejEx7WLjK0g8CFBHKRXT6h1ghg
+	 K7uAByiuYFRQ0pJLf4rI0PsfJVTRf3DlZQX8f3sTd8ejaf58N1mshFMtN5cbJI60cAZDK
+	 QpukN1e0/GUp/lFuGrGooAbZulOwhsGwm0Lr3yNfgmhI+6GfWGxa/cqXfSOl/th7XwA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798432721;
+	h=Received:Delivered-To:Received:DKIM-Signature:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Message-Id:References:In-Reply-To:
+	 To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To:
+	 Content-Transfer-Encoding;
+	bh=o6eE3zpay7sna3M9e1XvUnO37Q7YfNyoLy6jHrvP7sE=;
+	b=QxxCzNnqIqH4i1uCOhXYJZOo+nEGfYCmkUEJ/k34qLdflrPMPdB7wLPUAVXKu2aKvuLZ
+	 UZA+0H9vx1heH7F1lMMxdvUhwaplMUlTq0eeow2Yecxq46cGxXncofrPDho6lIdr+qpeE
+	 G0934eC7bu+qGRTYCkoSYgXbtNXU4XqAvXHWrb18plxMteN0RzBweuFHMdI8E2Koye8m4
+	 eqJy8qd0Q0QmeAxLD7IrbOHJ3zA8M+Lgo6l/FCGtI1+zgxJydtHKpE4AlBcZ2LmNgW1nX
+	 hBNwpgFpBbKewqLcrcjVaznqcQXVm05TI1UNjql++DNQpymFmCOVHpm3zGXDamKHJUQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dZNoGSVd;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60E61606A31A;
-	Sat, 26 Dec 2026 14:51:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60E61606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=debian.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05E6D606A31F
+	for <soc@lists.linux.dev>; Mon, 28 Dec 2026 04:38:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=RX/soTZW
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
-	s=smtpauto.stravinsky; h=X-Debian-User:Content-Transfer-Encoding:MIME-Version
-	:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To:
-	Content-Type:Content-ID:Content-Description;
-	bh=avjVvrPSVGjFL+itLKc8TJmWBXa9Vux/jDoI3837Tw8=; b=RX/soTZWvhdUBBx9ndoFcW86B9
-	Q8IibWSomCfu81JSeaqnUxCpZSuggjFDymsebATlllnGNL2/o6sUQgtm7ufHVIzXuX9qvkhx//b3P
-	aKdMMm+99sHq7XXCDEPI+zzvKcllobgCJweAaRVog6c4G3+CoBzG5RBzgWlOGj5QSRATZHdtk+z8X
-	JNJ+mfhUbrkad7K7cUm70BK4txlfYUD0daoOkNMls61ExrwHAU4+m4jaPPYZTC7Nh/9qjzsY9CvbP
-	ruB5c4axfmM8vieeXZMLWggMbmITMDZEQpSWVfWAxHAJW/rUPYOJdT87/nNxe0xt8S8ls4Ay7Af3E
-	5fpCAyBA==;
-Received: from authenticated-user
-	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
-	(Exim 4.96)
-	(envelope-from <emfox@debian.org>)
-	id 1xhT79-004jDF-2l;
-	Sat, 26 Dec 2026 14:51:20 +0000
-From: Emfox Zhou <emfox@debian.org>
-To: Arnd Bergmann <arnd@arndb.de>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Linus Walleij <linusw@kernel.org>
-Cc: Drew Fustini <fustini@kernel.org>,
-	soc@lists.linux.dev,
-	Daniel Palmer <daniel@thingy.jp>,
-	Romain Perier <romain.perier@gmail.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	linux-arm-kernel@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Guenter Roeck <linux@roeck-us.net>,
-	linux-watchdog@vger.kernel.org
-Subject: [PATCH v4 5/5] arm64: dts: mstar: add the FFALCON 65S535D Pro
-Date: Sat, 26 Dec 2026 22:50:04 +0800
-Message-ID: <20261226145004.5-6-emfox@debian.org>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261226145004.5-1-emfox@debian.org>
-References: <20261226145004.5-1-emfox@debian.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dZNoGSVd
+Received: by smtp.kernel.org (Postfix)
+	id B9DE91F000E7; Mon, 28 Dec 2026 04:38:40 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798432720;
+	b=IvxzgxCQNAL0iohvZSBUxetGxmSPsLcltxctEaL79Z3kJxnOuO+3f8RYkQd2E+MMUV/N
+	 tGyWPGPQrBgFLcrZSwmjSXwjlckHgTP3Ng0Re3lU624s1YDKsjUf30YnLz1d0oG5qZnmh
+	 huWmGbQz04o3ZdK2+jTn72iRTgPk+jvEm4hrQAqChv2XSOuH90rzWua0JaHjKcmSxGGC+
+	 sLe9ganogHsMC4m2FrjPCzak5pfZlU1n1aH8BVS+0dKBnitr9iQB9K2Y/WqoBGG9tOA3u
+	 6j+gb2O4rQYDQaEPQdvqxoA1GwA1eFl0wC6Xg0zJ7JqKIXWGAMK5cR64gF0U53hberA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798432720;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=o6eE3zpay7sna3M9e1XvUnO37Q7YfNyoLy6jHrvP7sE=;
+	b=vbLRy7wE3n1qldF6GnVp2ixIwE1yyCOnz7am9kt2LNP3383prwykg/l2rwOcZ7YBCs8L
+	 Ohb/Cz7ArO6HfYCReXcrZjY65DJMmDqUJoST3pd4hBBA6bwy7zzx62YaZaIN84YrfvKUJ
+	 au03asZMPgKlp/aogrBppke4wNq5kBygaFvnwqtKSfjMsFjH6fMiBsz65ZdDIXKMoXLa+
+	 HNQAD0ic9y69sEyJGVjlVIRWQkj9fSc33b20Km0EiE4E1rsO0mzEMQbaFeIX4vOAccE0q
+	 Udbo/NtMEQOdUdJovysSdqB6Bz5TLO16L48XQNZSyIkZzEm3wGIf2J6JGpcpUoxs8fg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 17B931F000DA;
+	Mon, 28 Dec 2026 04:38:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798432720;
+	bh=o6eE3zpay7sna3M9e1XvUnO37Q7YfNyoLy6jHrvP7sE=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=dZNoGSVds0GEF8TrUlB3dVlpcSmQLUEix1nmPuAQV6ywDR+yHp4xOWmY+T+kLs6Vz
+	 RsLY5AeNt8Jz6HNsO0Dz0OSd9ezsyQ/pDWE18b9lvWduLO4cbX8j+EhkzeYkYIxMzT
+	 tRWzTPcuU7Ko1wSdbLqwW0X+CDupMs1kP7FzD6YfUXKk7q7SrOYvsqI3wQSGZKkMpB
+	 HsV7fhEc6JlKfu9u948NfyKBIGUVf+9A/33zYyxc/nxC0auZAgwaM+tn3s47pz8Nvi
+	 9Aoe8kQkNmhIH1MaWNxTqWgPC+NTkH/G6h4lop8WIiI0XQEf8LJqJk7h4j2XOW5fkZ
+	 nERu6nqYFMS2g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 975C458288;
+	Mon, 28 Dec 2026 04:38:39 +0000 (UTC)
+From: Xingjian Du via B4 Relay <devnull+xingjian.du97.gmail.com@kernel.org>
+Date: Sun, 27 Dec 2026 23:38:39 -0500
+Subject: [PATCH 1/6] clk: pxa: add determine_rate to muxes that have
+ set_parent
 X-Mailing-List: soc@lists.linux.dev
 List-Id: <soc.lists.linux.dev>
 List-Post: <mailto:soc@lists.linux.dev>
@@ -84,78 +86,69 @@ List-Unsubscribe: <mailto:soc+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:soc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Debian-User: emfox
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261227-b4-series-1-pxa27x-fixes-v1-1-a63c1416be8d@gmail.com>
+References: <20261227-b4-series-1-pxa27x-fixes-v1-0-a63c1416be8d@gmail.com>
+In-Reply-To: <20261227-b4-series-1-pxa27x-fixes-v1-0-a63c1416be8d@gmail.com>
+To: Daniel Mack <daniel@zonque.org>, 
+ Haojian Zhuang <haojian.zhuang@gmail.com>, 
+ Robert Jarzmik <robert.jarzmik@free.fr>, 
+ Russell King <linux@armlinux.org.uk>, Stephen Boyd <sboyd@kernel.org>, 
+ Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Linus Walleij <linusw@kernel.org>, 
+ Bartosz Golaszewski <brgl@kernel.org>, 
+ Dominik Brodowski <linux@dominikbrodowski.net>
+Cc: Arnd Bergmann <arnd@kernel.org>, soc@kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-clk@vger.kernel.org, 
+ linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Xingjian Du <xingjian.du97@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798432719; l=1180;
+ i=xingjian.du97@gmail.com; s=20261228; h=from:subject:message-id;
+ bh=saM9ecqYJiJKaCjdNgWemetQY53prlxLEpvzWqBtX50=;
+ b=lHCMNZCqYOdXMAxMXBEc7FdImsaK3nM139m2S3SDozws42SY1B9wGxT2BmzGeRK0hajKeltfI
+ ZxsUmSDFlzBBjg3pqA/aW8Bd21PZzxBG4cFx6s5z71WW8OlaZ7DIZL1
+X-Developer-Key: i=xingjian.du97@gmail.com; a=ed25519;
+ pk=GpFy4vAWEcPF9KpjB4bG0NmCI97UaWCgbQow8i5E0gc=
+X-Endpoint-Received: by B4 Relay for xingjian.du97@gmail.com/20261228 with
+ auth_id=2024
+X-Original-From: Xingjian Du <xingjian.du97@gmail.com>
+Reply-To: xingjian.du97@gmail.com
+Content-Transfer-Encoding: 7bit
 
-A 65 inch 4K television from FFALCON, the TCL FFALCON brand, sold in
-2022. The retail box names it TCL FFALCON He6.
+From: Xingjian Du <xingjian.du97@gmail.com>
 
-The bootloader does not pass a memory description, and the three memory
-windows are discontiguous, so they are listed here.
+Clocks declared with MUX_RO_RATE_RO_OPS (such as the PXA27x system_bus,
+memory, and lcd_base clocks) set .set_parent = dummy_clk_set_parent
+without providing .determine_rate.
 
-Signed-off-by: Emfox Zhou <emfox@debian.org>
+In __clk_core_init(), the common clock framework rejects any clock that
+implements .set_parent without .determine_rate and returns -EINVAL. As a
+result, these core clocks fail to register during boot.
+
+Wire up clk_hw_determine_rate_no_reparent in MUX_RO_RATE_RO_OPS so the
+clocks register cleanly while keeping their existing non-reparenting
+behavior.
+
+Signed-off-by: Xingjian Du <xingjian.du97@gmail.com>
 ---
- arch/arm64/boot/dts/mstar/Makefile            |  1 +
- .../dts/mstar/m7642-ffalcon-65s535d-pro.dts   | 46 +++++++++++++++++++
- 2 files changed, 47 insertions(+)
- create mode 100644 arch/arm64/boot/dts/mstar/m7642-ffalcon-65s535d-pro.dts
+ drivers/clk/pxa/clk-pxa.h | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/arch/arm64/boot/dts/mstar/Makefile b/arch/arm64/boot/dts/mstar/Makefile
-index f66554cd5c45..ecf49c66a45c 100644
---- a/arch/arm64/boot/dts/mstar/Makefile
-+++ b/arch/arm64/boot/dts/mstar/Makefile
-@@ -1 +1,2 @@
- # SPDX-License-Identifier: GPL-2.0
-+dtb-$(CONFIG_ARCH_MSTAR) += m7642-ffalcon-65s535d-pro.dtb
-diff --git a/arch/arm64/boot/dts/mstar/m7642-ffalcon-65s535d-pro.dts b/arch/arm64/boot/dts/mstar/m7642-ffalcon-65s535d-pro.dts
-new file mode 100644
-index 000000000000..89299d504250
---- /dev/null
-+++ b/arch/arm64/boot/dts/mstar/m7642-ffalcon-65s535d-pro.dts
-@@ -0,0 +1,46 @@
-+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
-+/*
-+ * FFALCON 65S535D Pro, a 4K television built on the MStar m7642.
-+ *
-+ * The bootloader does not pass a memory description, and the three windows are
-+ * discontiguous, so they are spelled out here.  The first window starts at
-+ * 0x20200000 and is 0x21600000 bytes; the vendor command line gives that size
-+ * as LX_MEM=0x21600000 (not a base), while LX_MEM2=0x54400000,0x49600000 and
-+ * LX_MEM3=0x180000000,0x40000000 are the other two (base, size) windows.
-+ */
-+
-+/dts-v1/;
-+
-+#include "m7642.dtsi"
-+
-+/ {
-+	model = "FFALCON 65S535D Pro";
-+	compatible = "ffalcon,65s535d-pro", "mstar,m7642";
-+
-+	aliases {
-+		serial0 = &uart0;
-+	};
-+
-+	chosen {
-+		stdout-path = "serial0:115200n8";
-+	};
-+
-+	memory@20200000 {
-+		device_type = "memory";
-+		reg = <0x0 0x20200000 0x0 0x21600000>;
-+	};
-+
-+	memory@54400000 {
-+		device_type = "memory";
-+		reg = <0x0 0x54400000 0x0 0x49600000>;
-+	};
-+
-+	memory@180000000 {
-+		device_type = "memory";
-+		reg = <0x1 0x80000000 0x0 0x40000000>;
-+	};
-+};
-+
-+&uart0 {
-+	status = "okay";
-+};
+diff --git a/drivers/clk/pxa/clk-pxa.h b/drivers/clk/pxa/clk-pxa.h
+index 7ec2d2821..695d02f22 100644
+--- a/drivers/clk/pxa/clk-pxa.h
++++ b/drivers/clk/pxa/clk-pxa.h
+@@ -22,6 +22,7 @@
+ 	static const struct clk_ops name ## _mux_ops = {	\
+ 		.get_parent = name ## _get_parent,		\
+ 		.set_parent = dummy_clk_set_parent,		\
++		.determine_rate = clk_hw_determine_rate_no_reparent, \
+ 	};							\
+ 	static const struct clk_ops name ## _rate_ops = {	\
+ 		.recalc_rate = name ## _get_rate,		\
+
+-- 
+2.98.0
+
+
