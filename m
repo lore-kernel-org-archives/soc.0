@@ -1,11 +1,11 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1798432721;
-	b=H29W0zSfOJ8VqLt4Ul45m1TlsC/g/yZto+QO6xHS/fJ8JufV94F+7ZwwK70Z2ASXJcus
-	 eHQBMO/tqCPdNRkmVDVVO2PXNGs4qf/33L/w5h7RW9yMrgc0R90VcR3pk3N8HFfgdsKFX
-	 aKTbdP6hF2j4QqmYO+2XcpaWiA8GDPpMXHQbBB09Vh5MWqxkqDUBWYkctkFW1iBC3AcLg
-	 ieTnVJ25iM0UoY/3xT14T25GHwBqopCqmNdIZaiH5PrilN85misPa4oupbOafKS8GvzMz
-	 FbRFuYbpk0miJ+4EbdsOFtPgs7qsqXy8P+LCqIyCyiUDY4kw77Nb7NMKlZX/CJ3+uYg==
+	b=gbce+wepf6RodwFoBidDR/Cg/fk1tZWTlJspvXc0p5M7YGgbbPFEkleFNFGl7LRzR38w
+	 VfZQnhiejLYg3PZjj2LZrqZexx8EkEkc0tNaAn/tXsPeks6MGiBBRSlFzVTdc04eHvlKi
+	 Ru4Yv1RbAH9pzPVfbC9hhE1+6WthIlNhQ6ct2eHYFbyTvXwdPr8Nu1DqN2wREYbigxQ5r
+	 lhlBugFqca3E6bJ4RD06Di8wTU4CD3OcutnI5odQsAckz0hDYSv+fMezGV1a2bw06UoIE
+	 GIebBBIKV227VHinNmWzmFC4S2Lxeifg5kHicj9N7RIWADWIJ1/Vn0AF9IbvyuVWzMg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798432721;
 	h=Received:Delivered-To:Received:DKIM-Signature:Received:From:Date:
@@ -13,70 +13,70 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-Endpoint-Received:X-Original-From:Reply-To:
 	 Content-Transfer-Encoding;
-	bh=yN8c7blGjTytcZYOQK2nd0cO3QMKx5F1uo01dZw2i8s=;
-	b=41f6YGbWLr63MzigfXQUB+hn5tmisujW/Wjq/4dXDlNp7Roh5ZZ8bBZVJ/mBvEP0ovuU
-	 FQ9PWWyGAzR3kk4MhB1XkTTYkRFpUf9VCDu7sHWadpwHnIGedqg7FlsX8dRTRlibnB2j0
-	 sfK+fQjuixJHztfigFgKu2E4J0SdkRcTX0QlqKeSattdo3l05BYlENfvB5BtiAK+Gs5yj
-	 Q1aITnHzEkQpivi1pI4tll1iJ0PYzhFlr1aqrSSE4BPi3RZkoY8G9ngi1dXxyWCCjBQrw
-	 Md6/2Rn53F0HdW6iSfRFfKp/GpxFiwYecMI8zvjpjpU+W6KxDg1jykGLjF+bhVZ01oA==
+	bh=TgE1fZI+yg42aWs50qH+pfO6GWzNhwz++sUsrHOMBD4=;
+	b=z4QOSh71ZcThyuDrZSXYiutxJoSHP2zA62TyKyRvGBOEvAja3Wnbb1AAjuyx71jbh6Pz
+	 mAw58AOyKQavoAElRnIi5aKn+N22+ZHZzRkY3gr9vI+im++cSri3p4mMDItOQuLaRL89K
+	 x7z6XsZFIlQxgI+l3VlvXbx8SQnGXtbGjg1+3Phn6yMj3bhqkq+EYu5dCY7LUnZ/QxRrW
+	 /+bl6YGHI6ebC4DOKyp1X6hwMYzcx1Mzndpa4LDXzC0bvSJBHPGmLeYBpsZE2c2f9Ohan
+	 BiM6PXWpCF5+IHQu2tgpgwuL6PZ5R2ytAy7OWmIAXD301L27sYQuJSVe1I33xgau87A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QxUC3liI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z2eHzG9W;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C12B4606A68D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE464606A6A3
 	for <soc@lists.linux.dev>; Mon, 28 Dec 2026 04:38:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QxUC3liI
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z2eHzG9W
 Received: by smtp.kernel.org (Postfix)
-	id B12191F000E8; Mon, 28 Dec 2026 04:38:41 +0000 (UTC)
+	id CDC6C1F00AC4; Mon, 28 Dec 2026 04:38:41 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1798432721;
-	b=xApQ5C+r6mg2Aeo0xkM/DBFmHLX3gCA0LJ2nNfNBxlMfOus7iO4OcYs11qK/keaKVJWV
-	 u1EwHUnp/M9rM4UKJWEImYuHGppkMjpg5IwZ3v7/JaPbZ48Qesv9WHIs9gM99JCSulwdG
-	 QCqwi3NGT30KTiCxlfyQNg+klRRgBrt6l1xMLzmjzg0n0mcQrfliimRP9YuMHSOuOv/fN
-	 kTuFcg8f1WRze/YxI78MeX5MTCt77NOkXyTuW9/jHRpQuN5blfMD6LAmATISIneI1keR4
-	 o+rUProQmzp6/IeAAZa1tNxzLnAG8BHDaP/1LrZEnrSawfd5yh/LXU4dH7k50r1x07w==
+	b=nteQNslu4h/UwTprEtAxIS4Pbji/vIBjg9WckSMn5Jl1X92xQiMqgO2WIIAgpK11yy3c
+	 voO/jWVgsVN4lgDKFVlNv/AIy4QZ5kqcZzNfwKscq6PZekU1jGvDKWkN414vG/jr7jRrk
+	 xiFIz2YNpJs4guCftqjgAtfV3JS28+r9BruLfhAHEWvsEdxvAMyy8UCARG47wwpagmAGA
+	 YxFI/U2VVsd0IumDATfRpSTSv41h/+tZSSAvtHS24gaI94BK/afl9jQ0IQF/RZV02pzqO
+	 dPBLyhpZFsHamtR9LstNeckHz6S9fQczDtaRiqyu66Sk2Hv1xOYZWo35U+T8Yph1dnw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1798432721;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=yN8c7blGjTytcZYOQK2nd0cO3QMKx5F1uo01dZw2i8s=;
-	b=QF4D9KF3HE3aGJnYODCU5l6OLYG0c3qRfeLx12PrP1AmDMt04TsY42yyDT4D302hliss
-	 IK85oIyMak+gwcA1Yp8JZiqxwGMy5Tuc4d/MJw5BCC+uATkfWpz1dpMuaoeADbT3Q5gEo
-	 9HQ2qvSdLVloZsrehekc4Hzy9qbEzRv3v6jWR4voGVmU+CvUlfEsamFywvisvs7g2YCH6
-	 oIVMkBoGgo2pWKfArx2G397n3BU1ZhDwO8QBmykRU0u6oXs9IM2Dfb79yIcRTqa3lqrF8
-	 sVaX0p6e9sndNemyhkxN6h25MLLMo3USF9P/0/2ZrLKrmtpZCfMIHQxMSQFbSoIA4eA==
+	bh=TgE1fZI+yg42aWs50qH+pfO6GWzNhwz++sUsrHOMBD4=;
+	b=DONPG6+kjh0wnYKxKFcRy6XyM79IYNz78WXNPvYfF6NalKvN8DaNnncXgaRQyW1PFGnG
+	 I25hAkjfdO5xZArR5yLnfjWmSCR9wbDBD1oUk4JlVfXzLsuCPRsyDr8ob2ADz8tTKRBjY
+	 Vva4XprlRfCR8CcqBA6r19nOJ/SfQCc3rHVuuq2enKsCVbOzDF2jZepHChVi3JSYAEcGO
+	 LjPfgNfVXswjEOz1J1QdPOK6DmCGjOKggz+KGQkCRUyn/W979eEesEy0xmPgLlnpR11l5
+	 Pihj8Tlcfn+zTxWIm9m5NhvCVWiivULf/7Lbmrxa1/OJPsWi4YMjGsngd3yutFumdAw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 978371F000DD;
+	by smtp.kernel.org (Postfix) with ESMTPS id D82001F000DB;
 	Mon, 28 Dec 2026 04:38:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798432721;
-	bh=yN8c7blGjTytcZYOQK2nd0cO3QMKx5F1uo01dZw2i8s=;
+	bh=TgE1fZI+yg42aWs50qH+pfO6GWzNhwz++sUsrHOMBD4=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=QxUC3liImeBChQbozNoX0R7Y/ypBzC8sTy3Ft93jl32AP18/Y00h9k84fJYrtD2A7
-	 6Z1n4RSdZzadXQkHeRFntLmRp4DepfV60N5wrmiQq5sf3Fl0YAXn+iSbB7uDLWodI1
-	 NepsIX0tFbwCOvX+UDE53oEusPcLTEV4+s/HGIY1zAshP505STy185S0TQ7MQWoY+r
-	 tAH8JtwqmqdXTf4+mqRYKRi8ij3kYnAZ17zE8twekdfuQ1bVcGk0RkfsBu+qjS3Az3
-	 Wl/aIpCPE0IZeiY+2NJfXtAhewtS9z4U+2tAvPwPYEbXtSQgA4hu12ZA1HHtjoLlqc
-	 1Ij6YblsMjzcA==
+	b=Z2eHzG9Wiu24GD9xuymju3q42GVhHyCkEHw1Tts50zUC+fcX45euPN2lkQ/sRLb2x
+	 WgzgruZCzByrMoCcVl/gQqFUx6o55wR6DBB1BqJsSmp+k9bJ+GWCVKpa2FPa1cqAP5
+	 D7LwLV4iaWO5+NedxuN0E8fyoUZpCb1BNZ0w1jweliNvu+tzP2rq/EYtbsTNNt6neh
+	 UbyL/5q56AHciR0B25Pp7G5d3vdthPgIhh04KIu+xv4mq4+rwy0fH0Ltb5ynxhZmqG
+	 j7v00IKbVf3DEsQtKWIwT53fhvnF8UJvwsFe5slak7SbPD+vZbOGhDOfnOqeXXj2jm
+	 RtOetEvAriNBQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 22F1D58295;
+	by lkml.kernel.org (Postfix) with ESMTP id 6460D58299;
 	Mon, 28 Dec 2026 04:38:40 +0000 (UTC)
 From: Xingjian Du via B4 Relay <devnull+xingjian.du97.gmail.com@kernel.org>
-Date: Sun, 27 Dec 2026 23:38:41 -0500
-Subject: [PATCH 3/6] gpio: pxa: do not claim the registers shared with the
- pin controller
+Date: Sun, 27 Dec 2026 23:38:42 -0500
+Subject: [PATCH 4/6] pinctrl: pxa27x: make the LCD and I2S clock output
+ functions selectable
 X-Mailing-List: soc@lists.linux.dev
 List-Id: <soc.lists.linux.dev>
 List-Post: <mailto:soc@lists.linux.dev>
@@ -87,7 +87,7 @@ List-Owner: <mailto:soc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261227-b4-series-1-pxa27x-fixes-v1-3-a63c1416be8d@gmail.com>
+Message-Id: <20261227-b4-series-1-pxa27x-fixes-v1-4-a63c1416be8d@gmail.com>
 References: <20261227-b4-series-1-pxa27x-fixes-v1-0-a63c1416be8d@gmail.com>
 In-Reply-To: <20261227-b4-series-1-pxa27x-fixes-v1-0-a63c1416be8d@gmail.com>
 To: Daniel Mack <daniel@zonque.org>, 
@@ -103,11 +103,11 @@ Cc: Arnd Bergmann <arnd@kernel.org>, soc@kernel.org,
  linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Xingjian Du <xingjian.du97@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798432719; l=1923;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798432719; l=4429;
  i=xingjian.du97@gmail.com; s=20261228; h=from:subject:message-id;
- bh=o4xzH9TcobINbOhzVA0I+9rkLPA3LyUWPI64WDAyVZo=;
- b=cO8eRDTjfpTu+sUASlmrKepQfarDMpus+4jER9+cnl5FntExDGd3ZoSIHuToKcpVh0IklWVP7
- yiym21ozMvkAuCDMge7wx+WBT9tLpbUGmI9nTSbI70jHYO6VqG96hwM
+ bh=dM0QdPFSEIGNjT3UHqMk14kSn8iAusO2SY8FEYFnHX0=;
+ b=S5Fn2gntIBXD39/4SEecl5trLTRzHfdJjgDoNRyBiLMWp7h8dRv7gbGHAhFycGNsA7I2idlZK
+ X2VVWfcw6FkBN9PKzL/RhMTtQ1gcK9/z/+Dlu3Ecmn6aILrsyjtiPCt
 X-Developer-Key: i=xingjian.du97@gmail.com; a=ed25519;
  pk=GpFy4vAWEcPF9KpjB4bG0NmCI97UaWCgbQow8i5E0gc=
 X-Endpoint-Received: by B4 Relay for xingjian.du97@gmail.com/20261228 with
@@ -118,57 +118,109 @@ Content-Transfer-Encoding: 7bit
 
 From: Xingjian Du <xingjian.du97@gmail.com>
 
-When booting a PXA27x platform from Device Tree, pinctrl-pxa27x probes
-first and claims the GPIO direction (GPDR) and alternate-function (GAFR)
-register ranges at 0x40e0000c, 0x40e00054, and 0x40e0010c. Those
-addresses fall inside the 0x40e00000..0x40e0ffff MMIO region declared
-for the GPIO controller in pxa2xx.dtsi.
+On PXA27x, the 16 LCD data lines (LDD<0..15> on pins 58..73) and
+I2S_BITCLK (pin 28) each have both an input entry (dir = 0) and an
+output entry (dir = 1) in pxa27x_pins[], and both entries currently
+share the exact same function name.
 
-Because pxa_gpio_probe() maps its registers with
-devm_platform_ioremap_resource(), the underlying exclusive
-request_mem_region() call fails with -EBUSY, preventing the GPIO driver
-from probing.
+Because pxa_desc_by_func_group() in pinctrl-pxa2xx.c scans the pin's
+function list in order and returns the first name match, it always
+selects the earlier input entry. As a result, a Device Tree pinctrl
+state can never configure LDD<0..15> or I2S_BITCLK as outputs, leaving
+the pins stuck as inputs.
 
-Switch to platform_get_resource() and devm_ioremap() so the GPIO driver
-maps the shared register block without requesting exclusive ownership.
+Rename the output variants to I2S_BITCLK_OUT and LDD<0..15>_OUT so
+Device Tree boards can select them explicitly. No in-tree Device Tree
+currently references these PXA27x pin functions, so this does not break
+any existing board.
 
 Signed-off-by: Xingjian Du <xingjian.du97@gmail.com>
 ---
- drivers/gpio/gpio-pxa.c | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+ drivers/pinctrl/pxa/pinctrl-pxa27x.c | 34 +++++++++++++++++-----------------
+ 1 file changed, 17 insertions(+), 17 deletions(-)
 
-diff --git a/drivers/gpio/gpio-pxa.c b/drivers/gpio/gpio-pxa.c
-index 04c70798f..a1bd2ec19 100644
---- a/drivers/gpio/gpio-pxa.c
-+++ b/drivers/gpio/gpio-pxa.c
-@@ -616,6 +616,7 @@ static int pxa_gpio_probe_dt(struct platform_device *pdev,
- 
- static int pxa_gpio_probe(struct platform_device *pdev)
- {
-+	struct resource *res;
- 	struct pxa_gpio_chip *pchip;
- 	struct pxa_gpio_bank *c;
- 	struct clk *clk;
-@@ -656,9 +657,16 @@ static int pxa_gpio_probe(struct platform_device *pdev)
- 	pchip->irq0 = irq0;
- 	pchip->irq1 = irq1;
- 
--	gpio_reg_base = devm_platform_ioremap_resource(pdev, 0);
--	if (IS_ERR(gpio_reg_base))
--		return PTR_ERR(gpio_reg_base);
-+	/*
-+	 * The direction registers are shared with the pin controller, so the
-+	 * region cannot be claimed exclusively.
-+	 */
-+	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
-+	if (!res)
-+		return -EINVAL;
-+	gpio_reg_base = devm_ioremap(&pdev->dev, res->start, resource_size(res));
-+	if (!gpio_reg_base)
-+		return -ENOMEM;
- 
- 	clk = devm_clk_get_enabled(&pdev->dev, NULL);
- 	if (IS_ERR(clk)) {
+diff --git a/drivers/pinctrl/pxa/pinctrl-pxa27x.c b/drivers/pinctrl/pxa/pinctrl-pxa27x.c
+index b3acbaf8c..7f00cda31 100644
+--- a/drivers/pinctrl/pxa/pinctrl-pxa27x.c
++++ b/drivers/pinctrl/pxa/pinctrl-pxa27x.c
+@@ -105,7 +105,7 @@ static const struct pxa_desc_pin pxa27x_pins[] = {
+ 		     PXA_FUNCTION(0, 1, "AC97_BITCLK"),
+ 		     PXA_FUNCTION(0, 2, "I2S_BITCLK"),
+ 		     PXA_FUNCTION(0, 3, "SSPSFRM"),
+-		     PXA_FUNCTION(1, 1, "I2S_BITCLK"),
++		     PXA_FUNCTION(1, 1, "I2S_BITCLK_OUT"),
+ 		     PXA_FUNCTION(1, 3, "SSPSFRM")),
+ 	PXA_GPIO_PIN(PXA_PINCTRL_PIN(29),
+ 		     PXA_FUNCTION(0, 1, "AC97_SDATA_IN_0"),
+@@ -252,52 +252,52 @@ static const struct pxa_desc_pin pxa27x_pins[] = {
+ 		     PXA_FUNCTION(1, 3, "SSPTXD")),
+ 	PXA_GPIO_PIN(PXA_PINCTRL_PIN(58),
+ 		     PXA_FUNCTION(0, 2, "LDD<0>"),
+-		     PXA_FUNCTION(1, 2, "LDD<0>")),
++		     PXA_FUNCTION(1, 2, "LDD<0>_OUT")),
+ 	PXA_GPIO_PIN(PXA_PINCTRL_PIN(59),
+ 		     PXA_FUNCTION(0, 2, "LDD<1>"),
+-		     PXA_FUNCTION(1, 2, "LDD<1>")),
++		     PXA_FUNCTION(1, 2, "LDD<1>_OUT")),
+ 	PXA_GPIO_PIN(PXA_PINCTRL_PIN(60),
+ 		     PXA_FUNCTION(0, 2, "LDD<2>"),
+-		     PXA_FUNCTION(1, 2, "LDD<2>")),
++		     PXA_FUNCTION(1, 2, "LDD<2>_OUT")),
+ 	PXA_GPIO_PIN(PXA_PINCTRL_PIN(61),
+ 		     PXA_FUNCTION(0, 2, "LDD<3>"),
+-		     PXA_FUNCTION(1, 2, "LDD<3>")),
++		     PXA_FUNCTION(1, 2, "LDD<3>_OUT")),
+ 	PXA_GPIO_PIN(PXA_PINCTRL_PIN(62),
+ 		     PXA_FUNCTION(0, 2, "LDD<4>"),
+-		     PXA_FUNCTION(1, 2, "LDD<4>")),
++		     PXA_FUNCTION(1, 2, "LDD<4>_OUT")),
+ 	PXA_GPIO_PIN(PXA_PINCTRL_PIN(63),
+ 		     PXA_FUNCTION(0, 2, "LDD<5>"),
+-		     PXA_FUNCTION(1, 2, "LDD<5>")),
++		     PXA_FUNCTION(1, 2, "LDD<5>_OUT")),
+ 	PXA_GPIO_PIN(PXA_PINCTRL_PIN(64),
+ 		     PXA_FUNCTION(0, 2, "LDD<6>"),
+-		     PXA_FUNCTION(1, 2, "LDD<6>")),
++		     PXA_FUNCTION(1, 2, "LDD<6>_OUT")),
+ 	PXA_GPIO_PIN(PXA_PINCTRL_PIN(65),
+ 		     PXA_FUNCTION(0, 2, "LDD<7>"),
+-		     PXA_FUNCTION(1, 2, "LDD<7>")),
++		     PXA_FUNCTION(1, 2, "LDD<7>_OUT")),
+ 	PXA_GPIO_PIN(PXA_PINCTRL_PIN(66),
+ 		     PXA_FUNCTION(0, 2, "LDD<8>"),
+-		     PXA_FUNCTION(1, 2, "LDD<8>")),
++		     PXA_FUNCTION(1, 2, "LDD<8>_OUT")),
+ 	PXA_GPIO_PIN(PXA_PINCTRL_PIN(67),
+ 		     PXA_FUNCTION(0, 2, "LDD<9>"),
+-		     PXA_FUNCTION(1, 2, "LDD<9>")),
++		     PXA_FUNCTION(1, 2, "LDD<9>_OUT")),
+ 	PXA_GPIO_PIN(PXA_PINCTRL_PIN(68),
+ 		     PXA_FUNCTION(0, 2, "LDD<10>"),
+-		     PXA_FUNCTION(1, 2, "LDD<10>")),
++		     PXA_FUNCTION(1, 2, "LDD<10>_OUT")),
+ 	PXA_GPIO_PIN(PXA_PINCTRL_PIN(69),
+ 		     PXA_FUNCTION(0, 2, "LDD<11>"),
+-		     PXA_FUNCTION(1, 2, "LDD<11>")),
++		     PXA_FUNCTION(1, 2, "LDD<11>_OUT")),
+ 	PXA_GPIO_PIN(PXA_PINCTRL_PIN(70),
+ 		     PXA_FUNCTION(0, 2, "LDD<12>"),
+-		     PXA_FUNCTION(1, 2, "LDD<12>")),
++		     PXA_FUNCTION(1, 2, "LDD<12>_OUT")),
+ 	PXA_GPIO_PIN(PXA_PINCTRL_PIN(71),
+ 		     PXA_FUNCTION(0, 2, "LDD<13>"),
+-		     PXA_FUNCTION(1, 2, "LDD<13>")),
++		     PXA_FUNCTION(1, 2, "LDD<13>_OUT")),
+ 	PXA_GPIO_PIN(PXA_PINCTRL_PIN(72),
+ 		     PXA_FUNCTION(0, 2, "LDD<14>"),
+-		     PXA_FUNCTION(1, 2, "LDD<14>")),
++		     PXA_FUNCTION(1, 2, "LDD<14>_OUT")),
+ 	PXA_GPIO_PIN(PXA_PINCTRL_PIN(73),
+ 		     PXA_FUNCTION(0, 2, "LDD<15>"),
+-		     PXA_FUNCTION(1, 2, "LDD<15>")),
++		     PXA_FUNCTION(1, 2, "LDD<15>_OUT")),
+ 	PXA_GPIO_PIN(PXA_PINCTRL_PIN(74),
+ 		     PXA_FUNCTION(1, 2, "L_FCLK_RD")),
+ 	PXA_GPIO_PIN(PXA_PINCTRL_PIN(75),
 
 -- 
 2.98.0
