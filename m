@@ -1,77 +1,77 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798595825;
-	b=goCTNc7Puu9G5DSFrxtxFKE25H/iIALOV5qGutTKrH2LciPuBV2W+IG1eTvhuP2UhSTJ
-	 1JdVZVQw/2oOjKM046SZiD4yqIV+EAbttgtJwGYQhPluvpyOOuUyagPden1c64kPhOCX/
-	 vSwRKtkeQ13cahFgTQ1CRAH1tVpCH2ahQnTyxTYdYn0jKIGDiQEs4T+PDPMeUtBWH9qmX
-	 gVRceCYLrsrRgIuinbiO0cLLLJ8MUb6fhEkyjybjzyTP/FpALaUEsmb7gAVoyoJxfZ22x
-	 Kb+eLegFY47x6GamJZQR32sJN+pwQ2pTloocrSprcp1bOgcwibcgjzSC4Isky3Zo1uQ==
+	t=1798595873;
+	b=jQ6MoY9O4Wjv11C1o3SPP2jinKPALVxlNMREODk14x9DDAGRPOwAZzpwlfwbsMYWvaZk
+	 UyGdix1hbVj+iXPzySwZQOisSzi5g4y4t6+qZMaddQhisVuFRcqV+k24hRfMs/1YWZsAw
+	 p7jag8fVk/ew9GrfawlgRDzDIzggCsY+fvWcqDmOIrsZNGkmOQm3LXZ+ZNg0oOZbRbEQH
+	 P/LTzLdlBDQ7KejDh4Yk1//7Npt0UzR5Yc8Lk7uDrZCJsv5k9KLvOquRWglm/nQ4cJBRV
+	 m2rvosVFPg5hjx3gJ7srBW7xOLSFtEwwV84QSyrtjWgMwJWgMOoJ5RozLhbpSt6KQCg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798595825;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798595873;
 	h=Received:Delivered-To:Received:DMARC-Filter:X-MailGates:Received:
 	 Received:Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:
 	 Message-ID:References:In-Reply-To:Accept-Language:Content-Language:
 	 X-MS-Has-Attach:X-MS-TNEF-Correlator:x-originating-ip:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
 	bh=H0Nh35UlFl1OP5md8f2EysXv1DIXriJNvN/+Sb/L/yY=;
-	b=PrlH3tHn9ZOf+7nVnlZkjCILINS1+hXle9ja9a6qKPmDFnMhvuawLds2PWh34+siTKKZ
-	 SS3moojMRC8S280bI1MRkyJBjYaBjZeDTSFEC7xEtj3sIotzfT5CINGzmJPabVjzJECBj
-	 XWBcTx+GJqqA72PTBeBdRcwADv+kiHSCL6Q36iAOb9N/g82LWCTAHW/WVq8xLO84h/03c
-	 so9S90YE4UnAiN67L0Pti8SG+/N8xylX7VdgfJM0jpsdOaItuUc43eSSh/vdxpITUkgsy
-	 bWsiYURE09t8xnp1iKlQ1oJc5rgiwVlF+EY2L8MN3Py2EyP/OA0P03kXzb3nO61u1mg==
+	b=nj7G1osD0MzLBJI9ArlIAHOEPbgjAosvJdhZQIJaOXkmcaG7vLgqxanwiMkL/jGsiElO
+	 q1VyLotH22phHIEz/fCNHd/n9nPcInGk638tVSxaHKez9+Nw5qodpHhBhmGR5xM5zXVTi
+	 gKoaCoeuig7eeDzXPqkxbahzcfwPdqKVffXG2V9xHcsF56sWxWGsRdFhCYmvDR9OBQQ3f
+	 qTp1wq/gvpWFDT/zhPMjVF5xP/UiaABUBbzEtKXMtzpCileQR06i9TvqDt8HeEDC5FHqj
+	 2Ul/cHHMA/GSj5rwbysa/IY8ipbHJh0sYeBOZOin3J/XntHqPK6Jsb4/4ygA4Jip9Kw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51485606A689
-	for <soc@lists.linux.dev>; Wed, 30 Dec 2026 01:57:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEA60606A31F
+	for <soc@lists.linux.dev>; Wed, 30 Dec 2026 01:57:52 +0000 (UTC)
 Received: by smtp.kernel.org (Postfix)
-	id F00971F000D9; Wed, 30 Dec 2026 01:57:04 +0000 (UTC)
+	id B389A1F00AE8; Wed, 30 Dec 2026 01:57:52 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=113.204.237.245
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798595824;
-	b=y8EwdiTkujescNb9og1G5zNoaW5lra4yf0pnRS6qV7xaVwUO/8v5g15eA8W4jXUqZntN
-	 ONEUPt9LGA74vOFNRYTVatYJ8FN0CzHRmDRRiA1q/M5jEO5UWaFWDfxGD5PfE7ejW8Z2F
-	 KL07mM0S8fTm/JXwYNV0wLuqgxcryi7aWYNo0x+O+XYMfzwgbV+BnAv44Ve2eASl3O4ET
-	 M6iBLiAO4ZSWN7hVdHYCIm99B0J+EPj08or7A1qxJtRHr7Y3Y61QInL5QtjZKHzSm2WoD
-	 S18cS9SYkEP70+maL1GQck4BWgyI8sGSEsgULqWiNpu0Vop3kyZkNA/lz88cde74aHw==
+	t=1798595872;
+	b=dSSVVaYznsXWPHA13z06ta57koPOsQhkB95On57qUanUSzBwn452yOLt7bzSLSsRx0DI
+	 y9SVA0QI4zyXdMaHhGgup3tOFhjNQnkCt7dBOsJqn5MgfEdmQUFxN771GdnsoMbNzyUAm
+	 0/deHP3b4kILe1StmNcnE/L7tYiOdFNarxoiSWP7joDJB1fEcjgjQpIcv70LMgFpr9avK
+	 SXvXhAZVVXCG2EfAIuSc2blShjrIb14z7uyFdAbUrcMPQjmVSh/Ui/HbI9ivn+N6BY2xc
+	 IApMadytbCYgD5j8vZsLLz0a3MlD5Dn/1GJvHacUqyCeKB2EwnHkmTi/VqpY2NrjSfg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798595824;
+	c=relaxed/relaxed; t=1798595872;
 	h=DMARC-Filter:X-MailGates:Received:Received:Received:From:To:CC:
 	 Subject:Thread-Topic:Thread-Index:Date:Message-ID:References:
 	 In-Reply-To:Accept-Language:Content-Language:X-MS-Has-Attach:
 	 X-MS-TNEF-Correlator:x-originating-ip:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
 	bh=H0Nh35UlFl1OP5md8f2EysXv1DIXriJNvN/+Sb/L/yY=;
-	b=dsTsm/V2yagRd/N+GxaHH1iPwNbKlbNAjBMOm3mm8vZvWXh0s0gajoWyX8hT8oUhDBWK
-	 j5HmgUMrYfLv7XWcSEtKIgXFAcOzf9kChbR1k9ahQ54SsO72+/JBovcqAmTLnjNbfgc3u
-	 yWv9VgrUK3508pM2Hx3p7nulOKrh6Y8RLx3j2EHCsFlvC/h+6OJJDgbsd6dxgLVreAGhD
-	 tYgH9r99djifgJojAIoKxGckO4Dr2hEfKSL0g/z+Qxs1nZBqa88tELhVhTRpJgmbIrWhM
-	 Q3hrTBPIHrRtZmSs9N8t2AxYH1yW9beQ6e27ZzYjyTwaaAdGeT2SnnJjwBYxnPAQt9A==
+	b=VnW6bmXpqxTQ+lb8x/aqd31eqsU+iY26dlYYW2D/65iaOTfzKTimnJjnHbubBNpuHRdh
+	 NVIJzWcbICIZfoyInKkO5AJJYoqqPCJUPIjrIe6mKycdgdEtVFx7rsYOG9I9HYM3YuVrt
+	 f/l5bE2WrYNnXV9KTVVkIfRCfVwReOx1XCIIExAs2ym9MZaHqB/+mV6+BsY+meyCOrxmT
+	 nQb6aMvjITDUmDxIPTRXQvPhuXYaGWnxg1wsJvojWO2vqhHqGzbrUabXHVr6mLXXFsGdO
+	 8voBWHGsZvKJmjMY86pLat8OM4bcucnqlroqS/0XmfRErm6S+JBvfyiHQrceyuDByEw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	dmarc=none header.from=cqplus1.com;
 	spf=fail smtp.mailfrom=cqplus1.com;
 	arc=none smtp.remote-ip=113.204.237.245
 Received: from mailgates (mx1.cqplus1.com [113.204.237.245])
-	by smtp.kernel.org (Postfix) with ESMTP id F3B971F000DA
-	for <soc@kernel.org>; Wed, 30 Dec 2026 01:57:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org F3B971F000DA
+	by smtp.kernel.org (Postfix) with ESMTP id 9A8AF1F000DB
+	for <soc@kernel.org>; Wed, 30 Dec 2026 01:57:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org 9A8AF1F000DB
 Authentication-Results: smtp.kernel.org; dmarc=none (p=none dis=none) header.from=cqplus1.com
 Authentication-Results: smtp.kernel.org; spf=fail smtp.mailfrom=cqplus1.com
-X-MailGates: JQAAAAAAAAALEFATDiMEWnoGbGMzTXwoBj8KdhZ3KAN4dnsMS0QcLHgdfWZ
+X-MailGates: JQAAAAAAAAAPIBY7HwYXAkwxczQbVm0RCndNanNwfwYoNXg3A3wCHzkTFFp
 	e
 Received: from 172.27.96.204
-	by mailgates with MailGates ESMTPS Server V6.0(70947:0:AUTH_RELAY)
+	by mailgates with MailGates ESMTPS Server V6.0(70967:0:AUTH_RELAY)
 	(envelope-from <qinjian@cqplus1.com>)
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256/256 kem=secp384r1); Wed, 30 Dec 2026 09:58:08 +0800 (CST)
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256/256 kem=secp384r1); Wed, 30 Dec 2026 09:59:04 +0800 (CST)
 Received: from CQEXMAIL.cqplus1.com (172.27.96.204) by CQEXMAIL.cqplus1.com
  (172.27.96.204) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1748.39; Wed, 30 Dec
- 2026 09:56:46 +0800
+ 2026 09:57:42 +0800
 Received: from CQEXMAIL.cqplus1.com ([::1]) by CQEXMAIL.cqplus1.com ([::1])
- with mapi id 15.02.1748.039; Wed, 30 Dec 2026 09:56:46 +0800
+ with mapi id 15.02.1748.039; Wed, 30 Dec 2026 09:57:42 +0800
 From: =?gb2312?B?cWluamlhblvx+72hXQ==?= <qinjian@cqplus1.com>
 To: Andrew Gaylard <ag@ffroot.co.za>, =?gb2312?B?8fu9oQ==?=
 	<qinjian@Sunmedia.com.cn>, "soc@kernel.org" <soc@kernel.org>
@@ -80,15 +80,13 @@ CC: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	"linux-arm-kernel@lists.infradead.org"
 	<linux-arm-kernel@lists.infradead.org>, "devicetree@vger.kernel.org"
 	<devicetree@vger.kernel.org>
-Subject: Re: [PATCH v8 3/6] ARM: dts: sunplus: add PWM, watchdog and MMC nodes
- to SP7021 DTSI
-Thread-Topic: [PATCH v8 3/6] ARM: dts: sunplus: add PWM, watchdog and MMC
- nodes to SP7021 DTSI
-Thread-Index: AQHdl5vCiyQfa6zlNU+wcGSdBvg2I7d00qfc
-Date: Wed, 30 Dec 2026 01:56:46 +0000
-Message-ID: <a1e8f7d7f42e441580f52bb6f34e72b1@cqplus1.com>
-References: <20261229135107.209293-1-ag@ffroot.co.za>,<20261229135107.209293-4-ag@ffroot.co.za>
-In-Reply-To: <20261229135107.209293-4-ag@ffroot.co.za>
+Subject: Re: [PATCH v8 5/6] ARM: dts: sunplus: add Tibbo LTPP3G2 board
+Thread-Topic: [PATCH v8 5/6] ARM: dts: sunplus: add Tibbo LTPP3G2 board
+Thread-Index: AQHdl5vJWV/MaOt+ZUmZVw82avBCRrd00v7Z
+Date: Wed, 30 Dec 2026 01:57:42 +0000
+Message-ID: <a09a87550cd249609eab9b7bbbdc9244@cqplus1.com>
+References: <20261229135107.209293-1-ag@ffroot.co.za>,<20261229135107.209293-6-ag@ffroot.co.za>
+In-Reply-To: <20261229135107.209293-6-ag@ffroot.co.za>
 Accept-Language: en-001, zh-CN, en-US
 Content-Language: aa
 X-MS-Has-Attach:
