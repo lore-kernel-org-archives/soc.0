@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798890401;
-	b=hrJ37sF5WOZOqnbcACEP2p4ibeiVIs+jJvtAT2+wtCBUgRQZmUr4Gb5EC+yTiCTaFe1+
-	 aQojcWZ0BXOAAFgaJX67tP9K6TjPPBdrfLsjECmCPAyeuAHrnZFRa+qP8vKEDavCEPEf/
-	 zYY7/LPeT5j4E35xzBJiX59IfT7FcOy/s+EbjLUkzv8hftb92EZmuaoUlc59Ma6PGp1Yh
-	 mTgRUJyfaKymX3EetbDoMEc8K06bKFzd2DzVDDys5+s0EWJADHziufjrUACAbqpC/Ylib
-	 NNdi1FTxWRM9S0TPSfll5WNVXTsg40to5Qj/TPTawz5BVgQscD0XItvRcpdyMdWys/w==
+	t=1798890484;
+	b=ZrCTtGbVo4Eoke/XIvt47uBQyNJgEccGzuvxpBRtifFg4n1nWnJDJ9xOxOQPNWEmYpbX
+	 ToW9Wv1Q7f0krd8NxqlwHBlqI/nneOc15J9wHQRXscXlAuvnIGDB14IdvDJ08HKnHZuC3
+	 m0YpdWB5xWWq7tWdiSuaKHy2SBCnHxZbb0JLczdmNhIEE56RCBn/2jT4MP1nZzl/pyO5h
+	 UAfmvcDVXP6jYf1JFdL2yjsXqtW8thyg/VUSfYfvsoQagdiFnPYlsRUhLYEy0YjtKQe7z
+	 PumE9cythEyg6o33a1EpZsakUYmyn1z//WDtdcEwMnyixgIkV6WxerlWJhqqQvDoHgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798890401;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798890484;
 	h=Received:Delivered-To:Received:DKIM-Signature:Message-ID:Date:
 	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
 	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=I0hK0DAu1Y392W7j7HkLY+ItrrBwrF12MDjRdWA0tHU=;
-	b=V0eOvMBPx+gLyqSDpbUpAj0zkMbPCPaNeKoa6xqOugNfizJbtja1ac1Y5RdVaPKjm9L4
-	 rQxxsi/NbYg92nZXmQyaphhJ8tBa+kLfw9UIURB+eWAQsBFLKjbvn2rEjKGnI2hRfBUyT
-	 vZkpxDINNiCt64crVUPW/Tva8N6pBSLzNd9PJxwnMaH/LHm/fWwUeMNrka8QS2uPUDvPw
-	 pCWyzEcwWW3Rzt40cYbV0fUhLfNj277uG+Fnw3NjSn/z55uUG8OPlFdPEspL1b5Znm6kL
-	 FpS7OkdfWHULgNYH4eDpPVFGGhKgA3hNLc5Eo3PhWDR6f0yYpaxFhR7VoQllIKwQ22g==
+	bh=9JqCkucpyqY4o4yKOpzL03hjPnkn6lkvDlwK9QtSpsU=;
+	b=EGJs/RBdS3J7LRb5+ADEGtID1PYHKXVDxCeEZ7CQa+6QwwehThxus8JiKDc+v4yWGjwf
+	 rN0J/piTPmqJ7RVVDhbc91YfAfS3tl/pzdsDbaGQCzodOzGzKUuUE07/pTALiX+C5HKmn
+	 wSVIVD/NJ+h/d55l5n0VkzvgDg6QtOlT9E2LbFJtjmShqTiVf1oZ0CYF/Yau6CuVlAGFL
+	 13ivYkThon+iyrMGj4B8keLpnx9IuqOH5og5J5GTR3D7/3dtNShbNHx3szzcelqyTv9/8
+	 z1FJdnNyBZxuq/jV58cQWsgEmeak5H6S2lpFW+4ycQ7TfAmYvh/8YtBArGmHyr6AC2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pdx54hGs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jkhF1k7U;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A456606A31F
-	for <soc@lists.linux.dev>; Sat,  2 Jan 2027 11:46:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12B63606A31F
+	for <soc@lists.linux.dev>; Sat,  2 Jan 2027 11:48:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pdx54hGs
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jkhF1k7U
 Received: by smtp.kernel.org (Postfix)
-	id D103A1F000D3; Sat,  2 Jan 2027 11:46:40 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C57591F000D0;
-	Sat,  2 Jan 2027 11:46:37 +0000 (UTC)
+	id 03C411F000D1; Sat,  2 Jan 2027 11:48:04 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CA4E1F000D0;
+	Sat,  2 Jan 2027 11:47:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798890400;
-	bh=I0hK0DAu1Y392W7j7HkLY+ItrrBwrF12MDjRdWA0tHU=;
+	s=k20260515; t=1798890483;
+	bh=9JqCkucpyqY4o4yKOpzL03hjPnkn6lkvDlwK9QtSpsU=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Pdx54hGsQ4QJyl37QcxPqA9IjVAfIHnvs0v9bJ8Tin21tbmIqdP7cpOGblmrEvHnq
-	 EWY7w1E8Qq2UdGtzj9R4mXHCcgeLfJ2PYSWGEBowJKdnVq0xobCeTXM1fSOlEaqLEs
-	 DX1wplThGu6Mv5pVLGcEXkqPg6QnDNQDZimArxaEOwh8pCxs8DjIiMTJQyTpu0zOAu
-	 TigT8BlTy14JnsmowdyJ9dKhBTmBUcxb+HtDZ+gAQ5GPP9nd6xPBd1rkyhvrsKmjMI
-	 26e9VJEoQ0g6xxocWFyC5EqXVhKnK6HDis8MAVmKkzoyLtAEEeUymRzcwqGfHST9LT
-	 lr7aJg2MYDhXg==
-Message-ID: <1717c249-0edc-4603-96c2-5f98ff800630@kernel.org>
-Date: Sat, 2 Jan 2027 12:46:35 +0100
+	b=jkhF1k7UrT72xGEuSezTbSUE07d+kW9V0IUuQQzPJmiSfBRMob16dVVJtq7Hh9jvu
+	 ojjbl2ctcMDclmEq1vaGhupHZH5WXDW1esmcSO6vXDMrutu6AdUiQSv6ZuJHCkA44T
+	 AHM/KsQGaGbb11qfFI5Q2L/ISkzoOoHGE+RLVAR17WXQL8omaRoewtuNRh+6QdVXvX
+	 UOLZb836hzQK8ePWvNcMGYRr9gIeIamVCK5JRh/4KPhU+/UeHy2FYNXrXEl9wZc+jv
+	 5xEHMlFERhmfv/3oHdUgScJURVgVYW5c3BSTWbNAwixfk4RKZroc6LsSMhQzSZLUYO
+	 uvq8E0jQxcOpw==
+Message-ID: <3fbc9e8d-053e-44f8-812a-14b06e755e8b@kernel.org>
+Date: Sat, 2 Jan 2027 12:47:57 +0100
 X-Mailing-List: soc@lists.linux.dev
 List-Id: <soc.lists.linux.dev>
 List-Post: <mailto:soc@lists.linux.dev>
@@ -55,14 +55,15 @@ List-Owner: <mailto:soc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 4/6] ARM: sunplus: enable SMP via PSCI on SP7021
+Subject: Re: [PATCH v8 3/6] ARM: dts: sunplus: add PWM, watchdog and MMC nodes
+ to SP7021 DTSI
 To: Andrew Gaylard <ag@ffroot.co.za>, Qin Jian <qinjian@cqplus1.com>,
  Qin Jian <qinjian@sunmedia.com.cn>, soc@kernel.org
 Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
  Conor Dooley <conor+dt@kernel.org>, Russell King <linux@armlinux.org.uk>,
  linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org
 References: <20261229135107.209293-1-ag@ffroot.co.za>
- <20261229135107.209293-5-ag@ffroot.co.za>
+ <20261229135107.209293-4-ag@ffroot.co.za>
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
@@ -108,28 +109,36 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <20261229135107.209293-5-ag@ffroot.co.za>
+In-Reply-To: <20261229135107.209293-4-ag@ffroot.co.za>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 On 29/12/2026 14:51, Andrew Gaylard wrote:
-> The SP7021 firmware implements PSCI 0.2 via SMC. Add the psci node
-> and enable-method = "psci" on each CPU node to allow the kernel to
-> bring up all four Cortex-A7 cores.
+> Add device nodes for the peripherals that have upstream drivers:
+> - PWM controller
+> - Watchdog controller
+> - eMMC controller
 > 
-> Verified by boot log: "psci: SMC Calling Convention v1.0" and
-> "smp: Brought up 1 node, 4 CPUs".
+> Move the memory node from the DTS into the DTSI; this chip has the RAM
+> integrated and it's not possible to add external RAM.
 > 
-> Acked-by: Qin Jian <qinjian@cqplus1.com>
+> Remove three board-specific pinmux nodes that do not belong in the DTSI:
+> - emac_pins: Ethernet pinmux, unreferenced in any upstream board DTS.
+>   Will be defined in board DTS files that enable ethernet.
+> - emmc_pins: eMMC pinmux, moved to the LTPP3G2 board DTS.
+> - sdcard_pins: SD card pinmux; the SD driver is not yet implemented.
+> 
+> Move the gpio-leds node and its leds_pins pinmux, which are board
+> hardware, to the Demo V3 board DTS, and rename its LED node from
+> system-led to led-0, the node name the gpio-leds binding expects. Add
+> color and function (the LED is red), and keep its label, so that the
+> LED keeps its sysfs name system-led.
+> 
 > Signed-off-by: Andrew Gaylard <ag@ffroot.co.za>
+> ---
 
-Inconsistent subject.
-
-Please use subject prefixes matching the subsystem. You can get them for
-example with `git log --oneline -- DIRECTORY_OR_FILE` on the directory
-your patch is touching. For bindings, the preferred subjects are
-explained here:
-https://www.kernel.org/doc/html/latest/devicetree/bindings/submitting-patches.html#i-for-patch-submitters
+Why are you sending this to soc@? Was the address produced by
+get_maintainers.pl?
 
 Best regards,
 Krzysztof
